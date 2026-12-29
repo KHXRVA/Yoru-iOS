@@ -8,6 +8,8 @@ import Display
 import ComponentFlow
 import ViewControllerComponent
 import AccountContext
+import PresentationDataUtils
+import YoruSettings
 import SwiftSignalKit
 import AppBundle
 import MessageInputPanelComponent
@@ -1506,6 +1508,27 @@ private final class StoryContainerScreenComponent: Component {
                     }
                 }
                 //
+                if !self.isDisplayingStoriesWarning && YoruFlag.suggestGhostForStories.isOn && !YoruGhostSettings.shared.suppressStoryViews {
+                    self.isDisplayingStoriesWarning = true
+                    let lang = component.context.sharedContext.currentPresentationData.with { $0 }.strings.baseLanguageCode
+                    let finish: () -> Void = { [weak self] in
+                        guard let self else {
+                            return
+                        }
+                        self.isDisplayingStoriesWarning = false
+                        self.state?.updated(transition: .immediate)
+                    }
+                    component.context.sharedContext.presentGlobalController(textAlertController(context: component.context, title: yoruText("ghost", lang), text: yoruText("stories.ask", lang), actions: [
+                        TextAlertAction(type: .genericAction, title: yoruText("stories.ask.no", lang), action: {
+                            finish()
+                        }),
+                        TextAlertAction(type: .defaultAction, title: yoruText("stories.ask.yes", lang), action: {
+                            YoruGhostSettings.shared.set(.hideReadStories, true)
+                            YoruGhostSettings.shared.setGhostModeActive(true)
+                            finish()
+                        }),
+                    ], dismissOnOutsideTap: false), nil)
+                }
                 
                 update = true
             }

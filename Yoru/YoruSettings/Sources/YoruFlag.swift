@@ -24,6 +24,10 @@ public enum YoruFlag: String, CaseIterable {
     case disableGreeting
     case hideDictation
     case disableBotWidgets
+    case keepRestrictions
+    case keepOneTimeMedia
+    case suggestGhostForStories
+    case localPremium
 
     public var isOn: Bool {
         return YoruSettingsStore.shared.bool("yoru.flag.\(self.rawValue)")

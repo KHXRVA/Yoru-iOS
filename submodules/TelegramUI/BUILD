@@ -7,6 +7,7 @@ load(
 )
 
 sgdeps = [
+    "//Yoru/YoruPlugins:YoruPlugins",
     "//Yoru/YoruShot:YoruShot",
     "//Yoru/YoruSettings:YoruSettings",
     "//Yoru/YoruSettingsUI:YoruSettingsUI",

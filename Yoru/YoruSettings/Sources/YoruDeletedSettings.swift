@@ -18,6 +18,9 @@ public final class YoruDeletedSettings: @unchecked Sendable {
     public static let days: [Int] = [0, 7, 30, 90, 180, 365]
 
     private static let markKey = "yoru.deleted.mark"
+    public static let editedMarks: [String?] = [nil, "\u{270E}", ""]
+
+    private static let editedMarkKey = "yoru.edited.mark"
     private static let transparentKey = "yoru.deleted.transparent"
     private static let limitKey = "yoru.deleted.limit"
     private static let daysKey = "yoru.deleted.days"
@@ -56,6 +59,15 @@ public final class YoruDeletedSettings: @unchecked Sendable {
 
     public var mark: String {
         return YoruDeletedSettings.marks[self.markIndex]
+    }
+
+    public var editedMarkIndex: Int {
+        get { return min(max(self.store.int(YoruDeletedSettings.editedMarkKey), 0), YoruDeletedSettings.editedMarks.count - 1) }
+        set { self.store.setInt(newValue, YoruDeletedSettings.editedMarkKey) }
+    }
+
+    public var editedMark: String? {
+        return YoruDeletedSettings.editedMarks[self.editedMarkIndex]
     }
 
     public var isTransparent: Bool {

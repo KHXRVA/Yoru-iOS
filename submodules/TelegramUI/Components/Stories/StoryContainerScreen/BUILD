@@ -4,6 +4,8 @@ load("@build_bazel_rules_apple//apple/testing/default_runner:ios_test_runner.bzl
 
 # MARK: Swiftgram
 sgdeps = [
+    "//submodules/PresentationDataUtils:PresentationDataUtils",
+    "//Yoru/YoruSettings:YoruSettings",
     "//Swiftgram/SGStrings:SGStrings",
     "//Swiftgram/SGSimpleSettings:SGSimpleSettings"
 ]

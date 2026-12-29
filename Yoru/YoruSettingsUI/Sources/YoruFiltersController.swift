@@ -6,11 +6,6 @@ import TelegramCore
 import AccountContext
 import YoruSettings
 
-public func yoruDialogId(_ peerId: EnginePeer.Id) -> Int64 {
-    let value = peerId.id._internalGetInt64Value()
-    return peerId.namespace == Namespaces.Peer.CloudUser ? value : -value
-}
-
 public func yoruFiltersController(context: AccountContext, dialogId: Int64? = nil) -> ViewController {
     return yoruPageController(context: context, title: { yoruText(dialogId == nil ? "filters" : "filters.chat", $0) }, rows: { rows in
         let page = rows.page

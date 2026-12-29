@@ -16,6 +16,10 @@ final class YoruSettingsStore: @unchecked Sendable {
 
     private init() {
         self.userDefaults = UserDefaults(suiteName: "group." + sgBaseBundleIdentifier()) ?? .standard
+        self.userDefaults.register(defaults: [
+            "yoru.flag.suggestGhostForStories": true,
+            "yoru.flag.keepOneTimeMedia": true,
+        ])
     }
 
     func register(defaults: [String: Any]) {

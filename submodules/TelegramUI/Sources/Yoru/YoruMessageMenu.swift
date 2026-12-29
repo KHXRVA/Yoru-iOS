@@ -13,6 +13,8 @@ import AppBundle
 import YoruSettings
 import YoruSettingsUI
 import YoruShot
+import YoruPlugins
+import SwiftSignalKit
 
 func yoruMessageMenuItems(context: AccountContext, controllerInteraction: ChatControllerInteraction, chatPresentationInterfaceState: ChatPresentationInterfaceState, message: EngineRawMessage) -> [ContextMenuItem] {
     if message.id.namespace != Namespaces.Message.Cloud {
@@ -127,6 +129,22 @@ func yoruMessageSubmenuItems(context: AccountContext, controllerInteraction: Cha
                 let _ = enqueueMessages(account: context.account, peerId: message.id.peerId, messages: messages.map { .forward(source: $0.id, threadId: chatPresentationInterfaceState.chatLocation.threadId, grouping: .auto, attributes: attributes, correlationId: nil) }).startStandalone()
             }))
         }
+    }
+    if let file = message.media.first(where: { $0 is TelegramMediaFile }) as? TelegramMediaFile, let fileName = file.fileName, fileName.lowercased().hasSuffix(".js"), let path = context.engine.resources.completedResourcePath(id: EngineMediaResource.Id(file.resource.id)), let source = try? String(contentsOfFile: path, encoding: .utf8), YoruPluginInfo(source: source) != nil {
+        items.append(action("plugins.installThis", "Download", {
+            yoruInstallPlugin(context: context, source: source, present: { controller in
+                context.sharedContext.mainWindow?.present(controller, on: .root)
+            })
+        }))
+    }
+    let pluginMessage = YoruPluginMessage(id: message.id.id, dialogId: yoruDialogId(message.id.peerId), authorId: message.author.flatMap { yoruDialogId($0.id) } ?? 0, authorName: message.author.flatMap { EnginePeer($0).displayTitle(strings: chatPresentationInterfaceState.strings, displayOrder: .firstLast) } ?? "", text: message.text, isOutgoing: !message.flags.contains(.Incoming))
+    for item in YoruPluginManager.shared.menuItems() {
+        items.append(.action(ContextMenuActionItem(text: item.title, icon: { theme in
+            return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Bots"), color: theme.actionSheet.primaryTextColor)
+        }, action: { _, f in
+            f(.default)
+            YoruPluginManager.shared.press(menuItem: item, message: pluginMessage)
+        })))
     }
     items.append(action("menu.hide", "Eye", {
         for message in messages {

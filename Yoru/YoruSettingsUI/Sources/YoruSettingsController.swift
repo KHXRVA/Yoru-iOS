@@ -22,6 +22,7 @@ public func yoruSettingsController(context: AccountContext) -> ViewController {
         rows.link("filters") { page.push(yoruFiltersController(context: context)) }
         rows.group()
         rows.link("appearance") { page.push(yoruAppearanceController(context: context)) }
+        rows.link("plugins") { page.push(yoruPluginsController(context: context)) }
         rows.link("general") { page.push(yoruGeneralController(context: context)) }
         rows.link("more") { page.push(sgSettingsController(context: context)) }
         rows.group()
@@ -63,6 +64,7 @@ private func yoruGhostController(context: AccountContext) -> ViewController {
             ghost.sendWithoutSound = YoruGhostSettings.SendWithoutSound(rawValue: index) ?? .never
         }
         rows.group()
+        rows.flag(.suggestGhostForStories)
         rows.flag(.ghostByFocus)
         rows.notice("flag.ghostByFocus.note")
     })
@@ -82,7 +84,11 @@ private func yoruSavingController(context: AccountContext) -> ViewController {
         rows.toggle("saving.readDate", save.saveReadDate) { save.saveReadDate = $0 }
         rows.toggle("saving.lastSeen", save.saveLocalOnline) { save.saveLocalOnline = $0 }
         rows.group()
+        rows.flag(.keepOneTimeMedia)
+        rows.notice("flag.keepOneTimeMedia.note")
+        rows.group()
         rows.choice("saving.mark", titles: YoruDeletedSettings.marks.map { $0.isEmpty ? rows.text("saving.mark.none") : $0 }, selected: deleted.markIndex) { deleted.markIndex = $0 }
+        rows.choice("saving.edited", titles: [rows.text("saving.edited.default"), "\u{270E}", rows.text("saving.mark.none")], selected: deleted.editedMarkIndex) { deleted.editedMarkIndex = $0 }
         rows.toggle("saving.transparent", deleted.isTransparent) { deleted.isTransparent = $0 }
     })
 }
@@ -190,10 +196,15 @@ private func yoruGeneralController(context: AccountContext) -> ViewController {
         }
         rows.notice("confirm.note")
         rows.group("general.forward")
+        rows.toggle("general.restricted", !YoruFlag.keepRestrictions.isOn) { YoruFlag.keepRestrictions.set(!$0) }
         rows.flag(.hideReplyOnForward)
+        rows.notice("general.restricted.note")
         rows.group("general.bots")
         rows.flag(.disableBotWidgets)
         rows.group("general.hide")
         rows.flag(.hideDictation)
+        rows.group()
+        rows.flag(.localPremium)
+        rows.notice("flag.localPremium.note")
     })
 }

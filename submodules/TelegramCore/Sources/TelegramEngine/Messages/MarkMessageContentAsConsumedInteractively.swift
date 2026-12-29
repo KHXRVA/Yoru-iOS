@@ -6,6 +6,9 @@ import SwiftSignalKit
 func _internal_markMessageContentAsConsumedInteractively(postbox: Postbox, messageId: MessageId) -> Signal<Void, NoError> {
     return postbox.transaction { transaction -> Void in
         if let message = transaction.getMessage(messageId), message.flags.contains(.Incoming) {
+            if yoruKeepsOneTimeMedia(message) {
+                return
+            }
             var updateMessage = false
             var updatedAttributes = message.attributes
             
@@ -169,6 +172,9 @@ func _internal_markReactionsOrPollVotesAsSeenInteractively(postbox: Postbox, mes
 /// secret chat's read only consumes.
 func markMessageContentAsConsumedRemotely(transaction: Transaction, messageId: MessageId, consumeDate: Int32?) {
     if let message = transaction.getMessage(messageId) {
+        if yoruKeepsOneTimeMedia(message) {
+            return
+        }
         let clearsReactionsAndVotes = messageId.peerId.namespace != Namespaces.Peer.SecretChat
         var updateMessage = false
         var updatedAttributes = message.attributes

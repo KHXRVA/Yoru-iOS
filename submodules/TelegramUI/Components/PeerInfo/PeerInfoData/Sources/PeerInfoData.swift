@@ -2558,7 +2558,9 @@ public func peerInfoIsCopyProtected(data: PeerInfoScreenData, sharedMediaFromFor
         return data.sharedMediaPeer?.isCopyProtectionEnabled ?? false
     }
     var isCopyProtected = false
-    if let cachedUserData = data.cachedData as? CachedUserData, cachedUserData.flags.contains(.copyProtectionEnabled) || cachedUserData.flags.contains(.myCopyProtectionEnabled) {
+    if yoruAllowsRestricted() {
+        isCopyProtected = false
+    } else if let cachedUserData = data.cachedData as? CachedUserData, cachedUserData.flags.contains(.copyProtectionEnabled) || cachedUserData.flags.contains(.myCopyProtectionEnabled) {
         isCopyProtected = true
     } else if let peer = data.peer, peer.isCopyProtectionEnabled {
         isCopyProtected = true

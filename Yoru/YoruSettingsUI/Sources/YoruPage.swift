@@ -113,8 +113,16 @@ final class YoruPage {
     fileprivate weak var controller: ItemListController?
     fileprivate let updates = ValuePromise(true, ignoreRepeated: false)
 
+    fileprivate var observer: NSObjectProtocol?
+
     init(context: AccountContext) {
         self.context = context
+    }
+
+    deinit {
+        if let observer = self.observer {
+            NotificationCenter.default.removeObserver(observer)
+        }
     }
 
     var presentationData: PresentationData {
@@ -259,12 +267,40 @@ final class YoruRows {
         self.add(.multiline(text: text, placeholder: self.text(placeholder), changed: changed))
     }
 
+    func note(_ text: String) {
+        self.add(.notice(text))
+    }
+
+    func button(id: String, title: String, destructive: Bool = false, _ action: @escaping () -> Void) {
+        self.add(.button(key: id, title: title, isDestructive: destructive, action: action))
+    }
+
+    func choice(title: String, titles: [String], selected: Int, _ select: @escaping (Int) -> Void) {
+        self.add(.choice(title: title, titles: titles, selected: selected, enabled: true, select: select))
+    }
+
+    func field(_ text: String, title: String, _ changed: @escaping (String) -> Void) {
+        self.add(.input(text: text, placeholder: title, changed: changed))
+    }
+
     func notice(_ key: String) {
         self.add(.notice(self.text(key)))
     }
 }
 
-func yoruPageController(context: AccountContext, title: @escaping (String) -> String, done: ((YoruPage) -> Void)? = nil, setup: (YoruPage) -> Void = { _ in }, rows: @escaping (YoruRows) -> Void) -> ViewController {
+func yoruAlert(context: AccountContext, title: String?, text: String, actionTitle: String?, action: @escaping () -> Void) -> ViewController {
+    let strings = context.sharedContext.currentPresentationData.with { $0 }.strings
+    var actions: [TextAlertAction] = []
+    if let actionTitle {
+        actions.append(TextAlertAction(type: .genericAction, title: strings.Common_Cancel, action: {}))
+        actions.append(TextAlertAction(type: .defaultAction, title: actionTitle, action: action))
+    } else {
+        actions.append(TextAlertAction(type: .defaultAction, title: strings.Common_OK, action: action))
+    }
+    return textAlertController(context: context, title: title, text: text, actions: actions)
+}
+
+func yoruPageController(context: AccountContext, title: @escaping (String) -> String, observes: Notification.Name? = nil, done: ((YoruPage) -> Void)? = nil, setup: (YoruPage) -> Void = { _ in }, rows: @escaping (YoruRows) -> Void) -> ViewController {
     let page = YoruPage(context: context)
     let signal = combineLatest(queue: .mainQueue(), page.updates.get(), context.sharedContext.presentationData)
     |> map { _, presentationData -> (ItemListControllerState, (ItemListNodeState, Any)) in
@@ -282,6 +318,11 @@ func yoruPageController(context: AccountContext, title: @escaping (String) -> St
     }
     let controller = ItemListController(context: context, state: signal)
     page.controller = controller
+    if let observes {
+        page.observer = NotificationCenter.default.addObserver(forName: observes, object: nil, queue: .main, using: { [weak page] _ in
+            page?.refresh()
+        })
+    }
     setup(page)
     return controller
 }

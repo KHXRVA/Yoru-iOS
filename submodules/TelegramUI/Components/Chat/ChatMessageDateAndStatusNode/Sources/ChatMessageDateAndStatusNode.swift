@@ -3,6 +3,7 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import TelegramCore
+import YoruSettings
 import Display
 import SwiftSignalKit
 import TelegramPresentationData
@@ -611,7 +612,10 @@ public class ChatMessageDateAndStatusNode: ASDisplayNode {
             if arguments.edited {
                 if let useEditedTimestamp = arguments.context.getAppConfigValue("message_primary_edited_date") as? Bool, useEditedTimestamp {
                 } else {
-                    updatedDateText = "\(arguments.presentationData.strings.Conversation_MessageEditedLabel) \(updatedDateText)"
+                    let editedMark = YoruDeletedSettings.shared.editedMark ?? arguments.presentationData.strings.Conversation_MessageEditedLabel
+                    if !editedMark.isEmpty {
+                        updatedDateText = "\(editedMark) \(updatedDateText)"
+                    }
                 }
             }
             if let impressionCount = arguments.impressionCount {
