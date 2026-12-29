@@ -76,8 +76,10 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "$API_ID" ] || [ -z "$API_HASH" ]; then
-            echo "::error::Add TELEGRAM_API_ID and TELEGRAM_API_HASH to the repository secrets"
-            exit 1
+            echo "::warning::No TELEGRAM_API_ID and TELEGRAM_API_HASH secrets: the code is only compiled, the app is not published"
+            export API_ID=1 API_HASH=00000000000000000000000000000000
+          else
+            echo "HAS_KEYS=true" >> "$GITHUB_ENV"
           fi
           mkdir -p "$DISK_CACHE" "$REPO_CACHE" build-input
           python3 - <<'PY'
@@ -121,6 +123,7 @@ jobs:
           mv build/artifacts/Swiftgram.ipa build/artifacts/Yoru.ipa
 
       - name: Upload the app
+        if: env.HAS_KEYS == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: Yoru-${{ env.CONFIGURATION }}-${{ github.run_number }}
@@ -141,7 +144,8 @@ jobs:
           import os, re
           text = open("build.log", errors="replace").read()
           for name in ("API_HASH", "API_ID"):
-              text = text.replace(os.environ[name], "***")
+              if os.environ.get(name):
+                  text = text.replace(os.environ[name], "***")
           lines = text.splitlines()
           picked = []
           for index, line in enumerate(lines):
