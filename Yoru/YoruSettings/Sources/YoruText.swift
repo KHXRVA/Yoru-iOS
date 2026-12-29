@@ -261,6 +261,7 @@ private let yoruTexts: [String: (ru: String, en: String)] = [
     "flag.hideFilteredFromCounter": (ru: "Не считать скрытые непрочитанными", en: "Leave Hidden Messages Out of Unread"),
     "flag.ghostPerAccount": (ru: "Отдельно для каждого аккаунта", en: "Separate for Each Account"),
     "flag.ghostPerAccount.note": (ru: "У каждого аккаунта будут свои настройки призрака. Когда выключено, они общие.", en: "Each account gets its own ghost settings. When off, they are shared."),
+    "ghost.settings": (ru: "Настройки призрака", en: "Ghost Settings"),
 ]
 
 public func yoruText(_ key: String, _ lang: String) -> String {

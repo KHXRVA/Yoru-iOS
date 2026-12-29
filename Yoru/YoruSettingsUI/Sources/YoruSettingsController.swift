@@ -16,7 +16,7 @@ public func yoruSettingsController(context: AccountContext) -> ViewController {
         rows.group()
         rows.toggle("ghost.enable", ghost.isGhostModeActive) { yoruSetGhostMode($0, context: context) }
         rows.group()
-        rows.link("ghost") { page.push(yoruGhostController(context: context)) }
+        rows.link("ghost.settings") { page.push(yoruGhostController(context: context)) }
         rows.link("saving") { page.push(yoruSavingController(context: context)) }
         rows.link("media") { page.push(yoruMediaController(context: context)) }
         rows.link("filters") { page.push(yoruFiltersController(context: context)) }
