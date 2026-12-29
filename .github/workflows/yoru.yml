@@ -1,0 +1,178 @@
+name: Yoru iOS
+
+on:
+  push:
+    branches: [yoru, 'ci-*']
+    paths-ignore: ['**.md', 'docs/**']
+  workflow_dispatch:
+    inputs:
+      configuration:
+        type: choice
+        options: [debug_arm64, release_arm64, debug_sim_arm64]
+        default: debug_arm64
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yoru-${{ github.ref }}-${{ inputs.configuration || 'debug_arm64' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 355
+    env:
+      CONFIGURATION: ${{ inputs.configuration || 'debug_arm64' }}
+      DISK_CACHE: /Users/runner/bazel-disk-cache
+      REPO_CACHE: /Users/runner/bazel-repo-cache
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Select Xcode
+        run: |
+          set -euo pipefail
+          VERSION=$(python3 -c 'import json;print(json.load(open("versions.json"))["xcode"])')
+          sudo xcode-select -s "/Applications/Xcode_${VERSION}.app/Contents/Developer"
+          xcodebuild -version
+          echo "XCODE_VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Free disk space
+        run: |
+          (sudo rm -rf "$HOME/Library/Android" /usr/local/share/dotnet "$HOME/.dotnet" "$HOME/.ghcup") >/dev/null 2>&1 &
+          df -h /
+
+      - name: Check the Metal toolchain
+        run: xcrun metal --version || xcodebuild -downloadComponent MetalToolchain
+
+      - name: Restore compiled objects
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.DISK_CACHE }}
+          key: bazel-disk-${{ env.CONFIGURATION }}-xcode${{ env.XCODE_VERSION }}-${{ github.run_id }}
+          restore-keys: |
+            bazel-disk-${{ env.CONFIGURATION }}-xcode${{ env.XCODE_VERSION }}-
+
+      - name: Restore downloads
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.REPO_CACHE }}
+          key: bazel-repo-${{ hashFiles('MODULE.bazel', 'MODULE.bazel.lock', 'versions.json') }}
+          restore-keys: bazel-repo-
+
+      - name: Prepare configuration
+        env:
+          API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+        run: |
+          set -euo pipefail
+          if [ -z "$API_ID" ] || [ -z "$API_HASH" ]; then
+            echo "::error::Add TELEGRAM_API_ID and TELEGRAM_API_HASH to the repository secrets"
+            exit 1
+          fi
+          mkdir -p "$DISK_CACHE" "$REPO_CACHE" build-input
+          python3 - <<'PY'
+          import json, os
+          json.dump({
+              "sg_config": "",
+              "bundle_id": "ph.telegra.Telegraph",
+              "api_id": os.environ["API_ID"],
+              "api_hash": os.environ["API_HASH"],
+              "team_id": "C67CF9S4VU",
+              "is_internal_build": "false",
+              "is_appstore_build": "false",
+              "appstore_id": "0",
+              "app_specific_url_scheme": "tg",
+              "premium_iap_product_id": "",
+              "enable_siri": False,
+              "enable_icloud": False,
+          }, open("build-input/ci-configuration.json", "w"))
+          PY
+          printf 'common --repository_cache=%s\nbuild --show_progress_rate_limit=60\nbuild --keep_going\n' "$REPO_CACHE" > "$HOME/.bazelrc"
+          python3 build-system/Make/ImportCertificates.py --path build-system/fake-codesigning/certs
+
+      - name: Build
+        id: build
+        run: |
+          set -euo pipefail
+          EXTRA=()
+          if [ "$CONFIGURATION" = release_arm64 ]; then
+            EXTRA+=(--enableParallelSwiftmoduleGeneration)
+          fi
+          python3 -u build-system/Make/Make.py \
+            --cacheDir="$DISK_CACHE" \
+            build \
+            --configurationPath=build-input/ci-configuration.json \
+            --codesigningInformationPath=build-system/fake-codesigning \
+            --configuration="$CONFIGURATION" \
+            --buildNumber="$(( $(cat build_number_offset) + GITHUB_RUN_NUMBER ))" \
+            --outputBuildArtifactsPath=build/artifacts \
+            "${EXTRA[@]+"${EXTRA[@]}"}" 2>&1 | tee build.log
+          mv build/artifacts/Swiftgram.ipa build/artifacts/Yoru.ipa
+
+      - name: Upload the app
+        uses: actions/upload-artifact@v4
+        with:
+          name: Yoru-${{ env.CONFIGURATION }}-${{ github.run_number }}
+          path: build/artifacts/Yoru.ipa
+          compression-level: 0
+          if-no-files-found: error
+
+      - name: Publish compiler errors
+        if: failure() && steps.build.outcome == 'failure'
+        env:
+          API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir report
+          python3 - <<'PY'
+          import os, re
+          text = open("build.log", errors="replace").read()
+          for name in ("API_HASH", "API_ID"):
+              text = text.replace(os.environ[name], "***")
+          lines = text.splitlines()
+          picked = []
+          for index, line in enumerate(lines):
+              if re.search(r"\berror:|^ERROR:|undefined symbol|Undefined symbols", line):
+                  picked += lines[index:index + 6] + [""]
+          open("report/errors.txt", "w").write("\n".join(picked[:4000] or lines[-300:]) + "\n")
+          PY
+          cd report
+          git init -q -b ci-log
+          git add errors.txt
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "Run $GITHUB_RUN_NUMBER"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-log
+
+      - name: Trim compiled objects
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import os
+          limit = 9 * 1024 ** 3
+          files = []
+          for folder, _, names in os.walk(os.environ["DISK_CACHE"]):
+              for name in names:
+                  path = os.path.join(folder, name)
+                  info = os.stat(path)
+                  files.append((info.st_mtime, info.st_size, path))
+          total = sum(item[1] for item in files)
+          for _, size, path in sorted(files):
+              if total <= limit:
+                  break
+              os.remove(path)
+              total -= size
+          print(f"{total / 1024 ** 3:.2f} GB")
+          PY
+
+      - name: Save compiled objects
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ env.DISK_CACHE }}
+          key: bazel-disk-${{ env.CONFIGURATION }}-xcode${{ env.XCODE_VERSION }}-${{ github.run_id }}
