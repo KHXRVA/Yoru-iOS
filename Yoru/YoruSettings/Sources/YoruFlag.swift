@@ -28,6 +28,7 @@ public enum YoruFlag: String, CaseIterable {
     case keepOneTimeMedia
     case suggestGhostForStories
     case localPremium
+    case improveLinks
 
     public var isOn: Bool {
         return YoruSettingsStore.shared.bool("yoru.flag.\(self.rawValue)")

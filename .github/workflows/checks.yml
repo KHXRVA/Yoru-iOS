@@ -1,0 +1,39 @@
+name: Yoru checks
+
+on:
+  push:
+    branches: [yoru, 'ci-*']
+    paths: ['Yoru/**', 'Swiftgram/SGAppGroupIdentifier/**', '.github/workflows/checks.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Build and run
+        id: run
+        run: |
+          set -o pipefail
+          mkdir out
+          {
+            swift --version
+            swiftc -emit-module -emit-library -static -parse-as-library -module-name SGAppGroupIdentifier -emit-module-path out/SGAppGroupIdentifier.swiftmodule -o out/libSGAppGroupIdentifier.a Swiftgram/SGAppGroupIdentifier/Sources/*.swift &&
+            swiftc -emit-module -emit-library -static -parse-as-library -warnings-as-errors -module-name YoruSettings -I out -emit-module-path out/YoruSettings.swiftmodule -o out/libYoruSettings.a Yoru/YoruSettings/Sources/*.swift &&
+            swiftc -I out -L out -o out/checks Yoru/Tests/main.swift Yoru/YoruPlugins/Sources/YoruPluginInfo.swift -lYoruSettings -lSGAppGroupIdentifier &&
+            ./out/checks
+          } 2>&1 | tee checks.log
+      - name: Publish the log
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir report && cp checks.log report/ && cd report
+          git init -q -b ci-checks && git add . && git -c user.name=ci -c user.email=ci@localhost commit -qm "$GITHUB_SHA"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-checks

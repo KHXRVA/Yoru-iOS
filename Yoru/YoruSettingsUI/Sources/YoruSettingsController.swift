@@ -185,6 +185,8 @@ private func yoruGeneralController(context: AccountContext) -> ViewController {
         rows.toggle("general.ads", general.disableAds) { general.disableAds = $0 }
         rows.toggle("general.links", general.disableLinkWarning) { general.disableLinkWarning = $0 }
         rows.notice("general.links.note")
+        rows.flag(.improveLinks)
+        rows.notice("flag.improveLinks.note")
         rows.group("general.quality")
         let bitrates = YoruGeneralSettings.voiceBitrates
         rows.choice("voice.quality", titles: bitrates.map { rows.text("voice.quality.\($0)") }, selected: bitrates.firstIndex(of: general.voiceBitrate) ?? bitrates.count - 1) { general.voiceBitrate = bitrates[$0] }

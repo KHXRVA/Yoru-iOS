@@ -1,6 +1,7 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
+import YoruSettings
 
 public func yoruDialogId(_ peerId: PeerId) -> Int64 {
     let value = peerId.id._internalGetInt64Value()
@@ -57,14 +58,26 @@ public final class YoruPluginHooks: @unchecked Sendable {
         self.lock.lock()
         let hook = self.isSkipping ? nil : self.outgoingHook
         self.lock.unlock()
-        guard let hook else {
+        let improvesLinks = YoruFlag.improveLinks.isOn
+        if hook == nil && !improvesLinks {
             return messages
         }
         return messages.compactMap { message -> EnqueueMessage? in
             guard case let .message(text, attributes, inlineStickers, mediaReference, threadId, replyToMessageId, replyToStoryId, localGroupingKey, correlationId, bubbleUpEmojiOrStickersets) = message, !text.isEmpty else {
                 return message
             }
-            switch hook(peerId, text) {
+            var outcome = hook?(peerId, text) ?? .unchanged
+            if improvesLinks {
+                switch outcome {
+                case .unchanged:
+                    outcome = .text(yoruImprovedLinks(text))
+                case let .text(value):
+                    outcome = .text(yoruImprovedLinks(value))
+                case .cancel:
+                    break
+                }
+            }
+            switch outcome {
             case .unchanged:
                 return message
             case .cancel:

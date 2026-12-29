@@ -1,0 +1,100 @@
+import Foundation
+import YoruSettings
+
+var failures = 0
+
+func check(_ condition: @autoclosure () -> Bool, _ name: String) {
+    if !condition() {
+        failures += 1
+        print("FAILED \(name)")
+    }
+}
+
+let filters = YoruFilters.shared
+let channel: Int64 = -100500
+let word = YoruFilter(id: "0b7c4a30-1111-4222-8333-444455556666", text: "casino")
+filters.save(word)
+check(filters.matches("Best CASINO here", dialogId: channel, cacheKey: "1"), "case insensitive match")
+check(!filters.matches("hello", dialogId: channel, cacheKey: "2"), "no match")
+filters.setExcluded(true, filterId: word.id, dialogId: channel)
+check(!filters.matches("casino", dialogId: channel, cacheKey: "3"), "exclusion")
+check(filters.matches("casino", dialogId: 5, cacheKey: "4"), "exclusion is per chat")
+filters.setExcluded(false, filterId: word.id, dialogId: channel)
+let reversed = YoruFilter(id: "0b7c4a30-1111-4222-8333-444455557777", text: "^news", reversed: true, dialogId: 77)
+filters.save(reversed)
+check(filters.matches("other", dialogId: 77, cacheKey: "5"), "reversed hides everything else")
+check(!filters.matches("intro\nNews today", dialogId: 77, cacheKey: "6"), "multiline anchor")
+check(!filters.matches("other", dialogId: 78, cacheKey: "7"), "chat filter stays in its chat")
+check(!YoruFilter(text: "(").isValid, "broken expression")
+check(YoruFilter(text: "<type>1</type>").isValid, "type tag")
+guard let exported = filters.exportText() else {
+    fatalError("export")
+}
+check(exported.contains("\"version\" : 2"), "export version")
+filters.remove(id: word.id)
+filters.remove(id: reversed.id)
+check(!filters.matches("casino", dialogId: channel, cacheKey: "8"), "removed")
+check(filters.importText(exported) == 2, "import restores both")
+check(filters.importText(exported) == 0, "second import changes nothing")
+let desktop = """
+{"version":2,"filters":[{"caseInsensitive":false,"dialogId":null,"enabled":true,"reversed":false,"text":"Spam","id":"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"},{"caseInsensitive":true,"dialogId":-42,"enabled":true,"reversed":false,"text":"ad","id":"aaaaaaaa-bbbb-cccc-dddd-ffffffffffff"}],"exclusions":[{"dialogId":-42,"filterId":"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"}],"removeFiltersById":null,"removeExclusions":null,"peers":{"-42":"name"}}
+"""
+check(filters.importText(desktop) == 3, "desktop file")
+check(filters.matches("Spam", dialogId: 1, cacheKey: "9"), "desktop shared filter")
+check(!filters.matches("spam", dialogId: 1, cacheKey: "10"), "desktop case sensitivity")
+check(filters.importText("{}") == nil && filters.importText("text") == nil, "bad import")
+
+filters.setShadowBanned(true, 9)
+check(filters.isShadowBanned(9) && filters.shadowBannedIds == [9], "shadow ban")
+filters.setShadowBanned(false, 9)
+check(!filters.isShadowBanned(9), "shadow ban removed")
+
+check(YoruCleanText("caf\u{0065}\u{0301}") == nil, "normal accents stay")
+if let clean = YoruCleanText("a\u{0301}\u{0302}\u{0303}\u{0304}b \u{1F600}c") {
+    check(clean.text == "ab \u{1F600}c", "zalgo removed")
+    check(clean.offset(0) == 0 && clean.offset(5) == 1 && clean.offset(9) == 5, "offsets move with the text")
+} else {
+    check(false, "zalgo found")
+}
+
+let reactions = YoruPinnedReactions.shared
+reactions.setText("\u{1F525} text1 \u{1F44D}\u{1F525}\u{2764}\u{FE0F}", isChannel: true)
+check(reactions.emojis(isChannel: true) == ["\u{1F525}", "\u{1F44D}", "\u{2764}\u{FE0F}"], "pinned reactions")
+check(reactions.active(isChannel: true).isEmpty, "pinned reactions are off by default")
+YoruFlag.pinnedReactionsInChannels.set(true)
+check(reactions.active(isChannel: true).count == 3, "pinned reactions on")
+
+let ghost = YoruGhostSettings.shared
+check(!ghost.isGhostModeActive && !ghost.suppressReadMessages, "ghost is off by default")
+ghost.applyFocus(true)
+check(!ghost.isGhostModeActive, "Focus is ignored while the switch is off")
+YoruFlag.ghostByFocus.set(true)
+ghost.applyFocus(true)
+check(ghost.isGhostModeActive && ghost.suppressReadMessages && ghost.suppressOnlineStatus, "Focus turns ghost on")
+ghost.applyFocus(false)
+check(!ghost.isGhostModeActive, "Focus turns ghost off")
+ghost.setGhostModeActive(true)
+ghost.applyFocus(true)
+ghost.applyFocus(false)
+check(ghost.isGhostModeActive, "Focus keeps ghost that was already on")
+
+YoruExclusions.shared.setMode(.always, kind: .read, peerId: 3)
+check(YoruExclusions.shared.mode(.read, peerId: 3) == .always && YoruExclusions.shared.mode(.typing, peerId: 3) == .default, "exclusions")
+YoruExclusions.shared.setMode(.default, kind: .read, peerId: 3)
+check(!YoruExclusions.shared.hasAny(.read), "exclusion removed")
+
+check(YoruFlag.keepOneTimeMedia.isOn && !YoruFlag.streamerMode.isOn, "flag defaults")
+check(YoruGeneralSettings.shared.voiceBitrate == 128 && YoruGeneralSettings.shared.disableAds, "general defaults")
+check(YoruDeletedSettings.shared.mark == "\u{1F9F9}" && YoruMediaKind.allCases.allSatisfy { YoruDeletedSettings.shared.saves($0) }, "deleted defaults")
+check(yoruText("filters", "ru") == "\u{0424}\u{0438}\u{043B}\u{044C}\u{0442}\u{0440}\u{044B}" && yoruText("filters", "de") == "Filters", "texts")
+
+check(yoruImprovedLinks("see https://x.com/a/status/1?s=2 and https://vm.tiktok.com/q") == "see https://fixupx.com/a/status/1?s=2 and https://vm.kktiktok.com/q", "links")
+check(yoruImprovedLinks("https://example.com x.com") == "https://example.com x.com", "other links stay")
+
+let header = "// @id demo.one\n// @name Demo\n// @permissions send, network\n\nyoru.log(1)"
+let info = YoruPluginInfo(source: header)
+check(info?.id == "demo.one" && info?.permissions == [.send, .network] && info?.version == "1.0", "plugin header")
+check(YoruPluginInfo(source: "// @name X\n") == nil && YoruPluginInfo(source: "// @id ../x\n// @name X") == nil, "bad plugin header")
+
+print(failures == 0 ? "All checks passed" : "\(failures) failed")
+exit(failures == 0 ? 0 : 1)

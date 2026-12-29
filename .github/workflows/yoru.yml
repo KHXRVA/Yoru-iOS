@@ -16,7 +16,7 @@ permissions:
 
 concurrency:
   group: yoru-${{ github.ref }}-${{ inputs.configuration || 'debug_arm64' }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:

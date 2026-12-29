@@ -245,6 +245,8 @@ private let yoruTexts: [String: (ru: String, en: String)] = [
     "general.restricted.note": (ru: "Из защищённых чатов сообщения уходят копией. Фото и файлы для этого должны быть загружены.", en: "Messages from protected chats are sent as copies. Photos and files must be downloaded first."),
     "flag.localPremium": (ru: "Локальный Premium", en: "Local Premium"),
     "flag.localPremium.note": (ru: "Открывает то, что проверяется только на устройстве. Настоящую подписку не заменяет. Нужен перезапуск.", en: "Unlocks what is only checked on the device. It does not replace a real subscription. Restart needed."),
+    "flag.improveLinks": (ru: "Улучшать превью ссылок", en: "Improve Link Previews"),
+    "flag.improveLinks.note": (ru: "Ссылки на X, TikTok, Reddit, Instagram и Pixiv отправляются через сайты, которые показывают нормальное превью.", en: "Links to X, TikTok, Reddit, Instagram and Pixiv are sent through sites with better previews."),
 ]
 
 public func yoruText(_ key: String, _ lang: String) -> String {
