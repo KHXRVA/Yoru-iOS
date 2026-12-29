@@ -15,7 +15,7 @@ final class YoruSettingsStore: @unchecked Sendable {
     private var batchDepth = 0
 
     private init() {
-        self.userDefaults = UserDefaults(suiteName: "group." + sgBaseBundleIdentifier()) ?? .standard
+        self.userDefaults = yoruSharedDefaults()
         self.userDefaults.register(defaults: [
             "yoru.flag.suggestGhostForStories": true,
             "yoru.flag.keepOneTimeMedia": true,

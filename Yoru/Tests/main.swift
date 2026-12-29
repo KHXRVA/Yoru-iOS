@@ -1,5 +1,6 @@
 import Foundation
 import YoruSettings
+import SGAppGroupIdentifier
 
 var failures = 0
 
@@ -9,6 +10,10 @@ func check(_ condition: @autoclosure () -> Bool, _ name: String) {
         print("FAILED \(name)")
     }
 }
+
+let dataFolder = yoruAppGroupUrl()
+check(!yoruHasAppGroup && dataFolder?.lastPathComponent == "YoruData", "data folder without an app group")
+check(dataFolder.map { FileManager.default.fileExists(atPath: $0.path) } == true && yoruSharedDefaults() === UserDefaults.standard, "storage without an app group")
 
 let filters = YoruFilters.shared
 let channel: Int64 = -100500

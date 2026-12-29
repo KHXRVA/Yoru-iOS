@@ -29,3 +29,41 @@ public func sgAppGroupIdentifier() -> String {
     
     return result
 }
+
+private let yoruAppGroupContainer: URL? = {
+    #if canImport(Darwin)
+    return FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.\(sgBaseBundleIdentifier())")
+    #else
+    return nil
+    #endif
+}()
+
+public var yoruHasAppGroup: Bool {
+    return yoruAppGroupContainer != nil
+}
+
+public func yoruAppGroupUrl() -> URL? {
+    if let container = yoruAppGroupContainer {
+        return container
+    }
+    guard !Bundle.main.bundlePath.hasSuffix(".appex"), let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else {
+        return nil
+    }
+    var url = base.appendingPathComponent("YoruData", isDirectory: true)
+    guard (try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)) != nil else {
+        return nil
+    }
+    #if canImport(Darwin)
+    var values = URLResourceValues()
+    values.isExcludedFromBackup = true
+    try? url.setResourceValues(values)
+    #endif
+    return url
+}
+
+public func yoruSharedDefaults() -> UserDefaults {
+    if yoruHasAppGroup, let defaults = UserDefaults(suiteName: "group.\(sgBaseBundleIdentifier())") {
+        return defaults
+    }
+    return .standard
+}

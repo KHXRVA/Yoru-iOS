@@ -30,6 +30,7 @@ public final class PasscodeEnvironment: @unchecked Sendable {
     private var configuration: PasscodeConfiguration?
     private var resolvePrivateAccessGroup: (() -> String?)?
     private var resolvedPrivateAccessGroup: String?
+    private var yoruFallbackAccessGroup: String?
 
     init() {
         
@@ -73,6 +74,13 @@ public final class PasscodeEnvironment: @unchecked Sendable {
         self.mutex.lock()
         defer { self.mutex.unlock() }
         guard let configuration = self.configuration else { throw PasscodeError.unavailable }
+        #if os(iOS)
+        if let group = self.yoruFallbackAccessGroup { return group }
+        if configuration.processRole == .mainApp, FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: configuration.appGroupIdentifier) == nil, let group = yoruDefaultAccessGroup(), !group.isEmpty {
+            self.yoruFallbackAccessGroup = group
+            return group
+        }
+        #endif
         return configuration.appGroupIdentifier
     }
 
@@ -104,6 +112,26 @@ public final class PasscodeEnvironment: @unchecked Sendable {
         return group
     }
 }
+
+#if os(iOS)
+private func yoruDefaultAccessGroup() -> String? {
+    let query: [String: Any] = [
+        kSecClass as String: kSecClassGenericPassword,
+        kSecAttrAccount as String: "bundleSeedID",
+        kSecAttrService as String: "",
+        kSecReturnAttributes as String: true
+    ]
+    var result: CFTypeRef?
+    var status = SecItemCopyMatching(query as CFDictionary, &result)
+    if status == errSecItemNotFound {
+        status = SecItemAdd(query as CFDictionary, &result)
+    }
+    guard status == errSecSuccess, let attributes = result as? [String: Any] else {
+        return nil
+    }
+    return attributes[kSecAttrAccessGroup as String] as? String
+}
+#endif
 
 protocol PasscodeStorage {
     func read(_ account: String, context: LAContext?) throws -> Data?
