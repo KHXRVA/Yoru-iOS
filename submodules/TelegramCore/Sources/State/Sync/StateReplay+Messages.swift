@@ -325,7 +325,7 @@ extension ReplayContext {
     }
     
     func applyDeleteMessagesWithGlobalIds(_ ids: [Int32]) {
-        let ids = yoruGlobalIdsToDelete(transaction: transaction, ids: ids)
+        let ids = yoruGlobalIdsToDelete(transaction: transaction, mediaBox: mediaBox, ids: ids)
         if ids.isEmpty {
             return
         }
@@ -345,7 +345,7 @@ extension ReplayContext {
     }
     
     func applyDeleteMessages(_ ids: [MessageId]) {
-        let ids = ids.filter { !yoruKeepDeletedMessage(transaction: transaction, id: $0) }
+        let ids = ids.filter { !yoruKeepDeletedMessage(transaction: transaction, mediaBox: mediaBox, id: $0) }
         if ids.isEmpty {
             return
         }

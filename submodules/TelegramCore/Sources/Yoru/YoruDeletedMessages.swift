@@ -3,7 +3,7 @@ import Postbox
 import SwiftSignalKit
 import YoruSettings
 
-func yoruKeepDeletedMessage(transaction: Transaction, id: MessageId) -> Bool {
+func yoruKeepDeletedMessage(transaction: Transaction, mediaBox: MediaBox, id: MessageId) -> Bool {
     if id.namespace != Namespaces.Message.Cloud {
         return false
     }
@@ -21,8 +21,19 @@ func yoruKeepDeletedMessage(transaction: Transaction, id: MessageId) -> Bool {
     if message.media.contains(where: { $0 is TelegramMediaAction }) {
         return false
     }
-    if exclusion == .default && !YoruSaveSettings.shared.saveForBots && yoruIsBotDialog(message) {
-        return false
+    if exclusion == .default {
+        if !YoruSaveSettings.shared.saveForBots && yoruIsBotDialog(message) {
+            return false
+        }
+        if let channel = message.peers[id.peerId] as? TelegramChannel {
+            if case .broadcast = channel.info {
+                if !YoruSaveSettings.shared.saveInChannels {
+                    return false
+                }
+            } else if !YoruSaveSettings.shared.saveInComments, yoruIsDiscussionGroup(transaction: transaction, peerId: id.peerId) {
+                return false
+            }
+        }
     }
     let deletionDate = Int32(CFAbsoluteTimeGetCurrent() + NSTimeIntervalSince1970)
     transaction.updateMessage(id, update: { currentMessage in
@@ -32,7 +43,15 @@ func yoruKeepDeletedMessage(transaction: Transaction, id: MessageId) -> Bool {
         attributes = yoruAttributesWithCurrentState(transaction: transaction, peerId: id.peerId, attributes: attributes)
         return .update(StoreMessage(id: currentMessage.id, customStableId: nil, globallyUniqueId: currentMessage.globallyUniqueId, groupingKey: currentMessage.groupingKey, threadId: currentMessage.threadId, timestamp: currentMessage.timestamp, flags: StoreMessageFlags(currentMessage.flags), tags: currentMessage.tags, globalTags: currentMessage.globalTags, localTags: currentMessage.localTags, forwardInfo: storeForwardInfo, authorId: currentMessage.author?.id, text: currentMessage.text, attributes: attributes, media: currentMessage.media))
     })
+    YoruDeletedMedia.shared(mediaBox: mediaBox).keep(message: message)
     return true
+}
+
+private func yoruIsDiscussionGroup(transaction: Transaction, peerId: PeerId) -> Bool {
+    guard let cachedData = transaction.getPeerCachedData(peerId: peerId) as? CachedChannelData, case let .known(linkedPeerId) = cachedData.linkedDiscussionPeerId else {
+        return false
+    }
+    return linkedPeerId != nil
 }
 
 public func yoruClearDeletedMessages(account: Account, peerId: PeerId) -> Signal<Int, NoError> {
@@ -42,6 +61,7 @@ public func yoruClearDeletedMessages(account: Account, peerId: PeerId) -> Signal
         transaction.withAllMessages(peerId: peerId, namespace: Namespaces.Message.Cloud, { message in
             if message.yoruDeletedDate != nil {
                 ids.append(message.id)
+                YoruDeletedMedia.shared(mediaBox: mediaBox).remove(message: message)
             }
             return true
         })
@@ -63,12 +83,12 @@ func yoruIsBotDialog(_ message: Message) -> Bool {
     return false
 }
 
-func yoruGlobalIdsToDelete(transaction: Transaction, ids: [Int32]) -> [Int32] {
+func yoruGlobalIdsToDelete(transaction: Transaction, mediaBox: MediaBox, ids: [Int32]) -> [Int32] {
     return ids.filter { globalId in
         guard let messageId = transaction.messageIdsForGlobalIds([globalId]).first else {
             return true
         }
-        return !yoruKeepDeletedMessage(transaction: transaction, id: messageId)
+        return !yoruKeepDeletedMessage(transaction: transaction, mediaBox: mediaBox, id: messageId)
     }
 }
 

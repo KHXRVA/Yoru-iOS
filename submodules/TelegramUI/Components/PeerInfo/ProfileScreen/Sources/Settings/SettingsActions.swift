@@ -1,5 +1,5 @@
 // MARK: Swiftgram
-import SGSettingsUI
+import YoruSettingsUI
 import SGStrings
 //
 import Foundation
@@ -132,7 +132,7 @@ extension SettingsScreen {
         switch destination {
         // MARK: Swiftgram
         case .sgSwiftgram:
-            self.push(sgSettingsController(context: context))
+            self.push(yoruSettingsController(context: context))
         case .sgSwiftgramPro:
             if context.sharedContext.immediateSGStatus.status > 1 {
                 self.push(context.sharedContext.makeSGProController(context: context))

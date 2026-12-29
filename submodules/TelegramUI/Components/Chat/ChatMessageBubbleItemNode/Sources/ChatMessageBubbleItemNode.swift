@@ -8,6 +8,7 @@ import Display
 import SwiftSignalKit
 import Postbox
 import TelegramCore
+import YoruSettings
 import TelegramPresentationData
 import TelegramUIPreferences
 import TextFormat
@@ -4554,6 +4555,12 @@ public class ChatMessageBubbleItemNode: ChatMessageItemView, ChatMessagePreviewI
         strongSelf.mainContextSourceNode.frame = CGRect(origin: CGPoint(), size: layout.contentSize)
         strongSelf.mainContextSourceNode.contentNode.frame = CGRect(origin: CGPoint(), size: layout.contentSize)
         strongSelf.contentContainersWrapperNode.frame = CGRect(origin: CGPoint(), size: layout.contentSize)
+        
+        if item.content.firstMessage.yoruDeletedDate != nil, YoruDeletedSettings.shared.isTransparent {
+            strongSelf.mainContextSourceNode.contentNode.alpha = 0.6
+        } else if strongSelf.appliedItem?.content.firstMessage.yoruDeletedDate != nil {
+            strongSelf.mainContextSourceNode.contentNode.alpha = 1.0
+        }
         
         strongSelf.appliedItem = item
         strongSelf.appliedForwardInfo = ChatMessageAppliedForwardInfo(messageId: item.content.firstMessage.id, source: forwardSource, authorSignature: forwardAuthorSignature)

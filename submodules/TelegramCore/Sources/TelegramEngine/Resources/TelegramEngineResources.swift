@@ -297,10 +297,20 @@ public extension TelegramEngine {
 
         public func clearStorage(peerId: EnginePeer.Id?, categories: [StorageUsageStats.CategoryKey], includeMessages: [EngineMessage], excludeMessages: [EngineMessage]) -> Signal<Float, NoError> {
             return _internal_clearStorage(account: self.account, peerId: peerId, categories: categories, includeMessages: includeMessages.map { $0._asMessage() }, excludeMessages: excludeMessages.map { $0._asMessage() })
+            |> afterCompleted { [account = self.account] in
+                YoruDeletedMedia.shared(mediaBox: account.postbox.mediaBox).restore()
+            }
         }
 
         public func clearStorage(peerIds: Set<EnginePeer.Id>, includeMessages: [EngineMessage], excludeMessages: [EngineMessage]) -> Signal<Float, NoError> {
-            _internal_clearStorage(account: self.account, peerIds: peerIds, includeMessages: includeMessages.map { $0._asMessage() }, excludeMessages: excludeMessages.map { $0._asMessage() })
+            return _internal_clearStorage(account: self.account, peerIds: peerIds, includeMessages: includeMessages.map { $0._asMessage() }, excludeMessages: excludeMessages.map { $0._asMessage() })
+            |> afterCompleted { [account = self.account] in
+                YoruDeletedMedia.shared(mediaBox: account.postbox.mediaBox).restore()
+            }
+        }
+
+        public func yoruDeletedMedia() -> YoruDeletedMedia {
+            return YoruDeletedMedia.shared(mediaBox: self.account.postbox.mediaBox)
         }
 
         public func clearStorage(messages: [EngineMessage]) -> Signal<Never, NoError> {

@@ -2324,6 +2324,14 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
             canViewStats = canViewReadStats(message: message, participantCount: infoSummaryData.participantCount, isMessageRead: isMessageRead, isPremium: isPremium, appConfig: appConfig)
         }
 
+        let yoruItems = yoruMessageMenuItems(context: context, controllerInteraction: controllerInteraction, chatPresentationInterfaceState: chatPresentationInterfaceState, message: message)
+        if let index = sgActionsIndex {
+            actions.insert(contentsOf: yoruItems, at: index)
+            sgActionsIndex = index + yoruItems.count
+        } else {
+            actions.append(contentsOf: yoruItems)
+        }
+
         sgInsertContextMenu(actions: &actions, sgActions: &sgActions, index: sgActionsIndex, chatPresentationInterfaceState: chatPresentationInterfaceState) // MARK: Swiftgram
         
         var reactionCount = 0

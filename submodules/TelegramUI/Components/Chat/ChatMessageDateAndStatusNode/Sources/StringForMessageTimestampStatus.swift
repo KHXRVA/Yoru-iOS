@@ -6,6 +6,7 @@ import TelegramStringFormatting
 import TextFormat
 import LocalizedPeerData
 import AccountContext
+import YoruSettings
 
 public enum MessageTimestampStatusFormat {
     case full
@@ -257,6 +258,13 @@ public func stringForMessageTimestampStatus(
     } else {
         if let authorTitle = authorTitle, !authorTitle.isEmpty {
             dateText = "\(authorTitle), \(dateText)"
+        }
+    }
+    
+    if message.attributes.contains(where: { $0 is YoruDeletedMessageAttribute }) {
+        let mark = YoruDeletedSettings.shared.mark
+        if !mark.isEmpty {
+            dateText = "\(mark) \(dateText)"
         }
     }
     

@@ -10,6 +10,7 @@ import AccountContext
 import TelegramUIPreferences
 import TranslateUI
 import ContextUI
+import YoruSettingsUI
 import TextFormat
 import TelegramStringFormatting
 import PeerInfoCommon
@@ -3926,7 +3927,11 @@ final class ProfileScreenComponent: Component {
         /// The other buttons dim while the menu is open, as today's header does.
         private func presentButtonMenu(_ entries: [ProfileMenuEntry], kind: ProfileButtonKind, view: UIView, gesture: ContextGesture?, controller: ProfileScreen) {
             self.buttonsView.setHighlighted(kind)
-            controller.menuPresenter.present(entries, anchor: .button(view), gesture: gesture, dismissed: { [weak self] in
+            var leadingItems: [ContextMenuItem] = []
+            if case .more = kind, let context = self.component?.context, let peer = self.component?.data?.peer, let item = yoruPeerMenuItem(context: context, peer: peer, presentationData: context.sharedContext.currentPresentationData.with { $0 }) {
+                leadingItems.append(item)
+            }
+            controller.menuPresenter.present(entries, leadingItems: leadingItems, anchor: .button(view), gesture: gesture, dismissed: { [weak self] in
                 self?.buttonsView.setHighlighted(nil)
             })
         }

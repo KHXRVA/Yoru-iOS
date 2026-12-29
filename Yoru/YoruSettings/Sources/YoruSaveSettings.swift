@@ -9,6 +9,8 @@ public final class YoruSaveSettings: @unchecked Sendable {
         case saveForBots
         case saveReadDate
         case saveLocalOnline
+        case saveInChannels
+        case saveInComments
     }
 
     private static let keyPrefix = "yoru."
@@ -22,6 +24,8 @@ public final class YoruSaveSettings: @unchecked Sendable {
             YoruSaveSettings.key(.saveForBots): false,
             YoruSaveSettings.key(.saveReadDate): true,
             YoruSaveSettings.key(.saveLocalOnline): true,
+            YoruSaveSettings.key(.saveInChannels): true,
+            YoruSaveSettings.key(.saveInComments): true,
         ])
     }
 
@@ -52,5 +56,15 @@ public final class YoruSaveSettings: @unchecked Sendable {
     public var saveReadDate: Bool {
         get { return self.store.bool(YoruSaveSettings.key(.saveReadDate)) }
         set { self.store.setBool(newValue, YoruSaveSettings.key(.saveReadDate)) }
+    }
+
+    public var saveInChannels: Bool {
+        get { return self.store.bool(YoruSaveSettings.key(.saveInChannels)) }
+        set { self.store.setBool(newValue, YoruSaveSettings.key(.saveInChannels)) }
+    }
+
+    public var saveInComments: Bool {
+        get { return self.store.bool(YoruSaveSettings.key(.saveInComments)) }
+        set { self.store.setBool(newValue, YoruSaveSettings.key(.saveInComments)) }
     }
 }

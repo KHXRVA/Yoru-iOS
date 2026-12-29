@@ -1044,7 +1044,7 @@ private func validateBatch(postbox: Postbox, network: Network, transaction: Tran
                                         }
                                         return .update(StoreMessage(id: currentMessage.id, customStableId: nil, globallyUniqueId: currentMessage.globallyUniqueId, groupingKey: currentMessage.groupingKey, threadId: currentMessage.threadId, timestamp: currentMessage.timestamp, flags: StoreMessageFlags(currentMessage.flags), tags: updatedTags, globalTags: currentMessage.globalTags, localTags: currentMessage.localTags, forwardInfo: storeForwardInfo, authorId: currentMessage.author?.id, text: currentMessage.text, attributes: attributes, media: currentMessage.media))
                                     })
-                                } else if !yoruKeepDeletedMessage(transaction: transaction, id: id) {
+                                } else if !yoruKeepDeletedMessage(transaction: transaction, mediaBox: postbox.mediaBox, id: id) {
                                     _internal_deleteMessages(transaction: transaction, mediaBox: postbox.mediaBox, ids: [id])
                                     Logger.shared.log("HistoryValidation", "deleting message \(id) in \(id.peerId)")
                                 }
@@ -1248,7 +1248,7 @@ private func validateReplyThreadBatch(postbox: Postbox, network: Network, transa
                     }
                 
                     for id in removedMessageIds {
-                        if !validMessageIds.contains(id), !yoruKeepDeletedMessage(transaction: transaction, id: id) {
+                        if !validMessageIds.contains(id), !yoruKeepDeletedMessage(transaction: transaction, mediaBox: postbox.mediaBox, id: id) {
                             _internal_deleteMessages(transaction: transaction, mediaBox: postbox.mediaBox, ids: [id])
                             Logger.shared.log("HistoryValidation", "deleting thread message \(id) in \(id.peerId)")
                         }
@@ -1702,7 +1702,7 @@ extension AccountStateManager.Impl {
                     syncCoreHistoryValidationStamp(transaction: transaction, id: id, pts: pts, removingTag: nil)
                 }
             }
-            for id in box.absent where !box.answerIds.contains(id) && transaction.messageExists(id: id) && !yoruKeepDeletedMessage(transaction: transaction, id: id) {
+            for id in box.absent where !box.answerIds.contains(id) && transaction.messageExists(id: id) && !yoruKeepDeletedMessage(transaction: transaction, mediaBox: postbox.mediaBox, id: id) {
                 // The server no longer has it, whatever the view's tag (I-1: untagging it kept a ghost, stamped).
                 _internal_deleteMessages(transaction: transaction, mediaBox: postbox.mediaBox, ids: [id])
                 Logger.shared.log("HistoryValidation", "deleting message \(id) in \(id.peerId)")

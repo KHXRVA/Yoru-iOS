@@ -6,6 +6,7 @@ import SwiftSignalKit
 import TelegramCore
 import UndoUI
 import ContextUI
+import YoruSettingsUI
 import TelegramPresentationData
 import NotificationPeerExceptionController
 import NotificationExceptionsScreen
@@ -1306,6 +1307,9 @@ extension PeerInfoScreenNode {
                     }
                 }
                 
+                if let yoruItem = yoruPeerMenuItem(context: strongSelf.context, peer: peer, presentationData: presentationData) {
+                    items.insert(yoruItem, at: 0)
+                }
                 return .single(items)
             }
             

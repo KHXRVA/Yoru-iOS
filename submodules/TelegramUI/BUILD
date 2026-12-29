@@ -7,6 +7,8 @@ load(
 )
 
 sgdeps = [
+    "//Yoru/YoruSettings:YoruSettings",
+    "//Yoru/YoruSettingsUI:YoruSettingsUI",
     "//Swiftgram/SGSettingsUI:SGSettingsUI",
     "//Swiftgram/SGConfig:SGConfig",
     "//Swiftgram/SGAPIWebSettings:SGAPIWebSettings",
