@@ -269,6 +269,7 @@ func confirmStoredMessagesOnce(accountPeerId: PeerId, postbox: Postbox, source: 
 /// Returns the ids it deleted: the private-chat and basic-group ones, then the channel ones, each in the order given.
 @discardableResult
 func deleteStoredMessagesAsReceivedDeletion(transaction: Transaction, mediaBox: MediaBox, ids: [MessageId]) -> [MessageId] {
+    let ids = ids.filter { !yoruKeepDeletedMessage(transaction: transaction, id: $0) }
     var regularIds: [MessageId] = []
     var channelIds: [MessageId] = []
     for id in ids {

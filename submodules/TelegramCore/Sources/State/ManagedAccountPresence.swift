@@ -3,6 +3,7 @@ internal import TelegramApi
 import Postbox
 import SwiftSignalKit
 import MtProtoKit
+import YoruSettings
 
 private typealias SignalKitTimer = SwiftSignalKit.Timer
 
@@ -17,10 +18,19 @@ private final class AccountPresenceManagerImpl {
     private var onlineTimer: SignalKitTimer?
     
     private var wasOnline: Bool = false
+    private var lastSentOnline: Bool = false
+    private var suppressesOnline: Bool = YoruGhostSettings.shared.suppressOnlineStatus
+    private var settingsObserver: NSObjectProtocol?
     
     init(queue: Queue, shouldKeepOnlinePresence: Signal<Bool, NoError>, network: Network) {
         self.queue = queue
         self.network = network
+        
+        self.settingsObserver = NotificationCenter.default.addObserver(forName: yoruSettingsDidChangeNotification, object: nil, queue: nil, using: { [weak self] _ in
+            queue.async {
+                self?.ghostSettingsChanged()
+            }
+        })
         
         self.shouldKeepOnlinePresenceDisposable = (shouldKeepOnlinePresence
         |> distinctUntilChanged
@@ -40,11 +50,34 @@ private final class AccountPresenceManagerImpl {
         self.shouldKeepOnlinePresenceDisposable?.dispose()
         self.currentRequestDisposable.dispose()
         self.onlineTimer?.invalidate()
+        if let settingsObserver = self.settingsObserver {
+            NotificationCenter.default.removeObserver(settingsObserver)
+        }
+    }
+    
+    private func ghostSettingsChanged() {
+        let suppressesOnline = YoruGhostSettings.shared.suppressOnlineStatus
+        if suppressesOnline != self.suppressesOnline {
+            self.suppressesOnline = suppressesOnline
+            if self.wasOnline {
+                self.updatePresence(true)
+            }
+        }
     }
     
     private func updatePresence(_ isOnline: Bool) {
         let request: Signal<Api.Bool, MTRpcError>
-        if isOnline {
+        if isOnline && YoruGhostSettings.shared.suppressOnlineStatus {
+            self.onlineTimer?.invalidate()
+            self.onlineTimer = nil
+            if !self.lastSentOnline && !YoruGhostSettings.shared.sendAutomaticOffline {
+                self.currentRequestDisposable.set(nil)
+                self.isPerformingUpdate.set(false)
+                return
+            }
+            self.lastSentOnline = false
+            request = self.network.request(Api.functions.account.updateStatus(offline: .boolTrue), bypassGhost: true)
+        } else if isOnline {
             let timer = SignalKitTimer(timeout: 30.0, repeat: false, completion: { [weak self] in
                 guard let strongSelf = self else {
                     return
@@ -53,11 +86,16 @@ private final class AccountPresenceManagerImpl {
             }, queue: self.queue)
             self.onlineTimer = timer
             timer.start()
-            request = self.network.request(Api.functions.account.updateStatus(offline: .boolFalse))
+            self.lastSentOnline = true
+            request = self.network.request(Api.functions.account.updateStatus(offline: .boolFalse), bypassGhost: true)
         } else {
             self.onlineTimer?.invalidate()
             self.onlineTimer = nil
-            request = self.network.request(Api.functions.account.updateStatus(offline: .boolTrue))
+            if YoruGhostSettings.shared.suppressOnlineStatus && !self.lastSentOnline && !YoruGhostSettings.shared.sendAutomaticOffline {
+                return
+            }
+            self.lastSentOnline = false
+            request = self.network.request(Api.functions.account.updateStatus(offline: .boolTrue), bypassGhost: true)
         }
         self.isPerformingUpdate.set(true)
         self.currentRequestDisposable.set((request

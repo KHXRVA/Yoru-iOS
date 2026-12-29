@@ -772,6 +772,7 @@ private func opportunisticallyTransformOutgoingMedia(network: Network, postbox: 
 }
 
 public func enqueueMessages(account: Account, peerId: PeerId, messages: [EnqueueMessage]) -> Signal<[MessageId?], NoError> {
+    let messages = yoruTransformOutgoingMessages(accountPeerId: account.peerId, peerId: peerId, messages: messages)
     let scheduledBatch = messages.allSatisfy { message in
         message.attributes.contains { attribute in
             guard let schedule = attribute as? OutgoingScheduleInfoMessageAttribute else { return false }
@@ -819,6 +820,9 @@ public func enqueueMessages(account: Account, peerId: PeerId, messages: [Enqueue
         |> map { resultIds, ephemeralMessageIds -> [MessageId?] in
             for messageId in ephemeralMessageIds {
                 let _ = _internal_sendEphemeralOutgoingMessage(account: account, messageId: messageId).startStandalone()
+            }
+            if resultIds.contains(where: { $0 != nil }) {
+                yoruMarkReadAfterAction(account: account, peerId: peerId)
             }
             return resultIds
         }

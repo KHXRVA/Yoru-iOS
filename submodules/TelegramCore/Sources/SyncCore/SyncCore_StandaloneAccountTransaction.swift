@@ -186,6 +186,13 @@ public let telegramPostboxSeedConfiguration: SeedConfiguration = {
             if let previousEphemeralReplacement, !updated.contains(where: { $0 is EphemeralReplacementMessageAttribute }) {
                 updated.append(previousEphemeralReplacement)
             }
+            for attribute in previous {
+                if attribute is YoruDeletedMessageAttribute, !updated.contains(where: { $0 is YoruDeletedMessageAttribute }) {
+                    updated.append(attribute)
+                } else if attribute is YoruEditHistoryMessageAttribute, !updated.contains(where: { $0 is YoruEditHistoryMessageAttribute }) {
+                    updated.append(attribute)
+                }
+            }
         },
         decodeMessageThreadInfo: { entry in
             guard let data = entry.get(MessageHistoryThreadData.self) else {

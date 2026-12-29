@@ -1466,7 +1466,16 @@ public final class Network: NSObject {
     func requestWithAdditionalInfo<T>(_ data: (FunctionDescription, Buffer, DeserializeFunctionResponse<T>), info: NetworkRequestAdditionalInfo, tag: NetworkRequestDependencyTag? = nil, automaticFloodWait: Bool = true, onFloodWaitError: ((String) -> Void)? = nil) -> Signal<NetworkRequestResult<T>, MTRpcError> {
         let requestService = self.requestService
         let requestGate = self.requestGate
-        return Signal { [requestService, requestGate] subscriber in
+        return Signal { [requestService, requestGate, weak self] subscriber in
+            if yoruGhostShouldDrop(data.0) {
+                return (yoruGhostDroppedRequestResult(T.self) |> map { NetworkRequestResult<T>.result($0) }).start(next: { value in
+                    subscriber.putNext(value)
+                }, error: { error in
+                    subscriber.putError(error)
+                }, completed: {
+                    subscriber.putCompletion()
+                })
+            }
             let request = NetworkEngineRequest(
                 payload: data.1.makeData(),
                 metadata: WrappedRequestMetadata(metadata: WrappedFunctionDescription(data.0), tag: tag),
@@ -1496,6 +1505,9 @@ public final class Network: NSObject {
                         if let result = (response.result as! BoxedMessage).body as? T {
                             subscriber.putNext(.result(result))
                             subscriber.putCompletion()
+                            if let self {
+                                yoruGhostRequestSucceeded(data.0, network: self)
+                            }
                         }
                         else {
                             subscriber.putError(MTRpcError(errorCode: 500, errorDescription: "TL_VERIFICATION_ERROR"))
@@ -1512,11 +1524,20 @@ public final class Network: NSObject {
     
     /// `started` is called once with the request's id, when the request is handed to the gate. `asLaunchLead`: the
     /// request is the launch lead if it is the first to ask (it takes `launchLeadAvailable` at its start).
-    func request<T>(_ data: (FunctionDescription, Buffer, DeserializeFunctionResponse<T>), tag: NetworkRequestDependencyTag? = nil, automaticFloodWait: Bool = true, failOnServerErrors: Bool = false, onFloodWaitError: ((String) -> Void)? = nil, asLaunchLead: Bool = false, started: ((NetworkRequestId) -> Void)? = nil) -> Signal<T, MTRpcError> {
+    func request<T>(_ data: (FunctionDescription, Buffer, DeserializeFunctionResponse<T>), tag: NetworkRequestDependencyTag? = nil, automaticFloodWait: Bool = true, failOnServerErrors: Bool = false, onFloodWaitError: ((String) -> Void)? = nil, asLaunchLead: Bool = false, bypassGhost: Bool = false, started: ((NetworkRequestId) -> Void)? = nil) -> Signal<T, MTRpcError> {
         let requestService = self.requestService
         let requestGate = self.requestGate
         let launchLeadAvailable = self.launchLeadAvailable
-        return Signal { [requestService, requestGate] subscriber in
+        return Signal { [requestService, requestGate, weak self] subscriber in
+            if !bypassGhost && yoruGhostShouldDrop(data.0) {
+                return yoruGhostDroppedRequestResult(T.self).start(next: { value in
+                    subscriber.putNext(value)
+                }, error: { error in
+                    subscriber.putError(error)
+                }, completed: {
+                    subscriber.putCompletion()
+                })
+            }
             let isLaunchLead = asLaunchLead && launchLeadAvailable.swap(false)
             let request = NetworkEngineRequest(
                 payload: data.1.makeData(),
@@ -1539,6 +1560,9 @@ public final class Network: NSObject {
                         if let result = (response.result as! BoxedMessage).body as? T {
                             subscriber.putNext(result)
                             subscriber.putCompletion()
+                            if let self {
+                                yoruGhostRequestSucceeded(data.0, network: self)
+                            }
                         }
                         else {
                             subscriber.putError(MTRpcError(errorCode: 500, errorDescription: "TL_VERIFICATION_ERROR"))
