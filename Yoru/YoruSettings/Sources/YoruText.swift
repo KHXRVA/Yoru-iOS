@@ -249,6 +249,16 @@ private let yoruTexts: [String: (ru: String, en: String)] = [
     "flag.improveLinks.note": (ru: "Ссылки на X, TikTok, Reddit, Instagram и Pixiv отправляются через сайты, которые показывают нормальное превью.", en: "Links to X, TikTok, Reddit, Instagram and Pixiv are sent through sites with better previews."),
     "ghost.on": (ru: "Включить призрака", en: "Turn On Ghost Mode"),
     "ghost.off": (ru: "Выключить призрака", en: "Turn Off Ghost Mode"),
+    "flag.hideGiftButton": (ru: "Подарок", en: "Gift"),
+    "flag.hideCommandsButton": (ru: "Команды бота", en: "Bot Commands"),
+    "flag.hideAutoDeleteButton": (ru: "Автоудаление", en: "Auto-Delete"),
+    "flag.hideAIButton": (ru: "ИИ-редактор", en: "AI Editor"),
+    "flag.unlimitedRecentStickers": (ru: "Больше недавних стикеров", en: "More Recent Stickers"),
+    "flag.onlyOwnStickers": (ru: "Только свои стикеры и эмодзи", en: "Only My Stickers and Emoji"),
+    "flag.onlyOwnStickers.note": (ru: "Популярные наборы, которые вы не добавляли, не показываются.", en: "Trending packs you have not added are not shown."),
+    "flag.webAppsAsAndroid": (ru: "Мини-приложения как на Android", en: "Open Mini Apps as Android"),
+    "flag.webAppsAsAndroid.note": (ru: "Для ботов, которые не открываются на айфоне.", en: "For bots that refuse to open on iPhone."),
+    "flag.hideFilteredFromCounter": (ru: "Не считать скрытые непрочитанными", en: "Leave Hidden Messages Out of Unread"),
 ]
 
 public func yoruText(_ key: String, _ lang: String) -> String {

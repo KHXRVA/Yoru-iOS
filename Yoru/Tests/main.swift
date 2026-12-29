@@ -44,6 +44,17 @@ check(filters.matches("Spam", dialogId: 1, cacheKey: "9"), "desktop shared filte
 check(!filters.matches("spam", dialogId: 1, cacheKey: "10"), "desktop case sensitivity")
 check(filters.importText("{}") == nil && filters.importText("text") == nil, "bad import")
 
+let hiddenUnread = YoruHiddenUnread.shared
+hiddenUnread.add([5, 6, 7], accountId: 1, peerId: -2, readId: 5)
+check(hiddenUnread.count(accountId: 1, peerId: -2, readId: 0) == 2, "hidden unread skips read messages")
+check(hiddenUnread.count(accountId: 1, peerId: -2, readId: 6) == 1 && hiddenUnread.count(accountId: 1, peerId: -2, readId: 7) == 0, "hidden unread follows the read position")
+check(hiddenUnread.count(accountId: 3, peerId: -2, readId: 0) == 0, "hidden unread is per account")
+hiddenUnread.remove(7, peerId: -2)
+check(hiddenUnread.count(accountId: 1, peerId: -2, readId: 0) == 1, "deleted message leaves the counter")
+filters.save(word)
+check(hiddenUnread.count(accountId: 1, peerId: -2, readId: 0) == 0, "changed filters reset the counter")
+filters.remove(id: word.id)
+
 filters.setShadowBanned(true, 9)
 check(filters.isShadowBanned(9) && filters.shadowBannedIds == [9], "shadow ban")
 filters.setShadowBanned(false, 9)

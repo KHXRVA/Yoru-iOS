@@ -2695,7 +2695,12 @@ public class ChatListItemNode: ItemListRevealOptionsItemNode {
                     contentPeer = .chat(peerValue)
                     combinedReadState = combinedReadStateValue
                     if let combinedReadState = combinedReadState, promoInfoValue == nil && !ignoreUnreadBadge {
-                        unreadCount = (combinedReadState.count, combinedReadState.isUnread, isRemovedFromTotalUnreadCountValue || combinedReadState.isMuted, nil, !combinedReadState.hasEverRead)
+                        var countsTopics = threadInfoValue != nil
+                        if case let .channel(channel) = peerValue.peer, channel.isForumOrMonoForum {
+                            countsTopics = true
+                        }
+                        let hiddenCount = !countsTopics ? combinedReadState.yoruHiddenCount(accountPeerId: item.context.account.peerId, peerId: peerValue.peerId) : 0
+                        unreadCount = (combinedReadState.count - hiddenCount, combinedReadState.isUnread && (hiddenCount == 0 || combinedReadState.count > hiddenCount || combinedReadState.markedUnread), isRemovedFromTotalUnreadCountValue || combinedReadState.isMuted, nil, !combinedReadState.hasEverRead)
                     } else {
                         unreadCount = (0, false, false, nil, false)
                     }

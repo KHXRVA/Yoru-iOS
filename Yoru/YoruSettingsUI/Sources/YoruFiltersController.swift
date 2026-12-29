@@ -22,6 +22,7 @@ public func yoruFiltersController(context: AccountContext, dialogId: Int64? = ni
         if dialogId == nil {
             rows.flag(.filtersInChats, enabled: enabled, changed: refilter)
             rows.flag(.hideFromBlocked, enabled: enabled, changed: refilter)
+            rows.flag(.hideFilteredFromCounter, enabled: enabled, changed: refilter)
             rows.notice("filters.note")
             rows.group()
             rows.flag(.hideJoinMessages, changed: refilter)

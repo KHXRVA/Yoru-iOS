@@ -1,13 +1,16 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
+import YoruSettings
 internal import TelegramApi
 import MtProtoKit
 
 #if os(macOS)
 private let botWebViewPlatform = "macos"
 #else
-private let botWebViewPlatform = "ios"
+private var botWebViewPlatform: String {
+    return YoruFlag.webAppsAsAndroid.isOn ? "android" : "ios"
+}
 #endif
 
 public enum RequestSimpleWebViewSource : Equatable {

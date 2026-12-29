@@ -105,6 +105,7 @@ public final class YoruFilters: @unchecked Sendable {
                 self.store.setString(text, YoruFilters.storageKey)
             }
         }
+        YoruHiddenUnread.shared.reset()
         self.notify()
     }
 

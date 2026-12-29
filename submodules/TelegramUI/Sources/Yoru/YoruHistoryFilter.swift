@@ -9,87 +9,8 @@ func yoruMessageKey(_ id: MessageId) -> String {
     return "\(id.peerId.toInt64())_\(id.namespace)_\(id.id)"
 }
 
-private func yoruMessageType(_ message: Message) -> Int {
-    for media in message.media {
-        if media is TelegramMediaAction {
-            return 10
-        } else if media is TelegramMediaPaidContent {
-            return 29
-        } else if media is TelegramMediaGiveaway {
-            return 26
-        } else if media is TelegramMediaDice {
-            return 15
-        } else if media is TelegramMediaImage {
-            return 1
-        } else if media is TelegramMediaMap {
-            return 4
-        } else if media is TelegramMediaContact {
-            return 12
-        } else if media is TelegramMediaPoll || media is TelegramMediaTodo {
-            return 17
-        } else if media is TelegramMediaStory {
-            return 23
-        } else if let file = media as? TelegramMediaFile {
-            if file.isInstantVideo {
-                return 5
-            } else if file.isVoice {
-                return 2
-            } else if file.isAnimatedSticker || file.isVideoSticker {
-                return 15
-            } else if file.isSticker {
-                return 13
-            } else if file.isMusic {
-                return 14
-            } else if file.isAnimated {
-                return 8
-            } else if file.isVideo {
-                return 3
-            }
-            return 9
-        }
-    }
-    return 0
-}
-
-private func yoruFilterText(_ message: Message) -> String {
-    var text = message.text
-    let source = message.text as NSString
-    for entity in message.textEntitiesAttribute?.entities ?? [] {
-        switch entity.type {
-        case .Url:
-            let lower = max(0, entity.range.lowerBound)
-            let upper = min(source.length, entity.range.upperBound)
-            if lower < upper {
-                text += "\n" + source.substring(with: NSRange(location: lower, length: upper - lower))
-            }
-        case let .TextUrl(url):
-            text += "\n" + url
-        default:
-            break
-        }
-    }
-    return text.trimmingCharacters(in: .whitespacesAndNewlines)
-}
-
 func yoruFilterText(messages: [Message]) -> String {
-    var text = messages.map { yoruFilterText($0) }.filter { !$0.isEmpty }.joined(separator: "\n")
-    guard let message = messages.first else {
-        return text
-    }
-    for attribute in message.attributes {
-        if let markup = attribute as? ReplyMarkupMessageAttribute {
-            for row in markup.rows {
-                for button in row.buttons {
-                    var data = ""
-                    if case let .url(url) = button.action {
-                        data = url
-                    }
-                    text += "<button>\(button.title) \(data)</button>\n"
-                }
-            }
-        }
-    }
-    return text + "\n<type>\(yoruMessageType(message))</type>"
+    return yoruFilterText(messages.map { YoruFilterContent(text: $0.text, attributes: $0.attributes, media: $0.media) })
 }
 
 struct YoruHistoryFilter {

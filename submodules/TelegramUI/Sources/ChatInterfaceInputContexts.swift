@@ -2,6 +2,7 @@ import SGSimpleSettings
 import Foundation
 import UIKit
 import TelegramCore
+import YoruSettings
 import Display
 import AccountContext
 import Emoji
@@ -156,14 +157,14 @@ func inputTextPanelStateForChatPresentationInterfaceState(_ chatPresentationInte
     switch chatPresentationInterfaceState.inputMode {
         case .media:
             accessoryItems.append(.input(isEnabled: true, inputMode: .keyboard))
-            return ChatTextInputPanelState(accessoryItems: accessoryItems, contextPlaceholder: contextPlaceholder, mediaRecordingState: chatPresentationInterfaceState.inputTextPanelState.mediaRecordingState)
+            return ChatTextInputPanelState(accessoryItems: yoruVisibleAccessoryItems(accessoryItems), contextPlaceholder: contextPlaceholder, mediaRecordingState: chatPresentationInterfaceState.inputTextPanelState.mediaRecordingState)
         case .inputButtons:
             return ChatTextInputPanelState(accessoryItems: [.botInput(isEnabled: true, inputMode: .keyboard)], contextPlaceholder: contextPlaceholder, mediaRecordingState: chatPresentationInterfaceState.inputTextPanelState.mediaRecordingState)
         case .none, .text:
             if let _ = chatPresentationInterfaceState.interfaceState.editMessage {
                 accessoryItems.append(.input(isEnabled: true, inputMode: .emoji))
                 
-                return ChatTextInputPanelState(accessoryItems: accessoryItems, contextPlaceholder: contextPlaceholder, mediaRecordingState: chatPresentationInterfaceState.inputTextPanelState.mediaRecordingState)
+                return ChatTextInputPanelState(accessoryItems: yoruVisibleAccessoryItems(accessoryItems), contextPlaceholder: contextPlaceholder, mediaRecordingState: chatPresentationInterfaceState.inputTextPanelState.mediaRecordingState)
             } else {
                 var accessoryItems: [ChatTextInputAccessoryItem] = []
                 var isTextEmpty = chatPresentationInterfaceState.interfaceState.composeInputState.isEmpty
@@ -271,7 +272,22 @@ func inputTextPanelStateForChatPresentationInterfaceState(_ chatPresentationInte
                     accessoryItems.append(.botInput(isEnabled: true, inputMode: .bot))
                 }
                 
-                return ChatTextInputPanelState(accessoryItems: accessoryItems, contextPlaceholder: contextPlaceholder, mediaRecordingState: chatPresentationInterfaceState.inputTextPanelState.mediaRecordingState)
+                return ChatTextInputPanelState(accessoryItems: yoruVisibleAccessoryItems(accessoryItems), contextPlaceholder: contextPlaceholder, mediaRecordingState: chatPresentationInterfaceState.inputTextPanelState.mediaRecordingState)
             }
+    }
+}
+
+private func yoruVisibleAccessoryItems(_ items: [ChatTextInputAccessoryItem]) -> [ChatTextInputAccessoryItem] {
+    return items.filter { item in
+        switch item {
+        case .gift:
+            return !YoruFlag.hideGiftButton.isOn
+        case .commands:
+            return !YoruFlag.hideCommandsButton.isOn
+        case .messageAutoremoveTimeout:
+            return !YoruFlag.hideAutoDeleteButton.isOn
+        default:
+            return true
+        }
     }
 }

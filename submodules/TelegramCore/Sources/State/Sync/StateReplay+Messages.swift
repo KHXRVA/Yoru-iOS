@@ -1,6 +1,7 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
+import YoruSettings
 internal import TelegramApi
 import MtProtoKit
 import EncryptionProvider
@@ -12,6 +13,7 @@ extension ReplayContext {
     func applyAddMessages(_ messages: [StoreMessage], _ location: AddMessagesLocation) {
         if case .UpperHistoryBlock = location {
             YoruPluginHooks.shared.received(transaction: transaction, accountPeerId: accountPeerId, messages: messages)
+            yoruRecordHiddenUnread(transaction: transaction, accountPeerId: accountPeerId, messages: messages)
         }
         let atTheTop = location == .UpperHistoryBlock || location == .InOrder
         if atTheTop {
@@ -349,6 +351,9 @@ extension ReplayContext {
     
     func applyDeleteMessages(_ ids: [MessageId]) {
         let ids = ids.filter { !yoruKeepDeletedMessage(transaction: transaction, mediaBox: mediaBox, id: $0) }
+        for id in ids where id.namespace == Namespaces.Message.Cloud {
+            YoruHiddenUnread.shared.remove(id.id, peerId: id.peerId.toInt64())
+        }
         if ids.isEmpty {
             return
         }

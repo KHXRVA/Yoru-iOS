@@ -29,6 +29,14 @@ public enum YoruFlag: String, CaseIterable {
     case suggestGhostForStories
     case localPremium
     case improveLinks
+    case hideGiftButton
+    case hideCommandsButton
+    case hideAutoDeleteButton
+    case hideAIButton
+    case onlyOwnStickers
+    case unlimitedRecentStickers
+    case webAppsAsAndroid
+    case hideFilteredFromCounter
 
     public var isOn: Bool {
         return YoruSettingsStore.shared.bool("yoru.flag.\(self.rawValue)")
@@ -37,4 +45,8 @@ public enum YoruFlag: String, CaseIterable {
     public func set(_ value: Bool) {
         YoruSettingsStore.shared.setBool(value, "yoru.flag.\(self.rawValue)")
     }
+}
+
+public var yoruRecentStickersLimit: Int {
+    return YoruFlag.unlimitedRecentStickers.isOn ? 200 : 20
 }

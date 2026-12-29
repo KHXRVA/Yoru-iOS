@@ -88,7 +88,11 @@ func yoruGlobalIdsToDelete(transaction: Transaction, mediaBox: MediaBox, ids: [I
         guard let messageId = transaction.messageIdsForGlobalIds([globalId]).first else {
             return true
         }
-        return !yoruKeepDeletedMessage(transaction: transaction, mediaBox: mediaBox, id: messageId)
+        if yoruKeepDeletedMessage(transaction: transaction, mediaBox: mediaBox, id: messageId) {
+            return false
+        }
+        YoruHiddenUnread.shared.remove(messageId.id, peerId: messageId.peerId.toInt64())
+        return true
     }
 }
 

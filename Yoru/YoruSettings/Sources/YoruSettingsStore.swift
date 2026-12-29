@@ -71,6 +71,13 @@ final class YoruSettingsStore: @unchecked Sendable {
         self.setValue(value, key)
     }
 
+    func setSilently(_ value: String, _ key: String) {
+        self.lock.lock()
+        self.values[key] = value
+        self.lock.unlock()
+        self.userDefaults.set(value, forKey: key)
+    }
+
     func intDictionary(_ key: String) -> [String: Int] {
         self.lock.lock()
         defer { self.lock.unlock() }

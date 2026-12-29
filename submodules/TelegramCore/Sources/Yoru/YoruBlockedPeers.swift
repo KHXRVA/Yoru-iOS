@@ -30,6 +30,12 @@ public final class YoruBlockedPeers: @unchecked Sendable {
         return Set()
     }
 
+    func knownBlockedPeerIds(accountPeerId: PeerId) -> Set<PeerId> {
+        self.lock.lock()
+        defer { self.lock.unlock() }
+        return self.peerIds[accountPeerId] ?? Set()
+    }
+
     func update(accountPeerId: PeerId, peerId: PeerId, isBlocked: Bool) {
         self.lock.lock()
         guard var value = self.peerIds[accountPeerId] else {

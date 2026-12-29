@@ -1,5 +1,6 @@
 import SwiftSignalKit
 import Postbox
+import YoruSettings
 
 public final class EngineTotalReadCounters {
     fileprivate let state: ChatListTotalUnreadState
@@ -74,6 +75,13 @@ public struct EnginePeerReadCounters: Equatable {
             }
         }
         return false
+    }
+
+    public func yoruHiddenCount(accountPeerId: EnginePeer.Id, peerId: EnginePeer.Id) -> Int32 {
+        guard let state = self.state, state.count > 0, YoruFlag.filtersEnabled.isOn, YoruFlag.hideFilteredFromCounter.isOn else {
+            return 0
+        }
+        return min(state.count, YoruHiddenUnread.shared.count(accountId: accountPeerId.toInt64(), peerId: peerId.toInt64(), readId: yoruIncomingReadId(state)))
     }
 
     public func isOutgoingMessageIndexRead(_ index: EngineMessage.Index) -> Bool {
