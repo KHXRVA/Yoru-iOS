@@ -1,25 +1,24 @@
 import Foundation
-import Postbox
 import TelegramCore
 import AccountContext
 import YoruSettings
 import YoruSettingsUI
 
-func yoruMessageKey(_ id: MessageId) -> String {
+func yoruMessageKey(_ id: EngineMessage.Id) -> String {
     return "\(id.peerId.toInt64())_\(id.namespace)_\(id.id)"
 }
 
-func yoruFilterText(messages: [Message]) -> String {
+func yoruFilterText(messages: [EngineRawMessage]) -> String {
     return yoruFilterText(messages.map { YoruFilterContent(text: $0.text, attributes: $0.attributes, media: $0.media) })
 }
 
 struct YoruHistoryFilter {
-    private let accountPeerId: PeerId
-    private let hiddenIds: Set<MessageId>
+    private let accountPeerId: EnginePeer.Id
+    private let hiddenIds: Set<EngineMessage.Id>
     private let hidesReactions: Bool
     private let cleansText: Bool
 
-    init(context: AccountContext, chatPeer: Peer?, messages: [Message]) {
+    init(context: AccountContext, chatPeer: EngineRawPeer?, messages: [EngineRawMessage]) {
         self.accountPeerId = context.account.peerId
         self.hidesReactions = yoruHidesReactions(inChatWith: chatPeer)
         self.cleansText = YoruFlag.filterZalgo.isOn
@@ -34,8 +33,8 @@ struct YoruHistoryFilter {
         let filtersText = filtersEnabled && (isBroadcast || YoruFlag.filtersInChats.isOn)
         let blocked = filtersEnabled && YoruFlag.hideFromBlocked.isOn ? YoruBlockedPeers.shared.blockedPeerIds(account: context.account) : Set()
 
-        var hidden = Set<MessageId>()
-        var groups: [Int64: [Message]] = [:]
+        var hidden = Set<EngineMessage.Id>()
+        var groups: [Int64: [EngineRawMessage]] = [:]
         if filtersText {
             for message in messages {
                 if let groupingKey = message.groupingKey {
@@ -64,7 +63,7 @@ struct YoruHistoryFilter {
             if !filtersEnabled || !message.effectivelyIncoming(context.account.peerId) {
                 continue
             }
-            var authors: [PeerId] = []
+            var authors: [EnginePeer.Id] = []
             if let author = message.author, author.id != message.id.peerId {
                 authors.append(author.id)
             }
@@ -85,17 +84,17 @@ struct YoruHistoryFilter {
         self.hiddenIds = hidden
     }
 
-    func hides(_ message: Message) -> Bool {
+    func hides(_ message: EngineRawMessage) -> Bool {
         return self.hiddenIds.contains(message.id)
     }
 
-    func adjusted(_ message: Message) -> Message {
+    func adjusted(_ message: EngineRawMessage) -> EngineRawMessage {
         var message = message
         if self.hidesReactions, message.attributes.contains(where: { ($0 as? ReactionsMessageAttribute)?.isTags == false }) {
             message = message.withUpdatedAttributes(message.attributes.filter { ($0 as? ReactionsMessageAttribute)?.isTags != false })
         }
         if self.cleansText, !message.text.isEmpty, let clean = YoruCleanText(message.text) {
-            let attributes = message.attributes.map { attribute -> MessageAttribute in
+            let attributes = message.attributes.map { attribute -> EngineMessage.Attribute in
                 guard let attribute = attribute as? TextEntitiesMessageAttribute else {
                     return attribute
                 }

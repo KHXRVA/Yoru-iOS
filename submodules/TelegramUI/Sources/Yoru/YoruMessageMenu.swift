@@ -126,7 +126,7 @@ func yoruMessageSubmenuItems(context: AccountContext, controllerInteraction: Cha
         }))
         if canSendMessagesToChat(chatPresentationInterfaceState), message.yoruDeletedDate == nil, !message.media.contains(where: { $0 is TelegramMediaAction }) {
             items.append(action("menu.repeat", "Resend", {
-                let attributes: [MessageAttribute] = [ForwardOptionsMessageAttribute(hideNames: true, hideCaptions: false)]
+                let attributes: [EngineMessage.Attribute] = [ForwardOptionsMessageAttribute(hideNames: true, hideCaptions: false)]
                 let _ = enqueueMessages(account: context.account, peerId: message.id.peerId, messages: messages.map { .forward(source: $0.id, threadId: chatPresentationInterfaceState.chatLocation.threadId, grouping: .auto, attributes: attributes, correlationId: nil) }).startStandalone()
             }))
         }
