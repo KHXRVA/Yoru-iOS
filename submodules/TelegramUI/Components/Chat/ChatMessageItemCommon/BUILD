@@ -12,6 +12,7 @@ swift_library(
         "-warnings-as-errors",
     ],
     deps = [
+        "//Yoru/YoruSettings:YoruSettings",
         "//submodules/Display",
         "//submodules/TelegramCore",
         "//submodules/Emoji",

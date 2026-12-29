@@ -6,6 +6,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface TGOggOpusWriter : NSObject
 
+- (instancetype)initWithBitrate:(int32_t)bitrate;
+
 - (bool)beginWithDataItem:(TGDataItem *)dataItem;
 - (bool)beginAppendWithDataItem:(TGDataItem *)dataItem;
 

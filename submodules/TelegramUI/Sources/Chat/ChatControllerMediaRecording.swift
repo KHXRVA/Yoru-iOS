@@ -5,6 +5,7 @@ import SwiftSignalKit
 import Display
 import AsyncDisplayKit
 import TelegramCore
+import YoruSettings
 import SafariServices
 import MobileCoreServices
 import Intents
@@ -285,6 +286,10 @@ extension ChatControllerImpl {
         if let _ = self.presentationInterfaceState.sendPaidMessageStars, case .send = action {
             updatedAction = .preview
             sendImmediately = true
+        }
+        
+        if !sendImmediately, case .send = updatedAction, YoruGeneralSettings.shared.confirms(self.videoRecorderValue != nil ? .round : .voice) {
+            updatedAction = .preview
         }
         
         if let audioRecorderValue = self.audioRecorderValue {

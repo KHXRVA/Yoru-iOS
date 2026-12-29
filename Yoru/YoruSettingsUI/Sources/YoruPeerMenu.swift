@@ -31,12 +31,18 @@ public func yoruPeerMenuItem(context: AccountContext, peer: EnginePeer, presenta
     default:
         return nil
     }
+    var isGroup = false
+    if case .legacyGroup = peer {
+        isGroup = true
+    } else if case let .channel(channel) = peer, case .group = channel.info {
+        isGroup = true
+    }
     return .action(ContextMenuActionItem(text: "Yoru", icon: yoruIcon("Eye"), action: { c, _ in
-        c?.pushItems(items: .single(ContextController.Items(content: .list(yoruPeerMenuItems(context: context, peerId: peer.id, presentationData: presentationData)))))
+        c?.pushItems(items: .single(ContextController.Items(content: .list(yoruPeerMenuItems(context: context, peerId: peer.id, isGroup: isGroup, presentationData: presentationData)))))
     }))
 }
 
-private func yoruPeerMenuItems(context: AccountContext, peerId: EnginePeer.Id, presentationData: PresentationData) -> [ContextMenuItem] {
+private func yoruPeerMenuItems(context: AccountContext, peerId: EnginePeer.Id, isGroup: Bool, presentationData: PresentationData) -> [ContextMenuItem] {
     let lang = presentationData.strings.baseLanguageCode
     let peerIdValue = peerId.toInt64()
     var items: [ContextMenuItem] = [yoruBackItem(presentationData), .separator]
@@ -71,19 +77,57 @@ private func yoruPeerMenuItems(context: AccountContext, peerId: EnginePeer.Id, p
         })))
     }
     items.append(.separator)
-    items.append(.action(ContextMenuActionItem(text: yoruText("peer.clear", lang), textColor: .destructive, icon: yoruIcon("ClearMessages", destructive: true), action: { c, _ in
+    items.append(yoruConfirmedItem(presentationData, key: "peer.reactions", icon: "Clear", action: {
+        let _ = yoruRemoveMyReactions(account: context.account, peerId: peerId).start()
+    }))
+    if isGroup {
+        items.append(yoruConfirmedItem(presentationData, key: "peer.own", icon: "Delete", action: {
+            let _ = yoruDeleteMyMessages(context: context, peerId: peerId).start()
+        }))
+    }
+    items.append(yoruConfirmedItem(presentationData, key: "peer.clear", icon: "ClearMessages", action: {
+        let _ = yoruClearDeletedMessages(account: context.account, peerId: peerId).start()
+    }))
+    return items
+}
+
+private func yoruConfirmedItem(_ presentationData: PresentationData, key: String, icon: String, action: @escaping () -> Void) -> ContextMenuItem {
+    let lang = presentationData.strings.baseLanguageCode
+    return .action(ContextMenuActionItem(text: yoruText(key, lang), textColor: .destructive, icon: yoruIcon(icon, destructive: true), action: { c, _ in
         let confirmation: [ContextMenuItem] = [
             yoruBackItem(presentationData),
             .separator,
-            .action(ContextMenuActionItem(text: yoruText("peer.clear.text", lang), textLayout: .multiline, textFont: .small, icon: { _ in
+            .action(ContextMenuActionItem(text: yoruText(key + ".text", lang), textLayout: .multiline, textFont: .small, icon: { _ in
                 return nil
             }, action: nil as ((ContextControllerProtocol?, @escaping (ContextMenuActionResult) -> Void) -> Void)?)),
-            .action(ContextMenuActionItem(text: yoruText("peer.clear", lang), textColor: .destructive, icon: yoruIcon("ClearMessages", destructive: true), action: { _, f in
-                let _ = yoruClearDeletedMessages(account: context.account, peerId: peerId).start()
+            .action(ContextMenuActionItem(text: yoruText(key, lang), textColor: .destructive, icon: yoruIcon(icon, destructive: true), action: { _, f in
+                action()
                 f(.default)
             })),
         ]
         c?.pushItems(items: .single(ContextController.Items(content: .list(confirmation))))
-    })))
-    return items
+    }))
+}
+
+private func yoruDeleteMyMessages(context: AccountContext, peerId: EnginePeer.Id) -> Signal<Int, NoError> {
+    let accountPeerId = context.account.peerId
+    func step(deleted: Set<EngineMessage.Id>, iteration: Int) -> Signal<Int, NoError> {
+        if iteration >= 200 {
+            return .single(deleted.count)
+        }
+        return context.engine.messages.searchMessages(location: .peer(peerId: peerId, fromId: accountPeerId, tags: nil, reactions: nil, threadId: nil, minDate: nil, maxDate: nil), query: "", state: nil, limit: 100)
+        |> take(1)
+        |> mapToSignal { result, _ -> Signal<Int, NoError> in
+            let ids = result.messages.map(\.id).filter { $0.peerId == peerId && !deleted.contains($0) }
+            if ids.isEmpty {
+                return .single(deleted.count)
+            }
+            return (context.engine.messages.deleteMessagesInteractively(messageIds: ids, type: .forEveryone)
+            |> mapToSignal { _ -> Signal<Int, NoError> in
+                return .complete()
+            })
+            |> then(step(deleted: deleted.union(ids), iteration: iteration + 1))
+        }
+    }
+    return step(deleted: Set(), iteration: 0)
 }

@@ -7,6 +7,7 @@ import TelegramAudio
 import UniversalMediaPlayer
 import AccountContext
 import OpusBinding
+import YoruSettings
 import ChatPresentationInterfaceState
 import AudioWaveform
 import FFMpegBinding
@@ -216,7 +217,7 @@ final class ManagedAudioRecorderContext {
         
         self.queue = queue
         self.mediaManager = mediaManager
-        self.oggWriter = TGOggOpusWriter()
+        self.oggWriter = TGOggOpusWriter(bitrate: Int32(YoruGeneralSettings.shared.voiceBitrate) * 1000)
         
         if let resumeData {
             self.dataItem = TGDataItem(data: resumeData.compressedData)
@@ -346,7 +347,7 @@ final class ManagedAudioRecorderContext {
             // A draft's compressed data is the finished stream, which the paused encoder state does not match;
             // appending re-encodes it into a fresh writer instead.
             if !self.oggWriter.resume(with: self.dataItem, encoderState: stateDict) {
-                self.oggWriter = TGOggOpusWriter()
+                self.oggWriter = TGOggOpusWriter(bitrate: Int32(YoruGeneralSettings.shared.voiceBitrate) * 1000)
                 if !self.oggWriter.beginAppend(with: self.dataItem) {
                     Logger.shared.log("ManagedAudioRecorder", "Failed to resume OggWriter")
                     return
@@ -512,7 +513,7 @@ final class ManagedAudioRecorderContext {
                 
                 if let trimmedData = try? Data(contentsOf: URL(fileURLWithPath: tempDestinationFile.path), options: []) {
                     self.dataItem = TGDataItem(data: trimmedData)
-                    self.oggWriter = TGOggOpusWriter()
+                    self.oggWriter = TGOggOpusWriter(bitrate: Int32(YoruGeneralSettings.shared.voiceBitrate) * 1000)
                     self.oggWriter.beginAppend(with: self.dataItem)
                 }
                                           
@@ -724,7 +725,7 @@ final class ManagedAudioRecorderContext {
         let liveData = self.dataItem.data()
         defer {
             let dataItem: TGDataItem = TGDataItem(data: liveData)
-            let oggWriter = TGOggOpusWriter()
+            let oggWriter = TGOggOpusWriter(bitrate: Int32(YoruGeneralSettings.shared.voiceBitrate) * 1000)
             if oggWriter.resume(with: dataItem, encoderState: liveState) {
                 self.dataItem = dataItem
                 self.oggWriter = oggWriter

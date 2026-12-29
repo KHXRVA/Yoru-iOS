@@ -196,7 +196,20 @@ private func yoruEntries(page: YoruSettingsPage, presentationData: PresentationD
         }
     case .general:
         builder.nextSection()
-        builder.toggle("general.ads", YoruGeneralSettings.shared.disableAds) { YoruGeneralSettings.shared.disableAds = $0 }
+        let general = YoruGeneralSettings.shared
+        builder.toggle("general.ads", general.disableAds) { general.disableAds = $0 }
+        builder.toggle("general.links", general.disableLinkWarning) { general.disableLinkWarning = $0 }
+        builder.notice("general.links.note")
+        builder.nextSection("general.quality")
+        let bitrates = YoruGeneralSettings.voiceBitrates
+        builder.choice("voice.quality", titles: bitrates.map { yoruText("voice.quality.\($0)", lang) }, selected: bitrates.firstIndex(of: general.voiceBitrate) ?? bitrates.count - 1) { general.voiceBitrate = bitrates[$0] }
+        let sizes = YoruGeneralSettings.roundVideoSizes
+        builder.choice("round.size", titles: sizes.map { "\($0)%" }, selected: sizes.firstIndex(of: general.roundVideoSize) ?? 2) { general.roundVideoSize = sizes[$0] }
+        builder.nextSection("general.confirm")
+        for kind in YoruSendKind.allCases {
+            builder.toggle("confirm.\(kind.rawValue)", general.confirms(kind)) { general.setConfirms($0, kind) }
+        }
+        builder.notice("confirm.note")
     }
     return builder.entries
 }

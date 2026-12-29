@@ -124,6 +124,16 @@ static inline int writeOggPage(ogg_page *page, TGDataItem *fileItem)
 
 @implementation TGOggOpusWriter
 
+- (instancetype)initWithBitrate:(int32_t)value
+{
+    self = [self init];
+    if (self != nil)
+    {
+        bitrate = value;
+    }
+    return self;
+}
+
 - (instancetype)init
 {
     self = [super init];
