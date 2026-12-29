@@ -1,129 +1,36 @@
-# Swiftgram
+# Yoru для iPhone
 
-Supercharged Telegram fork for iOS
+Неофициальный клиент Telegram с режимом призрака, сохранением удалённых сообщений, историей правок, фильтрами и плагинами. На базе [Swiftgram](https://github.com/Swiftgram/Telegram-iOS) и [Telegram для iOS](https://github.com/TelegramMessenger/Telegram-iOS).
 
-[<img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" height="50">](https://apps.apple.com/app/apple-store/id6471879502?pt=126511626&ct=gh&mt=8)
+> В разработке: готовой сборки пока нет, функции ниже ещё не проверены на айфоне.
 
-- Download: [App Store](https://apps.apple.com/app/apple-store/id6471879502?pt=126511626&ct=gh&mt=8)
-- Telegram channel: https://t.me/swiftgram
-- Telegram chat: https://t.me/swiftgramchat
-- TestFlight beta, local chats, translations and other [@SwiftgramLinks](https://t.me/s/SwiftgramLinks)
+Канал: [@YoruGram](https://t.me/YoruGram) · Версия для ПК: [KHXRVA/Yoru](https://github.com/KHXRVA/Yoru)
 
-Swiftgram's compilation steps are the same as for the official app. Below you'll find a complete compilation guide based on the official app.
+## Возможности
 
-# Telegram iOS Source Code Compilation Guide
+- **Призрак:** скрывает прочтение, «в сети», набор текста и просмотр историй. Исключения для каждого чата, включение вместе с режимом «Фокусирование» айфона.
+- **Удалённые и правки:** сообщения остаются в чате вместе с фото, видео, голосовыми и файлами. Лимит и срок хранения, история правок, дата удаления и прочтения.
+- **Фильтры:** слова и регулярные выражения, общие и для отдельного чата, теневой бан. Формат тот же, что в Yoru для ПК.
+- **Чаты:** скриншоты сообщений, подробности, повтор, пересылка из защищённых чатов, закреплённые реакции, качество голосовых, режим стримера.
+- **Плагины:** на JavaScript, см. [описание](docs/yoru-plugins.md).
 
-We welcome all developers to use our API and source code to create applications on our platform.
-There are several things we require from **all developers** for the moment.
+Настройки: Настройки → Yoru.
 
-# Creating your Telegram Application
+## Сборка
 
-1. [**Obtain your own api_id**](https://core.telegram.org/api/obtaining_api_id) for your application.
-2. Please **do not** use the name Telegram for your app — or make sure your users understand that it is unofficial.
-3. Kindly **do not** use our standard logo (white paper plane in a blue circle) as your app's logo.
-3. Please study our [**security guidelines**](https://core.telegram.org/mtproto/security_guidelines) and take good care of your users' data and privacy.
-4. Please remember to publish **your** code too in order to comply with the licences.
+Приложение собирается в GitHub Actions на `xcode-27`, файл `.github/workflows/yoru.yml`.
 
-# Quick Compilation Guide
+1. Сделайте форк и включите Actions.
+2. Добавьте секреты `TELEGRAM_API_ID` и `TELEGRAM_API_HASH` со своими значениями с [my.telegram.org](https://my.telegram.org).
+3. Отправьте коммит в ветку `yoru` и скачайте `Yoru.ipa` со страницы запуска.
+4. Подпишите файл своим сертификатом и установите.
 
-## Get the Code
+## English
 
-```
-git clone --recursive -j8 https://github.com/Swiftgram/Telegram-iOS.git
-```
+Work in progress: there is no tested build yet.
 
-## Setup Xcode
+Yoru is an unofficial Telegram client for iPhone with ghost mode, saved deleted messages, edit history, filters and JavaScript plugins. It is built on Swiftgram and Telegram for iOS. To build it, fork the repository, add the two secrets above and push to the `yoru` branch.
 
-Install Xcode (directly from https://developer.apple.com/download/applications or using the App Store).
+## Благодарности и лицензия
 
-## Adjust Configuration
-
-1. Generate a random identifier:
-```
-openssl rand -hex 8
-```
-2. Create a new Xcode project. Use `Swiftgram` as the Product Name. Use `org.{identifier from step 1}` as the Organization Identifier.
-3. Open `Keychain Access` and navigate to `Certificates`. Locate `Apple Development: your@email.address (XXXXXXXXXX)` and double tap the certificate. Under `Details`, locate `Organizational Unit`. This is the Team ID.
-4. Edit `build-system/template_minimal_development_configuration.json`. Use data from the previous steps.
-
-## Generate an Xcode project
-
-```
-python3 build-system/Make/Make.py \
-    --cacheDir="$HOME/telegram-bazel-cache" \
-    generateProject \
-    --configurationPath=build-system/template_minimal_development_configuration.json \
-    --xcodeManagedCodesigning
-```
-
-# Advanced Compilation Guide
-
-## Xcode
-
-1. Copy and edit `build-system/appstore-configuration.json`.
-2. Copy `build-system/fake-codesigning`. Create and download provisioning profiles, using the `profiles` folder as a reference for the entitlements.
-3. Generate an Xcode project:
-```
-python3 build-system/Make/Make.py \
-    --cacheDir="$HOME/telegram-bazel-cache" \
-    generateProject \
-    --configurationPath=configuration_from_step_1.json \
-    --codesigningInformationPath=directory_from_step_2
-```
-
-## IPA
-
-1. Repeat the steps from the previous section. Use distribution provisioning profiles.
-2. Run:
-```
-python3 build-system/Make/Make.py \
-    --cacheDir="$HOME/telegram-bazel-cache" \
-    build \
-    --configurationPath=...see previous section... \
-    --codesigningInformationPath=...see previous section... \
-    --buildNumber=100001 \
-    --configuration=release_arm64
-```
-
-# FAQ
-
-## Xcode is stuck at "build-request.json not updated yet"
-
-Occasionally, you might observe the following message in your build log:
-```
-"/Users/xxx/Library/Developer/Xcode/DerivedData/Telegram-xxx/Build/Intermediates.noindex/XCBuildData/xxx.xcbuilddata/build-request.json" not updated yet, waiting...
-```
-
-Should this occur, simply cancel the ongoing build and initiate a new one.
-
-## Telegram_xcodeproj: no such package 
-
-Following a system restart, the auto-generated Xcode project might encounter a build failure accompanied by this error:
-```
-ERROR: Skipping '@rules_xcodeproj_generated//generator/Telegram/Telegram_xcodeproj:Telegram_xcodeproj': no such package '@rules_xcodeproj_generated//generator/Telegram/Telegram_xcodeproj': BUILD file not found in directory 'generator/Telegram/Telegram_xcodeproj' of external repository @rules_xcodeproj_generated. Add a BUILD file to a directory to mark it as a package.
-```
-
-If you encounter this issue, re-run the project generation steps in the README.
-
-
-# Tips
-
-## Codesigning is not required for simulator-only builds
-
-Add `--disableProvisioningProfiles`:
-```
-python3 build-system/Make/Make.py \
-    --cacheDir="$HOME/telegram-bazel-cache" \
-    generateProject \
-    --configurationPath=path-to-configuration.json \
-    --codesigningInformationPath=path-to-provisioning-data \
-    --disableProvisioningProfiles
-```
-
-## Versions
-
-Each release is built using a specific Xcode version (see `versions.json`). The helper script checks the versions of the installed software and reports an error if they don't match the ones specified in `versions.json`. It is possible to bypass these checks:
-
-```
-python3 build-system/Make/Make.py --overrideXcodeVersion build ... # Don't check the version of Xcode
-```
+[Telegram iOS](https://github.com/TelegramMessenger/Telegram-iOS), [Swiftgram](https://github.com/Swiftgram/Telegram-iOS), [ayugram-ios от Nomadvorga](https://github.com/Nomadvorga/ayugram-ios), [AyuGram](https://github.com/AyuGram). Код распространяется по лицензии GPL, как и исходный Telegram для iOS. Yoru не связан с Telegram.

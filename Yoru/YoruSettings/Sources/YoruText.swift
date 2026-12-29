@@ -247,6 +247,8 @@ private let yoruTexts: [String: (ru: String, en: String)] = [
     "flag.localPremium.note": (ru: "Открывает то, что проверяется только на устройстве. Настоящую подписку не заменяет. Нужен перезапуск.", en: "Unlocks what is only checked on the device. It does not replace a real subscription. Restart needed."),
     "flag.improveLinks": (ru: "Улучшать превью ссылок", en: "Improve Link Previews"),
     "flag.improveLinks.note": (ru: "Ссылки на X, TikTok, Reddit, Instagram и Pixiv отправляются через сайты, которые показывают нормальное превью.", en: "Links to X, TikTok, Reddit, Instagram and Pixiv are sent through sites with better previews."),
+    "ghost.on": (ru: "Включить призрака", en: "Turn On Ghost Mode"),
+    "ghost.off": (ru: "Выключить призрака", en: "Turn Off Ghost Mode"),
 ]
 
 public func yoruText(_ key: String, _ lang: String) -> String {

@@ -3,6 +3,7 @@ import UIKit
 import Display
 import SwiftSignalKit
 import TelegramCore
+import LocalizedPeerData
 import TelegramPresentationData
 import AccountContext
 import AvatarNode

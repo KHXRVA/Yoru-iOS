@@ -10,6 +10,7 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import TelegramCore
+import YoruSettingsUI
 import SwiftSignalKit
 import AccountContext
 import WalletContext
@@ -7449,6 +7450,7 @@ public final class PeerInfoScreenImpl: ViewController, PeerInfoScreen, KeyShortc
         #endif
         //
 
+        items.append(yoruGhostMenuItem(presentationData: self.presentationData))
         items.append(.action(ContextMenuActionItem(text: strings.Settings_AddAccount, icon: { theme in
             return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Add"), color: theme.contextMenu.primaryColor)
         }, action: { [weak self] _, f in
@@ -7823,6 +7825,7 @@ extension PeerInfoScreenImpl: SGAccountSwitcherContextActionProvider {
         #endif
         //
 
+        items.append(yoruGhostMenuItem(presentationData: self.presentationData))
         items.append(.action(ContextMenuActionItem(text: strings.Settings_AddAccount, icon: { theme in
             return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Add"), color: theme.contextMenu.primaryColor)
         }, action: { [weak self] _, f in

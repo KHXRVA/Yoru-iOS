@@ -9,6 +9,7 @@ import UIKit
 import Display
 import SwiftSignalKit
 import TelegramCore
+import YoruSettingsUI
 import TelegramPresentationData
 import AccountContext
 import ComponentFlow
@@ -422,6 +423,7 @@ public final class SettingsScreen: ViewControllerComponentContainer, PeerInfoScr
         })))
         #endif
         //
+        items.append(yoruGhostMenuItem(presentationData: presentationData))
         items.append(.action(ContextMenuActionItem(text: strings.Settings_AddAccount, icon: { theme in
             return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Add"), color: theme.contextMenu.primaryColor)
         }, action: { [weak self] _, f in
