@@ -167,15 +167,15 @@ final class YoruPlugin {
     private func install(host: JSValue, context: JSContext) {
         let environment = self.environment
         let permissions = self.info.permissions
-        let set: (String, Any) -> Void = { name, value in
+        let set: (String, AnyObject) -> Void = { name, value in
             host.setObject(value, forKeyedSubscript: name as NSString)
         }
-        set("version", "1")
-        set("language", environment.language)
+        set("version", "1" as NSString)
+        set("language", environment.language as NSString)
         let loadValues: @convention(block) () -> String = { environment.loadValues() }
-        set("loadValues", loadValues)
+        set("loadValues", unsafeBitCast(loadValues, to: AnyObject.self))
         let saveValues: @convention(block) (String) -> Void = { environment.saveValues($0) }
-        set("saveValues", saveValues)
+        set("saveValues", unsafeBitCast(saveValues, to: AnyObject.self))
         let require: @convention(block) (String) -> Void = { name in
             guard let permission = YoruPluginPermission(rawValue: name), permissions.contains(permission) else {
                 if let current = JSContext.current() {
@@ -184,23 +184,23 @@ final class YoruPlugin {
                 return
             }
         }
-        set("require", require)
+        set("require", unsafeBitCast(require, to: AnyObject.self))
         let send: @convention(block) (String, String) -> Void = { chatId, text in
             if permissions.contains(.send), let chatId = Int64(chatId), !text.isEmpty {
                 environment.send(chatId, text)
             }
         }
-        set("send", send)
+        set("send", unsafeBitCast(send, to: AnyObject.self))
         let toast: @convention(block) (String) -> Void = { environment.toast($0) }
-        set("toast", toast)
+        set("toast", unsafeBitCast(toast, to: AnyObject.self))
         let alert: @convention(block) (String, String) -> Void = { environment.alert($0, $1) }
-        set("alert", alert)
+        set("alert", unsafeBitCast(alert, to: AnyObject.self))
         let copy: @convention(block) (String) -> Void = { environment.copy($0) }
-        set("copy", copy)
+        set("copy", unsafeBitCast(copy, to: AnyObject.self))
         let open: @convention(block) (String) -> Void = { environment.open($0) }
-        set("open", open)
+        set("open", unsafeBitCast(open, to: AnyObject.self))
         let log: @convention(block) (String) -> Void = { environment.log($0) }
-        set("log", log)
+        set("log", unsafeBitCast(log, to: AnyObject.self))
         let timer: @convention(block) (Int, Double) -> Void = { [weak self] id, delay in
             guard let self else {
                 return
@@ -209,11 +209,11 @@ final class YoruPlugin {
                 let _ = self?.bridge?.invokeMethod("timer", withArguments: [id])
             })
         }
-        set("timer", timer)
+        set("timer", unsafeBitCast(timer, to: AnyObject.self))
         let fetch: @convention(block) (String, String, JSValue, JSValue) -> Void = { [weak self] url, options, resolve, reject in
             self?.fetch(url: url, options: options, resolve: resolve, reject: reject)
         }
-        set("fetch", fetch)
+        set("fetch", unsafeBitCast(fetch, to: AnyObject.self))
     }
 
     private func fetch(url: String, options: String, resolve: JSValue, reject: JSValue) {

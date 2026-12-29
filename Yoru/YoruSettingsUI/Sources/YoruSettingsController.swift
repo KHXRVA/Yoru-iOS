@@ -120,7 +120,14 @@ private func yoruMediaController(context: AccountContext) -> ViewController {
         rows.group("media.storage")
         let formatting = DataSizeStringFormatting(presentationData: rows.presentationData)
         let limits = YoruDeletedSettings.limits
-        rows.choice("media.limit", titles: limits.map { $0 == 0 ? rows.text("media.limit.none") : dataSizeString(Int64($0) * 1024 * 1024, formatting: formatting) }, selected: limits.firstIndex(of: deleted.limitMegabytes) ?? 0) { index in
+        let limitTitles = limits.map { limit -> String in
+            if limit == 0 {
+                return rows.text("media.limit.none")
+            }
+            let size = Int64(limit) * 1024 * 1024
+            return dataSizeString(size, formatting: formatting)
+        }
+        rows.choice("media.limit", titles: limitTitles, selected: limits.firstIndex(of: deleted.limitMegabytes) ?? 0) { index in
             deleted.limitMegabytes = limits[index]
             storage.applySettings()
             reloadUsage()

@@ -27,8 +27,18 @@ yoru.command("calc", function (args) {
 });
 """
 
+private func yoruAuthorText(_ info: YoruPluginInfo, lang: String) -> String {
+    if info.author.isEmpty {
+        return ""
+    }
+    return yoruText("plugins.author", lang) + ": " + info.author
+}
+
 private func yoruPermissionsText(_ info: YoruPluginInfo, lang: String) -> String {
-    let items = YoruPluginPermission.allCases.filter { info.permissions.contains($0) }.map { "\u{2022} " + yoruText("plugins.permission.\($0.rawValue)", lang) }
+    let permissions = YoruPluginPermission.allCases.filter { info.permissions.contains($0) }
+    let items = permissions.map { permission -> String in
+        return "\u{2022} " + yoruText("plugins.permission." + permission.rawValue, lang)
+    }
     return items.isEmpty ? yoruText("plugins.permission.none", lang) : items.joined(separator: "\n")
 }
 
@@ -39,7 +49,8 @@ public func yoruInstallPlugin(context: AccountContext, source: String, present: 
         present(yoruAlert(context: context, title: nil, text: yoruText("plugins.invalid", lang), actionTitle: nil, action: {}))
         return
     }
-    let text = [info.about, info.author.isEmpty ? "" : "\(yoruText("plugins.author", lang)): \(info.author)", yoruPermissionsText(info, lang: lang), yoruText("plugins.warning", lang)].filter { !$0.isEmpty }.joined(separator: "\n\n")
+    let paragraphs: [String] = [info.about, yoruAuthorText(info, lang: lang), yoruPermissionsText(info, lang: lang), yoruText("plugins.warning", lang)]
+    let text = paragraphs.filter { !$0.isEmpty }.joined(separator: "\n\n")
     present(yoruAlert(context: context, title: "\(info.name) \(info.version)", text: text, actionTitle: yoruText("plugins.install", lang), action: {
         if YoruPluginManager.shared.install(source: source) != nil {
             installed()
@@ -100,8 +111,9 @@ private func yoruPluginController(context: AccountContext, id: String) -> ViewCo
         }
         rows.group()
         rows.toggle("plugins.enabled", plugin.isEnabled) { manager.setEnabled($0, id: id) }
-        let details = [plugin.info.about, plugin.info.author.isEmpty ? "" : "\(rows.text("plugins.author")): \(plugin.info.author)", plugin.commands.map { "." + $0 }.joined(separator: ", "), yoruPermissionsText(plugin.info, lang: rows.lang)].filter { !$0.isEmpty }.joined(separator: "\n\n")
-        rows.note(details)
+        let commands: [String] = plugin.commands.map { "." + $0 }
+        let details: [String] = [plugin.info.about, yoruAuthorText(plugin.info, lang: rows.lang), commands.joined(separator: ", "), yoruPermissionsText(plugin.info, lang: rows.lang)]
+        rows.note(details.filter { !$0.isEmpty }.joined(separator: "\n\n"))
         if !plugin.settings.isEmpty {
             rows.group("plugins.settings")
             for setting in plugin.settings {

@@ -78,8 +78,11 @@ public func yoruRemoveMyReactions(account: Account, peerId: PeerId) -> Signal<In
         }
         return .single(index)
         |> then(request)
-        |> then(remove(inputPeer: inputPeer, ids: ids, index: index + 1)
-        |> delay(Double.random(in: 0.35 ... 0.65), queue: .mainQueue()))
+        |> then(Signal<Int, NoError>.single(index + 1)
+        |> delay(Double.random(in: 0.35 ... 0.65), queue: .mainQueue())
+        |> mapToSignal { next -> Signal<Int, NoError> in
+            return remove(inputPeer: inputPeer, ids: ids, index: next)
+        })
     }
 
     return account.postbox.transaction { transaction -> Api.InputPeer? in

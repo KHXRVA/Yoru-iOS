@@ -321,7 +321,10 @@ final class YoruShotRenderer {
             let name = self.settings.value(.names) == 2 ? "user" : self.displayName(item)
             line.append(NSAttributedString(string: name, attributes: [.font: UIFont.monospacedSystemFont(ofSize: 14.0, weight: .semibold), .foregroundColor: item.color]))
             line.append(NSAttributedString(string: ": ", attributes: [.font: font, .foregroundColor: UIColor(white: 1.0, alpha: 0.6)]))
-            let text = [item.image != nil || item.mediaTitle != nil ? "[\(item.mediaTitle ?? "")]" : "", item.text].filter { !$0.isEmpty }.joined(separator: " ")
+            var text = item.text
+            if let mediaTitle = item.mediaTitle {
+                text = text.isEmpty ? "[" + mediaTitle + "]" : "[" + mediaTitle + "] " + text
+            }
             line.append(NSAttributedString(string: text, attributes: [.font: font, .foregroundColor: UIColor(white: 1.0, alpha: 0.92)]))
             let label = self.label(line, width: width - 32.0)
             label.frame.origin = CGPoint(x: 16.0, y: y)

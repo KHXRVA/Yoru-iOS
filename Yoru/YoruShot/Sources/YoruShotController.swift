@@ -30,10 +30,12 @@ public func yoruPresentMessageShot(context: AccountContext, messageIds: [EngineM
             return peerAvatarCompleteImage(account: context.account, peer: peer, size: CGSize(width: 40.0, height: 40.0))
             |> take(1)
             |> timeout(3.0, queue: .mainQueue(), alternate: .single(nil))
-            |> map { (peer.id, $0) }
+            |> map { image -> (EnginePeer.Id, UIImage?) in
+                return (peer.id, image)
+            }
         }
         return combineLatest(avatars)
-        |> map { values in
+        |> map { values -> ([EngineMessage], [EnginePeer.Id: UIImage]) in
             var images: [EnginePeer.Id: UIImage] = [:]
             for (id, image) in values {
                 images[id] = image

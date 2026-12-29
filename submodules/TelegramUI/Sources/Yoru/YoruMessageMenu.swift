@@ -174,11 +174,12 @@ func yoruMessageSubmenuItems(context: AccountContext, controllerInteraction: Cha
 private func yoruChatLog(_ messages: [EngineRawMessage], strings: PresentationStrings) -> String {
     let formatter = DateFormatter()
     formatter.dateFormat = "dd.MM.yyyy HH:mm:ss"
-    return messages.map { message in
+    let lines = messages.map { message -> String in
         let name = message.author.flatMap { EnginePeer($0).displayTitle(strings: strings, displayOrder: .firstLast) } ?? ""
         let date = formatter.string(from: Date(timeIntervalSince1970: TimeInterval(message.timestamp)))
         return "\(name), [\(date)]\n\(message.text)"
-    }.joined(separator: "\n\n")
+    }
+    return lines.joined(separator: "\n\n")
 }
 
 private func yoruMessageDetails(_ message: EngineRawMessage, strings: PresentationStrings, dateTimeFormat: PresentationDateTimeFormat, lang: String) -> [(String, String)] {

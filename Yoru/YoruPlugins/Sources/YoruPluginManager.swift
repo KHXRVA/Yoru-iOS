@@ -155,11 +155,13 @@ public final class YoruPluginManager: @unchecked Sendable {
         let surfaces = self.loaded.values.map { $0.surface }
         let hasSend = surfaces.contains(where: { $0.hasSend || !$0.commands.isEmpty })
         let hasMessage = surfaces.contains(where: { $0.hasMessage })
-        YoruPluginHooks.shared.set(outgoing: hasSend ? { [weak self] peerId, text in
+        let outgoing: (EnginePeer.Id, String) -> YoruOutgoingTextResult = { [weak self] peerId, text in
             return self?.processOutgoing(peerId: peerId, text: text) ?? .unchanged
-        } : nil, incoming: hasMessage ? { [weak self] messages in
+        }
+        let incoming: ([YoruIncomingMessage]) -> Void = { [weak self] messages in
             self?.received(messages)
-        } : nil)
+        }
+        YoruPluginHooks.shared.set(outgoing: hasSend ? outgoing : nil, incoming: hasMessage ? incoming : nil)
     }
 
     private func processOutgoing(peerId: EnginePeer.Id, text: String) -> YoruOutgoingTextResult {

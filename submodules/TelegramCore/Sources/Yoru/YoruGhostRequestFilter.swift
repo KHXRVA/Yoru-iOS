@@ -43,8 +43,8 @@ extension Network {
     }
 }
 
-func yoruGhostShouldDrop(_ description: FunctionDescription, network: Network) -> Bool {
-    let settings = network.yoruGhostSettings
+func yoruGhostShouldDrop(_ description: FunctionDescription, network: Network?) -> Bool {
+    let settings = network?.yoruGhostSettings ?? YoruGhostSettings.shared
     let functionName = description.name
     if yoruReadMessageFunctions.contains(functionName) {
         return yoruShouldDrop(kind: .read, droppedByDefault: settings.suppressReadMessages, description: description)
