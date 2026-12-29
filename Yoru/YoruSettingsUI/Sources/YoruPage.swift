@@ -1,0 +1,287 @@
+import Foundation
+import UIKit
+import Display
+import SwiftSignalKit
+import TelegramCore
+import TelegramPresentationData
+import ItemListUI
+import PresentationDataUtils
+import AccountContext
+import ContextUI
+import AppBundle
+import YoruSettings
+
+private struct YoruRowTag: ItemListItemTag {
+    let id: Int
+
+    func isEqual(to other: ItemListItemTag) -> Bool {
+        guard let other = other as? YoruRowTag else {
+            return false
+        }
+        return self.id == other.id
+    }
+}
+
+private struct YoruRow: ItemListNodeEntry {
+    enum Content {
+        case header(String)
+        case notice(String)
+        case toggle(key: String, title: String, value: Bool, enabled: Bool, set: (Bool) -> Void)
+        case choice(title: String, titles: [String], selected: Int, enabled: Bool, select: (Int) -> Void)
+        case link(key: String, title: String, label: String, action: () -> Void)
+        case button(key: String, title: String, isDestructive: Bool, action: () -> Void)
+        case input(text: String, placeholder: String, changed: (String) -> Void)
+        case multiline(text: String, placeholder: String, changed: (String) -> Void)
+    }
+
+    let index: Int
+    let section: ItemListSectionId
+    let content: Content
+
+    var stableId: Int {
+        return self.index
+    }
+
+    static func ==(lhs: YoruRow, rhs: YoruRow) -> Bool {
+        if lhs.index != rhs.index || lhs.section != rhs.section {
+            return false
+        }
+        switch (lhs.content, rhs.content) {
+        case let (.header(lhsText), .header(rhsText)):
+            return lhsText == rhsText
+        case let (.notice(lhsText), .notice(rhsText)):
+            return lhsText == rhsText
+        case let (.toggle(lhsKey, lhsTitle, lhsValue, lhsEnabled, _), .toggle(rhsKey, rhsTitle, rhsValue, rhsEnabled, _)):
+            return lhsKey == rhsKey && lhsTitle == rhsTitle && lhsValue == rhsValue && lhsEnabled == rhsEnabled
+        case let (.choice(lhsTitle, lhsTitles, lhsSelected, lhsEnabled, _), .choice(rhsTitle, rhsTitles, rhsSelected, rhsEnabled, _)):
+            return lhsTitle == rhsTitle && lhsTitles == rhsTitles && lhsSelected == rhsSelected && lhsEnabled == rhsEnabled
+        case let (.link(lhsKey, lhsTitle, lhsLabel, _), .link(rhsKey, rhsTitle, rhsLabel, _)):
+            return lhsKey == rhsKey && lhsTitle == rhsTitle && lhsLabel == rhsLabel
+        case let (.button(lhsKey, lhsTitle, lhsDestructive, _), .button(rhsKey, rhsTitle, rhsDestructive, _)):
+            return lhsKey == rhsKey && lhsTitle == rhsTitle && lhsDestructive == rhsDestructive
+        case let (.input(lhsText, lhsPlaceholder, _), .input(rhsText, rhsPlaceholder, _)):
+            return lhsText == rhsText && lhsPlaceholder == rhsPlaceholder
+        case let (.multiline(lhsText, lhsPlaceholder, _), .multiline(rhsText, rhsPlaceholder, _)):
+            return lhsText == rhsText && lhsPlaceholder == rhsPlaceholder
+        default:
+            return false
+        }
+    }
+
+    static func <(lhs: YoruRow, rhs: YoruRow) -> Bool {
+        return lhs.index < rhs.index
+    }
+
+    func item(presentationData: ItemListPresentationData, arguments: Any) -> ListViewItem {
+        let page = arguments as! YoruPage
+        switch self.content {
+        case let .header(text):
+            return ItemListSectionHeaderItem(presentationData: presentationData, text: text, sectionId: self.section)
+        case let .notice(text):
+            return ItemListTextItem(presentationData: presentationData, text: .plain(text), sectionId: self.section)
+        case let .toggle(_, title, value, enabled, set):
+            return ItemListSwitchItem(presentationData: presentationData, systemStyle: .glass, title: title, value: value, enabled: enabled, maximumNumberOfLines: 0, sectionId: self.section, style: .blocks, updated: { value in
+                set(value)
+                page.refresh()
+            })
+        case let .choice(title, titles, selected, enabled, select):
+            let index = self.index
+            let label = selected >= 0 && selected < titles.count ? titles[selected] : ""
+            return ItemListDisclosureItem(presentationData: presentationData, systemStyle: .glass, title: title, enabled: enabled, label: label, sgLabelMaximumNumberOfLines: 2, sectionId: self.section, style: .blocks, disclosureStyle: .optionArrows, action: {
+                page.presentChoice(index: index, titles: titles, selected: selected, select: select)
+            }, tag: YoruRowTag(id: index))
+        case let .link(_, title, label, action):
+            return ItemListDisclosureItem(presentationData: presentationData, systemStyle: .glass, title: title, label: label, sectionId: self.section, style: .blocks, action: action)
+        case let .button(_, title, isDestructive, action):
+            return ItemListActionItem(presentationData: presentationData, systemStyle: .glass, title: title, kind: isDestructive ? .destructive : .generic, alignment: .natural, sectionId: self.section, style: .blocks, action: action)
+        case let .input(text, placeholder, changed):
+            return ItemListSingleLineInputItem(presentationData: presentationData, systemStyle: .glass, title: NSAttributedString(string: ""), text: text, placeholder: placeholder, type: .regular(capitalization: false, autocorrection: false), clearType: .always, sectionId: self.section, textUpdated: { text in
+                changed(text)
+                page.refresh()
+            }, action: {})
+        case let .multiline(text, placeholder, changed):
+            return ItemListMultilineInputItem(presentationData: presentationData, systemStyle: .glass, text: text, placeholder: placeholder, maxLength: nil, sectionId: self.section, style: .blocks, capitalization: false, autocorrection: false, textUpdated: { text in
+                changed(text)
+                page.refresh()
+            })
+        }
+    }
+}
+
+final class YoruPage {
+    let context: AccountContext
+    fileprivate weak var controller: ItemListController?
+    fileprivate let updates = ValuePromise(true, ignoreRepeated: false)
+
+    init(context: AccountContext) {
+        self.context = context
+    }
+
+    var presentationData: PresentationData {
+        return self.context.sharedContext.currentPresentationData.with { $0 }
+    }
+
+    var lang: String {
+        return self.presentationData.strings.baseLanguageCode
+    }
+
+    var viewController: ViewController? {
+        return self.controller
+    }
+
+    func refresh() {
+        self.updates.set(true)
+    }
+
+    func push(_ controller: ViewController) {
+        (self.controller?.navigationController as? NavigationController)?.pushViewController(controller)
+    }
+
+    func close() {
+        let _ = (self.controller?.navigationController as? NavigationController)?.popViewController(animated: true)
+    }
+
+    func alert(_ text: String) {
+        self.controller?.present(textAlertController(context: self.context, title: nil, text: text, actions: [TextAlertAction(type: .defaultAction, title: self.presentationData.strings.Common_OK, action: {})]), in: .window(.root))
+    }
+
+    func confirm(_ text: String, actionTitle: String, isDestructive: Bool = true, action: @escaping () -> Void) {
+        self.controller?.present(textAlertController(context: self.context, title: nil, text: text, actions: [
+            TextAlertAction(type: .genericAction, title: self.presentationData.strings.Common_Cancel, action: {}),
+            TextAlertAction(type: isDestructive ? .destructiveAction : .defaultAction, title: actionTitle, action: action),
+        ]), in: .window(.root))
+    }
+
+    fileprivate func presentChoice(index: Int, titles: [String], selected: Int, select: @escaping (Int) -> Void) {
+        guard let controller = self.controller else {
+            return
+        }
+        let tag = YoruRowTag(id: index)
+        var sourceNode: ItemListDisclosureItemNode?
+        controller.forEachItemNode { node in
+            if let node = node as? ItemListDisclosureItemNode, node.tag?.isEqual(to: tag) == true {
+                sourceNode = node
+            }
+        }
+        guard let sourceNode else {
+            return
+        }
+        let items: [ContextMenuItem] = titles.enumerated().map { index, title in
+            return .action(ContextMenuActionItem(text: title, icon: { theme in
+                return index == selected ? generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Check"), color: theme.contextMenu.primaryColor) : UIImage()
+            }, action: { [weak self] _, dismiss in
+                dismiss(.default)
+                select(index)
+                self?.refresh()
+            }))
+        }
+        let contextController = makeContextController(presentationData: self.presentationData, source: .reference(YoruChoiceSource(sourceView: sourceNode.labelNode.view)), items: .single(ContextController.Items(content: .list(items))))
+        controller.presentInGlobalOverlay(contextController, with: nil)
+    }
+}
+
+private final class YoruChoiceSource: ContextReferenceContentSource {
+    private let sourceView: UIView
+
+    init(sourceView: UIView) {
+        self.sourceView = sourceView
+    }
+
+    func transitionInfo() -> ContextControllerReferenceViewInfo? {
+        return ContextControllerReferenceViewInfo(referenceView: self.sourceView, contentAreaInScreenSpace: mainWindowScreenBounds, insets: UIEdgeInsets(top: -4.0, left: 0.0, bottom: -4.0, right: 0.0))
+    }
+}
+
+final class YoruRows {
+    let page: YoruPage
+    let lang: String
+    let presentationData: PresentationData
+    private var section: ItemListSectionId = 0
+    fileprivate var rows: [YoruRow] = []
+
+    fileprivate init(page: YoruPage, presentationData: PresentationData) {
+        self.page = page
+        self.presentationData = presentationData
+        self.lang = presentationData.strings.baseLanguageCode
+    }
+
+    private func add(_ content: YoruRow.Content) {
+        self.rows.append(YoruRow(index: self.rows.count, section: self.section, content: content))
+    }
+
+    func text(_ key: String) -> String {
+        return yoruText(key, self.lang)
+    }
+
+    func group(_ key: String? = nil) {
+        self.section += 1
+        if let key {
+            self.add(.header(self.text(key).uppercased()))
+        }
+    }
+
+    func toggle(_ key: String, _ value: Bool, enabled: Bool = true, _ set: @escaping (Bool) -> Void) {
+        self.add(.toggle(key: key, title: self.text(key), value: value, enabled: enabled, set: set))
+    }
+
+    func toggle(id: String, title: String, _ value: Bool, _ set: @escaping (Bool) -> Void) {
+        self.add(.toggle(key: id, title: title, value: value, enabled: true, set: set))
+    }
+
+    func flag(_ flag: YoruFlag, enabled: Bool = true, changed: @escaping () -> Void = {}) {
+        self.toggle("flag.\(flag.rawValue)", flag.isOn, enabled: enabled) { value in
+            flag.set(value)
+            changed()
+        }
+    }
+
+    func choice(_ key: String, titles: [String], selected: Int, enabled: Bool = true, _ select: @escaping (Int) -> Void) {
+        self.add(.choice(title: self.text(key), titles: titles, selected: selected, enabled: enabled, select: select))
+    }
+
+    func link(_ key: String, label: String = "", _ action: @escaping () -> Void) {
+        self.add(.link(key: key, title: self.text(key), label: label, action: action))
+    }
+
+    func link(id: String, title: String, label: String = "", _ action: @escaping () -> Void) {
+        self.add(.link(key: id, title: title, label: label, action: action))
+    }
+
+    func button(_ key: String, suffix: String = "", destructive: Bool = false, _ action: @escaping () -> Void) {
+        self.add(.button(key: key, title: self.text(key) + suffix, isDestructive: destructive, action: action))
+    }
+
+    func input(_ text: String, placeholder: String, _ changed: @escaping (String) -> Void) {
+        self.add(.input(text: text, placeholder: self.text(placeholder), changed: changed))
+    }
+
+    func multiline(_ text: String, placeholder: String, _ changed: @escaping (String) -> Void) {
+        self.add(.multiline(text: text, placeholder: self.text(placeholder), changed: changed))
+    }
+
+    func notice(_ key: String) {
+        self.add(.notice(self.text(key)))
+    }
+}
+
+func yoruPageController(context: AccountContext, title: @escaping (String) -> String, done: ((YoruPage) -> Void)? = nil, setup: (YoruPage) -> Void = { _ in }, rows: @escaping (YoruRows) -> Void) -> ViewController {
+    let page = YoruPage(context: context)
+    let signal = combineLatest(queue: .mainQueue(), page.updates.get(), context.sharedContext.presentationData)
+    |> map { _, presentationData -> (ItemListControllerState, (ItemListNodeState, Any)) in
+        let builder = YoruRows(page: page, presentationData: presentationData)
+        rows(builder)
+        var rightButton: ItemListNavigationButton?
+        if let done {
+            rightButton = ItemListNavigationButton(content: .text(presentationData.strings.Common_Done), style: .bold, enabled: true, action: {
+                done(page)
+            })
+        }
+        let controllerState = ItemListControllerState(presentationData: ItemListPresentationData(presentationData), title: .text(title(presentationData.strings.baseLanguageCode)), leftNavigationButton: nil, rightNavigationButton: rightButton, backNavigationButton: ItemListBackButton(title: presentationData.strings.Common_Back))
+        let listState = ItemListNodeState(presentationData: ItemListPresentationData(presentationData), entries: builder.rows, style: .blocks, ensureVisibleItemTag: nil, initialScrollToItem: nil)
+        return (controllerState, (listState, page))
+    }
+    let controller = ItemListController(context: context, state: signal)
+    page.controller = controller
+    setup(page)
+    return controller
+}

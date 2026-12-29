@@ -1307,7 +1307,9 @@ extension PeerInfoScreenNode {
                     }
                 }
                 
-                if let yoruItem = yoruPeerMenuItem(context: strongSelf.context, peer: peer, presentationData: presentationData) {
+                if let yoruItem = yoruPeerMenuItem(context: strongSelf.context, peer: peer, presentationData: presentationData, push: { [weak self] controller in
+                    self?.controller?.push(controller)
+                }) {
                     items.insert(yoruItem, at: 0)
                 }
                 return .single(items)

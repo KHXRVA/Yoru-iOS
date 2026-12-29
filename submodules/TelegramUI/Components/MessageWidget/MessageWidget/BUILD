@@ -11,6 +11,7 @@ swift_library(
     # iOS 15 lacks: weak, so the app still launches there.
     linkopts = ["-Wl,-weak_framework,ExtensionFoundation", "-Wl,-weak-lswiftXPC"],
     deps = [
+        "//Yoru/YoruSettings:YoruSettings",
         "//submodules/TelegramUI/Components/MessageWidget/WidgetExtensionProtocol",
         # The core and its values (re-exported: MessageWidgetCoreExports.swift), shared with the runtime extension.
         "//submodules/TelegramUI/Components/MessageWidget/WidgetCoreKit",

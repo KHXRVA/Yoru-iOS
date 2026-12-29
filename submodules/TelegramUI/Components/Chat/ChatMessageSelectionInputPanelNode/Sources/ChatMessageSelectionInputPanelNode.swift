@@ -3,6 +3,8 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import TelegramCore
+import YoruShot
+import YoruSettings
 import SwiftSignalKit
 import TelegramPresentationData
 import AccountContext
@@ -305,6 +307,14 @@ public final class ChatMessageSelectionInputPanelNode: ChatInputPanelNode {
         self.shareButton.button.addTarget(self, action: #selector(self.shareButtonPressed), for: .touchUpInside)
         self.tagButton.button.addTarget(self, action: #selector(self.tagButtonPressed), for: .touchUpInside)
         self.tagEditButton.button.addTarget(self, action: #selector(self.tagButtonPressed), for: .touchUpInside)
+        self.shareButton.button.menu = UIMenu(children: [
+            UIAction(title: yoruText("shot", strings.baseLanguageCode), image: UIImage(systemName: "camera.viewfinder"), handler: { [weak self] _ in
+                guard let self, let context = self.context, !self.selectedMessages.isEmpty, let controller = self.view.window?.rootViewController else {
+                    return
+                }
+                yoruPresentMessageShot(context: context, messageIds: Array(self.selectedMessages), from: controller)
+            })
+        ])
     }
     
     deinit {

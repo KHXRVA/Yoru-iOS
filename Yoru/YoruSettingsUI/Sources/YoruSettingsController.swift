@@ -5,288 +5,195 @@ import SwiftSignalKit
 import TelegramCore
 import TelegramPresentationData
 import TelegramStringFormatting
-import ItemListUI
-import PresentationDataUtils
 import AccountContext
-import SGItemListUI
 import SGSettingsUI
 import YoruSettings
 
-public enum YoruSettingsPage: Hashable {
-    case main
-    case ghost
-    case saving
-    case media
-    case general
-
-    fileprivate var titleKey: String {
-        switch self {
-        case .main:
-            return "Yoru"
-        case .ghost:
-            return "ghost"
-        case .saving:
-            return "saving"
-        case .media:
-            return "media"
-        case .general:
-            return "general"
+public func yoruSettingsController(context: AccountContext) -> ViewController {
+    return yoruPageController(context: context, title: { _ in "Yoru" }, rows: { rows in
+        let page = rows.page
+        let ghost = YoruGhostSettings.shared
+        rows.group()
+        rows.toggle("ghost.enable", ghost.isGhostModeActive) { yoruSetGhostMode($0) }
+        rows.group()
+        rows.link("ghost") { page.push(yoruGhostController(context: context)) }
+        rows.link("saving") { page.push(yoruSavingController(context: context)) }
+        rows.link("media") { page.push(yoruMediaController(context: context)) }
+        rows.link("filters") { page.push(yoruFiltersController(context: context)) }
+        rows.group()
+        rows.link("appearance") { page.push(yoruAppearanceController(context: context)) }
+        rows.link("general") { page.push(yoruGeneralController(context: context)) }
+        rows.link("more") { page.push(sgSettingsController(context: context)) }
+        rows.group()
+        rows.link("channel", label: "@YoruGram") {
+            context.sharedContext.openExternalUrl(context: context, urlContext: .generic, url: "https://t.me/YoruGram", forceExternal: false, presentationData: page.presentationData, navigationController: page.viewController?.navigationController as? NavigationController, dismissInput: {})
         }
-    }
+    })
 }
 
-private struct YoruSection: SGItemListSection {
-    let rawValue: Int32
-}
-
-private struct YoruToggle: Hashable {
-    let id: String
-    let set: (Bool) -> Void
-
-    static func ==(lhs: YoruToggle, rhs: YoruToggle) -> Bool {
-        return lhs.id == rhs.id
-    }
-
-    func hash(into hasher: inout Hasher) {
-        hasher.combine(self.id)
-    }
-}
-
-private struct YoruChoice: Hashable {
-    let id: String
-    let titles: [String]
-    let selected: Int
-    let select: (Int) -> Void
-
-    static func ==(lhs: YoruChoice, rhs: YoruChoice) -> Bool {
-        return lhs.id == rhs.id && lhs.titles == rhs.titles && lhs.selected == rhs.selected
-    }
-
-    func hash(into hasher: inout Hasher) {
-        hasher.combine(self.id)
-    }
-}
-
-private enum YoruLink: Hashable {
-    case page(YoruSettingsPage)
-    case more
-    case channel
-}
-
-private enum YoruAction: Hashable {
-    case clearMedia
-}
-
-private typealias YoruEntry = SGItemListUIEntry<YoruSection, YoruToggle, Int, YoruChoice, YoruLink, YoruAction>
-private typealias YoruArguments = SGItemListArguments<YoruToggle, Int, YoruChoice, YoruLink, YoruAction>
-
-private final class YoruEntriesBuilder {
-    let lang: String
-    private let counter = SGItemListCounter()
-    private var section: Int32 = 0
-    private(set) var entries: [YoruEntry] = []
-
-    init(lang: String) {
-        self.lang = lang
-    }
-
-    func nextSection(_ title: String? = nil) {
-        self.section += 1
-        if let title {
-            self.entries.append(.header(id: self.counter.count, section: YoruSection(rawValue: self.section), text: yoruText(title, self.lang).uppercased(), badge: nil))
-        }
-    }
-
-    func toggle(_ key: String, _ value: Bool, enabled: Bool = true, _ set: @escaping (Bool) -> Void) {
-        self.entries.append(.toggle(id: self.counter.count, section: YoruSection(rawValue: self.section), settingName: YoruToggle(id: key, set: set), value: value, text: yoruText(key, self.lang), enabled: enabled))
-    }
-
-    func choice(_ key: String, titles: [String], selected: Int, enabled: Bool = true, _ select: @escaping (Int) -> Void) {
-        let choice = YoruChoice(id: key, titles: titles, selected: selected, select: select)
-        let value = selected >= 0 && selected < titles.count ? titles[selected] : ""
-        self.entries.append(.oneFromManySelector(id: self.counter.count, section: YoruSection(rawValue: self.section), settingName: choice, text: yoruText(key, self.lang), value: value, enabled: enabled))
-    }
-
-    func link(_ key: String, _ link: YoruLink) {
-        self.entries.append(.disclosure(id: self.counter.count, section: YoruSection(rawValue: self.section), link: link, text: yoruText(key, self.lang)))
-    }
-
-    func action(_ key: String, _ action: YoruAction, suffix: String) {
-        self.entries.append(.action(id: self.counter.count, section: YoruSection(rawValue: self.section), actionType: action, text: yoruText(key, self.lang) + suffix, kind: .destructive))
-    }
-
-    func notice(_ key: String) {
-        self.entries.append(.notice(id: self.counter.count, section: YoruSection(rawValue: self.section), text: yoruText(key, self.lang)))
-    }
-}
-
-private func yoruEntries(page: YoruSettingsPage, presentationData: PresentationData, mediaBoxUsage: (count: Int, size: Int64), applyMediaLimits: @escaping () -> Void) -> [YoruEntry] {
-    let builder = YoruEntriesBuilder(lang: presentationData.strings.baseLanguageCode)
-    let lang = builder.lang
+public func yoruSetGhostMode(_ value: Bool) {
     let ghost = YoruGhostSettings.shared
-    let save = YoruSaveSettings.shared
-    let deleted = YoruDeletedSettings.shared
+    let wasHidden = ghost.suppressOnlineStatus
+    ghost.setGhostModeActive(value)
+    if !wasHidden && ghost.suppressOnlineStatus {
+        YoruGhostLastSeen.shared.recordNow()
+    }
+}
 
-    switch page {
-    case .main:
-        builder.nextSection()
-        builder.toggle("ghost.enable", ghost.isGhostModeActive) { ghost.setGhostModeActive($0) }
-        builder.nextSection()
-        builder.link("ghost", .page(.ghost))
-        builder.link("saving", .page(.saving))
-        builder.link("media", .page(.media))
-        builder.link("general", .page(.general))
-        builder.nextSection()
-        builder.link("more", .more)
-        builder.link("channel", .channel)
-    case .ghost:
-        builder.nextSection()
-        builder.toggle("ghost.enable", ghost.isGhostModeActive) { ghost.setGhostModeActive($0) }
-        builder.nextSection()
-        builder.toggle("ghost.read", ghost.value(.hideReadMessages)) { ghost.set(.hideReadMessages, $0) }
-        builder.toggle("ghost.stories", ghost.value(.hideReadStories)) { ghost.set(.hideReadStories, $0) }
-        builder.toggle("ghost.online", ghost.value(.hideOnline)) { ghost.set(.hideOnline, $0) }
-        builder.toggle("ghost.typing", ghost.value(.hideTyping)) { ghost.set(.hideTyping, $0) }
-        builder.toggle("ghost.offline", ghost.value(.automaticOffline)) { ghost.set(.automaticOffline, $0) }
-        builder.notice("ghost.note")
-        builder.nextSection()
-        builder.toggle("ghost.markRead", ghost.markReadAfterAction) { ghost.markReadAfterAction = $0 }
-        builder.notice("ghost.markRead.note")
-        builder.nextSection()
-        builder.toggle("ghost.schedule", ghost.value(.useScheduledMessages)) { ghost.useScheduledMessages = $0 }
-        builder.notice("ghost.schedule.note")
-        builder.nextSection()
-        builder.choice("ghost.silent", titles: ["ghost.silent.never", "ghost.silent.ghost", "ghost.silent.always"].map { yoruText($0, lang) }, selected: ghost.sendWithoutSound.rawValue) { index in
+private func yoruGhostController(context: AccountContext) -> ViewController {
+    return yoruPageController(context: context, title: { yoruText("ghost", $0) }, rows: { rows in
+        let ghost = YoruGhostSettings.shared
+        rows.group()
+        rows.toggle("ghost.enable", ghost.isGhostModeActive) { yoruSetGhostMode($0) }
+        rows.group()
+        rows.toggle("ghost.read", ghost.value(.hideReadMessages)) { ghost.set(.hideReadMessages, $0) }
+        rows.toggle("ghost.stories", ghost.value(.hideReadStories)) { ghost.set(.hideReadStories, $0) }
+        rows.toggle("ghost.online", ghost.value(.hideOnline)) { ghost.set(.hideOnline, $0) }
+        rows.toggle("ghost.typing", ghost.value(.hideTyping)) { ghost.set(.hideTyping, $0) }
+        rows.toggle("ghost.offline", ghost.value(.automaticOffline)) { ghost.set(.automaticOffline, $0) }
+        rows.notice("ghost.note")
+        rows.group()
+        rows.toggle("ghost.markRead", ghost.markReadAfterAction) { ghost.markReadAfterAction = $0 }
+        rows.notice("ghost.markRead.note")
+        rows.group()
+        rows.toggle("ghost.schedule", ghost.value(.useScheduledMessages)) { ghost.useScheduledMessages = $0 }
+        rows.notice("ghost.schedule.note")
+        rows.group()
+        rows.choice("ghost.silent", titles: ["ghost.silent.never", "ghost.silent.ghost", "ghost.silent.always"].map { rows.text($0) }, selected: ghost.sendWithoutSound.rawValue) { index in
             ghost.sendWithoutSound = YoruGhostSettings.SendWithoutSound(rawValue: index) ?? .never
         }
-    case .saving:
-        builder.nextSection()
-        builder.toggle("saving.deleted", save.saveDeletedMessages) { save.saveDeletedMessages = $0 }
-        builder.toggle("saving.channels", save.saveInChannels, enabled: save.saveDeletedMessages) { save.saveInChannels = $0 }
-        builder.toggle("saving.comments", save.saveInComments, enabled: save.saveDeletedMessages) { save.saveInComments = $0 }
-        builder.nextSection()
-        builder.toggle("saving.edits", save.saveMessagesHistory) { save.saveMessagesHistory = $0 }
-        builder.toggle("saving.bots", save.saveForBots, enabled: save.saveDeletedMessages || save.saveMessagesHistory) { save.saveForBots = $0 }
-        builder.toggle("saving.readDate", save.saveReadDate) { save.saveReadDate = $0 }
-        builder.toggle("saving.lastSeen", save.saveLocalOnline) { save.saveLocalOnline = $0 }
-        builder.nextSection()
-        builder.choice("saving.mark", titles: YoruDeletedSettings.marks.map { $0.isEmpty ? yoruText("saving.mark.none", lang) : $0 }, selected: deleted.markIndex) { deleted.markIndex = $0 }
-        builder.toggle("saving.transparent", deleted.isTransparent) { deleted.isTransparent = $0 }
-    case .media:
-        builder.nextSection("media.kinds")
-        for kind in YoruMediaKind.allCases {
-            builder.toggle("media.\(kind.rawValue)", deleted.saves(kind), enabled: save.saveDeletedMessages) { deleted.setSaves($0, kind) }
-        }
-        builder.notice("media.note")
-        builder.nextSection("media.storage")
-        let limits = YoruDeletedSettings.limits
-        let formatting = DataSizeStringFormatting(presentationData: presentationData)
-        builder.choice("media.limit", titles: limits.map { $0 == 0 ? yoruText("media.limit.none", lang) : dataSizeString(Int64($0) * 1024 * 1024, formatting: formatting) }, selected: limits.firstIndex(of: deleted.limitMegabytes) ?? 0) { index in
-            deleted.limitMegabytes = limits[index]
-            applyMediaLimits()
-        }
-        let days = YoruDeletedSettings.days
-        builder.choice("media.days", titles: days.map { yoruText("media.days.\($0)", lang) }, selected: days.firstIndex(of: deleted.keepDays) ?? 0) { index in
-            deleted.keepDays = days[index]
-            applyMediaLimits()
-        }
-        if mediaBoxUsage.count > 0 {
-            builder.nextSection()
-            builder.action("media.clear", .clearMedia, suffix: " (\(dataSizeString(mediaBoxUsage.size, formatting: formatting)))")
-        }
-    case .general:
-        builder.nextSection()
-        let general = YoruGeneralSettings.shared
-        builder.toggle("general.ads", general.disableAds) { general.disableAds = $0 }
-        builder.toggle("general.links", general.disableLinkWarning) { general.disableLinkWarning = $0 }
-        builder.notice("general.links.note")
-        builder.nextSection("general.quality")
-        let bitrates = YoruGeneralSettings.voiceBitrates
-        builder.choice("voice.quality", titles: bitrates.map { yoruText("voice.quality.\($0)", lang) }, selected: bitrates.firstIndex(of: general.voiceBitrate) ?? bitrates.count - 1) { general.voiceBitrate = bitrates[$0] }
-        let sizes = YoruGeneralSettings.roundVideoSizes
-        builder.choice("round.size", titles: sizes.map { "\($0)%" }, selected: sizes.firstIndex(of: general.roundVideoSize) ?? 2) { general.roundVideoSize = sizes[$0] }
-        builder.nextSection("general.confirm")
-        for kind in YoruSendKind.allCases {
-            builder.toggle("confirm.\(kind.rawValue)", general.confirms(kind)) { general.setConfirms($0, kind) }
-        }
-        builder.notice("confirm.note")
-    }
-    return builder.entries
+        rows.group()
+        rows.flag(.ghostByFocus)
+        rows.notice("flag.ghostByFocus.note")
+    })
 }
 
-public func yoruSettingsController(context: AccountContext, page: YoruSettingsPage = .main) -> ViewController {
-    let updatePromise = ValuePromise(true, ignoreRepeated: false)
-    let deletedMedia = context.engine.resources.yoruDeletedMedia()
-    var pushImpl: ((ViewController) -> Void)?
-    var presentChoiceImpl: ((YoruChoice) -> Void)?
-    var openChannelImpl: (() -> Void)?
+private func yoruSavingController(context: AccountContext) -> ViewController {
+    return yoruPageController(context: context, title: { yoruText("saving", $0) }, rows: { rows in
+        let save = YoruSaveSettings.shared
+        let deleted = YoruDeletedSettings.shared
+        rows.group()
+        rows.toggle("saving.deleted", save.saveDeletedMessages) { save.saveDeletedMessages = $0 }
+        rows.toggle("saving.channels", save.saveInChannels, enabled: save.saveDeletedMessages) { save.saveInChannels = $0 }
+        rows.toggle("saving.comments", save.saveInComments, enabled: save.saveDeletedMessages) { save.saveInComments = $0 }
+        rows.group()
+        rows.toggle("saving.edits", save.saveMessagesHistory) { save.saveMessagesHistory = $0 }
+        rows.toggle("saving.bots", save.saveForBots, enabled: save.saveDeletedMessages || save.saveMessagesHistory) { save.saveForBots = $0 }
+        rows.toggle("saving.readDate", save.saveReadDate) { save.saveReadDate = $0 }
+        rows.toggle("saving.lastSeen", save.saveLocalOnline) { save.saveLocalOnline = $0 }
+        rows.group()
+        rows.choice("saving.mark", titles: YoruDeletedSettings.marks.map { $0.isEmpty ? rows.text("saving.mark.none") : $0 }, selected: deleted.markIndex) { deleted.markIndex = $0 }
+        rows.toggle("saving.transparent", deleted.isTransparent) { deleted.isTransparent = $0 }
+    })
+}
 
-    let arguments = YoruArguments(
-        context: context,
-        setBoolValue: { toggle, value in
-            let wasHidden = YoruGhostSettings.shared.suppressOnlineStatus
-            toggle.set(value)
-            if !wasHidden && YoruGhostSettings.shared.suppressOnlineStatus {
-                YoruGhostLastSeen.shared.recordNow()
-            }
-            updatePromise.set(true)
-        },
-        setOneFromManyValue: { choice in
-            presentChoiceImpl?(choice)
-        },
-        openDisclosureLink: { link in
-            switch link {
-            case let .page(page):
-                pushImpl?(yoruSettingsController(context: context, page: page))
-            case .more:
-                pushImpl?(sgSettingsController(context: context))
-            case .channel:
-                openChannelImpl?()
-            }
-        },
-        action: { action in
-            switch action {
-            case .clearMedia:
-                deletedMedia.removeAll()
-                updatePromise.set(true)
-            }
-        }
-    )
-
-    let usage = updatePromise.get()
-    |> mapToSignal { _ -> Signal<(count: Int, size: Int64), NoError> in
-        return deletedMedia.usage()
-    }
-    let signal = combineLatest(queue: .mainQueue(), usage, context.sharedContext.presentationData)
-    |> map { usage, presentationData -> (ItemListControllerState, (ItemListNodeState, Any)) in
-        let title = yoruText(page.titleKey, presentationData.strings.baseLanguageCode)
-        let controllerState = ItemListControllerState(presentationData: ItemListPresentationData(presentationData), title: .text(title), leftNavigationButton: nil, rightNavigationButton: nil, backNavigationButton: ItemListBackButton(title: presentationData.strings.Common_Back))
-        let entries = yoruEntries(page: page, presentationData: presentationData, mediaBoxUsage: usage, applyMediaLimits: {
-            deletedMedia.applySettings()
-        })
-        let listState = ItemListNodeState(presentationData: ItemListPresentationData(presentationData), entries: entries, style: .blocks, ensureVisibleItemTag: nil, initialScrollToItem: nil)
-        return (controllerState, (listState, arguments))
-    }
-
-    let controller = ItemListController(context: context, state: signal)
-    pushImpl = { [weak controller] target in
-        (controller?.navigationController as? NavigationController)?.pushViewController(target)
-    }
-    presentChoiceImpl = { [weak controller] choice in
-        guard let controller else {
-            return
-        }
-        let options = choice.titles.enumerated().map { index, title in
-            return SGOneFromManyOption(title: title, isSelected: index == choice.selected, action: {
-                choice.select(index)
-                updatePromise.set(true)
+private func yoruMediaController(context: AccountContext) -> ViewController {
+    let storage = context.engine.resources.yoruDeletedMedia()
+    var usage: (count: Int, size: Int64) = (0, 0)
+    var reloadUsage: () -> Void = {}
+    return yoruPageController(context: context, title: { yoruText("media", $0) }, setup: { page in
+        reloadUsage = { [weak page] in
+            let _ = (storage.usage()
+            |> deliverOnMainQueue).start(next: { value in
+                usage = value
+                page?.refresh()
             })
         }
-        sgPresentOneFromManySelector(controller: controller, setting: choice, presentationData: context.sharedContext.currentPresentationData.with { $0 }, options: options)
-    }
-    openChannelImpl = { [weak controller] in
-        let presentationData = context.sharedContext.currentPresentationData.with { $0 }
-        context.sharedContext.openExternalUrl(context: context, urlContext: .generic, url: "https://t.me/YoruGram", forceExternal: false, presentationData: presentationData, navigationController: controller?.navigationController as? NavigationController, dismissInput: {})
-    }
-    return controller
+        reloadUsage()
+    }, rows: { rows in
+        let save = YoruSaveSettings.shared
+        let deleted = YoruDeletedSettings.shared
+        rows.group("media.kinds")
+        for kind in YoruMediaKind.allCases {
+            rows.toggle("media.\(kind.rawValue)", deleted.saves(kind), enabled: save.saveDeletedMessages) { deleted.setSaves($0, kind) }
+        }
+        rows.notice("media.note")
+        rows.group("media.storage")
+        let formatting = DataSizeStringFormatting(presentationData: rows.presentationData)
+        let limits = YoruDeletedSettings.limits
+        rows.choice("media.limit", titles: limits.map { $0 == 0 ? rows.text("media.limit.none") : dataSizeString(Int64($0) * 1024 * 1024, formatting: formatting) }, selected: limits.firstIndex(of: deleted.limitMegabytes) ?? 0) { index in
+            deleted.limitMegabytes = limits[index]
+            storage.applySettings()
+            reloadUsage()
+        }
+        let days = YoruDeletedSettings.days
+        rows.choice("media.days", titles: days.map { rows.text("media.days.\($0)") }, selected: days.firstIndex(of: deleted.keepDays) ?? 0) { index in
+            deleted.keepDays = days[index]
+            storage.applySettings()
+            reloadUsage()
+        }
+        if usage.count > 0 {
+            rows.group()
+            rows.button("media.clear", suffix: " (\(dataSizeString(usage.size, formatting: formatting)))", destructive: true) {
+                storage.removeAll()
+                reloadUsage()
+            }
+        }
+    })
+}
+
+private func yoruAppearanceController(context: AccountContext) -> ViewController {
+    return yoruPageController(context: context, title: { yoruText("appearance", $0) }, rows: { rows in
+        let refilter = { YoruFilters.shared.notify() }
+        rows.group("appearance.reactions")
+        rows.flag(.hideChannelReactions, changed: refilter)
+        rows.flag(.hideGroupReactions, changed: refilter)
+        rows.flag(.hidePrivateReactions, changed: refilter)
+        rows.group("appearance.pinned")
+        rows.flag(.pinnedReactionsInChats)
+        rows.flag(.pinnedReactionsInChannels)
+        rows.link("pinned.chats", label: YoruPinnedReactions.shared.emojis(isChannel: false).joined()) { rows.page.push(yoruPinnedReactionsController(context: context, isChannel: false)) }
+        rows.link("pinned.channels", label: YoruPinnedReactions.shared.emojis(isChannel: true).joined()) { rows.page.push(yoruPinnedReactionsController(context: context, isChannel: true)) }
+        rows.notice("pinned.note")
+        rows.group("appearance.chat")
+        rows.flag(.disableCustomBackgrounds)
+        rows.flag(.simpleReplies)
+        rows.flag(.hideShareButton)
+        rows.flag(.hidePremiumStatuses)
+        rows.flag(.disableGreeting)
+        rows.flag(.filterZalgo, changed: refilter)
+        rows.group("appearance.lists")
+        rows.flag(.hideSimilarChannels)
+        rows.flag(.hideFolderCounters)
+        rows.flag(.hideBadge)
+    })
+}
+
+private func yoruPinnedReactionsController(context: AccountContext, isChannel: Bool) -> ViewController {
+    return yoruPageController(context: context, title: { yoruText(isChannel ? "pinned.channels" : "pinned.chats", $0) }, rows: { rows in
+        rows.group()
+        rows.input(YoruPinnedReactions.shared.emojis(isChannel: isChannel).joined(), placeholder: "pinned.placeholder") { text in
+            YoruPinnedReactions.shared.setText(text, isChannel: isChannel)
+        }
+        rows.notice("pinned.edit.note")
+    })
+}
+
+private func yoruGeneralController(context: AccountContext) -> ViewController {
+    return yoruPageController(context: context, title: { yoruText("general", $0) }, rows: { rows in
+        let general = YoruGeneralSettings.shared
+        rows.group()
+        rows.flag(.streamerMode, changed: { NotificationCenter.default.post(name: yoruStreamerModeDidChangeNotification, object: nil) })
+        rows.notice("flag.streamerMode.note")
+        rows.group()
+        rows.toggle("general.ads", general.disableAds) { general.disableAds = $0 }
+        rows.toggle("general.links", general.disableLinkWarning) { general.disableLinkWarning = $0 }
+        rows.notice("general.links.note")
+        rows.group("general.quality")
+        let bitrates = YoruGeneralSettings.voiceBitrates
+        rows.choice("voice.quality", titles: bitrates.map { rows.text("voice.quality.\($0)") }, selected: bitrates.firstIndex(of: general.voiceBitrate) ?? bitrates.count - 1) { general.voiceBitrate = bitrates[$0] }
+        let sizes = YoruGeneralSettings.roundVideoSizes
+        rows.choice("round.size", titles: sizes.map { "\($0)%" }, selected: sizes.firstIndex(of: general.roundVideoSize) ?? 2) { general.roundVideoSize = sizes[$0] }
+        rows.group("general.confirm")
+        for kind in YoruSendKind.allCases {
+            rows.toggle("confirm.\(kind.rawValue)", general.confirms(kind)) { general.setConfirms($0, kind) }
+        }
+        rows.notice("confirm.note")
+        rows.group("general.forward")
+        rows.flag(.hideReplyOnForward)
+        rows.group("general.bots")
+        rows.flag(.disableBotWidgets)
+        rows.group("general.hide")
+        rows.flag(.hideDictation)
+    })
 }

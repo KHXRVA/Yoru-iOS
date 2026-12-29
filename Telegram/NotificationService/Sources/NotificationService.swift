@@ -5,6 +5,7 @@ import UserNotifications
 import SwiftSignalKit
 import Postbox
 import TelegramCore
+import YoruSettings
 import BuildConfig
 import OpenSSLEncryptionProvider
 import TelegramUIPreferences
@@ -735,7 +736,7 @@ private struct NotificationContent: CustomStringConvertible {
             content.sound = UNNotificationSound(named: UNNotificationSoundName(rawValue: sound))
         }
         if let badge = self.badge {
-            content.badge = badge as NSNumber
+            content.badge = (YoruFlag.hideBadge.isOn ? 0 : badge) as NSNumber
         }
         if let category = self.category {
             content.categoryIdentifier = category
@@ -793,6 +794,25 @@ private struct NotificationContent: CustomStringConvertible {
         //
         return content
     }
+}
+
+private func yoruDeliver(_ content: UNNotificationContent, _ contentHandler: @escaping (UNNotificationContent) -> Void) {
+    guard let peerIdString = content.userInfo["peerId"] as? String, let peerId = Int64(peerIdString), YoruNotifyFirst.shared.isOn(peerId: peerId) else {
+        contentHandler(content)
+        return
+    }
+    UNUserNotificationCenter.current().getDeliveredNotifications(completionHandler: { notifications in
+        let hasDelivered = notifications.contains(where: { ($0.request.content.userInfo["peerId"] as? String) == peerIdString })
+        guard hasDelivered, let quiet = content.mutableCopy() as? UNMutableNotificationContent else {
+            contentHandler(content)
+            return
+        }
+        quiet.sound = nil
+        if #available(iOSApplicationExtension 15.0, iOS 15.0, *) {
+            quiet.interruptionLevel = .passive
+        }
+        contentHandler(quiet)
+    })
 }
 
 private func getCurrentRenderedTotalUnreadCount(accountManager: AccountManager<TelegramAccountManagerTypes>, postbox: Postbox) -> Signal<(Int32, RenderedTotalUnreadCountType), NoError> {
@@ -2863,7 +2883,7 @@ final class NotificationService: UNNotificationServiceExtension {
                         
                         if let content = content.with({ $0 }) {
                             strongSelf.removeEmptyNotificationsOnce() // MARK: Swiftgram
-                            contentHandler(content.generate())
+                            yoruDeliver(content.generate(), contentHandler)
                             // MARK: Swiftgram
                             if content.isEmpty {
                                 strongSelf.removeEmptyNotifications()
@@ -2895,7 +2915,7 @@ final class NotificationService: UNNotificationServiceExtension {
             Logger.shared.log("NotificationService \(self.episode ?? "???")", "Completing due to serviceExtensionTimeWillExpire")
             
             if let content = self.content.with({ $0 }) {
-                contentHandler(content.generate())
+                yoruDeliver(content.generate(), contentHandler)
             } else if let initialContent = self.initialContent {
                 contentHandler(initialContent)
             }

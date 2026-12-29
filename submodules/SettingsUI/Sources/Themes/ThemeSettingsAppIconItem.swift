@@ -387,6 +387,18 @@ class ThemeSettingsAppIconItemNode: ListViewItemNode, ItemListItemNode {
                             var name = "Icon"
                             var bordered = true
                             switch icon.name {
+                                case "YoruDefault":
+                                    name = item.strings.Appearance_AppIconDefault
+                                    bordered = false
+                                case "YoruEye":
+                                    name = "Eye"
+                                    bordered = false
+                                case "YoruBlade":
+                                    name = "Blade"
+                                    bordered = false
+                                case "YoruWings":
+                                    name = "Wings"
+                                    bordered = false
                                 case "SGDefault":
                                     name = item.strings.Appearance_AppIconDefault
                                     bordered = false

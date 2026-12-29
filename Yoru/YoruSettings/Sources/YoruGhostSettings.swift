@@ -63,6 +63,23 @@ public final class YoruGhostSettings: @unchecked Sendable {
         self.set(.ghostMode, active)
     }
 
+    public func applyFocus(_ active: Bool) {
+        if !YoruFlag.ghostByFocus.isOn {
+            return
+        }
+        let isAppliedKey = YoruGhostSettings.keyPrefix + "focus.applied"
+        let previousKey = YoruGhostSettings.keyPrefix + "focus.previous"
+        let isApplied = self.store.bool(isAppliedKey)
+        if active && !isApplied {
+            self.store.setBool(self.isGhostModeActive, previousKey)
+            self.store.setBool(true, isAppliedKey)
+            self.setGhostModeActive(true)
+        } else if !active && isApplied {
+            self.store.setBool(false, isAppliedKey)
+            self.setGhostModeActive(self.store.bool(previousKey))
+        }
+    }
+
     public var suppressReadMessages: Bool {
         return self.isGhostModeActive && self.value(.hideReadMessages)
     }

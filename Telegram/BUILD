@@ -325,27 +325,14 @@ filegroup(
 
 # MARK: Swiftgram alternative icons
 alternate_icon_folders = [
-    "SGDefault",
-    "SGBlack",
-    "SGLegacy",
-    "SGInverted",
-    "SGWhite",
-    "SGNight",
-    "SGSky",
-    "SGTitanium",
-    "SGNeon",
-    "SGNeonBlue",
-    "SGGlass",
-    "SGSparkling",
-    "SGBeta",
-    "SGPro",
-    "SGGold",
-    "SGDucky",
-    "SGDay"
+    "YoruDefault",
+    "YoruEye",
+    "YoruBlade",
+    "YoruWings",
 ]
 #
 
-composer_icon_folders = ["Swiftgram"] # MARK: Swiftgram
+composer_icon_folders = ["Yoru"] # MARK: Swiftgram
 
 [
     filegroup(
@@ -406,6 +393,7 @@ swift_library(
         ":GeneratedPresentationStrings/Resources/PresentationStrings.data",
     ],
     deps = [
+        "//Yoru/YoruFocus:YoruFocus",
         "//submodules/TelegramUI:TelegramUI",
         "//third-party/boringssl:crypto",
     ],
@@ -2229,6 +2217,7 @@ ios_application(
         ":UrlTypesInfoPlist",
     ],
     app_icons = [ ":{}_icon".format(name) for name in composer_icon_folders ],
+    app_intents = ["//Yoru/YoruFocus:YoruFocus"],
     alternate_icons = [
         ":{}".format(name) for name in alternate_icon_folders
     ],

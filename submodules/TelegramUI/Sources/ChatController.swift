@@ -6,6 +6,7 @@ import SwiftSignalKit
 import Display
 import AsyncDisplayKit
 import TelegramCore
+import YoruSettings
 import ChatCompanion
 import SafariServices
 import UniformTypeIdentifiers
@@ -6807,14 +6808,16 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                 let previousStrings = strongSelf.presentationData.strings
                 let previousChatWallpaper = strongSelf.presentationData.chatWallpaper
 
+                let ignoresChatLook = chatThemePreview == nil && YoruFlag.disableCustomBackgrounds.isOn
+
                 // The chat's look: one rule with the profile's chat tabs (`resolveChatLook`), or its host's.
                 let resolution = externalLook.flatMap { ChatLookResolution(look: $0, chatTheme: nil, useDarkAppearance: $0.theme.overallDarkAppearance) } ?? resolveChatLook(ChatLookInputs(
                     base: ChatLook(theme: presentationData.theme, wallpaper: presentationData.chatWallpaper, bubbleCorners: presentationData.chatBubbleCorners),
                     autoNightModeTriggered: presentationData.autoNightModeTriggered,
                     themeSettings: themeSettings,
                     chatThemes: chatThemes,
-                    chatTheme: chatTheme,
-                    chatWallpaper: chatWallpaper,
+                    chatTheme: ignoresChatLook ? nil : chatTheme,
+                    chatWallpaper: ignoresChatLook ? nil : chatWallpaper,
                     chatThemePreview: chatThemePreview,
                     darkAppearancePreview: darkAppearancePreview,
                     isAccountPeer: strongSelf.chatLocation.peerId == strongSelf.context.account.peerId,

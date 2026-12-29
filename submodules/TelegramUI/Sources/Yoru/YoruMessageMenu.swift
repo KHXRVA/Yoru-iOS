@@ -5,11 +5,14 @@ import TelegramCore
 import TelegramPresentationData
 import AccountContext
 import ContextUI
+import PresentationDataUtils
+import TelegramStringFormatting
 import ChatControllerInteraction
 import ChatPresentationInterfaceState
 import AppBundle
 import YoruSettings
 import YoruSettingsUI
+import YoruShot
 
 func yoruMessageMenuItems(context: AccountContext, controllerInteraction: ChatControllerInteraction, chatPresentationInterfaceState: ChatPresentationInterfaceState, message: EngineRawMessage) -> [ContextMenuItem] {
     if message.id.namespace != Namespaces.Message.Cloud {
@@ -61,4 +64,198 @@ func yoruMessageMenuItems(context: AccountContext, controllerInteraction: ChatCo
         items.append(dateItem("menu.read", date, "Read"))
     }
     return items
+}
+
+func yoruMessageSubmenuItems(context: AccountContext, controllerInteraction: ChatControllerInteraction, interfaceInteraction: ChatPanelInterfaceInteraction, chatPresentationInterfaceState: ChatPresentationInterfaceState, messages: [EngineRawMessage]) -> [ContextMenuItem] {
+    guard let message = messages.first, message.id.namespace == Namespaces.Message.Cloud else {
+        return []
+    }
+    let lang = chatPresentationInterfaceState.strings.baseLanguageCode
+    let action: (String, String, @escaping () -> Void) -> ContextMenuItem = { key, iconName, perform in
+        return .action(ContextMenuActionItem(text: yoruText(key, lang), icon: { theme in
+            return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/\(iconName)"), color: theme.actionSheet.primaryTextColor)
+        }, action: { c, f in
+            if let c {
+                c.dismiss(completion: {
+                    perform()
+                })
+            } else {
+                f(.default)
+                perform()
+            }
+        }))
+    }
+    let rootController: () -> UIViewController? = {
+        return controllerInteraction.navigationController()?.view.window?.rootViewController
+    }
+    let peer = message.peers[message.id.peerId]
+    var isGroup = peer is TelegramGroup
+    if let channel = peer as? TelegramChannel, case .group = channel.info {
+        isGroup = true
+    }
+    let isProtected = message.isCopyProtected() || chatPresentationInterfaceState.copyProtectionEnabled
+
+    var items: [ContextMenuItem] = []
+    items.append(action("menu.details", "Info", {
+        guard let controller = rootController() else {
+            return
+        }
+        let details = YoruMessageDetailsController(lang: lang, rows: yoruMessageDetails(message, strings: chatPresentationInterfaceState.strings, dateTimeFormat: chatPresentationInterfaceState.dateTimeFormat, lang: lang))
+        let navigationController = UINavigationController(rootViewController: details)
+        navigationController.overrideUserInterfaceStyle = chatPresentationInterfaceState.theme.overallDarkAppearance ? .dark : .light
+        controller.present(navigationController, animated: true)
+    }))
+    if !isProtected {
+        items.append(action("menu.shot", "Image", {
+            if let controller = rootController() {
+                yoruPresentMessageShot(context: context, messageIds: messages.map { $0.id }, from: controller)
+            }
+        }))
+    }
+    if isGroup, let author = message.author, author.id != message.id.peerId {
+        items.append(action("menu.author", "Search", {
+            interfaceInteraction.beginMessageSearch(.member(author), "")
+        }))
+    }
+    if !isProtected {
+        items.append(action("menu.log", "Copy", {
+            UIPasteboard.general.string = yoruChatLog(messages, strings: chatPresentationInterfaceState.strings)
+        }))
+        if canSendMessagesToChat(chatPresentationInterfaceState), message.yoruDeletedDate == nil, !message.media.contains(where: { $0 is TelegramMediaAction }) {
+            items.append(action("menu.repeat", "Resend", {
+                let attributes: [MessageAttribute] = [ForwardOptionsMessageAttribute(hideNames: true, hideCaptions: false)]
+                let _ = enqueueMessages(account: context.account, peerId: message.id.peerId, messages: messages.map { .forward(source: $0.id, threadId: chatPresentationInterfaceState.chatLocation.threadId, grouping: .auto, attributes: attributes, correlationId: nil) }).startStandalone()
+            }))
+        }
+    }
+    items.append(action("menu.hide", "Eye", {
+        for message in messages {
+            YoruFilters.shared.hide(messageKey: yoruMessageKey(message.id))
+        }
+    }))
+    if YoruFlag.filtersEnabled.isOn, !message.text.isEmpty {
+        items.append(action("menu.filter", "Settings", {
+            let filter = YoruFilter(text: NSRegularExpression.escapedPattern(for: message.text))
+            controllerInteraction.navigationController()?.pushViewController(yoruFilterEditController(context: context, filter: filter, isNew: true))
+        }))
+    }
+    if let author = message.author, author.id != context.account.peerId, author.id != message.id.peerId {
+        let dialogId = yoruDialogId(author.id)
+        let isBanned = YoruFilters.shared.isShadowBanned(dialogId)
+        items.append(action(isBanned ? "menu.unshadow" : "menu.shadow", isBanned ? "Unmute" : "Muted", {
+            if !isBanned && !YoruFlag.filtersEnabled.isOn {
+                YoruFlag.filtersEnabled.set(true)
+            }
+            YoruFilters.shared.setShadowBanned(!isBanned, dialogId)
+        }))
+    }
+    return items
+}
+
+private func yoruChatLog(_ messages: [EngineRawMessage], strings: PresentationStrings) -> String {
+    let formatter = DateFormatter()
+    formatter.dateFormat = "dd.MM.yyyy HH:mm:ss"
+    return messages.map { message in
+        let name = message.author.flatMap { EnginePeer($0).displayTitle(strings: strings, displayOrder: .firstLast) } ?? ""
+        let date = formatter.string(from: Date(timeIntervalSince1970: TimeInterval(message.timestamp)))
+        return "\(name), [\(date)]\n\(message.text)"
+    }.joined(separator: "\n\n")
+}
+
+private func yoruMessageDetails(_ message: EngineRawMessage, strings: PresentationStrings, dateTimeFormat: PresentationDateTimeFormat, lang: String) -> [(String, String)] {
+    let formatter = DateFormatter()
+    formatter.dateStyle = .medium
+    formatter.timeStyle = .medium
+    let date: (Int32) -> String = { formatter.string(from: Date(timeIntervalSince1970: TimeInterval($0))) }
+    var rows: [(String, String)] = [("details.id", "\(message.id.id)"), ("details.date", date(message.timestamp))]
+    if let author = message.author {
+        rows.append(("details.author", "\(EnginePeer(author).displayTitle(strings: strings, displayOrder: .firstLast)) (\(author.id.id._internalGetInt64Value()))"))
+    }
+    for attribute in message.attributes {
+        if let attribute = attribute as? EditedMessageAttribute, !attribute.isHidden, attribute.date != 0 {
+            rows.append(("details.edited", date(attribute.date)))
+        } else if let attribute = attribute as? ViewCountMessageAttribute {
+            rows.append(("details.views", "\(attribute.count)"))
+        } else if let attribute = attribute as? ForwardCountMessageAttribute {
+            rows.append(("details.forwards", "\(attribute.count)"))
+        }
+    }
+    if let deleted = message.yoruDeletedDate {
+        rows.append(("menu.deleted", date(deleted)))
+    }
+    for media in message.effectiveMedia {
+        if let file = media as? TelegramMediaFile {
+            if let name = file.fileName {
+                rows.append(("details.name", name))
+            }
+            rows.append(("details.mime", file.mimeType))
+            if let size = file.size {
+                rows.append(("details.size", dataSizeString(size, formatting: DataSizeStringFormatting(strings: strings, decimalSeparator: dateTimeFormat.decimalSeparator))))
+            }
+            if let dimensions = file.dimensions {
+                rows.append(("details.resolution", "\(dimensions.width) \u{00D7} \(dimensions.height)"))
+            }
+            if let duration = file.duration {
+                rows.append(("details.duration", String(format: "%.1f", duration)))
+            }
+            if let resource = file.resource as? CloudDocumentMediaResource {
+                rows.append(("details.dc", "\(resource.datacenterId)"))
+            }
+        } else if let image = media as? TelegramMediaImage, let representation = largestImageRepresentation(image.representations) {
+            rows.append(("details.resolution", "\(representation.dimensions.width) \u{00D7} \(representation.dimensions.height)"))
+            if let resource = representation.resource as? CloudPhotoSizeMediaResource {
+                rows.append(("details.dc", "\(resource.datacenterId)"))
+            }
+        }
+    }
+    return rows.map { (yoruText($0.0, lang), $0.1) }
+}
+
+private final class YoruMessageDetailsController: UITableViewController {
+    private let lang: String
+    private let rows: [(String, String)]
+
+    init(lang: String, rows: [(String, String)]) {
+        self.lang = lang
+        self.rows = rows
+        super.init(style: .insetGrouped)
+        self.title = yoruText("menu.details", lang)
+    }
+
+    required init?(coder: NSCoder) {
+        preconditionFailure()
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        self.navigationItem.rightBarButtonItem = UIBarButtonItem(barButtonSystemItem: .done, target: self, action: #selector(self.donePressed))
+    }
+
+    @objc private func donePressed() {
+        self.dismiss(animated: true)
+    }
+
+    override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return self.rows.count
+    }
+
+    override func tableView(_ tableView: UITableView, titleForFooterInSection section: Int) -> String? {
+        return yoruText("details.copy", self.lang)
+    }
+
+    override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = UITableViewCell(style: .subtitle, reuseIdentifier: nil)
+        var content = UIListContentConfiguration.subtitleCell()
+        content.text = self.rows[indexPath.row].1
+        content.secondaryText = self.rows[indexPath.row].0
+        content.textProperties.numberOfLines = 0
+        cell.contentConfiguration = content
+        return cell
+    }
+
+    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        UIPasteboard.general.string = self.rows[indexPath.row].1
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
+        tableView.deselectRow(at: indexPath, animated: true)
+    }
 }

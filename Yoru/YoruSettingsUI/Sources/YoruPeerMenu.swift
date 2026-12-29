@@ -21,7 +21,7 @@ private func yoruBackItem(_ presentationData: PresentationData) -> ContextMenuIt
     }))
 }
 
-public func yoruPeerMenuItem(context: AccountContext, peer: EnginePeer, presentationData: PresentationData) -> ContextMenuItem? {
+public func yoruPeerMenuItem(context: AccountContext, peer: EnginePeer, presentationData: PresentationData, push: @escaping (ViewController) -> Void) -> ContextMenuItem? {
     if peer.id == context.account.peerId {
         return nil
     }
@@ -38,11 +38,11 @@ public func yoruPeerMenuItem(context: AccountContext, peer: EnginePeer, presenta
         isGroup = true
     }
     return .action(ContextMenuActionItem(text: "Yoru", icon: yoruIcon("Eye"), action: { c, _ in
-        c?.pushItems(items: .single(ContextController.Items(content: .list(yoruPeerMenuItems(context: context, peerId: peer.id, isGroup: isGroup, presentationData: presentationData)))))
+        c?.pushItems(items: .single(ContextController.Items(content: .list(yoruPeerMenuItems(context: context, peerId: peer.id, isGroup: isGroup, presentationData: presentationData, push: push)))))
     }))
 }
 
-private func yoruPeerMenuItems(context: AccountContext, peerId: EnginePeer.Id, isGroup: Bool, presentationData: PresentationData) -> [ContextMenuItem] {
+private func yoruPeerMenuItems(context: AccountContext, peerId: EnginePeer.Id, isGroup: Bool, presentationData: PresentationData, push: @escaping (ViewController) -> Void) -> [ContextMenuItem] {
     let lang = presentationData.strings.baseLanguageCode
     let peerIdValue = peerId.toInt64()
     var items: [ContextMenuItem] = [yoruBackItem(presentationData), .separator]
@@ -74,6 +74,41 @@ private func yoruPeerMenuItems(context: AccountContext, peerId: EnginePeer.Id, i
                 })))
             }
             c?.pushItems(items: .single(ContextController.Items(content: .list(options))))
+        })))
+    }
+    let isFirstOnly = YoruNotifyFirst.shared.isOn(peerId: peerIdValue)
+    items.append(.action(ContextMenuActionItem(text: yoruText(isFirstOnly ? "peer.notifyAll" : "peer.notifyFirst", lang), icon: yoruIcon(isFirstOnly ? "Unmute" : "Muted"), action: { _, f in
+        YoruNotifyFirst.shared.set(!isFirstOnly, peerId: peerIdValue)
+        f(.default)
+    })))
+    items.append(.separator)
+    let dialogId = yoruDialogId(peerId)
+    items.append(.action(ContextMenuActionItem(text: yoruText("filters.chat", lang), icon: yoruIcon("Settings"), action: { c, f in
+        let open: () -> Void = {
+            push(yoruFiltersController(context: context, dialogId: dialogId))
+        }
+        if let c {
+            c.dismiss(completion: open)
+        } else {
+            f(.default)
+            open()
+        }
+    })))
+    if YoruFlag.filtersEnabled.isOn || YoruFlag.hideJoinMessages.isOn {
+        let isRevealed = YoruFilters.shared.isRevealed(dialogId)
+        items.append(.action(ContextMenuActionItem(text: yoruText(isRevealed ? "peer.unreveal" : "peer.reveal", lang), icon: yoruIcon("Eye"), action: { _, f in
+            YoruFilters.shared.setRevealed(!isRevealed, dialogId)
+            f(.default)
+        })))
+    }
+    if peerId.namespace != Namespaces.Peer.CloudGroup {
+        let isBanned = YoruFilters.shared.isShadowBanned(dialogId)
+        items.append(.action(ContextMenuActionItem(text: yoruText(isBanned ? "menu.unshadow" : "menu.shadow", lang), icon: yoruIcon(isBanned ? "Unmute" : "Muted"), action: { _, f in
+            if !isBanned && !YoruFlag.filtersEnabled.isOn {
+                YoruFlag.filtersEnabled.set(true)
+            }
+            YoruFilters.shared.setShadowBanned(!isBanned, dialogId)
+            f(.default)
         })))
     }
     items.append(.separator)

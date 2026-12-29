@@ -6,6 +6,9 @@ import TelegramCore
 
 
 public func updateSGGHSettingsInteractivelly(context: AccountContext) {
+    if Bundle.main.bundleIdentifier != "app.swiftgram.ios" {
+        return
+    }
     let presentationData = context.sharedContext.currentPresentationData.with { $0 }
     let locale = presentationData.strings.baseLanguageCode
     let _ = Task {

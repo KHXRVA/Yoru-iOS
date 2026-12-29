@@ -11,6 +11,7 @@ import SwiftSignalKit
 import TelegramAudio
 import UIKit
 import TelegramCore
+import YoruSettings
 import Display
 import DeviceAccess
 import TelegramPresentationData
@@ -1158,6 +1159,9 @@ public final class AccountContextImpl: AccountContext {
     }
     
     public func getAppConfigValue(_ key: String) -> Any? {
+        if key == "ios_killswitch_disable_dictation" && YoruFlag.hideDictation.isOn {
+            return true
+        }
         if let data = self.currentAppConfiguration.with({ $0 }).data, let value = data[key] {
             return value
         }

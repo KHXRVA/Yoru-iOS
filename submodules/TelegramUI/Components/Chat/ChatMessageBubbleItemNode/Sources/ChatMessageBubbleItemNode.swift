@@ -2243,6 +2243,9 @@ public class ChatMessageBubbleItemNode: ChatMessageItemView, ChatMessagePreviewI
             needsSummarizeButton = false
         }
         let isAd = item.content.firstMessage.adAttribute != nil
+        if YoruFlag.hideShareButton.isOn {
+            needsShareButton = false
+        }
         if isAd {
             needsShareButton = true
         }

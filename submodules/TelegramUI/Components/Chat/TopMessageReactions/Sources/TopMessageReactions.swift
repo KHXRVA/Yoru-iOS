@@ -1,6 +1,7 @@
 import Foundation
 import SwiftSignalKit
 import TelegramCore
+import YoruSettings
 import AccountContext
 import ReactionSelectionNode
 
@@ -314,10 +315,27 @@ public func topMessageReactions(context: AccountContext, message: EngineRawMessa
             return []
         }
         
+        var isBroadcast = false
+        if let channel = message.peers[message.id.peerId] as? TelegramChannel, case .broadcast = channel.info {
+            isBroadcast = true
+        }
+        let pinnedReactions = YoruPinnedReactions.shared.active(isChannel: isBroadcast).compactMap { emoji -> RecentReactionItem? in
+            let plain = emoji.replacingOccurrences(of: "\u{fe0f}", with: "")
+            guard let reaction = availableReactions.reactions.first(where: { item in
+                if case let .builtin(value) = item.value {
+                    return value.replacingOccurrences(of: "\u{fe0f}", with: "") == plain
+                }
+                return false
+            }), case let .builtin(value) = reaction.value else {
+                return nil
+            }
+            return RecentReactionItem(.builtin(value))
+        }
+        
         var result: [ReactionItem] = []
         var existingIds = Set<MessageReaction.Reaction>()
         
-        for topReaction in topReactions {
+        for topReaction in pinnedReactions + topReactions {
             switch topReaction.content {
             case let .builtin(value):
                 if let reaction = availableReactions.reactions.first(where: { $0.value == .builtin(value) }) {

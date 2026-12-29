@@ -3,6 +3,7 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import TelegramCore
+import YoruSettings
 import SwiftSignalKit
 import TelegramPresentationData
 import AccountContext
@@ -261,6 +262,12 @@ public class ChatMessageReplyInfoNode: ASDisplayNode {
             
             if arguments.isSummarized {
                 authorNameColor = nil
+            }
+            if YoruFlag.simpleReplies.isOn {
+                authorNameColor = nil
+                dashSecondaryColor = nil
+                dashTertiaryColor = nil
+                giftEmojiFileId = nil
             }
             
             switch arguments.type {

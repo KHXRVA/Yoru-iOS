@@ -413,6 +413,9 @@ public extension Peer {
     }
     
     var emojiStatus: PeerEmojiStatus? {
+        if yoruHidesPremiumStatuses() {
+            return nil
+        }
         switch self {
         case let user as TelegramUser:
             return user.emojiStatus

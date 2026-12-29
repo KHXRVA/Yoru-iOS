@@ -5,6 +5,7 @@ import SwiftSignalKit
 import Display
 import AsyncDisplayKit
 import TelegramCore
+import YoruSettings
 import TelegramPresentationData
 import TelegramUIPreferences
 import MediaResources
@@ -713,6 +714,7 @@ public final class ChatHistoryListNodeImpl: ASDisplayNode, ChatHistoryNode, Chat
     }
     
     private let pendingRemovedMessagesPromise = ValuePromise<Set<MessageId>>(Set())
+    private var yoruFiltersObserver: NSObjectProtocol?
     var pendingRemovedMessages: Set<MessageId> = Set() {
         didSet {
             if self.pendingRemovedMessages != oldValue {
@@ -1567,6 +1569,9 @@ public final class ChatHistoryListNodeImpl: ASDisplayNode, ChatHistoryNode, Chat
     }
     
     deinit {
+        if let yoruFiltersObserver = self.yoruFiltersObserver {
+            NotificationCenter.default.removeObserver(yoruFiltersObserver)
+        }
         self.historyDisposable.dispose()
         self.readHistoryDisposable.dispose()
         self.interactiveReadActionDisposable?.dispose()
@@ -2130,6 +2135,15 @@ public final class ChatHistoryListNodeImpl: ASDisplayNode, ChatHistoryNode, Chat
             translationState = chatTranslationState(context: context, peerId: peerId, threadId: self.chatLocation.threadId)
         } else {
             translationState = .single(nil)
+        }
+        
+        if self.yoruFiltersObserver == nil {
+            self.yoruFiltersObserver = NotificationCenter.default.addObserver(forName: yoruFiltersDidChangeNotification, object: nil, queue: .main) { [weak self] _ in
+                guard let self else {
+                    return
+                }
+                self.pendingRemovedMessagesPromise.set(self.pendingRemovedMessages)
+            }
         }
         
         let promises = combineLatest(

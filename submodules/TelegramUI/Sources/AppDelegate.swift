@@ -16,6 +16,7 @@ import UIKit
 import SwiftSignalKit
 import Display
 import TelegramCore
+import YoruSettings
 import UserNotifications
 import Intents
 import Postbox
@@ -472,6 +473,12 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
         //
         
         hostView.containerView.layer.addSublayer(MetalEngine.shared.rootLayer)
+        setLayerDisableScreenshots(hostView.containerView.layer, YoruFlag.streamerMode.isOn)
+        let _ = NotificationCenter.default.addObserver(forName: yoruStreamerModeDidChangeNotification, object: nil, queue: .main, using: { [weak hostView] _ in
+            if let hostView {
+                setLayerDisableScreenshots(hostView.containerView.layer, YoruFlag.streamerMode.isOn)
+            }
+        })
         // On the first start after an update, compile the pipelines that would otherwise stall their first use.
         if MetalEngine.shared.pipelineCache.isFresh {
             prewarmLiquidGlassShapes([.crest], qos: .utility)
@@ -1055,28 +1062,11 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
                 
                 // MARK: Swiftgram
                 icons = [
-                    PresentationAppIcon(name: "SGDefault", imageName: "SGDefault", isDefault: true),
-                    PresentationAppIcon(name: "SGBlack", imageName: "SGBlack"),
-                    PresentationAppIcon(name: "SGLegacy", imageName: "SGLegacy"),
-                    PresentationAppIcon(name: "SGInverted", imageName: "SGInverted"),
-                    PresentationAppIcon(name: "SGWhite", imageName: "SGWhite"),
-                    PresentationAppIcon(name: "SGNight", imageName: "SGNight"),
-                    PresentationAppIcon(name: "SGSky", imageName: "SGSky"),
-                    PresentationAppIcon(name: "SGTitanium", imageName: "SGTitanium"),
-                    PresentationAppIcon(isSGPro: true, name: "SGPro", imageName: "SGPro"),
-                    PresentationAppIcon(isSGPro: true, name: "SGDay", imageName: "SGDay"),
-                    PresentationAppIcon(isSGPro: true, name: "SGGold", imageName: "SGGold"),
-                    SGSimpleSettings.shared.duckyAppIconAvailable ? PresentationAppIcon(isSGPro: true, name: "SGDucky", imageName: "SGDucky") : PresentationAppIcon(name: "", imageName: ""), // Empty
-                    PresentationAppIcon(name: "SGNeon", imageName: "SGNeon"),
-                    PresentationAppIcon(name: "SGNeonBlue", imageName: "SGNeonBlue"),
-                    PresentationAppIcon(name: "SGGlass", imageName: "SGGlass"),
-                    PresentationAppIcon(name: "SGSparkling", imageName: "SGSparkling"),
+                    PresentationAppIcon(name: "YoruDefault", imageName: "YoruDefault", isDefault: true),
+                    PresentationAppIcon(name: "YoruEye", imageName: "YoruEye"),
+                    PresentationAppIcon(name: "YoruBlade", imageName: "YoruBlade"),
+                    PresentationAppIcon(name: "YoruWings", imageName: "YoruWings"),
                 ]
-
-                if Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt" {
-                    icons.append(PresentationAppIcon(name: "SGBeta", imageName: "SGBeta"))
-                }
-                //
                 
                 return icons
             } else {
@@ -2226,7 +2216,7 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
                     //UIApplication.shared.applicationIconBadgeNumber = 1
                 }
             }
-            UIApplication.shared.applicationIconBadgeNumber = Int(count)
+            UIApplication.shared.applicationIconBadgeNumber = YoruFlag.hideBadge.isOn ? 0 : Int(count)
         }))
     }
 

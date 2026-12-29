@@ -30,6 +30,7 @@ func _internal_requestUpdatePeerIsBlocked(account: Account, peerId: PeerId, isBl
                                 }
                                 return previous.withUpdatedIsBlocked(isBlocked)
                             })
+                            YoruBlockedPeers.shared.update(accountPeerId: account.peerId, peerId: peerId, isBlocked: isBlocked)
                         }
                     }
                 }

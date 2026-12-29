@@ -3928,7 +3928,9 @@ final class ProfileScreenComponent: Component {
         private func presentButtonMenu(_ entries: [ProfileMenuEntry], kind: ProfileButtonKind, view: UIView, gesture: ContextGesture?, controller: ProfileScreen) {
             self.buttonsView.setHighlighted(kind)
             var leadingItems: [ContextMenuItem] = []
-            if case .more = kind, let context = self.component?.context, let peer = self.component?.data?.peer, let item = yoruPeerMenuItem(context: context, peer: peer, presentationData: context.sharedContext.currentPresentationData.with { $0 }) {
+            if case .more = kind, let context = self.component?.context, let peer = self.component?.data?.peer, let item = yoruPeerMenuItem(context: context, peer: peer, presentationData: context.sharedContext.currentPresentationData.with { $0 }, push: { [weak controller] target in
+                controller?.push(target)
+            }) {
                 leadingItems.append(item)
             }
             controller.menuPresenter.present(entries, leadingItems: leadingItems, anchor: .button(view), gesture: gesture, dismissed: { [weak self] in

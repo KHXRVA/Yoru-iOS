@@ -1,4 +1,5 @@
 import Foundation
+import YoruSettings
 
 /// Tells widget bubbles that whether, or where, a widget may run can have changed: the server's kill switch
 /// (`MessageWidgetKillSwitch`) or isolation switch (`MessageWidgetIsolation`), which post it when they change, always
@@ -13,7 +14,7 @@ public enum MessageWidgetAvailability {
     /// Whether widgets render at all: not under the kill switch, and not where isolation is required and this build or
     /// platform has no extension (`MessageWidgetIsolation.Placement.disabled`). Any thread.
     public static var renderingEnabled: Bool {
-        return !MessageWidgetKillSwitch.isEngaged && MessageWidgetIsolation.placement != .disabled
+        return !YoruFlag.disableBotWidgets.isOn && !MessageWidgetKillSwitch.isEngaged && MessageWidgetIsolation.placement != .disabled
     }
 
     /// Posts `didChangeNotification` on the main queue, on a later turn.

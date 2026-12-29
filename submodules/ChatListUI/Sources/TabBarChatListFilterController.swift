@@ -7,6 +7,7 @@ import TelegramPresentationData
 import AccountContext
 import TelegramUIPreferences
 import TelegramCore
+import YoruSettings
 
 public func chatListFilterItems(context: AccountContext) -> Signal<(Int, [(ChatListFilter, Int, Bool)]), NoError> {
     // A folder never names a secret chat. ChatListFilterPredicate resolves a secret chat's identity
@@ -216,7 +217,7 @@ public func chatListFilterItems(context: AccountContext) -> Signal<(Int, [(ChatL
                     count += correction.count
                     unmutedUnreadCount += correction.unmuted
                 }
-                result.append((filter, max(0, count), unmutedUnreadCount > 0))
+                result.append((filter, YoruFlag.hideFolderCounters.isOn ? 0 : max(0, count), unmutedUnreadCount > 0))
             }
             
             return (totalBadge, result)

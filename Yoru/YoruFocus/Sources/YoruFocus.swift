@@ -1,0 +1,38 @@
+import AppIntents
+import Foundation
+import YoruSettings
+
+@available(iOS 16.0, *)
+public struct YoruFocusFilter: SetFocusFilterIntent {
+    public static let title: LocalizedStringResource = "Yoru Ghost Mode"
+    public static let description: IntentDescription? = "Turns Ghost Mode on while this Focus is active."
+
+    @Parameter(title: "Ghost Mode", default: false)
+    public var ghostMode: Bool
+
+    public init() {
+    }
+
+    public var displayRepresentation: DisplayRepresentation {
+        return DisplayRepresentation(title: "Ghost Mode", subtitle: self.ghostMode ? "On" : "Off")
+    }
+
+    public func perform() async throws -> some IntentResult {
+        YoruGhostSettings.shared.applyFocus(self.ghostMode)
+        return .result()
+    }
+}
+
+@available(iOS 16.0, *)
+public struct YoruToggleGhostIntent: AppIntent {
+    public static let title: LocalizedStringResource = "Toggle Ghost Mode"
+    public static let openAppWhenRun: Bool = false
+
+    public init() {
+    }
+
+    public func perform() async throws -> some IntentResult {
+        YoruGhostSettings.shared.setGhostModeActive(!YoruGhostSettings.shared.isGhostModeActive)
+        return .result()
+    }
+}

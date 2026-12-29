@@ -4,6 +4,7 @@ import AsyncDisplayKit
 import Display
 import SwiftSignalKit
 import TelegramCore
+import YoruSettings
 import TelegramPresentationData
 import AppBundle
 import LocalizedPeerData
@@ -1681,6 +1682,8 @@ public final class ChatEmptyNode: ASDisplayNode {
                         contentType = .premiumRequired
                     } else {
                         if peer.isDeleted || peer.botInfo != nil || peer.flags.contains(.isSupport) || peer.isScam || interfaceState.peerIsBlocked {
+                            contentType = .regular
+                        } else if YoruFlag.disableGreeting.isOn && interfaceState.businessIntro == nil {
                             contentType = .regular
                         } else {
                             contentType = .greeting

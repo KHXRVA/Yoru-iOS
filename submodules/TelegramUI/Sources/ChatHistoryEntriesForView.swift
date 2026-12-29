@@ -169,8 +169,12 @@ func chatHistoryEntriesForView(
     }
     
     var count = 0
+    let yoruFilter = YoruHistoryFilter(context: context, chatPeer: chatPeer, messages: view.entries.map { $0.message })
     loop: for entry in view.entries {
-        var message = entry.message.withAppliedEphemeralReplacementMessage()
+        if yoruFilter.hides(entry.message) {
+            continue loop
+        }
+        var message = yoruFilter.adjusted(entry.message.withAppliedEphemeralReplacementMessage())
         var isRead = entry.isRead
         
         var pinToTop = false

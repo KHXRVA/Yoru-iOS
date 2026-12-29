@@ -2332,6 +2332,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
             actions.append(contentsOf: yoruItems)
         }
 
+        sgActions.append(contentsOf: yoruMessageSubmenuItems(context: context, controllerInteraction: controllerInteraction, interfaceInteraction: interfaceInteraction, chatPresentationInterfaceState: chatPresentationInterfaceState, messages: messages))
         sgInsertContextMenu(actions: &actions, sgActions: &sgActions, index: sgActionsIndex, chatPresentationInterfaceState: chatPresentationInterfaceState) // MARK: Swiftgram
         
         var reactionCount = 0
