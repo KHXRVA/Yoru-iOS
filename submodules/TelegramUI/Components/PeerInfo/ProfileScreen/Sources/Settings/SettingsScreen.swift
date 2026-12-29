@@ -409,7 +409,7 @@ public final class SettingsScreen: ViewControllerComponentContainer, PeerInfoScr
         var items: [ContextMenuItem] = []
         // MARK: Swiftgram
         #if DEBUG
-        items.append(.action(ContextMenuActionItem(text: "Swiftgram Debug", icon: { _ in nil }, action: { [weak self] _, f in
+        items.append(.action(ContextMenuActionItem(text: "Yoru Debug", icon: { _ in nil }, action: { [weak self] _, f in
             guard let self else {
                 return
             }
@@ -423,7 +423,7 @@ public final class SettingsScreen: ViewControllerComponentContainer, PeerInfoScr
         })))
         #endif
         //
-        items.append(yoruGhostMenuItem(presentationData: presentationData))
+        items.append(yoruGhostMenuItem(context: self.context, presentationData: presentationData))
         items.append(.action(ContextMenuActionItem(text: strings.Settings_AddAccount, icon: { theme in
             return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Add"), color: theme.contextMenu.primaryColor)
         }, action: { [weak self] _, f in

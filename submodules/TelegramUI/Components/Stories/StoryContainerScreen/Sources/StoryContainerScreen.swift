@@ -1508,7 +1508,7 @@ private final class StoryContainerScreenComponent: Component {
                     }
                 }
                 //
-                if !self.isDisplayingStoriesWarning && YoruFlag.suggestGhostForStories.isOn && !YoruGhostSettings.shared.suppressStoryViews {
+                if !self.isDisplayingStoriesWarning && YoruFlag.suggestGhostForStories.isOn && !YoruGhostSettings.current(accountId: component.context.account.peerId.toInt64()).suppressStoryViews {
                     self.isDisplayingStoriesWarning = true
                     let lang = component.context.sharedContext.currentPresentationData.with { $0 }.strings.baseLanguageCode
                     let finish: () -> Void = { [weak self] in
@@ -1523,8 +1523,8 @@ private final class StoryContainerScreenComponent: Component {
                             finish()
                         }),
                         TextAlertAction(type: .defaultAction, title: yoruText("stories.ask.yes", lang), action: {
-                            YoruGhostSettings.shared.set(.hideReadStories, true)
-                            YoruGhostSettings.shared.setGhostModeActive(true)
+                            YoruGhostSettings.current(accountId: component.context.account.peerId.toInt64()).set(.hideReadStories, true)
+                            YoruGhostSettings.current(accountId: component.context.account.peerId.toInt64()).setGhostModeActive(true)
                             finish()
                         }),
                     ], dismissOnOutsideTap: false), nil)

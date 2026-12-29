@@ -21,11 +21,11 @@ private func yoruBackItem(_ presentationData: PresentationData) -> ContextMenuIt
     }))
 }
 
-public func yoruGhostMenuItem(presentationData: PresentationData) -> ContextMenuItem {
-    let isActive = YoruGhostSettings.shared.isGhostModeActive
+public func yoruGhostMenuItem(context: AccountContext, presentationData: PresentationData) -> ContextMenuItem {
+    let isActive = YoruGhostSettings.current(accountId: context.account.peerId.toInt64()).isGhostModeActive
     let lang = presentationData.strings.baseLanguageCode
     return .action(ContextMenuActionItem(text: yoruText(isActive ? "ghost.off" : "ghost.on", lang), icon: yoruIcon("Eye"), action: { _, f in
-        yoruSetGhostMode(!isActive)
+        yoruSetGhostMode(!isActive, context: context)
         f(.default)
     }))
 }

@@ -18,7 +18,9 @@ public struct YoruFocusFilter: SetFocusFilterIntent {
     }
 
     public func perform() async throws -> some IntentResult {
-        YoruGhostSettings.shared.applyFocus(self.ghostMode)
+        for settings in YoruGhostSettings.active {
+            settings.applyFocus(self.ghostMode)
+        }
         return .result()
     }
 }
@@ -32,7 +34,11 @@ public struct YoruToggleGhostIntent: AppIntent {
     }
 
     public func perform() async throws -> some IntentResult {
-        YoruGhostSettings.shared.setGhostModeActive(!YoruGhostSettings.shared.isGhostModeActive)
+        let settings = YoruGhostSettings.active
+        let isActive = settings.contains(where: { $0.isGhostModeActive })
+        for item in settings {
+            item.setGhostModeActive(!isActive)
+        }
         return .result()
     }
 }

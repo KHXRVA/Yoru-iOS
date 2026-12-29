@@ -7437,7 +7437,7 @@ public final class PeerInfoScreenImpl: ViewController, PeerInfoScreen, KeyShortc
 
         // MARK: Swiftgram
         #if DEBUG
-        items.append(.action(ContextMenuActionItem(text: "Swiftgram Debug", icon: { theme in
+        items.append(.action(ContextMenuActionItem(text: "Yoru Debug", icon: { theme in
             return generateTintedImage(image: nil, color: theme.contextMenu.primaryColor)
         }, action: { [weak self] _, f in
             guard let self = self else {
@@ -7450,7 +7450,7 @@ public final class PeerInfoScreenImpl: ViewController, PeerInfoScreen, KeyShortc
         #endif
         //
 
-        items.append(yoruGhostMenuItem(presentationData: self.presentationData))
+        items.append(yoruGhostMenuItem(context: self.context, presentationData: self.presentationData))
         items.append(.action(ContextMenuActionItem(text: strings.Settings_AddAccount, icon: { theme in
             return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Add"), color: theme.contextMenu.primaryColor)
         }, action: { [weak self] _, f in
@@ -7812,7 +7812,7 @@ extension PeerInfoScreenImpl: SGAccountSwitcherContextActionProvider {
 
         // MARK: Swiftgram
         #if DEBUG
-        items.append(.action(ContextMenuActionItem(text: "Swiftgram Debug", icon: { theme in
+        items.append(.action(ContextMenuActionItem(text: "Yoru Debug", icon: { theme in
             return generateTintedImage(image: nil, color: theme.contextMenu.primaryColor)
         }, action: { [weak self] _, f in
             guard let self = self else {
@@ -7825,7 +7825,7 @@ extension PeerInfoScreenImpl: SGAccountSwitcherContextActionProvider {
         #endif
         //
 
-        items.append(yoruGhostMenuItem(presentationData: self.presentationData))
+        items.append(yoruGhostMenuItem(context: self.context, presentationData: self.presentationData))
         items.append(.action(ContextMenuActionItem(text: strings.Settings_AddAccount, icon: { theme in
             return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Add"), color: theme.contextMenu.primaryColor)
         }, action: { [weak self] _, f in

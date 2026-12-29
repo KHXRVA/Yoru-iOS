@@ -142,7 +142,7 @@ private func actionFromActivity(_ activity: PeerInputActivity?) -> Api.SendMessa
 }
 
 private func requestActivity(postbox: Postbox, network: Network, accountPeerId: PeerId, peerId: PeerId, threadId: Int64?, activity: PeerInputActivity?) -> Signal<Void, NoError> {
-    if let activity, yoruSuppressesTyping(peerId: peerId) {
+    if let activity, yoruSuppressesTyping(accountId: accountPeerId.toInt64(), peerId: peerId) {
         switch activity {
         case .speakingInGroupCall, .interactingWithEmoji, .seeingEmojiInteraction:
             break

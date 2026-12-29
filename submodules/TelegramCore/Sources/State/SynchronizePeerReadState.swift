@@ -475,7 +475,7 @@ func synchronizePeerReadState(network: Network, postbox: Postbox, stateManager: 
 
     return keepsReadState
     |> mapToSignal { keepsReadState -> Signal<Never, PeerReadStateValidationError> in
-        if !keepsReadState || yoruSuppressesReadState(peerId: peerId) {
+        if !keepsReadState || yoruSuppressesReadState(accountId: network.yoruAccountId.with { $0 }, peerId: peerId) {
             return confirmSynchronized(postbox: postbox, peerId: peerId)
             |> ignoreValues
         }

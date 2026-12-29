@@ -259,6 +259,8 @@ private let yoruTexts: [String: (ru: String, en: String)] = [
     "flag.webAppsAsAndroid": (ru: "Мини-приложения как на Android", en: "Open Mini Apps as Android"),
     "flag.webAppsAsAndroid.note": (ru: "Для ботов, которые не открываются на айфоне.", en: "For bots that refuse to open on iPhone."),
     "flag.hideFilteredFromCounter": (ru: "Не считать скрытые непрочитанными", en: "Leave Hidden Messages Out of Unread"),
+    "flag.ghostPerAccount": (ru: "Отдельно для каждого аккаунта", en: "Separate for Each Account"),
+    "flag.ghostPerAccount.note": (ru: "У каждого аккаунта будут свои настройки призрака. Когда выключено, они общие.", en: "Each account gets its own ghost settings. When off, they are shared."),
 ]
 
 public func yoruText(_ key: String, _ lang: String) -> String {

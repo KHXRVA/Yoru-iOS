@@ -37,8 +37,14 @@ private let yoruMessageSendingFunctions: Set<String> = [
     "messages.sendInlineBotResult",
 ]
 
-func yoruGhostShouldDrop(_ description: FunctionDescription) -> Bool {
-    let settings = YoruGhostSettings.shared
+extension Network {
+    var yoruGhostSettings: YoruGhostSettings {
+        return YoruGhostSettings.current(accountId: self.yoruAccountId.with { $0 })
+    }
+}
+
+func yoruGhostShouldDrop(_ description: FunctionDescription, network: Network) -> Bool {
+    let settings = network.yoruGhostSettings
     let functionName = description.name
     if yoruReadMessageFunctions.contains(functionName) {
         return yoruShouldDrop(kind: .read, droppedByDefault: settings.suppressReadMessages, description: description)
@@ -85,25 +91,25 @@ private func yoruIsTypingRequiredByTelegram(_ description: FunctionDescription) 
     return false
 }
 
-func yoruSuppressesReadState(peerId: PeerId) -> Bool {
+func yoruSuppressesReadState(accountId: Int64?, peerId: PeerId) -> Bool {
     switch YoruExclusions.shared.mode(.read, peerId: peerId.toInt64()) {
     case .never:
         return true
     case .always:
         return false
     case .default:
-        return YoruGhostSettings.shared.suppressReadMessages
+        return YoruGhostSettings.current(accountId: accountId).suppressReadMessages
     }
 }
 
-func yoruSuppressesTyping(peerId: PeerId) -> Bool {
+func yoruSuppressesTyping(accountId: Int64?, peerId: PeerId) -> Bool {
     switch YoruExclusions.shared.mode(.typing, peerId: peerId.toInt64()) {
     case .never:
         return true
     case .always:
         return false
     case .default:
-        return YoruGhostSettings.shared.suppressTyping
+        return YoruGhostSettings.current(accountId: accountId).suppressTyping
     }
 }
 
@@ -160,7 +166,7 @@ func yoruGhostRequestSucceeded(_ description: FunctionDescription, network: Netw
     guard yoruMessageSendingFunctions.contains(description.name) else {
         return
     }
-    let settings = YoruGhostSettings.shared
+    let settings = network.yoruGhostSettings
     guard settings.suppressOnlineStatus else {
         return
     }
@@ -172,7 +178,7 @@ func yoruGhostRequestSucceeded(_ description: FunctionDescription, network: Netw
     if settings.pulseOnlineOnSend {
         let _ = network.request(Api.functions.account.updateStatus(offline: .boolFalse), bypassGhost: true).start()
         Queue.mainQueue().after(0.2, { [weak network] in
-            guard let network, YoruGhostSettings.shared.suppressOnlineStatus else {
+            guard let network, network.yoruGhostSettings.suppressOnlineStatus else {
                 return
             }
             let _ = network.request(Api.functions.account.updateStatus(offline: .boolTrue), bypassGhost: true).start()
@@ -185,14 +191,15 @@ func yoruGhostRequestSucceeded(_ description: FunctionDescription, network: Netw
 }
 
 func yoruMarkReadAfterAction(account: Account, peerId: PeerId) {
-    if !yoruSuppressesReadState(peerId: peerId) || !YoruGhostSettings.shared.markReadAfterAction {
+    let accountId = account.peerId.toInt64()
+    if !yoruSuppressesReadState(accountId: accountId, peerId: peerId) || !YoruGhostSettings.current(accountId: accountId).markReadAfterAction {
         return
     }
     yoruReadHistoryOnServer(account: account, peerId: peerId)
 }
 
-public func yoruIsReadStateHidden(peerId: PeerId) -> Bool {
-    return yoruSuppressesReadState(peerId: peerId)
+public func yoruIsReadStateHidden(accountPeerId: PeerId, peerId: PeerId) -> Bool {
+    return yoruSuppressesReadState(accountId: accountPeerId.toInt64(), peerId: peerId)
 }
 
 public func yoruReadHistoryOnServer(account: Account, peerId: PeerId) {

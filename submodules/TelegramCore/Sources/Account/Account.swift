@@ -1358,6 +1358,7 @@ public class Account {
         self.testingEnvironment = testingEnvironment
         self.postbox = postbox
         self.network = network
+        let _ = network.yoruAccountId.swap(peerId.toInt64())
         self.networkArguments = networkArguments
         self.peerId = peerId
         

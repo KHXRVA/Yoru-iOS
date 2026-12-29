@@ -7,7 +7,7 @@ private let yoruScheduledMediaDelay: Int32 = 30
 
 func yoruTransformOutgoingMessages(accountPeerId: PeerId, peerId: PeerId, messages: [EnqueueMessage]) -> [EnqueueMessage] {
     let messages = YoruPluginHooks.shared.transform(peerId: peerId, messages: messages)
-    let settings = YoruGhostSettings.shared
+    let settings = YoruGhostSettings.current(accountId: accountPeerId.toInt64())
     let sendSilently: Bool
     switch settings.sendWithoutSound {
     case .never:

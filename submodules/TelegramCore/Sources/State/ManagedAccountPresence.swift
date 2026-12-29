@@ -19,12 +19,13 @@ private final class AccountPresenceManagerImpl {
     
     private var wasOnline: Bool = false
     private var lastSentOnline: Bool = false
-    private var suppressesOnline: Bool = YoruGhostSettings.shared.suppressOnlineStatus
+    private var suppressesOnline: Bool
     private var settingsObserver: NSObjectProtocol?
     
     init(queue: Queue, shouldKeepOnlinePresence: Signal<Bool, NoError>, network: Network) {
         self.queue = queue
         self.network = network
+        self.suppressesOnline = network.yoruGhostSettings.suppressOnlineStatus
         
         self.settingsObserver = NotificationCenter.default.addObserver(forName: yoruSettingsDidChangeNotification, object: nil, queue: nil, using: { [weak self] _ in
             queue.async {
@@ -56,7 +57,7 @@ private final class AccountPresenceManagerImpl {
     }
     
     private func ghostSettingsChanged() {
-        let suppressesOnline = YoruGhostSettings.shared.suppressOnlineStatus
+        let suppressesOnline = self.network.yoruGhostSettings.suppressOnlineStatus
         if suppressesOnline != self.suppressesOnline {
             self.suppressesOnline = suppressesOnline
             if self.wasOnline {
@@ -67,10 +68,10 @@ private final class AccountPresenceManagerImpl {
     
     private func updatePresence(_ isOnline: Bool) {
         let request: Signal<Api.Bool, MTRpcError>
-        if isOnline && YoruGhostSettings.shared.suppressOnlineStatus {
+        if isOnline && self.network.yoruGhostSettings.suppressOnlineStatus {
             self.onlineTimer?.invalidate()
             self.onlineTimer = nil
-            if !self.lastSentOnline && !YoruGhostSettings.shared.sendAutomaticOffline {
+            if !self.lastSentOnline && !self.network.yoruGhostSettings.sendAutomaticOffline {
                 self.currentRequestDisposable.set(nil)
                 self.isPerformingUpdate.set(false)
                 return
@@ -91,7 +92,7 @@ private final class AccountPresenceManagerImpl {
         } else {
             self.onlineTimer?.invalidate()
             self.onlineTimer = nil
-            if YoruGhostSettings.shared.suppressOnlineStatus && !self.lastSentOnline && !YoruGhostSettings.shared.sendAutomaticOffline {
+            if self.network.yoruGhostSettings.suppressOnlineStatus && !self.lastSentOnline && !self.network.yoruGhostSettings.sendAutomaticOffline {
                 return
             }
             self.lastSentOnline = false

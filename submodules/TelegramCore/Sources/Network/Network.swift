@@ -952,6 +952,7 @@ private final class NetworkSpeedLimitedEventState {
 
 public final class Network: NSObject {
     public let encryptionProvider: EncryptionProvider
+    let yoruAccountId = Atomic<Int64?>(value: nil)
     
     private let queue: Queue
     public let datacenterId: Int
@@ -1467,7 +1468,7 @@ public final class Network: NSObject {
         let requestService = self.requestService
         let requestGate = self.requestGate
         return Signal { [requestService, requestGate, weak self] subscriber in
-            if yoruGhostShouldDrop(data.0) {
+            if yoruGhostShouldDrop(data.0, network: self) {
                 return (yoruGhostDroppedRequestResult(T.self) |> map { NetworkRequestResult<T>.result($0) }).start(next: { value in
                     subscriber.putNext(value)
                 }, error: { error in
@@ -1529,7 +1530,7 @@ public final class Network: NSObject {
         let requestGate = self.requestGate
         let launchLeadAvailable = self.launchLeadAvailable
         return Signal { [requestService, requestGate, weak self] subscriber in
-            if !bypassGhost && yoruGhostShouldDrop(data.0) {
+            if !bypassGhost && yoruGhostShouldDrop(data.0, network: self) {
                 return yoruGhostDroppedRequestResult(T.self).start(next: { value in
                     subscriber.putNext(value)
                 }, error: { error in

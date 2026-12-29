@@ -65,6 +65,9 @@ public class SGLocalizationManager {
     }
     
     public func downloadLocale(_ locale: String) {
+        guard Bundle.main.bundleIdentifier == "app.swiftgram.ios" else {
+            return
+        }
         #if DEBUG
         SGLogger.shared.log("Strings", "DEBUG ignoring locale download: \(locale)")
         if ({ return true }()) {

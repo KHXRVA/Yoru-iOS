@@ -38,7 +38,7 @@ func yoruMessageMenuItems(context: AccountContext, controllerInteraction: ChatCo
     }
 
     var items: [ContextMenuItem] = []
-    if message.flags.contains(.Incoming), message.yoruDeletedDate == nil, yoruIsReadStateHidden(peerId: message.id.peerId) {
+    if message.flags.contains(.Incoming), message.yoruDeletedDate == nil, yoruIsReadStateHidden(accountPeerId: context.account.peerId, peerId: message.id.peerId) {
         items.append(.action(ContextMenuActionItem(text: yoruText("menu.readChat", lang), icon: icon("Read"), action: { _, f in
             yoruReadHistoryOnServer(account: context.account, peerId: message.id.peerId)
             f(.default)

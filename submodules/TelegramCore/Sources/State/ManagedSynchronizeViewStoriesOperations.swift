@@ -134,7 +134,7 @@ func managedSynchronizeViewStoriesOperations(postbox: Postbox, network: Network,
 }
 
 private func pushStoriesAreSeen(postbox: Postbox, network: Network, stateManager: AccountStateManager, peer: Peer, operation: SynchronizeViewStoriesOperation, once: SyncCoreOutboxAttempt? = nil) -> Signal<Void, NoError> {
-    if YoruGhostSettings.shared.suppressStoryViews {
+    if network.yoruGhostSettings.suppressStoryViews {
         return .complete()
     }
     guard let inputPeer = apiInputPeer(peer) else {

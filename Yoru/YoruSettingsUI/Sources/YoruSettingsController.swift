@@ -12,9 +12,9 @@ import YoruSettings
 public func yoruSettingsController(context: AccountContext) -> ViewController {
     return yoruPageController(context: context, title: { _ in "Yoru" }, rows: { rows in
         let page = rows.page
-        let ghost = YoruGhostSettings.shared
+        let ghost = YoruGhostSettings.current(accountId: context.account.peerId.toInt64())
         rows.group()
-        rows.toggle("ghost.enable", ghost.isGhostModeActive) { yoruSetGhostMode($0) }
+        rows.toggle("ghost.enable", ghost.isGhostModeActive) { yoruSetGhostMode($0, context: context) }
         rows.group()
         rows.link("ghost") { page.push(yoruGhostController(context: context)) }
         rows.link("saving") { page.push(yoruSavingController(context: context)) }
@@ -32,8 +32,8 @@ public func yoruSettingsController(context: AccountContext) -> ViewController {
     })
 }
 
-public func yoruSetGhostMode(_ value: Bool) {
-    let ghost = YoruGhostSettings.shared
+public func yoruSetGhostMode(_ value: Bool, context: AccountContext) {
+    let ghost = YoruGhostSettings.current(accountId: context.account.peerId.toInt64())
     let wasHidden = ghost.suppressOnlineStatus
     ghost.setGhostModeActive(value)
     if !wasHidden && ghost.suppressOnlineStatus {
@@ -43,9 +43,9 @@ public func yoruSetGhostMode(_ value: Bool) {
 
 private func yoruGhostController(context: AccountContext) -> ViewController {
     return yoruPageController(context: context, title: { yoruText("ghost", $0) }, rows: { rows in
-        let ghost = YoruGhostSettings.shared
+        let ghost = YoruGhostSettings.current(accountId: context.account.peerId.toInt64())
         rows.group()
-        rows.toggle("ghost.enable", ghost.isGhostModeActive) { yoruSetGhostMode($0) }
+        rows.toggle("ghost.enable", ghost.isGhostModeActive) { yoruSetGhostMode($0, context: context) }
         rows.group()
         rows.toggle("ghost.read", ghost.value(.hideReadMessages)) { ghost.set(.hideReadMessages, $0) }
         rows.toggle("ghost.stories", ghost.value(.hideReadStories)) { ghost.set(.hideReadStories, $0) }
@@ -67,6 +67,9 @@ private func yoruGhostController(context: AccountContext) -> ViewController {
         rows.flag(.suggestGhostForStories)
         rows.flag(.ghostByFocus)
         rows.notice("flag.ghostByFocus.note")
+        rows.group()
+        rows.flag(.ghostPerAccount, changed: { [weak page = rows.page] in page?.refresh() })
+        rows.notice("flag.ghostPerAccount.note")
     })
 }
 

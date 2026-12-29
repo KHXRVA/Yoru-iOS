@@ -23,36 +23,68 @@ public final class YoruGhostSettings: @unchecked Sendable {
         case always = 2
     }
 
-    private static let keyPrefix = "yoru.ghost."
+    private static let accountsKey = "yoru.ghost.accounts"
+    private static let accountsLock = NSLock()
+    nonisolated(unsafe) private static var accounts: [Int64: YoruGhostSettings] = [:]
+
+    public static func current(accountId: Int64?) -> YoruGhostSettings {
+        guard let accountId, YoruFlag.ghostPerAccount.isOn else {
+            return shared
+        }
+        accountsLock.lock()
+        if let settings = accounts[accountId] {
+            accountsLock.unlock()
+            return settings
+        }
+        let settings = YoruGhostSettings(prefix: "yoru.ghost.\(accountId).")
+        accounts[accountId] = settings
+        accountsLock.unlock()
+        let store = YoruSettingsStore.shared
+        var known = store.string(accountsKey).split(separator: ",").map(String.init)
+        if !known.contains("\(accountId)") {
+            known.append("\(accountId)")
+            store.setSilently(known.joined(separator: ","), accountsKey)
+        }
+        return settings
+    }
+
+    public static var active: [YoruGhostSettings] {
+        if !YoruFlag.ghostPerAccount.isOn {
+            return [shared]
+        }
+        return YoruSettingsStore.shared.string(accountsKey).split(separator: ",").compactMap { Int64($0) }.map { current(accountId: $0) }
+    }
 
     private let store = YoruSettingsStore.shared
+    private let prefix: String
 
-    private init() {
+    private init(prefix: String = "yoru.ghost.") {
+        self.prefix = prefix
         self.store.register(defaults: [
-            YoruGhostSettings.key(.ghostMode): false,
-            YoruGhostSettings.key(.hideReadMessages): true,
-            YoruGhostSettings.key(.hideReadStories): true,
-            YoruGhostSettings.key(.hideOnline): true,
-            YoruGhostSettings.key(.hideTyping): true,
-            YoruGhostSettings.key(.automaticOffline): true,
-            YoruGhostSettings.key(.markReadAfterAction): true,
-            YoruGhostSettings.key(.useScheduledMessages): false,
-            YoruGhostSettings.key(.sendWithoutSound): SendWithoutSound.never.rawValue,
-            YoruGhostSettings.key(.suggestGhostModeBeforeViewingStory): false,
-            YoruGhostSettings.key(.displayGhostStatus): true,
+            self.key(.ghostMode): false,
+            self.key(.hideReadMessages): true,
+            self.key(.hideReadStories): true,
+            self.key(.hideOnline): true,
+            self.key(.hideTyping): true,
+            self.key(.automaticOffline): true,
+            self.key(.markReadAfterAction): true,
+            self.key(.useScheduledMessages): false,
+            self.key(.sendWithoutSound): SendWithoutSound.never.rawValue,
+            self.key(.suggestGhostModeBeforeViewingStory): false,
+            self.key(.displayGhostStatus): true,
         ])
     }
 
-    private static func key(_ key: Keys) -> String {
-        return keyPrefix + key.rawValue
+    private func key(_ key: Keys) -> String {
+        return self.prefix + key.rawValue
     }
 
     public func value(_ key: Keys) -> Bool {
-        return self.store.bool(YoruGhostSettings.key(key))
+        return self.store.bool(self.key(key))
     }
 
     public func set(_ key: Keys, _ value: Bool) {
-        self.store.setBool(value, YoruGhostSettings.key(key))
+        self.store.setBool(value, self.key(key))
     }
 
     public var isGhostModeActive: Bool {
@@ -67,8 +99,8 @@ public final class YoruGhostSettings: @unchecked Sendable {
         if !YoruFlag.ghostByFocus.isOn {
             return
         }
-        let isAppliedKey = YoruGhostSettings.keyPrefix + "focus.applied"
-        let previousKey = YoruGhostSettings.keyPrefix + "focus.previous"
+        let isAppliedKey = self.prefix + "focus.applied"
+        let previousKey = self.prefix + "focus.previous"
         let isApplied = self.store.bool(isAppliedKey)
         if active && !isApplied {
             self.store.setBool(self.isGhostModeActive, previousKey)
@@ -125,8 +157,8 @@ public final class YoruGhostSettings: @unchecked Sendable {
     }
 
     public var sendWithoutSound: SendWithoutSound {
-        get { return SendWithoutSound(rawValue: self.store.int(YoruGhostSettings.key(.sendWithoutSound))) ?? .never }
-        set { self.store.setInt(newValue.rawValue, YoruGhostSettings.key(.sendWithoutSound)) }
+        get { return SendWithoutSound(rawValue: self.store.int(self.key(.sendWithoutSound))) ?? .never }
+        set { self.store.setInt(newValue.rawValue, self.key(.sendWithoutSound)) }
     }
 }
 
