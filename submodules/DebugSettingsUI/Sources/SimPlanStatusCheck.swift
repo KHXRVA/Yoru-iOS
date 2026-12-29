@@ -73,6 +73,7 @@ private func errorDescription(_ error: Error) -> String {
     return "\(error.domain) \(error.code): \(error.localizedDescription)"
 }
 
+#if compiler(>=6.4)
 @available(iOS 27.0, *)
 private func authorizationName(_ value: CTCellularPlanStatusAuthorization) -> String {
     switch value {
@@ -176,6 +177,8 @@ private func runSimPlanStatusCheck(phoneNumber: String) async -> SimPlanStatusCh
     return SimPlanStatusCheckReport(verdict: verdict, details: details)
 }
 
+#endif
+
 private func presentSimPlanStatusResult(context: AccountContext, phoneNumber: String, report: SimPlanStatusCheckReport, present: @escaping (ViewController) -> Void) {
     Logger.shared.log("SimPlanCheck", ([report.verdict] + report.details).joined(separator: " | "))
 
@@ -203,10 +206,12 @@ private func runSimPlanStatusCheckAndPresent(context: AccountContext, phoneNumbe
     guard #available(iOS 27.0, *) else {
         return
     }
+    #if compiler(>=6.4)
     Task { @MainActor in
         let report = await runSimPlanStatusCheck(phoneNumber: phoneNumber)
         presentSimPlanStatusResult(context: context, phoneNumber: phoneNumber, report: report, present: present)
     }
+    #endif
 }
 
 private func presentSimPlanOtherNumberInput(context: AccountContext, present: @escaping (ViewController) -> Void) {

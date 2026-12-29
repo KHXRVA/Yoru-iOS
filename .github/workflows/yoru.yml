@@ -10,20 +10,26 @@ on:
         type: choice
         options: [debug_arm64, release_arm64, debug_sim_arm64]
         default: debug_arm64
+      xcode:
+        type: choice
+        options: ['26.6', '27.1']
+        default: '26.6'
 
 permissions:
   contents: write
 
 concurrency:
-  group: yoru-${{ github.ref }}-${{ inputs.configuration || 'debug_arm64' }}
+  group: yoru-${{ github.ref }}-${{ inputs.configuration || 'debug_arm64' }}-${{ inputs.xcode }}
   cancel-in-progress: true
 
 jobs:
   build:
-    runs-on: xcode-27
+    runs-on: ${{ (inputs.xcode == '27.1' || github.ref_name == 'ci-27') && 'xcode-27' || 'macos-26' }}
     timeout-minutes: 355
     env:
       CONFIGURATION: ${{ inputs.configuration || 'debug_arm64' }}
+      XCODE_VERSION: ${{ (inputs.xcode == '27.1' || github.ref_name == 'ci-27') && '27.1' || '26.6' }}
+      LOG_BRANCH: ${{ github.ref_name == 'ci-27' && 'ci-log-27' || 'ci-log' }}
       DISK_CACHE: /Users/runner/bazel-disk-cache
       REPO_CACHE: /Users/runner/bazel-repo-cache
     steps:
@@ -36,10 +42,9 @@ jobs:
       - name: Select Xcode
         run: |
           set -euo pipefail
-          VERSION=$(python3 -c 'import json;print(json.load(open("versions.json"))["xcode"])')
-          sudo xcode-select -s "/Applications/Xcode_${VERSION}.app/Contents/Developer"
+          sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app/Contents/Developer"
           xcodebuild -version
-          echo "XCODE_VERSION=$VERSION" >> "$GITHUB_ENV"
+          swift --version
 
       - name: Free disk space
         run: |
@@ -104,6 +109,7 @@ jobs:
             EXTRA+=(--enableParallelSwiftmoduleGeneration)
           fi
           python3 -u build-system/Make/Make.py \
+            --overrideXcodeVersion \
             --cacheDir="$DISK_CACHE" \
             build \
             --configurationPath=build-input/ci-configuration.json \
@@ -144,10 +150,10 @@ jobs:
           open("report/errors.txt", "w").write("\n".join(picked[:4000] or lines[-300:]) + "\n")
           PY
           cd report
-          git init -q -b ci-log
+          git init -q -b "$LOG_BRANCH"
           git add errors.txt
           git -c user.name=ci -c user.email=ci@localhost commit -qm "Run $GITHUB_RUN_NUMBER"
-          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-log
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$LOG_BRANCH"
 
       - name: Trim compiled objects
         if: always()
