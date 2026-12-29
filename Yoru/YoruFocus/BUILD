@@ -9,6 +9,9 @@ swift_library(
     copts = [
         "-warnings-as-errors",
     ],
+    linkopts = [
+        "-Wl,-weak_framework,AppIntents",
+    ],
     deps = [
         "//Yoru/YoruSettings:YoruSettings",
     ],
