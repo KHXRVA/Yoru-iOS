@@ -366,6 +366,13 @@ public func accountWithId(accountManager: AccountManager<TelegramAccountManagerT
                                 transaction.setKeychainEntry(data, forKey: "persistent:datacenterAuthInfoById")
                             }
                         }
+                        #if targetEnvironment(simulator)
+                        if state == nil && yoruDemoEnabled {
+                            let demoState = yoruSeedDemoAccount(transaction: transaction)
+                            transaction.setState(demoState)
+                            state = demoState
+                        }
+                        #endif
                         
                         let appConfig = transaction.getPreferencesEntry(key: PreferencesKeys.appConfiguration)?.get(AppConfiguration.self) ?? .defaultValue
                         

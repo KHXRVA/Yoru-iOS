@@ -9,46 +9,74 @@ final class YoruScreens: XCTestCase {
     private var prefix = ""
 
     private let english: [String: String] = [
-        "settings": "Settings", "language": "Language", "saved": "Saved Messages",
         "ghost": "Ghost Settings", "saving": "Deleted and Edited", "media": "Deleted Media", "filters": "Filters",
         "appearance": "Appearance", "plugins": "Plugins", "general": "General", "more": "More",
         "add": "Add Filter", "shadow": "Shadow Ban", "pinned": "Reactions for Chats", "example": "Example: Calculator",
-        "install": "Install", "calculator": "Calculator", "quality": "Voice Quality", "silent": "Send Without Sound",
-        "details": "Details", "shot": "Message Screenshot", "send": "Send", "back": "Back", "done": "Done",
+        "install": "Install", "quality": "Voice Quality", "silent": "Send Without Sound", "mark": "Deleted Mark",
+        "details": "Details", "shot": "Message Screenshot", "history": "Edit History",
     ]
     private let russian: [String: String] = [
-        "settings": "Настройки", "language": "Язык", "saved": "Избранное",
         "ghost": "Настройки призрака", "saving": "Удалённые и правки", "media": "Медиа удалённых", "filters": "Фильтры",
         "appearance": "Оформление", "plugins": "Плагины", "general": "Общие", "more": "Дополнительно",
         "add": "Добавить фильтр", "shadow": "Теневой бан", "pinned": "Реакции для чатов", "example": "Пример: калькулятор",
-        "install": "Установить", "calculator": "Calculator", "quality": "Качество голосовых", "silent": "Отправка без звука",
-        "details": "Подробности", "shot": "Скриншот сообщения", "send": "Отправить", "back": "Назад", "done": "Готово",
+        "install": "Установить", "quality": "Качество голосовых", "silent": "Отправка без звука", "mark": "Пометка удалённых",
+        "details": "Подробности", "shot": "Скриншот сообщения", "history": "История правок",
     ]
     private var words: [String: String] = [:]
 
     func testScreens() throws {
         self.continueAfterFailure = true
         try? FileManager.default.createDirectory(atPath: self.folder, withIntermediateDirectories: true)
-        self.words = self.english
+        self.walkWelcome()
+        self.walkAccount(prefix: "light-en", isDark: false, isRussian: false)
+        self.walkAccount(prefix: "dark-ru", isDark: true, isRussian: true)
         XCUIDevice.shared.appearance = .light
-        self.app = XCUIApplication()
-        self.app.launchArguments.append("--ui-test")
-        self.app.launch()
-        self.signIn()
-        self.prefix = "light-en"
-        self.walkSettings(deep: true)
-        self.walkChat()
-        XCUIDevice.shared.appearance = .dark
-        self.prefix = "dark-en"
-        self.walkSettings(deep: false)
-        XCUIDevice.shared.appearance = .light
-        if self.switchToRussian() {
-            self.words = self.russian
-            self.prefix = "light-ru"
-            self.walkSettings(deep: true)
-            self.walkChat()
-        }
         self.note("finished")
+    }
+
+    private func start(_ arguments: [String]) {
+        if self.app != nil {
+            self.app.terminate()
+        }
+        self.app = XCUIApplication()
+        self.app.launchArguments = ["--ui-test"] + arguments
+        self.app.launch()
+    }
+
+    private func walkWelcome() {
+        self.words = self.english
+        self.prefix = "welcome"
+        XCUIDevice.shared.appearance = .light
+        self.start([])
+        let button = self.app.buttons["Auth.Welcome.StartButton"]
+        if button.waitForExistence(timeout: 30.0) {
+            sleep(2)
+            self.capture("start")
+            self.app.swipeLeft()
+            sleep(1)
+            self.capture("second")
+        } else {
+            self.capture("missing")
+        }
+    }
+
+    private func walkAccount(prefix: String, isDark: Bool, isRussian: Bool) {
+        self.prefix = prefix
+        self.words = isRussian ? self.russian : self.english
+        XCUIDevice.shared.appearance = isDark ? .dark : .light
+        self.start(["--yoru-demo"] + (isRussian ? ["--yoru-demo-russian"] : []))
+        let chat = self.row("Alice Moon")
+        let _ = chat.waitForExistence(timeout: 40.0)
+        self.dismissSystemAlerts()
+        self.dismissIntroductions()
+        self.capture("chats")
+        self.walkChatList()
+        self.walkChat()
+        self.openChat("Night Walks", name: "group")
+        self.openChat("City News", name: "channel")
+        self.openChat("Maximilian", name: "unread")
+        self.walkSettings()
+        self.capture("end")
     }
 
     private func word(_ key: String) -> String {
@@ -70,22 +98,25 @@ final class YoruScreens: XCTestCase {
         if self.app.state != .runningForeground {
             self.note("NOT RUNNING at " + title)
             XCTFail("The app is not running at " + title)
+            self.app.activate()
+            sleep(5)
         }
     }
 
     private func captureWhole(_ name: String) {
         self.capture(name)
-        var previous = self.app.debugDescription
+        var previous = XCUIScreen.main.screenshot().pngRepresentation
         for page in 1 ... 5 {
             self.app.swipeUp()
-            let current = self.app.debugDescription
+            sleep(1)
+            let current = XCUIScreen.main.screenshot().pngRepresentation
             if current == previous {
                 break
             }
             previous = current
             self.capture(name + "-\(page)")
         }
-        for _ in 0 ..< 6 {
+        for _ in 0 ..< 5 {
             self.app.swipeDown()
         }
     }
@@ -94,38 +125,86 @@ final class YoruScreens: XCTestCase {
         return self.app.descendants(matching: .any).matching(NSPredicate(format: "label == %@ OR label BEGINSWITH %@", label, label + ",")).firstMatch
     }
 
+    private func row(_ title: String) -> XCUIElement {
+        return self.app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", title)).firstMatch
+    }
+
+    private func message(_ text: String) -> XCUIElement {
+        return self.app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@", text, text)).firstMatch
+    }
+
+    private func point(_ x: CGFloat, _ y: CGFloat) -> XCUICoordinate {
+        return self.app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y))
+    }
+
     @discardableResult
     private func tap(_ label: String, scrolls: Int = 5) -> Bool {
         let target = self.element(label)
         let _ = target.waitForExistence(timeout: 4.0)
-        for _ in 0 ... scrolls {
+        for attempt in 0 ... scrolls {
             if target.exists && target.isHittable {
                 target.tap()
                 sleep(1)
                 return true
             }
-            self.app.swipeUp()
+            if attempt < scrolls {
+                self.app.swipeUp()
+            }
         }
         self.note("MISSING " + label + " in " + self.prefix)
         return false
     }
 
     private func back() {
-        let button = self.element(self.word("back"))
+        let button = self.app.buttons["Back"].firstMatch
         if button.exists && button.isHittable {
             button.tap()
         } else {
-            let start = self.app.coordinate(withNormalizedOffset: CGVector(dx: 0.0, dy: 0.5))
-            start.press(forDuration: 0.05, thenDragTo: self.app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)))
+            self.point(0.0, 0.5).press(forDuration: 0.05, thenDragTo: self.point(0.9, 0.5))
         }
         sleep(1)
+    }
+
+    private func closeMenu() {
+        self.point(0.5, 0.04).tap()
+        sleep(1)
+    }
+
+    private func closeSheet() {
+        let bar = self.app.navigationBars.firstMatch
+        if bar.exists {
+            let buttons = bar.buttons
+            for title in ["Done", "Готово", "Close", "Закрыть", "Cancel", "Отмена"] where buttons[title].exists {
+                buttons[title].tap()
+                sleep(1)
+                return
+            }
+            if buttons.count != 0 {
+                buttons.element(boundBy: 0).tap()
+                sleep(1)
+                return
+            }
+        }
+        self.point(0.5, 0.12).press(forDuration: 0.05, thenDragTo: self.point(0.5, 0.95))
+        sleep(1)
+    }
+
+    private func openTab(_ title: String, position: CGFloat) {
+        let button = self.app.buttons[title].firstMatch
+        if button.exists && button.isHittable {
+            button.tap()
+        } else {
+            self.note("TAB BY POSITION " + title + " in " + self.prefix)
+            self.point(position, 0.95).tap()
+        }
+        sleep(2)
     }
 
     private func dismissSystemAlerts() {
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         for _ in 0 ..< 3 {
             let alert = springboard.alerts.firstMatch
-            guard alert.waitForExistence(timeout: 2.0) else {
+            guard alert.waitForExistence(timeout: 3.0) else {
                 return
             }
             let button = alert.buttons.element(boundBy: 0)
@@ -136,98 +215,170 @@ final class YoruScreens: XCTestCase {
         }
     }
 
-    private func signIn() {
-        self.prefix = "auth"
-        let start = self.app.buttons["Auth.Welcome.StartButton"]
-        guard start.waitForExistence(timeout: 30.0) else {
-            self.capture("no-welcome")
-            return
-        }
-        self.capture("welcome")
-        start.tap()
-        let code = self.app.textFields["Auth.PhoneEntry.CountryCodeField"]
-        guard code.waitForExistence(timeout: 15.0) else {
-            self.capture("no-phone")
-            return
-        }
-        code.tap()
-        for _ in 0 ..< 6 {
-            code.typeText(XCUIKeyboardKey.delete.rawValue)
-        }
-        code.typeText("999")
-        let phone = self.app.textFields["Auth.PhoneEntry.PhoneNumberField"]
-        phone.tap()
-        phone.typeText("662" + String(format: "%04d", Int.random(in: 1000 ... 9999)))
-        self.capture("phone")
-        self.app.buttons["Auth.PhoneEntry.ContinueButton"].tap()
-        let confirm = self.app.buttons["Auth.PhoneConfirm.ContinueButton"]
-        if confirm.waitForExistence(timeout: 8.0) {
-            confirm.tap()
-        }
-        let codeField = self.app.textFields["Auth.CodeEntry.CodeField"]
-        guard codeField.waitForExistence(timeout: 30.0) else {
-            self.capture("no-code")
-            return
-        }
-        codeField.typeText("22222")
-        let name = self.app.textFields["Auth.SetName.FirstNameField"]
-        if name.waitForExistence(timeout: 20.0) {
-            name.tap()
-            name.typeText("Yoru")
-            self.capture("name")
-            self.app.buttons["Auth.SetName.ContinueButton"].tap()
-        }
-        sleep(8)
-        self.dismissSystemAlerts()
-        self.capture("signed-in")
-    }
-
-    private func openLink(_ link: String) {
-        if #available(iOS 16.4, *), let url = URL(string: link) {
-            self.app.open(url)
+    private func dismissIntroductions() {
+        for title in ["Skip", "Not Now", "Later", "Continue", "OK"] {
+            let button = self.app.buttons[title].firstMatch
+            if button.exists && button.isHittable {
+                self.capture("introduction")
+                button.tap()
+                sleep(1)
+            }
         }
     }
 
-    private func openSettings() {
-        self.openLink("tg://settings")
+    private func walkChatList() {
+        let chat = self.row("Alice Moon")
+        guard chat.exists else {
+            self.note("NO CHATS in " + self.prefix)
+            return
+        }
+        chat.press(forDuration: 1.2)
+        sleep(1)
+        self.capture("chats-menu")
+        self.closeMenu()
+    }
+
+    private func openChat(_ title: String, name: String) {
+        let chat = self.row(title)
+        guard chat.waitForExistence(timeout: 5.0), chat.isHittable else {
+            self.capture("no-" + name)
+            return
+        }
+        chat.tap()
+        sleep(2)
+        self.capture(name)
+        self.back()
+    }
+
+    private func openMenu(_ text: String, name: String) -> Bool {
+        let target = self.message(text)
+        guard target.waitForExistence(timeout: 5.0) else {
+            self.note("NO MESSAGE " + text + " in " + self.prefix)
+            return false
+        }
+        target.press(forDuration: 1.2)
+        sleep(1)
+        self.capture(name)
+        return true
+    }
+
+    private func walkChat() {
+        let chat = self.row("Alice Moon")
+        guard chat.exists else {
+            return
+        }
+        chat.tap()
         sleep(3)
-        self.dismissSystemAlerts()
+        self.capture("chat")
+        self.app.swipeDown()
+        sleep(1)
+        self.capture("chat-older")
+        self.app.swipeUp()
+        sleep(1)
+
+        if self.openMenu("This one was deleted", name: "deleted-menu") {
+            if self.tap("Yoru", scrolls: 0) {
+                self.capture("deleted-menu-yoru")
+                if self.tap(self.word("details"), scrolls: 0) {
+                    sleep(1)
+                    self.capture("details")
+                    self.closeSheet()
+                } else {
+                    self.closeMenu()
+                }
+            } else {
+                self.closeMenu()
+            }
+        }
+        if self.openMenu("Let us meet at ten", name: "edited-menu") {
+            if self.tap(self.word("history"), scrolls: 0) {
+                sleep(1)
+                self.capture("edit-history")
+                self.closeSheet()
+            } else {
+                self.closeMenu()
+            }
+        }
+        if self.openMenu("Look at this", name: "link-menu") {
+            if self.tap("Yoru", scrolls: 0) {
+                self.capture("link-menu-yoru")
+                if self.tap(self.word("shot"), scrolls: 0) {
+                    sleep(4)
+                    self.capture("message-shot")
+                    self.closeSheet()
+                } else {
+                    self.closeMenu()
+                }
+            } else {
+                self.closeMenu()
+            }
+        }
+        let input = self.app.textViews.firstMatch
+        if input.waitForExistence(timeout: 5.0) {
+            input.tap()
+            input.typeText("2+2=")
+            sleep(1)
+            self.capture("chat-typing")
+        } else {
+            self.capture("no-input")
+        }
+
+        self.point(0.5, 0.095).tap()
+        sleep(3)
+        self.captureWhole("profile")
+        if self.tap("More", scrolls: 0) {
+            self.capture("profile-menu")
+            if self.tap("Yoru", scrolls: 0) {
+                self.capture("profile-menu-yoru")
+            }
+            self.closeMenu()
+        }
+        self.back()
+        self.capture("chat-again")
+        self.back()
+        self.capture("chats-again")
     }
 
-    private func openYoru() -> Bool {
-        self.openSettings()
-        return self.tap("Yoru")
-    }
-
-    private func walkSettings(deep: Bool) {
-        self.openSettings()
+    private func walkSettings() {
+        self.openTab("Settings", position: 0.86)
         self.captureWhole("settings")
-        guard self.openYoru() else {
+        guard self.tap("Yoru") else {
             self.capture("no-yoru")
             return
         }
-        self.capture("yoru")
+        self.captureWhole("yoru")
         for key in ["ghost", "saving", "media", "filters", "appearance", "plugins", "general", "more"] {
             guard self.tap(self.word(key)) else {
                 self.capture("missing-" + key)
                 continue
             }
             self.captureWhole(key)
-            if deep {
-                self.walkInside(key)
-            }
+            self.walkInside(key)
             self.back()
+        }
+        self.capture("yoru-end")
+        self.back()
+        if self.tap("Language", scrolls: 8) {
+            sleep(1)
+            self.capture("language")
+            self.back()
+        }
+    }
+
+    private func walkChoice(_ key: String) {
+        if self.tap(self.word(key)) {
+            self.capture("choice-" + key)
+            self.point(0.5, 0.08).tap()
+            sleep(1)
         }
     }
 
     private func walkInside(_ key: String) {
         switch key {
         case "ghost":
-            if self.tap(self.word("silent")) {
-                self.capture("ghost-choice")
-                self.app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.08)).tap()
-                sleep(1)
-            }
+            self.walkChoice("silent")
+        case "saving":
+            self.walkChoice("mark")
         case "filters":
             for (name, title) in [("filters-new", "add"), ("filters-shadow", "shadow")] {
                 if self.tap(self.word(title)) {
@@ -246,79 +397,15 @@ final class YoruScreens: XCTestCase {
                 self.tap(self.word("install"), scrolls: 0)
                 sleep(1)
                 self.capture("plugins-installed")
-                if self.tap(self.word("calculator")) {
+                if self.tap("Calculator") {
                     self.captureWhole("plugins-page")
                     self.back()
                 }
             }
         case "general":
-            if self.tap(self.word("quality")) {
-                self.capture("general-choice")
-                self.app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.08)).tap()
-                sleep(1)
-            }
+            self.walkChoice("quality")
         default:
             break
         }
-    }
-
-    private func walkChat() {
-        self.openSettings()
-        guard self.tap(self.word("saved")) else {
-            self.capture("no-saved")
-            return
-        }
-        sleep(1)
-        self.capture("chat")
-        let input = self.app.textViews.firstMatch
-        guard input.waitForExistence(timeout: 5.0) else {
-            self.capture("no-input")
-            return
-        }
-        input.tap()
-        input.typeText("Yoru test message https://x.com/a/status/1")
-        self.capture("chat-typing")
-        self.tap(self.word("send"), scrolls: 0)
-        sleep(3)
-        self.capture("chat-sent")
-        let message = self.app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "Yoru test message")).firstMatch
-        for (name, action) in [("details", "details"), ("shot", "shot")] {
-            guard message.exists else {
-                self.capture("no-message")
-                break
-            }
-            message.press(forDuration: 1.2)
-            sleep(1)
-            self.capture("menu-" + name)
-            if self.tap("Yoru", scrolls: 0) {
-                self.capture("menu-yoru-" + name)
-                if self.tap(self.word(action), scrolls: 0) {
-                    sleep(3)
-                    self.capture("message-" + name)
-                    let done = self.app.navigationBars.buttons.element(boundBy: name == "shot" ? 0 : self.app.navigationBars.buttons.count - 1)
-                    if done.exists {
-                        done.tap()
-                    }
-                    sleep(1)
-                }
-            } else {
-                self.app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.05)).tap()
-                sleep(1)
-            }
-        }
-        self.back()
-    }
-
-    private func switchToRussian() -> Bool {
-        self.openLink("tg://settings/language")
-        sleep(4)
-        self.prefix = "language"
-        self.capture("list")
-        guard self.tap("Русский", scrolls: 12) || self.tap("Russian", scrolls: 12) else {
-            return false
-        }
-        sleep(6)
-        self.capture("after")
-        return true
     }
 }

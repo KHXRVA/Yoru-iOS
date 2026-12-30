@@ -139,15 +139,17 @@ jobs:
         run: |
           python3 - <<'PY'
           import os
-          limit = 8 * 1024 ** 3
+          limit = 12 * 1024 ** 3
+          large = 64 * 1024 ** 2
           files = []
           for folder, _, names in os.walk(os.environ["DISK_CACHE"]):
               for name in names:
                   path = os.path.join(folder, name)
                   info = os.stat(path)
-                  files.append((info.st_mtime, info.st_size, path))
-          total = sum(item[1] for item in files)
-          for _, size, path in sorted(files):
+                  files.append((info.st_size < large, info.st_mtime, info.st_size, path))
+          total = sum(item[2] for item in files)
+          print(f"{total / 1024 ** 3:.2f} GB in {len(files)} files")
+          for _, _, size, path in sorted(files):
               if total <= limit:
                   break
               os.remove(path)
