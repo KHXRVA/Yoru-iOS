@@ -1,5 +1,6 @@
 import XCTest
 import Foundation
+import UIKit
 
 @MainActor
 final class YoruScreens: XCTestCase {
@@ -14,6 +15,7 @@ final class YoruScreens: XCTestCase {
         "add": "Add Filter", "shadow": "Shadow Ban", "pinned": "Reactions for Chats", "example": "Example: Calculator",
         "install": "Install", "quality": "Voice Quality", "silent": "Send Without Sound", "mark": "Deleted Mark",
         "details": "Details", "shot": "Message Screenshot", "history": "Edit History",
+        "filtersOn": "Enable Filters", "filtersInChats": "Filter in Chats and Groups", "removePlugin": "Delete Plugin",
     ]
     private let russian: [String: String] = [
         "ghost": "Настройки призрака", "saving": "Удалённые и правки", "media": "Медиа удалённых", "filters": "Фильтры",
@@ -21,6 +23,7 @@ final class YoruScreens: XCTestCase {
         "add": "Добавить фильтр", "shadow": "Теневой бан", "pinned": "Реакции для чатов", "example": "Пример: калькулятор",
         "install": "Установить", "quality": "Качество голосовых", "silent": "Отправка без звука", "mark": "Пометка удалённых",
         "details": "Подробности", "shot": "Скриншот сообщения", "history": "История правок",
+        "filtersOn": "Включить фильтры", "filtersInChats": "Фильтровать в чатах и группах", "removePlugin": "Удалить плагин",
     ]
     private var words: [String: String] = [:]
 
@@ -103,13 +106,35 @@ final class YoruScreens: XCTestCase {
         }
     }
 
+    private var isSecondPass: Bool {
+        return self.prefix.hasPrefix("dark")
+    }
+
+    private func content() -> Data? {
+        guard let image = XCUIScreen.main.screenshot().image.cgImage else {
+            return nil
+        }
+        let top = image.height / 8
+        return image.cropping(to: CGRect(x: 0, y: top, width: image.width, height: image.height - top)).flatMap { UIImage(cgImage: $0).pngData() }
+    }
+
+    private func flip(_ label: String) {
+        let target = self.element(label)
+        guard target.waitForExistence(timeout: 4.0) else {
+            self.note("MISSING " + label + " in " + self.prefix)
+            return
+        }
+        target.coordinate(withNormalizedOffset: CGVector(dx: 0.87, dy: 0.5)).tap()
+        sleep(1)
+    }
+
     private func captureWhole(_ name: String) {
         self.capture(name)
-        var previous = XCUIScreen.main.screenshot().pngRepresentation
+        var previous = self.content()
         for page in 1 ... 5 {
             self.app.swipeUp()
             sleep(1)
-            let current = XCUIScreen.main.screenshot().pngRepresentation
+            let current = self.content()
             if current == previous {
                 break
             }
@@ -326,9 +351,13 @@ final class YoruScreens: XCTestCase {
         let input = self.app.textViews.firstMatch
         if input.waitForExistence(timeout: 5.0) {
             input.tap()
-            input.typeText("2+2=")
+            input.typeText(self.isSecondPass ? ".calc 2+2*2" : "2+2=")
             sleep(1)
             self.capture("chat-typing")
+            if self.isSecondPass, self.tap("Send", scrolls: 0) {
+                sleep(1)
+                self.capture("chat-command")
+            }
         } else {
             self.capture("no-input")
         }
@@ -389,11 +418,25 @@ final class YoruScreens: XCTestCase {
         case "saving":
             self.walkChoice("mark")
         case "filters":
-            for (name, title) in [("filters-new", "add"), ("filters-shadow", "shadow")] {
-                if self.tap(self.word(title)) {
-                    self.capture(name)
+            if !self.isSecondPass {
+                self.flip(self.word("filtersOn"))
+                self.flip(self.word("filtersInChats"))
+            }
+            if self.tap(self.word("add")) {
+                self.capture("filters-new")
+                let field = self.app.textViews.firstMatch
+                if !self.isSecondPass, field.exists {
+                    field.tap()
+                    field.typeText("torches")
+                    self.tap("Done", scrolls: 0)
+                } else {
                     self.back()
                 }
+                self.captureWhole("filters-added")
+            }
+            if self.tap(self.word("shadow")) {
+                self.capture("filters-shadow")
+                self.back()
             }
         case "appearance":
             if self.tap(self.word("pinned")) {
@@ -408,7 +451,15 @@ final class YoruScreens: XCTestCase {
                 self.capture("plugins-installed")
                 if self.tap("Calculator") {
                     self.captureWhole("plugins-page")
-                    self.back()
+                    if self.isSecondPass, self.tap(self.word("removePlugin")) {
+                        self.capture("plugins-remove")
+                        let buttons = self.app.buttons.matching(NSPredicate(format: "label == %@", self.word("removePlugin")))
+                        buttons.element(boundBy: buttons.count - 1).tap()
+                        sleep(2)
+                        self.capture("plugins-removed")
+                    } else {
+                        self.back()
+                    }
                 }
             }
         case "general":
