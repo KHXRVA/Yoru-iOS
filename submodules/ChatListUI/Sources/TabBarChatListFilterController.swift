@@ -20,7 +20,7 @@ public func chatListFilterItems(context: AccountContext) -> Signal<(Int, [(ChatL
     // the transaction that stores it. A secret chat a folder names keeps the user it was created with.
     return context.engine.peers.updatedChatListFilters()
     |> distinctUntilChanged
-    |> mapToSignal { filters -> Signal<([ChatListFilter], ChatListFilterBadgeSecretChats), NoError> in
+    |> mapToSignal { filters -> Signal<([ChatListFilter], ChatListFilterBadgeSecretChats, Set<EnginePeer.Id>), NoError> in
         var folderUserIds = Set<EnginePeer.Id>()
         var folderSecretChatIds = Set<EnginePeer.Id>()
         for case let .filter(_, _, _, data) in filters {
@@ -47,12 +47,12 @@ public func chatListFilterItems(context: AccountContext) -> Signal<(Int, [(ChatL
             return (view.views[associatedPeerIdsKey] as? EngineRawAssociatedPeerIdsView)?.associatedPeerIds ?? [:]
         }
         |> distinctUntilChanged
-        return combineLatest(userIdsOfFolderSecretChats, associatedPeerIds)
-        |> map { userIdsOfFolderSecretChats, associatedPeerIds -> ([ChatListFilter], ChatListFilterBadgeSecretChats) in
-            return (filters, ChatListFilterBadgeSecretChats(userIds: folderUserIds, associatedPeerIds: associatedPeerIds, userIdsOfFolderSecretChats: userIdsOfFolderSecretChats))
+        return combineLatest(userIdsOfFolderSecretChats, associatedPeerIds, yoruHiddenUnreadPeerIds(accountPeerId: context.account.peerId))
+        |> map { userIdsOfFolderSecretChats, associatedPeerIds, hiddenUnreadPeerIds -> ([ChatListFilter], ChatListFilterBadgeSecretChats, Set<EnginePeer.Id>) in
+            return (filters, ChatListFilterBadgeSecretChats(userIds: folderUserIds, associatedPeerIds: associatedPeerIds, userIdsOfFolderSecretChats: userIdsOfFolderSecretChats), hiddenUnreadPeerIds)
         }
     }
-    |> mapToSignal { filters, secretChats -> Signal<(Int, [(ChatListFilter, Int, Bool)]), NoError> in
+    |> mapToSignal { filters, secretChats, hiddenUnreadPeerIds -> Signal<(Int, [(ChatListFilter, Int, Bool)]), NoError> in
         let secretChatsByUserId = secretChats.secretChatsByUserId
         let userIdBySecretChatId = secretChats.userIdBySecretChatId
         
@@ -77,6 +77,7 @@ public func chatListFilterItems(context: AccountContext) -> Signal<(Int, [(ChatL
         additionalPeerIds.formUnion(userIdBySecretChatId.values)
         // Every folder corrects Saved Messages (`chatListFilterBadgeCorrection`).
         additionalPeerIds.insert(context.account.peerId)
+        additionalPeerIds.formUnion(hiddenUnreadPeerIds)
         if !additionalPeerIds.isEmpty {
             for peerId in additionalPeerIds {
                 unreadCountItems.append(.peer(id: peerId, handleThreads: true))
@@ -120,6 +121,7 @@ public func chatListFilterItems(context: AccountContext) -> Signal<(Int, [(ChatL
             var result: [(ChatListFilter, Int, Bool)] = []
             
             var unreadChats: [EnginePeer.Id: ChatListFilterBadgeChat] = [:]
+            var hiddenChats: [ChatListFilterBadgeChat] = []
             
             var totalStates: [EnginePeerGroupId: EngineChatListTotalUnreadState] = [:]
             for entry in unreadCounts.entries {
@@ -154,11 +156,20 @@ public func chatListFilterItems(context: AccountContext) -> Signal<(Int, [(ChatL
                                 isMuted = isMutedByDefault
                             }
                             if let groupId = peerView.groupId {
-                                unreadChats[peerId] = ChatListFilterBadgeChat(tag: tag, groupId: groupId, isMuted: isMuted)
+                                let chat = ChatListFilterBadgeChat(tag: tag, groupId: groupId, isMuted: isMuted)
+                                if hiddenUnreadPeerIds.contains(peerId), EnginePeerReadCounters(state: state, isMuted: isMuted).yoruIsFullyHidden(accountPeerId: context.account.peerId, peerId: peerId) {
+                                    hiddenChats.append(chat)
+                                } else {
+                                    unreadChats[peerId] = chat
+                                }
                             }
                         }
                     }
                 }
+            }
+            
+            for chat in hiddenChats {
+                totalStates[chat.groupId]?.yoruSubtract(tag: chat.tag, messages: 0, chats: 1, isMuted: chat.isMuted)
             }
             
             let totalBadge = 0

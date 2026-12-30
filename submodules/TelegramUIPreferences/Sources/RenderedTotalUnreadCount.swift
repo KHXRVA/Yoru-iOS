@@ -19,9 +19,7 @@ public func renderedTotalUnreadCount(inAppSettings: InAppNotificationSettings, t
 public func renderedTotalUnreadCount(accountManager: AccountManager<TelegramAccountManagerTypes>, engine: TelegramEngine) -> Signal<(Int32, RenderedTotalUnreadCountType), NoError> {
     return combineLatest(
         accountManager.sharedData(keys: [ApplicationSpecificSharedDataKeys.inAppNotificationSettings]),
-        engine.data.subscribe(
-            TelegramEngine.EngineData.Item.Messages.TotalReadCounters()
-        )
+        yoruTotalReadCounters(engine: engine)
     )
     |> map { sharedData, totalReadCounters -> (Int32, RenderedTotalUnreadCountType) in
         let inAppSettings: InAppNotificationSettings

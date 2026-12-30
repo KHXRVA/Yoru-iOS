@@ -5092,16 +5092,19 @@ extension ChatControllerImpl {
                     self.chatUnreadCountDisposable?.dispose()
                     // A chat opened from News returns to the feed: there are no unread chats behind Back.
                     if self.showsUnreadChatsBackBadge {
-                        self.chatUnreadCountDisposable = (self.context.engine.data.subscribe(
-                            TelegramEngine.EngineData.Item.Messages.PeerUnreadCount(id: peerId),
-                            TelegramEngine.EngineData.Item.Messages.TotalReadCounters(),
-                            TelegramEngine.EngineData.Item.Peer.NotificationSettings(id: peerId)
+                        self.chatUnreadCountDisposable = (combineLatest(
+                            self.context.engine.data.subscribe(
+                                TelegramEngine.EngineData.Item.Messages.PeerReadCounters(id: peerId),
+                                TelegramEngine.EngineData.Item.Peer.NotificationSettings(id: peerId)
+                            ),
+                            yoruTotalReadCounters(engine: self.context.engine)
                         )
-                        |> deliverOnMainQueue).startStrict(next: { [weak self] peerUnreadCount, totalReadCounters, notificationSettings in
+                        |> deliverOnMainQueue).startStrict(next: { [weak self] peerData, totalReadCounters in
                             guard let strongSelf = self else {
                                 return
                             }
-                            let unreadCount: Int32 = Int32(peerUnreadCount)
+                            let (peerReadCounters, notificationSettings) = peerData
+                            let unreadCount: Int32 = peerReadCounters.count - peerReadCounters.yoruHiddenCount(accountPeerId: strongSelf.context.account.peerId, peerId: peerId)
                             
                             let inAppSettings = strongSelf.context.sharedContext.currentInAppNotificationSettings.with { $0 }
                             let totalChatCount: Int32 = renderedTotalUnreadCount(inAppSettings: inAppSettings, totalUnreadState: totalReadCounters._asCounters()).0

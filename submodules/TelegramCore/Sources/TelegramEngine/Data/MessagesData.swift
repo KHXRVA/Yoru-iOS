@@ -84,6 +84,10 @@ public struct EnginePeerReadCounters: Equatable {
         return min(state.count, YoruHiddenUnread.shared.count(accountId: accountPeerId.toInt64(), peerId: peerId.toInt64(), readId: yoruIncomingReadId(state)))
     }
 
+    public func yoruIsFullyHidden(accountPeerId: EnginePeer.Id, peerId: EnginePeer.Id) -> Bool {
+        return self.count > 0 && !self.markedUnread && self.yoruHiddenCount(accountPeerId: accountPeerId, peerId: peerId) == self.count
+    }
+
     public func isOutgoingMessageIndexRead(_ index: EngineMessage.Index) -> Bool {
         guard let state = self.state else {
             return false

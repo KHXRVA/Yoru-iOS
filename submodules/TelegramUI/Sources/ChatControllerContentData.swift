@@ -2078,7 +2078,7 @@ extension ChatControllerImpl {
                                 globalRemainingUnreadChatCount -= 1
                             }
                         }
-                        if globalRemainingUnreadChatCount > 0 {
+                        if globalRemainingUnreadChatCount > 0 && !yoruHasHiddenUnread(accountPeerId: context.account.peerId) {
                             strongSelf.initialNavigationBadge = "\(globalRemainingUnreadChatCount)"
                         }
                     }

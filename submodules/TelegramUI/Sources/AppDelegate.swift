@@ -2299,6 +2299,7 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
     }
 
     func handleWillEnterForeground() {
+        YoruHiddenUnread.shared.reload()
         self.chatReadHold.willEnterForeground()
         
         if self.isActiveValue {

@@ -1,5 +1,7 @@
 import Foundation
 
+public let yoruHiddenUnreadDidChangeNotification = Notification.Name("YoruHiddenUnreadDidChange")
+
 public final class YoruHiddenUnread: @unchecked Sendable {
     public static let shared = YoruHiddenUnread()
 
@@ -11,9 +13,14 @@ public final class YoruHiddenUnread: @unchecked Sendable {
     private var ids: [String: [Int32]] = [:]
 
     private init() {
-        if let data = self.store.string(YoruHiddenUnread.storageKey).data(using: .utf8), let value = try? JSONDecoder().decode([String: [Int32]].self, from: data) {
-            self.ids = value
+        self.ids = self.load()
+    }
+
+    private func load() -> [String: [Int32]] {
+        guard let data = self.store.userDefaults.string(forKey: YoruHiddenUnread.storageKey)?.data(using: .utf8) else {
+            return [:]
         }
+        return (try? JSONDecoder().decode([String: [Int32]].self, from: data)) ?? [:]
     }
 
     private static func key(accountId: Int64, peerId: Int64) -> String {
@@ -53,22 +60,37 @@ public final class YoruHiddenUnread: @unchecked Sendable {
         return Int32(value.filter { $0 > readId }.count)
     }
 
+    public func peerIds(accountId: Int64) -> Set<Int64> {
+        let prefix = "\(accountId)_"
+        self.lock.lock()
+        defer { self.lock.unlock() }
+        return Set(self.ids.keys.compactMap { $0.hasPrefix(prefix) ? Int64($0.dropFirst(prefix.count)) : nil })
+    }
+
+    public func reload() {
+        self.update { _ in }
+    }
+
     public func reset() {
         self.update { $0.removeAll() }
     }
 
     private func update(_ f: (inout [String: [Int32]]) -> Void) {
         self.lock.lock()
-        var updated = self.ids
+        let previousKeys = Set(self.ids.keys)
+        let stored = self.load()
+        var updated = stored
         f(&updated)
-        guard updated != self.ids else {
-            self.lock.unlock()
-            return
-        }
         self.ids = updated
-        self.lock.unlock()
-        if let data = try? JSONEncoder().encode(updated), let text = String(data: data, encoding: .utf8) {
+        if updated != stored, let data = try? JSONEncoder().encode(updated), let text = String(data: data, encoding: .utf8) {
             self.store.setSilently(text, YoruHiddenUnread.storageKey)
+        }
+        let notify = previousKeys != Set(updated.keys)
+        self.lock.unlock()
+        if notify {
+            DispatchQueue.main.async {
+                NotificationCenter.default.post(name: yoruHiddenUnreadDidChangeNotification, object: nil)
+            }
         }
     }
 }

@@ -815,9 +815,9 @@ private func yoruDeliver(_ content: UNNotificationContent, _ contentHandler: @es
     })
 }
 
-private func getCurrentRenderedTotalUnreadCount(accountManager: AccountManager<TelegramAccountManagerTypes>, postbox: Postbox) -> Signal<(Int32, RenderedTotalUnreadCountType), NoError> {
+private func getCurrentRenderedTotalUnreadCount(accountManager: AccountManager<TelegramAccountManagerTypes>, postbox: Postbox, accountPeerId: PeerId) -> Signal<(Int32, RenderedTotalUnreadCountType), NoError> {
     let counters = postbox.transaction { transaction -> ChatListTotalUnreadState in
-        return transaction.getTotalUnreadState(groupId: .root)
+        return yoruVisibleTotalUnreadState(postbox: postbox, transaction: transaction, accountPeerId: accountPeerId)
     }
     return combineLatest(
         accountManager.sharedData(keys: [ApplicationSpecificSharedDataKeys.inAppNotificationSettings])
@@ -1999,7 +1999,8 @@ private final class NotificationServiceHandler {
                                             Logger.shared.log("NotificationService \(episode)", "Will get unread count")
                                             let _ = (getCurrentRenderedTotalUnreadCount(
                                                 accountManager: strongSelf.accountManager,
-                                                postbox: stateManager.postbox
+                                                postbox: stateManager.postbox,
+                                                accountPeerId: stateManager.accountPeerId
                                             )
                                             |> deliverOn(strongSelf.queue)).start(next: { value in
                                                 guard let strongSelf = self, let stateManager = strongSelf.stateManager else {
@@ -2595,7 +2596,8 @@ private final class NotificationServiceHandler {
                                         }
                                         let _ = (getCurrentRenderedTotalUnreadCount(
                                             accountManager: strongSelf.accountManager,
-                                            postbox: stateManager.postbox
+                                            postbox: stateManager.postbox,
+                                            accountPeerId: stateManager.accountPeerId
                                         )
                                         |> deliverOn(strongSelf.queue)).start(next: { value in
                                             var content = NotificationContent(sgStatus: sgStatus, isLockedMessage: nil, isEmpty: true) // MARK: Swiftgram
@@ -2689,7 +2691,8 @@ private final class NotificationServiceHandler {
                                         }
                                         let _ = (getCurrentRenderedTotalUnreadCount(
                                             accountManager: strongSelf.accountManager,
-                                            postbox: stateManager.postbox
+                                            postbox: stateManager.postbox,
+                                            accountPeerId: stateManager.accountPeerId
                                         )
                                         |> deliverOn(strongSelf.queue)).start(next: { value in
                                             var content = NotificationContent(sgStatus: sgStatus, isLockedMessage: nil, isEmpty: true) // MARK: Swiftgram
