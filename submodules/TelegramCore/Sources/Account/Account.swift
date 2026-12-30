@@ -367,7 +367,7 @@ public func accountWithId(accountManager: AccountManager<TelegramAccountManagerT
                             }
                         }
                         #if targetEnvironment(simulator)
-                        if state == nil && yoruDemoEnabled {
+                        if state == nil && yoruShouldSeedDemoAccount() {
                             let demoState = yoruSeedDemoAccount(transaction: transaction)
                             transaction.setState(demoState)
                             state = demoState

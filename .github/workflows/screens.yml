@@ -123,9 +123,27 @@ jobs:
               elif re.search(r"\berror:|^ERROR:|undefined symbol|Undefined symbols|^ld: |duplicate symbol", line):
                   picked += lines[index:index + 6] + [""]
           open("report/errors.txt", "w").write("\n".join(picked[:3000] + ["", "LAST LINES"] + lines[-200:]) + "\n")
+          noise = re.compile(r"Checking existence|Checking `Expect|Capturing element|Requesting snapshot|Collecting debug|Find the Target|Wait for \S+ to idle")
+          steps = [line for line in lines if re.match(r"^\s+t =\s", line) and not noise.search(line)]
+          open("report/steps.txt", "w").write("\n".join(line[:300] for line in steps[-6000:]) + "\n")
           PY
+          mkdir -p report/crashes
+          find "$HOME/Library/Logs/DiagnosticReports" -name '*.ips' -size -3000k 2>/dev/null | grep -v -i -E 'bazel|xcodebuild|java' | head -5 | while read -r file; do
+            cp "$file" "report/crashes/$(basename "$file" | tr ' ' '_')"
+          done || true
           if [ -d /tmp/yoru-screens ]; then
             cp -R /tmp/yoru-screens report/screens
+            python3 - <<'PY'
+          import glob, os
+          for path in glob.glob("report/screens/app-*.txt"):
+              text = open(path, errors="replace").read()
+              for name in ("API_HASH", "API_ID"):
+                  if os.environ.get(name):
+                      text = text.replace(os.environ[name], "***")
+              if len(text) > 1500000:
+                  text = text[:750000] + "\n...\n" + text[-750000:]
+              open(path, "w").write(text)
+          PY
             find report/screens -name '*.png' -print0 | xargs -0 -n 20 sips -Z 1100 >/dev/null || true
           fi
           cd report

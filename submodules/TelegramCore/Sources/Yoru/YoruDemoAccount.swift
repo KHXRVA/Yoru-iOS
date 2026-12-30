@@ -10,6 +10,12 @@ public let yoruDemoEnabled: Bool = {
     #endif
 }()
 
+private let yoruDemoSeeded = Atomic<Bool>(value: false)
+
+func yoruShouldSeedDemoAccount() -> Bool {
+    return yoruDemoEnabled && !yoruDemoSeeded.swap(true)
+}
+
 func yoruSeedAddress(_ address: String) -> String {
     return yoruDemoEnabled ? "127.0.0.1" : address
 }
@@ -17,7 +23,17 @@ func yoruSeedAddress(_ address: String) -> String {
 public func yoruPrepareDemo(accountManager: AccountManager<TelegramAccountManagerTypes>) -> Signal<Void, NoError> {
     #if targetEnvironment(simulator)
     if yoruDemoEnabled {
+        let logPath = "/tmp/yoru-screens/app-\(ProcessInfo.processInfo.processIdentifier).txt"
+        freopen(logPath, "a", stdout)
+        freopen(logPath, "a", stderr)
+        setvbuf(stdout, nil, _IOLBF, 0)
         return accountManager.transaction { transaction -> Void in
+            transaction.updateSharedData(SharedDataKeys.loggingSettings, { _ in
+                return PreferencesEntry(LoggingSettings(logToFile: false, logToConsole: true, redactSensitiveData: true))
+            })
+            transaction.updateSharedData(SharedDataKeys.networkEngineSettings, { _ in
+                return PreferencesEntry(NetworkEngineSettings(engine: .mtProtoKit))
+            })
             if CommandLine.arguments.contains("--yoru-demo-russian") {
                 transaction.updateSharedData(SharedDataKeys.localizationSettings, { _ in
                     return PreferencesEntry(LocalizationSettings(primaryComponent: LocalizationComponent(languageCode: "ru", localizedName: "Русский", localization: Localization(version: 1, entries: []), customPluralizationCode: nil), secondaryComponent: nil))

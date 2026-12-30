@@ -1347,6 +1347,9 @@ public final class Network: NSObject {
 
     fileprivate func mainSessionAuthorizationRequired() {
         Logger.shared.log("Network", "requestMessageServiceAuthorizationRequired")
+        if yoruDemoEnabled {
+            return
+        }
         self.loggedOut?()
     }
     

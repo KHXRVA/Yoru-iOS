@@ -25,21 +25,32 @@ jobs:
           WORKFLOW: ${{ github.ref_name == 'screens' && 'screens.yml' || 'yoru.yml' }}
         run: |
           set -uo pipefail
+          stuck=0
           for attempt in $(seq 1 330); do
             sleep 60
             run=$(gh api "repos/$REPO/actions/workflows/$WORKFLOW/runs?head_sha=$GITHUB_SHA&branch=$GITHUB_REF_NAME&per_page=1" --jq '.workflow_runs[0].id' 2>/dev/null)
             if [ -z "$run" ] || [ "$run" = null ]; then
               continue
             fi
-            state=$(gh api "repos/$REPO/actions/runs/$run/jobs" --jq '.jobs[0] | "\(.status) \(.steps | length)"' 2>/dev/null) || continue
-            echo "$(date -u +%H:%M) run $run: $state"
+            state=$(gh api "repos/$REPO/actions/runs/$run/jobs" --jq '.jobs[0] | "\(.status // "missing") \(.steps | length)"' 2>/dev/null) || continue
+            overall=$(gh api "repos/$REPO/actions/runs/$run" --jq '.status' 2>/dev/null) || continue
+            echo "$(date -u +%H:%M) run $run: $overall, job $state"
             status=${state% *}
             steps=${state##* }
             if [ "$steps" -gt 0 ]; then
               echo "A Mac has the job"
               exit 0
             fi
-            if [ "$status" = completed ]; then
+            if [ "$overall" = completed ]; then
+              stuck=0
               gh api -X POST "repos/$REPO/actions/runs/$run/rerun" && echo "restarted"
+            elif [ "$status" = missing ]; then
+              stuck=$((stuck + 1))
+              if [ "$stuck" -ge 5 ]; then
+                stuck=0
+                gh api -X POST "repos/$REPO/actions/runs/$run/force-cancel" && echo "cancelled a run without a job"
+              fi
+            else
+              stuck=0
             fi
           done
