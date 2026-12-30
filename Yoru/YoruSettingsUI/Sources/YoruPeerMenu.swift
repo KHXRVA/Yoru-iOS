@@ -46,7 +46,9 @@ public func yoruPeerMenuItem(context: AccountContext, peer: EnginePeer, presenta
     } else if case let .channel(channel) = peer, case .group = channel.info {
         isGroup = true
     }
-    return .action(ContextMenuActionItem(text: "Yoru", icon: yoruIcon("Eye"), action: { c, _ in
+    return .action(ContextMenuActionItem(text: "Yoru", icon: { theme in
+        return generateTintedImage(image: UIImage(bundleImageName: "YoruContextMenu"), color: theme.contextMenu.primaryColor)
+    }, action: { c, _ in
         c?.pushItems(items: .single(ContextController.Items(content: .list(yoruPeerMenuItems(context: context, peerId: peer.id, isGroup: isGroup, presentationData: presentationData, push: push)))))
     }))
 }

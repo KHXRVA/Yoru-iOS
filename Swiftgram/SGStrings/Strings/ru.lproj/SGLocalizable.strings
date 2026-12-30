@@ -289,3 +289,6 @@
 "Settings.NY.Notice" = "Доступны только на ограниченное время!";
 "Settings.videoControlsInFooter" = "Кнопки видео снизу";
 "Settings.HideAccountInNotifications" = "Скрыть аккаунт в уведомлениях";
+"Settings.CombinedMediaViewer" = "Общий просмотр медиа";
+"Settings.CombinedMediaViewer.Notice" = "Фото, видео и GIF из чата листаются подряд, вместе.";
+"Telescope.PaidMediaConflict" = "Кружок нельзя отправить как платное медиа. Выключите отправку кружком или уберите цену и попробуйте снова.";
