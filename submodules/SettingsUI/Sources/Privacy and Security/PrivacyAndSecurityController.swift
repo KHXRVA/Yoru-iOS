@@ -1571,14 +1571,7 @@ public func privacyAndSecurityController(
         updatedBlockedPeers?(blockedPeersContext)
     }))
     
-    var displayPasskeys = false
-    if let data = context.currentAppConfiguration.with({ $0 }).data {
-        if let _ = data["ios_display_passkeys"] {
-            displayPasskeys = true
-        } else if let isDev = data["dev"] as? Double, isDev == 1.0 {
-            displayPasskeys = true
-        }
-    }
+    let displayPasskeys = false
     
     let webBrowserData = combineLatest(
         context.sharedContext.accountManager.sharedData(keys: [ApplicationSpecificSharedDataKeys.contactSynchronizationSettings, ApplicationSpecificSharedDataKeys.webBrowserSettings]),

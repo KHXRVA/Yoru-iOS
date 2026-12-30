@@ -7381,7 +7381,7 @@ private final class ChatListLocationContext {
         case .chatList(.root):
             peerStatus = context.engine.data.subscribe(TelegramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId))
             |> map { peer -> NetworkStatusTitle.Status? in
-                guard case let .user(user) = peer else {
+                guard case let .user(user) = peer, !yoruHidesPremiumStatuses() else {
                     return nil
                 }
                 if let emojiStatus = user.emojiStatus {

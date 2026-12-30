@@ -59,7 +59,7 @@ public enum ServerProvidedSuggestion: Equatable {
         case "SETUP_LOGIN_EMAIL_NOSKIP":
             self = .setupLoginEmailBlocking
         case "SETUP_PASSKEY":
-            self = .setupPasskey
+            return nil
         case "WALLET_FIRST_INCOMING_TRANSFER":
             self = .walletFirstIncomingTransfer
         default:

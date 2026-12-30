@@ -58,7 +58,7 @@ extension ProfileSnapshot {
             isScam: isAccount ? false : (headerPeer?.isScam ?? false),
             emojiStatusFileId: emojiStatusFileId,
             isPremium: isAccount ? false : (headerPeer?.isPremium ?? false),
-            isPremiumEnabled: !premiumConfiguration.isPremiumDisabled,
+            isPremiumEnabled: !premiumConfiguration.isPremiumDisabled && !yoruHidesPremiumStatuses(),
             isOwnPeer: isAccount,
             isSuspiciousPeer: false,
             verificationIconFileId: headerPeer?.verificationIconFileId

@@ -102,7 +102,8 @@ private final class AccountPeerContextItemNode: ASDisplayNode, ContextMenuCustom
         
         var iconContent: EmojiStatusComponent.Content?
         if case let .user(user) = self.item.peer {
-            if let emojiStatus = user.emojiStatus {
+            if yoruHidesPremiumStatuses() {
+            } else if let emojiStatus = user.emojiStatus {
                 iconContent = .animation(content: .customEmoji(fileId: emojiStatus.fileId), size: CGSize(width: 28.0, height: 28.0), placeholderColor: self.presentationData.theme.list.mediaPlaceholderColor, themeColor: self.presentationData.theme.list.itemAccentColor, loopMode: .forever)
             } else if user.isPremium {
                 iconContent = .premium(color: self.presentationData.theme.list.itemAccentColor)

@@ -2917,6 +2917,7 @@ private func privacySearchableItems(context: AccountContext, privacySettings: Ac
             alternate: [],
             icon: icon,
             breadcrumbs: [strings.Settings_PrivacySettings],
+            isVisible: false,
             present: { context, _, present in
                 Task { @MainActor in
                     let initialPasskeysData = await (context.engine.auth.passkeysData() |> take(1)).get()

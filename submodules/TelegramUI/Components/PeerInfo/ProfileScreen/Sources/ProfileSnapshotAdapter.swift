@@ -111,7 +111,7 @@ extension ProfileSnapshot {
             isScam: peer.isScam,
             emojiStatusFileId: emojiStatusFileId,
             isPremium: peer.isPremium,
-            isPremiumEnabled: !premiumConfiguration.isPremiumDisabled,
+            isPremiumEnabled: !premiumConfiguration.isPremiumDisabled && !yoruHidesPremiumStatuses(),
             // Saved Messages' rule; My Profile shows the account's marks as today's (PeerInfoHeaderNode.swift:713).
             isOwnPeer: peer.id == context.account.peerId && !isMyProfile,
             isSuspiciousPeer: isSuspiciousPeer,
