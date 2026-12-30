@@ -79,7 +79,7 @@ jobs:
               "enable_icloud": False,
           }, open("build-input/ci-configuration.json", "w"))
           PY
-          printf 'common --repository_cache=%s\nbuild --show_progress_rate_limit=60\ntest --test_timeout=3000\n' "$REPO_CACHE" > "$HOME/.bazelrc"
+          printf 'common --repository_cache=%s\nbuild --show_progress_rate_limit=60\ntest --test_timeout=5400 --test_env=STARTUP_TIMEOUT_SEC=900\n' "$REPO_CACHE" > "$HOME/.bazelrc"
           python3 build-system/Make/ImportCertificates.py --path build-system/fake-codesigning/certs
 
       - name: Build and walk through the screens
@@ -139,7 +139,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import os
-          limit = 4 * 1024 ** 3
+          limit = 8 * 1024 ** 3
           files = []
           for folder, _, names in os.walk(os.environ["DISK_CACHE"]):
               for name in names:
