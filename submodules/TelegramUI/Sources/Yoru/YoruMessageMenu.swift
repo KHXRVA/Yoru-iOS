@@ -161,7 +161,7 @@ func yoruMessageSubmenuItems(context: AccountContext, controllerInteraction: Cha
     if let author = message.author, author.id != context.account.peerId, author.id != message.id.peerId {
         let dialogId = yoruDialogId(author.id)
         let isBanned = YoruFilters.shared.isShadowBanned(dialogId)
-        items.append(action(isBanned ? "menu.unshadow" : "menu.shadow", isBanned ? "Unmute" : "Muted", {
+        items.append(action(isBanned ? "menu.unshadow" : "menu.shadow", isBanned ? "User" : "Ban", {
             if !isBanned && !YoruFlag.filtersEnabled.isOn {
                 YoruFlag.filtersEnabled.set(true)
             }

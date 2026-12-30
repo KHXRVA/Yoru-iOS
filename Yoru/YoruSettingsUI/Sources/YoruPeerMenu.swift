@@ -112,7 +112,7 @@ private func yoruPeerMenuItems(context: AccountContext, peerId: EnginePeer.Id, i
     }
     if peerId.namespace != Namespaces.Peer.CloudGroup {
         let isBanned = YoruFilters.shared.isShadowBanned(dialogId)
-        items.append(.action(ContextMenuActionItem(text: yoruText(isBanned ? "menu.unshadow" : "menu.shadow", lang), icon: yoruIcon(isBanned ? "Unmute" : "Muted"), action: { _, f in
+        items.append(.action(ContextMenuActionItem(text: yoruText(isBanned ? "menu.unshadow" : "menu.shadow", lang), icon: yoruIcon(isBanned ? "User" : "Ban"), action: { _, f in
             if !isBanned && !YoruFlag.filtersEnabled.isOn {
                 YoruFlag.filtersEnabled.set(true)
             }
