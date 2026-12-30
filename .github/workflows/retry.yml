@@ -43,6 +43,11 @@ jobs:
             fi
             if [ "$overall" = completed ]; then
               stuck=0
+              head=$(gh api "repos/$REPO/git/ref/heads/$GITHUB_REF_NAME" --jq '.object.sha' 2>/dev/null) || continue
+              if [ "$head" != "$GITHUB_SHA" ]; then
+                echo "A newer commit has taken over"
+                exit 0
+              fi
               gh api -X POST "repos/$REPO/actions/runs/$run/rerun" && echo "restarted"
             elif [ "$status" = missing ]; then
               stuck=$((stuck + 1))
