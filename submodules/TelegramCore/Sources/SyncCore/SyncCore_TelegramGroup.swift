@@ -1,4 +1,5 @@
 import Postbox
+import YoruSettings
 import FlatBuffers
 import FlatSerialization
 
@@ -171,7 +172,7 @@ public final class TelegramGroup: Peer, Equatable {
     
     public init(id: PeerId, title: String, photo: [TelegramMediaImageRepresentation], participantCount: Int, role: TelegramGroupRole, membership: TelegramGroupMembership, flags: TelegramGroupFlags, defaultBannedRights: TelegramChatBannedRights?, migrationReference: TelegramGroupToChannelMigrationReference?, creationDate: Int32, version: Int) {
         self.id = id
-        self.title = title
+        self.title = yoruCleanTitle(title)
         self.photo = photo
         self.participantCount = participantCount
         self.role = role
@@ -185,7 +186,7 @@ public final class TelegramGroup: Peer, Equatable {
     
     public init(decoder: PostboxDecoder) {
         self.id = PeerId(decoder.decodeInt64ForKey("i", orElse: 0))
-        self.title = decoder.decodeStringForKey("t", orElse: "")
+        self.title = yoruCleanTitle(decoder.decodeStringForKey("t", orElse: ""))
         self.photo = decoder.decodeObjectArrayForKey("ph")
         self.participantCount = Int(decoder.decodeInt32ForKey("pc", orElse: 0))
         if let role = decoder.decodeObjectForKey("rv", decoder: { TelegramGroupRole(decoder: $0) }) as? TelegramGroupRole {
@@ -246,7 +247,7 @@ public final class TelegramGroup: Peer, Equatable {
 
     public init(flatBuffersObject: TelegramCore_TelegramGroup) throws {
         self.id = PeerId(flatBuffersObject.id)
-        self.title = flatBuffersObject.title
+        self.title = yoruCleanTitle(flatBuffersObject.title)
         self.photo = try (0 ..< flatBuffersObject.photoCount).map { try TelegramMediaImageRepresentation(flatBuffersObject: flatBuffersObject.photo(at: $0)!) }
         self.participantCount = Int(flatBuffersObject.participantCount)
         

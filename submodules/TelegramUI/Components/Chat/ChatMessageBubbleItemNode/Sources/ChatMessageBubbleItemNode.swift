@@ -2243,8 +2243,13 @@ public class ChatMessageBubbleItemNode: ChatMessageItemView, ChatMessagePreviewI
             needsSummarizeButton = false
         }
         let isAd = item.content.firstMessage.adAttribute != nil
-        if YoruFlag.hideShareButton.isOn {
-            needsShareButton = false
+        switch item.associatedData.subject {
+        case .pinnedMessages, .customChatContents:
+            break
+        default:
+            if sourceReference == nil && yoruHidesShareButton(peerId: item.message.id.peerId, accountPeerId: item.context.account.peerId) {
+                needsShareButton = false
+            }
         }
         if isAd {
             needsShareButton = true

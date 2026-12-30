@@ -10,6 +10,14 @@ private func yoruRoundVideoDimensions(_ side: CGFloat) -> CGSize {
     return CGSize(width: scaled, height: scaled)
 }
 
+public func yoruHidesShareButton(peerId: EnginePeer.Id, accountPeerId: EnginePeer.Id) -> Bool {
+    return YoruFlag.hideShareButton.isOn && !peerId.isRepliesOrSavedMessages(accountPeerId: accountPeerId)
+}
+
+public func yoruContentAlpha(message: EngineRawMessage) -> CGFloat {
+    return message.yoruDeletedDate != nil && YoruDeletedSettings.shared.isTransparent ? 0.6 : 1.0
+}
+
 public struct ChatMessageItemWidthFill {
     public var compactInset: CGFloat
     public var compactWidthBoundary: CGFloat

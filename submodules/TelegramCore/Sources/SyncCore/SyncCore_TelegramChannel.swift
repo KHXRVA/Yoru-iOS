@@ -1,4 +1,5 @@
 import Postbox
+import YoruSettings
 import FlatBuffers
 import FlatSerialization
 
@@ -312,7 +313,7 @@ public final class TelegramChannel: Peer, Equatable {
     ) {
         self.id = id
         self.accessHash = accessHash
-        self.title = title
+        self.title = yoruCleanTitle(title)
         self.username = username
         self.photo = photo
         self.creationDate = creationDate
@@ -352,7 +353,7 @@ public final class TelegramChannel: Peer, Equatable {
         } else {
             self.accessHash = nil
         }
-        self.title = decoder.decodeStringForKey("t", orElse: "")
+        self.title = yoruCleanTitle(decoder.decodeStringForKey("t", orElse: ""))
         self.username = decoder.decodeOptionalStringForKey("un")
         self.photo = decoder.decodeObjectArrayForKey("ph")
         self.creationDate = decoder.decodeInt32ForKey("d", orElse: 0)
@@ -641,7 +642,7 @@ public final class TelegramChannel: Peer, Equatable {
     public init(flatBuffersObject: TelegramCore_TelegramChannel) throws {
         self.id = PeerId(flatBuffersObject: flatBuffersObject.id)
         self.accessHash = try flatBuffersObject.accessHash.flatMap(TelegramPeerAccessHash.init)
-        self.title = flatBuffersObject.title
+        self.title = yoruCleanTitle(flatBuffersObject.title)
         self.username = flatBuffersObject.username
         self.photo = try (0 ..< flatBuffersObject.photoCount).map { try TelegramMediaImageRepresentation(flatBuffersObject: flatBuffersObject.photo(at: $0)!) }
         self.creationDate = flatBuffersObject.creationDate

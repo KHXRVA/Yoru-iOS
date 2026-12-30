@@ -1,4 +1,5 @@
 import Postbox
+import YoruSettings
 import FlatBuffers
 import FlatSerialization
 
@@ -65,7 +66,7 @@ public final class TelegramCommunity: Peer, Equatable {
     ) {
         self.id = id
         self.accessHash = accessHash
-        self.title = title
+        self.title = yoruCleanTitle(title)
         self.photo = photo
         self.creationDate = creationDate
         self.participationStatus = participationStatus
@@ -88,7 +89,7 @@ public final class TelegramCommunity: Peer, Equatable {
         } else {
             self.accessHash = nil
         }
-        self.title = decoder.decodeStringForKey("t", orElse: "")
+        self.title = yoruCleanTitle(decoder.decodeStringForKey("t", orElse: ""))
         self.photo = decoder.decodeObjectArrayForKey("ph")
         self.creationDate = decoder.decodeInt32ForKey("d", orElse: 0)
         self.participationStatus = TelegramCommunityParticipationStatus(rawValue: decoder.decodeInt32ForKey("ps", orElse: 0)) ?? .member
@@ -137,7 +138,7 @@ public final class TelegramCommunity: Peer, Equatable {
     public init(flatBuffersObject: TelegramCore_TelegramCommunity) throws {
         self.id = PeerId(flatBuffersObject: flatBuffersObject.id)
         self.accessHash = try flatBuffersObject.accessHash.flatMap(TelegramPeerAccessHash.init)
-        self.title = flatBuffersObject.title
+        self.title = yoruCleanTitle(flatBuffersObject.title)
         self.photo = try (0 ..< flatBuffersObject.photoCount).map { try TelegramMediaImageRepresentation(flatBuffersObject: flatBuffersObject.photo(at: $0)!) }
         self.creationDate = flatBuffersObject.creationDate
         self.participationStatus = TelegramCommunityParticipationStatus(rawValue: flatBuffersObject.participationStatus) ?? .member

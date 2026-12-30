@@ -75,6 +75,14 @@ if let clean = YoruCleanText("a\u{0301}\u{0302}\u{0303}\u{0304}b \u{1F600}c") {
 } else {
     check(false, "zalgo found")
 }
+check(YoruCleanText("\u{1000}\u{103D}\u{103E}\u{102D}\u{102F}\u{1037}") == nil, "burmese stays")
+check(YoruCleanText("\u{0E2A}\u{0E47}\u{0E47}\u{0E47}\u{0E47}\u{0E47}\u{0E47}\u{0E47}x")?.text == "\u{0E2A}x", "thai zalgo removed")
+check(yoruCleanTitle("a\u{202E}b\u{0301}\u{0302}\u{0303}") == "a\u{202E}b\u{0301}\u{0302}\u{0303}", "names stay while the switch is off")
+YoruFlag.filterZalgo.set(true)
+check(yoruCleanTitle("a\u{202E}b\u{0301}\u{0302}\u{0303}") == "ab", "names are cleaned")
+check(yoruCleanTitle("\u{0301}\u{0302}\u{0303}") == "\u{2060}", "a name never becomes empty")
+check(yoruCleanName(nil) == nil && yoruCleanName("") == "", "missing names stay")
+YoruFlag.filterZalgo.set(false)
 
 let reactions = YoruPinnedReactions.shared
 reactions.setText("\u{1F525} text1 \u{1F44D}\u{1F525}\u{2764}\u{FE0F}", isChannel: true)

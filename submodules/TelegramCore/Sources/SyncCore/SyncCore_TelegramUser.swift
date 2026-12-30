@@ -1,4 +1,5 @@
 import Postbox
+import YoruSettings
 import FlatBuffers
 import FlatSerialization
 
@@ -283,8 +284,8 @@ public final class TelegramUser: Peer, Equatable {
     ) {
         self.id = id
         self.accessHash = accessHash
-        self.firstName = firstName
-        self.lastName = lastName
+        self.firstName = yoruCleanName(firstName)
+        self.lastName = yoruCleanName(lastName)
         self.username = username
         self.phone = phone
         self.photo = photo
@@ -318,8 +319,8 @@ public final class TelegramUser: Peer, Equatable {
             self.accessHash = nil
         }
         
-        self.firstName = decoder.decodeOptionalStringForKey("fn")
-        self.lastName = decoder.decodeOptionalStringForKey("ln")
+        self.firstName = yoruCleanName(decoder.decodeOptionalStringForKey("fn"))
+        self.lastName = yoruCleanName(decoder.decodeOptionalStringForKey("ln"))
         
         self.username = decoder.decodeOptionalStringForKey("un")
         self.phone = decoder.decodeOptionalStringForKey("p")
@@ -608,8 +609,8 @@ public final class TelegramUser: Peer, Equatable {
     public init(flatBuffersObject: TelegramCore_TelegramUser) throws {
         self.id = PeerId(flatBuffersObject.id)
         self.accessHash = try flatBuffersObject.accessHash.flatMap(TelegramPeerAccessHash.init)
-        self.firstName = flatBuffersObject.firstName
-        self.lastName = flatBuffersObject.lastName
+        self.firstName = yoruCleanName(flatBuffersObject.firstName)
+        self.lastName = yoruCleanName(flatBuffersObject.lastName)
         self.username = flatBuffersObject.username
         self.phone = flatBuffersObject.phone
         self.photo = try (0 ..< flatBuffersObject.photoCount).map { try TelegramMediaImageRepresentation(flatBuffersObject: flatBuffersObject.photo(at: $0)!) }
