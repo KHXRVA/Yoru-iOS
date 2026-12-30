@@ -19,7 +19,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: yoru-${{ github.ref }}-${{ inputs.configuration || 'debug_arm64' }}-${{ inputs.xcode }}
+  group: yoru-${{ github.ref }}-${{ inputs.configuration }}-${{ inputs.xcode }}
   cancel-in-progress: true
 
 jobs:
@@ -27,9 +27,9 @@ jobs:
     runs-on: ${{ (inputs.xcode == '27.1' || github.ref_name == 'ci-27') && 'xcode-27' || 'macos-26' }}
     timeout-minutes: 355
     env:
-      CONFIGURATION: ${{ inputs.configuration || 'debug_arm64' }}
+      CONFIGURATION: ${{ inputs.configuration || (github.ref_name == 'ci-release' && 'release_arm64') || 'debug_arm64' }}
       XCODE_VERSION: ${{ (inputs.xcode == '27.1' || github.ref_name == 'ci-27') && '27.1' || '26.6' }}
-      LOG_BRANCH: ${{ github.ref_name == 'ci-27' && 'ci-log-27' || 'ci-log' }}
+      LOG_BRANCH: ${{ (github.ref_name == 'ci-27' && 'ci-log-27') || (github.ref_name == 'ci-release' && 'ci-log-release') || 'ci-log' }}
       DISK_CACHE: /Users/runner/bazel-disk-cache
       REPO_CACHE: /Users/runner/bazel-repo-cache
     steps:
@@ -134,6 +134,16 @@ jobs:
           path: build/artifacts/Yoru.ipa
           compression-level: 0
           if-no-files-found: error
+
+      - name: Upload the symbols
+        if: env.HAS_KEYS == 'true' && env.CONFIGURATION == 'release_arm64'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Yoru-symbols-${{ github.run_number }}
+          path: build/artifacts/Swiftgram.DSYMs.zip
+          compression-level: 0
+          retention-days: 60
+          if-no-files-found: warn
 
       - name: Publish compiler errors
         if: failure() && steps.build.outcome == 'failure'
