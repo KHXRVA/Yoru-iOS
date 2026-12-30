@@ -10,6 +10,8 @@ public let yoruDemoEnabled: Bool = {
     #endif
 }()
 
+public let yoruDemoIsDark: Bool = yoruDemoEnabled && CommandLine.arguments.contains("--yoru-demo-dark")
+
 private let yoruDemoSeeded = Atomic<Bool>(value: false)
 
 func yoruShouldSeedDemoAccount() -> Bool {
@@ -179,6 +181,19 @@ func yoruSeedDemoAccount(transaction: Transaction) -> AuthorizedAccountState {
         max.id: TelegramUserPresence(status: .present(until: now - 5400), lastActivity: now - 5400)
     ], merge: { _, updated in
         return updated
+    })
+    transaction.updatePeerCachedData(peerIds: Set([me.id, alice.id, max.id, bot.id]), update: { peerId, _ in
+        let cachedData = CachedUserData()
+            .withUpdatedPeerStatusSettings(PeerStatusSettings())
+            .withUpdatedBusinessIntro(nil)
+            .withUpdatedPersonalChannel(nil)
+        return peerId == alice.id ? cachedData.withUpdatedAbout("Night walks, maps and long bridges") : cachedData
+    })
+    transaction.updatePeerCachedData(peerIds: Set([group.id]), update: { _, _ in
+        return CachedGroupData().withUpdatedPeerStatusSettings(PeerStatusSettings())
+    })
+    transaction.updatePeerCachedData(peerIds: Set([channel.id]), update: { _, _ in
+        return CachedChannelData().withUpdatedPeerStatusSettings(PeerStatusSettings()).withUpdatedAbout("Everything that happens in the city")
     })
     if let hole = telegramPostboxSeedConfiguration.initializeChatListWithHole.topLevel {
         transaction.replaceChatListHole(groupId: .root, index: hole.index, hole: nil)

@@ -64,7 +64,7 @@ final class YoruScreens: XCTestCase {
         self.prefix = prefix
         self.words = isRussian ? self.russian : self.english
         XCUIDevice.shared.appearance = isDark ? .dark : .light
-        self.start(["--yoru-demo"] + (isRussian ? ["--yoru-demo-russian"] : []))
+        self.start(["--yoru-demo"] + (isRussian ? ["--yoru-demo-russian"] : []) + (isDark ? ["--yoru-demo-dark"] : []))
         let chat = self.row("Alice Moon")
         let _ = chat.waitForExistence(timeout: 40.0)
         self.dismissSystemAlerts()
@@ -156,6 +156,7 @@ final class YoruScreens: XCTestCase {
     }
 
     private func back() {
+        self.closeMenu()
         let button = self.app.buttons["Back"].firstMatch
         if button.exists && button.isHittable {
             button.tap()
@@ -166,8 +167,17 @@ final class YoruScreens: XCTestCase {
     }
 
     private func closeMenu() {
-        self.point(0.5, 0.04).tap()
-        sleep(1)
+        let area = self.app.buttons["Dismiss Context Menu"].firstMatch
+        for (x, y) in [(0.985, 0.13), (0.015, 0.13), (0.015, 0.93), (0.985, 0.97)] as [(CGFloat, CGFloat)] {
+            guard area.exists else {
+                return
+            }
+            self.point(x, y).tap()
+            sleep(1)
+        }
+        if area.exists {
+            self.capture("stuck-menu")
+        }
     }
 
     private func closeSheet() {
@@ -340,7 +350,7 @@ final class YoruScreens: XCTestCase {
     }
 
     private func walkSettings() {
-        self.openTab("Settings", position: 0.86)
+        self.openTab("Settings", position: 0.66)
         self.captureWhole("settings")
         guard self.tap("Yoru") else {
             self.capture("no-yoru")
@@ -368,8 +378,7 @@ final class YoruScreens: XCTestCase {
     private func walkChoice(_ key: String) {
         if self.tap(self.word(key)) {
             self.capture("choice-" + key)
-            self.point(0.5, 0.08).tap()
-            sleep(1)
+            self.closeMenu()
         }
     }
 
