@@ -4,10 +4,6 @@ import AccountContext
 import YoruSettings
 import YoruSettingsUI
 
-func yoruMessageKey(_ id: EngineMessage.Id) -> String {
-    return "\(id.peerId.toInt64())_\(id.namespace)_\(id.id)"
-}
-
 func yoruFilterText(messages: [EngineRawMessage]) -> String {
     return yoruFilterText(messages.map { YoruFilterContent(text: $0.text, attributes: $0.attributes, media: $0.media) })
 }

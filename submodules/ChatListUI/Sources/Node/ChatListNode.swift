@@ -2498,13 +2498,14 @@ public final class ChatListNode: ListViewImpl {
         }
         |> distinctUntilChanged
         
+        let filteredState: Signal<ChatListNodeState, NoError> = yoruRepeatingOnFilterChange(self.statePromise.get())
         let chatListNodeViewTransition = combineLatest(queue: viewProcessingQueue,
             hideArchivedFolderByDefault,
             displayArchiveIntro,
             storageInfo,
             savedMessagesPeer,
             chatListViewUpdate,
-            self.statePromise.get(),
+            filteredState,
             contacts,
             chatListFilters,
             accountIsPremium

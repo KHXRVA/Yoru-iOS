@@ -122,18 +122,21 @@ private func yoruPeerMenuItems(context: AccountContext, peerId: EnginePeer.Id, i
             f(.default)
         })))
     }
-    items.append(.separator)
-    items.append(yoruConfirmedItem(presentationData, key: "peer.reactions", icon: "Clear", action: {
+    var cleaning: [ContextMenuItem] = [yoruBackItem(presentationData), .separator]
+    cleaning.append(yoruConfirmedItem(presentationData, key: "peer.reactions", icon: "Clear", action: {
         let _ = yoruRemoveMyReactions(account: context.account, peerId: peerId).start()
     }))
     if isGroup {
-        items.append(yoruConfirmedItem(presentationData, key: "peer.own", icon: "Delete", action: {
+        cleaning.append(yoruConfirmedItem(presentationData, key: "peer.own", icon: "Delete", action: {
             let _ = yoruDeleteMyMessages(context: context, peerId: peerId).start()
         }))
     }
-    items.append(yoruConfirmedItem(presentationData, key: "peer.clear", icon: "ClearMessages", action: {
+    cleaning.append(yoruConfirmedItem(presentationData, key: "peer.clear", icon: "ClearMessages", action: {
         let _ = yoruClearDeletedMessages(account: context.account, peerId: peerId).start()
     }))
+    items.append(.action(ContextMenuActionItem(text: yoruText("peer.clean", lang), textColor: .destructive, icon: yoruIcon("ClearMessages", destructive: true), action: { c, _ in
+        c?.pushItems(items: .single(ContextController.Items(content: .list(cleaning))))
+    })))
     return items
 }
 

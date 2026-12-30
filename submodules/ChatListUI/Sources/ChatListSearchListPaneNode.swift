@@ -1272,7 +1272,7 @@ public enum ChatListSearchEntry: Comparable, Identifiable {
                         }
                     }
                     return ChatListItem(presentationData: presentationData, context: context, chatListLocation: location, filterData: nil, index: index, content: .peer(ChatListItemContent.PeerData(
-                        messages: [message],
+                        messages: yoruPreviewMessages([message], accountPeerId: context.account.peerId),
                         peer: peer,
                         threadInfo: chatThreadInfo,
                         combinedReadState: readState,

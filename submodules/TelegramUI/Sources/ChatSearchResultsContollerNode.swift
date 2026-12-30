@@ -90,7 +90,7 @@ private enum ChatListSearchEntry: Comparable, Identifiable {
                     filterData: nil,
                     index: .chatList(EngineChatList.Item.Index.ChatList(pinningIndex: nil, messageIndex: message.index)),
                     content: .peer(ChatListItemContent.PeerData(
-                        messages: [message],
+                        messages: yoruPreviewMessages([message], accountPeerId: context.account.peerId),
                         peer: peer,
                         threadInfo: nil,
                         combinedReadState: readState,

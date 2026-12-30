@@ -353,7 +353,8 @@ final class ChatListV2PageData {
         let animationHistory = ChatListV2AnimationHistory()
         let rowRefresh = ChatListV2RowRefresh<ChatListV2RowRefreshInputs>()
         let removingItemId = interactionHost.removingItemId
-        self.disposable = (combineLatest(queue: self.queue, views, hideArchivedFolderByDefault, interactionHost.statePromise.get(), self.sideInsets.get(), chatListFilters, accountIsPremium, extras)
+        let interactionState: Signal<ChatListNodeState, NoError> = yoruRepeatingOnFilterChange(interactionHost.statePromise.get())
+        self.disposable = (combineLatest(queue: self.queue, views, hideArchivedFolderByDefault, interactionState, self.sideInsets.get(), chatListFilters, accountIsPremium, extras)
         |> map { [weak interactionHost] viewAndRequest, hideArchivedFolderByDefault, state, sideInsets, chatListFilters, isPremium, extras -> (ChatListV2PageUpdate, Request)? in
             let (sideListParentPeer, displayArchiveIntro, contacts) = extras
             guard let interaction = interactionHost?.interaction else {

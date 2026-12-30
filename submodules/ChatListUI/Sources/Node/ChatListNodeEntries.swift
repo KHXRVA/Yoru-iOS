@@ -729,7 +729,7 @@ public func chatListNodeEntriesForView(view: EngineChatList, state: ChatListNode
         if let peerId = peerId, state.pendingRemovalItemIds.contains(ChatListNodeState.ItemId(peerId: peerId, threadId: threadId)) {
             continue loop
         }
-        var updatedMessages = entry.messages
+        var updatedMessages = yoruPreviewMessages(entry.messages, accountPeerId: accountPeerId)
         var updatedCombinedReadState = entry.readCounters
         if let peerId = peerId, state.pendingClearHistoryPeerIds.contains(ChatListNodeState.ItemId(peerId: peerId, threadId: threadId)) {
             updatedMessages = []
