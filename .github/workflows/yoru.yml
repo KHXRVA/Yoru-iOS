@@ -114,17 +114,27 @@ jobs:
           if [ "$CONFIGURATION" = release_arm64 ]; then
             EXTRA+=(--enableParallelSwiftmoduleGeneration)
           fi
-          python3 -u build-system/Make/Make.py \
-            --overrideXcodeVersion \
-            --cacheDir="$DISK_CACHE" \
-            build \
-            --configurationPath=build-input/ci-configuration.json \
-            --codesigningInformationPath=build-system/fake-codesigning \
-            --configuration="$CONFIGURATION" \
-            --buildNumber="$(( $(cat build_number_offset) + GITHUB_RUN_NUMBER ))" \
-            --outputBuildArtifactsPath=build/artifacts \
-            "${EXTRA[@]+"${EXTRA[@]}"}" 2>&1 | tee build.log
+          build() {
+            python3 -u build-system/Make/Make.py \
+              --overrideXcodeVersion \
+              --cacheDir="$DISK_CACHE" \
+              build \
+              --configurationPath=build-input/ci-configuration.json \
+              --codesigningInformationPath=build-system/fake-codesigning \
+              --configuration="$CONFIGURATION" \
+              --buildNumber="$(( $(cat build_number_offset) + GITHUB_RUN_NUMBER ))" \
+              --outputBuildArtifactsPath=build/artifacts \
+              "${EXTRA[@]+"${EXTRA[@]}"}" 2>&1 | tee build.log
+          }
+          for attempt in 1 2 3 4 5; do
+            if build; then
+              break
+            fi
+            python3 build-system/yoru/skip_optimization.py build.log .
+          done
           mv build/artifacts/Swiftgram.ipa build/artifacts/Yoru.ipa
+          python3 build-system/yoru/check_fixups.py build/artifacts/Yoru.ipa | tee -a build.log
+          ls -l build/artifacts
 
       - name: Compress the app
         if: env.HAS_KEYS == 'true' && env.CONFIGURATION != 'release_arm64'

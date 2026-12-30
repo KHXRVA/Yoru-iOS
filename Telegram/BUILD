@@ -988,7 +988,7 @@ genrule(
     name = "StripFramework",
     cmd_bash =
 """
-    echo 'for f in $$1/*.framework; do binary_name=`echo $$(basename $$f) | sed -e "s/\\\\.framework//"`; strip -ST $$f/$$binary_name; done;' > $(location StripFramework.sh)
+    echo 'for f in $$1/*.framework; do binary_name=`echo $$(basename $$f) | sed -e "s/\\\\.framework//"`; strip -Sx $$f/$$binary_name; done;' > $(location StripFramework.sh)
     echo '' >> $(location StripFramework.sh)
 """,
     outs = [
