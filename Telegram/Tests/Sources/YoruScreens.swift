@@ -182,10 +182,14 @@ final class YoruScreens: XCTestCase {
         self.capture("signed-in")
     }
 
-    private func openSettings() {
-        if let url = URL(string: "tg://settings") {
+    private func openLink(_ link: String) {
+        if #available(iOS 16.4, *), let url = URL(string: link) {
             self.app.open(url)
         }
+    }
+
+    private func openSettings() {
+        self.openLink("tg://settings")
         sleep(3)
         self.dismissSystemAlerts()
     }
@@ -306,9 +310,7 @@ final class YoruScreens: XCTestCase {
     }
 
     private func switchToRussian() -> Bool {
-        if let url = URL(string: "tg://settings/language") {
-            self.app.open(url)
-        }
+        self.openLink("tg://settings/language")
         sleep(4)
         self.prefix = "language"
         self.capture("list")
