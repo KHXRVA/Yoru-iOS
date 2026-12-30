@@ -213,10 +213,13 @@ public final class YoruPluginManager: @unchecked Sendable {
     }
 
     public func value(id: String, key: String) -> Any? {
-        guard let data = self.store.values(id: id).data(using: .utf8), let values = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
-            return nil
+        let defaults = self.locked { self.surfaces[id]?.defaults ?? "{}" }
+        for text in [self.store.values(id: id), defaults] {
+            if let data = text.data(using: .utf8), let values = try? JSONSerialization.jsonObject(with: data) as? [String: Any], let value = values[key] {
+                return value
+            }
         }
-        return values[key]
+        return nil
     }
 
     public func setValue(_ value: Any, id: String, key: String) {

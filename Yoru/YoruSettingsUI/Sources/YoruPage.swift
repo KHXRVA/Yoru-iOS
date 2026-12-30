@@ -32,18 +32,36 @@ private struct YoruRow: ItemListNodeEntry {
         case button(key: String, title: String, isDestructive: Bool, action: () -> Void)
         case input(text: String, placeholder: String, changed: (String) -> Void)
         case multiline(text: String, placeholder: String, changed: (String) -> Void)
+
+        var id: String {
+            switch self {
+            case let .header(text):
+                return "header:\(text)"
+            case let .notice(text):
+                return "notice:\(text)"
+            case let .toggle(key, _, _, _, _):
+                return "toggle:\(key)"
+            case let .choice(title, _, _, _, _):
+                return "choice:\(title)"
+            case let .link(key, _, _, _):
+                return "link:\(key)"
+            case let .button(key, _, _, _):
+                return "button:\(key)"
+            case let .input(_, placeholder, _):
+                return "input:\(placeholder)"
+            case let .multiline(_, placeholder, _):
+                return "multiline:\(placeholder)"
+            }
+        }
     }
 
+    let stableId: String
     let index: Int
     let section: ItemListSectionId
     let content: Content
 
-    var stableId: Int {
-        return self.index
-    }
-
     static func ==(lhs: YoruRow, rhs: YoruRow) -> Bool {
-        if lhs.index != rhs.index || lhs.section != rhs.section {
+        if lhs.stableId != rhs.stableId || lhs.index != rhs.index || lhs.section != rhs.section {
             return false
         }
         switch (lhs.content, rhs.content) {
@@ -205,6 +223,7 @@ final class YoruRows {
     let lang: String
     let presentationData: PresentationData
     private var section: ItemListSectionId = 0
+    private var idCounts: [String: Int] = [:]
     fileprivate var rows: [YoruRow] = []
 
     fileprivate init(page: YoruPage, presentationData: PresentationData) {
@@ -214,7 +233,10 @@ final class YoruRows {
     }
 
     private func add(_ content: YoruRow.Content) {
-        self.rows.append(YoruRow(index: self.rows.count, section: self.section, content: content))
+        let id = content.id
+        let count = self.idCounts[id] ?? 0
+        self.idCounts[id] = count + 1
+        self.rows.append(YoruRow(stableId: count == 0 ? id : "\(id)#\(count)", index: self.rows.count, section: self.section, content: content))
     }
 
     func text(_ key: String) -> String {

@@ -88,7 +88,8 @@ private let yoruBootstrap = """
         hasMessage: hooks.message.length > 0,
         commands: Object.keys(commands),
         menu: menu.map(function (item) { return item.title; }),
-        settings: settings.map(function (item) { return { key: item.key || "", type: item.type || "note", title: item.title || "", options: item.options || [] }; })
+        settings: settings.map(function (item) { return { key: item.key || "", type: item.type || "note", title: item.title || "", options: item.options || [] }; }),
+        defaults: JSON.stringify(settings.reduce(function (all, item) { if (item.key && item.default !== undefined) { all[item.key] = item.default; } return all; }, {}))
       });
     }
   };
@@ -101,6 +102,7 @@ struct YoruPluginSurface: Equatable {
     var commands: [String] = []
     var menu: [String] = []
     var settings: [YoruPluginSetting] = []
+    var defaults = "{}"
 }
 
 struct YoruPluginEnvironment {
@@ -269,6 +271,7 @@ final class YoruPlugin {
             }
             return YoruPluginSetting(key: item["key"] as? String ?? "", kind: kind, title: item["title"] as? String ?? "", options: (item["options"] as? [Any] ?? []).map { "\($0)" })
         }
+        surface.defaults = value["defaults"] as? String ?? "{}"
         self.surface = surface
     }
 
