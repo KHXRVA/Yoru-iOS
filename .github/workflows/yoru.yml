@@ -126,6 +126,18 @@ jobs:
             "${EXTRA[@]+"${EXTRA[@]}"}" 2>&1 | tee build.log
           mv build/artifacts/Swiftgram.ipa build/artifacts/Yoru.ipa
 
+      - name: Compress the app
+        if: env.HAS_KEYS == 'true' && env.CONFIGURATION != 'release_arm64'
+        run: |
+          set -euo pipefail
+          mkdir packed
+          unzip -q build/artifacts/Yoru.ipa -d packed
+          (cd packed && zip -qry -6 ../Yoru.ipa .)
+          rm -rf packed
+          unzip -tq Yoru.ipa
+          ls -l build/artifacts/Yoru.ipa Yoru.ipa
+          mv Yoru.ipa build/artifacts/Yoru.ipa
+
       - name: Upload the app
         if: env.HAS_KEYS == 'true'
         uses: actions/upload-artifact@v4
