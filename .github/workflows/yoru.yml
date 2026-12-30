@@ -101,6 +101,10 @@ jobs:
           PY
           printf 'common --repository_cache=%s\nbuild --show_progress_rate_limit=60\nbuild --keep_going\n' "$REPO_CACHE" > "$HOME/.bazelrc"
           python3 build-system/Make/ImportCertificates.py --path build-system/fake-codesigning/certs
+          if [ "${XCODE_VERSION%%.*}" -lt 27 ]; then
+            sed -i '' 's/\["-Wl,-weak_framework,ScreenCaptureKit"\]/[]/' submodules/TelegramCallsUI/BUILD
+            ! grep -q 'weak_framework,ScreenCaptureKit' submodules/TelegramCallsUI/BUILD
+          fi
 
       - name: Build
         id: build
@@ -149,7 +153,14 @@ jobs:
           lines = text.splitlines()
           picked = []
           for index, line in enumerate(lines):
-              if re.search(r"\berror:|^ERROR:|undefined symbol|Undefined symbols", line):
+              if re.search(r"^ERROR:.*\bLinking\b", line):
+                  for next_line in lines[index:index + 3000]:
+                      if re.search(r"^ld: |^ERROR:|clang: |duplicate symbol|[Uu]ndefined symbol|referenced from|^\s+\S.* in \S+\.(o|a)|not found|Killed|signal", next_line):
+                          picked.append(next_line[:600])
+                      if "linker command failed" in next_line:
+                          break
+                  picked.append("")
+              elif re.search(r"\berror:|^ERROR:|undefined symbol|Undefined symbols|^ld: |duplicate symbol", line):
                   picked += lines[index:index + 6] + [""]
           open("report/errors.txt", "w").write("\n".join(picked[:4000] or lines[-300:]) + "\n")
           PY
