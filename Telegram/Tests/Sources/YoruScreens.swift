@@ -479,7 +479,10 @@ final class YoruScreens: XCTestCase {
             }
         case "appearance":
             if self.tap(self.word("pinned")) {
-                sleep(1)
+                guard self.element(self.word("pinnedOn")).waitForExistence(timeout: 10.0) else {
+                    self.capture("appearance-pinned-missing")
+                    return
+                }
                 self.capture("appearance-pinned")
                 if !self.isSecondPass {
                     self.flip(self.word("pinnedOn"))

@@ -23,12 +23,9 @@ public final class YoruPinnedReactionsMode {
 
 public func yoruPinnedReactionsScreen(context: AccountContext, isOn: Bool, reactions: [MessageReaction.Reaction], mode: YoruPinnedReactionsMode) -> Signal<ViewController, NoError> {
     return context.engine.stickers.availableReactions()
-    |> mapToSignal { availableReactions -> Signal<AvailableReactions, NoError> in
-        if let availableReactions {
-            return .single(availableReactions)
-        }
-        return .complete()
-    }
+    |> filter { $0 != nil }
+    |> take(1)
+    |> timeout(2.0, queue: .mainQueue(), alternate: .single(nil))
     |> take(1)
     |> mapToSignal { availableReactions -> Signal<ViewController, NoError> in
         let fileIds = reactions.compactMap { reaction -> Int64? in
@@ -39,6 +36,8 @@ public func yoruPinnedReactionsScreen(context: AccountContext, isOn: Bool, react
         }
         return context.engine.stickers.resolveInlineStickers(fileIds: fileIds)
         |> take(1)
+        |> timeout(3.0, queue: .mainQueue(), alternate: context.engine.stickers.resolveInlineStickersLocal(fileIds: fileIds))
+        |> take(1)
         |> deliverOnMainQueue
         |> map { files -> ViewController in
             let items = reactions.compactMap { reaction -> EmojiComponentReactionItem? in
@@ -47,7 +46,7 @@ public func yoruPinnedReactionsScreen(context: AccountContext, isOn: Bool, react
                     return files[fileId].flatMap { EmojiComponentReactionItem(reaction: reaction, file: TelegramMediaFile.Accessor($0)) }
                 case let .builtin(value):
                     let plain = yoruPlainEmoji(value)
-                    for item in availableReactions.reactions {
+                    for item in availableReactions?.reactions ?? [] {
                         if case let .builtin(other) = item.value, yoruPlainEmoji(other) == plain {
                             return EmojiComponentReactionItem(reaction: item.value, file: item.selectAnimation)
                         }
@@ -58,7 +57,22 @@ public func yoruPinnedReactionsScreen(context: AccountContext, isOn: Bool, react
                 }
             }
             let content = PeerAllowedReactionsScreen.Content(isEnabled: isOn, enabledReactions: items, availableReactions: availableReactions, reactionSettings: nil, isStarReactionAvailable: false)
-            return PeerAllowedReactionsScreen(context: context, peerId: context.account.peerId, initialContent: content, yoru: mode)
+            let shown = items.map { item -> MessageReaction.Reaction in
+                if case let .builtin(value) = item.reaction {
+                    return .builtin(yoruPlainEmoji(value))
+                }
+                return item.reaction
+            }
+            let missing = reactions.filter { reaction in
+                if case let .builtin(value) = reaction {
+                    return !shown.contains(.builtin(yoruPlainEmoji(value)))
+                }
+                return !shown.contains(reaction)
+            }
+            let updatedMode = YoruPinnedReactionsMode(title: mode.title, switchTitle: mode.switchTitle, switchInfo: mode.switchInfo, info: mode.info, save: { isOn, reactions in
+                mode.save(isOn, reactions + missing)
+            })
+            return PeerAllowedReactionsScreen(context: context, peerId: context.account.peerId, initialContent: content, yoru: updatedMode)
         }
     }
 }
