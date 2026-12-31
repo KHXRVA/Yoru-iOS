@@ -4,7 +4,7 @@ import YoruSettings
 
 private let yoruMaxEditHistoryEntries = 50
 
-func yoruMessageWithEditHistory(previous: Message, updated: StoreMessage) -> StoreMessage {
+func yoruMessageWithEditHistory(accountPeerId: PeerId, previous: Message, updated: StoreMessage) -> StoreMessage {
     YoruPluginHooks.shared.edited(previous: previous, updated: updated)
     let exclusion = yoruSavingExclusion(peerId: previous.id.peerId)
     if exclusion == .never {
@@ -20,7 +20,9 @@ func yoruMessageWithEditHistory(previous: Message, updated: StoreMessage) -> Sto
     }
     let previousEditDate = (previous.attributes.first(where: { $0 is EditedMessageAttribute }) as? EditedMessageAttribute)?.date
     var entries = previous.yoruEditHistory
-    entries.append(YoruEditHistoryMessageAttribute.Entry(date: previousEditDate ?? previous.timestamp, text: previous.text, entities: previousEntities))
+    let entry = YoruEditHistoryMessageAttribute.Entry(date: previousEditDate ?? previous.timestamp, text: previous.text, entities: previousEntities)
+    entries.append(entry)
+    YoruSyncEngine.edited(accountPeerId: accountPeerId, messageId: previous.id, entry: entry)
     if entries.count > yoruMaxEditHistoryEntries {
         entries.removeFirst(entries.count - yoruMaxEditHistoryEntries)
     }

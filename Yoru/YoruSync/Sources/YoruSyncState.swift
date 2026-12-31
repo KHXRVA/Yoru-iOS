@@ -65,6 +65,14 @@ public struct YoruSyncState: Codable {
         return !self.outbox.isEmpty || !self.uploads.isEmpty
     }
 
+    public var waitingCount: Int {
+        return self.outbox.count
+    }
+
+    public mutating func announce(now: Double) {
+        self.ackSince = now - yoruSyncAckDelay
+    }
+
     public func isProcessed(_ postId: Int32) -> Bool {
         return self.posts["\(postId)"]?.isProcessed ?? false
     }

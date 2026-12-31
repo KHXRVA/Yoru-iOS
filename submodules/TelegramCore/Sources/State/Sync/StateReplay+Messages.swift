@@ -13,6 +13,7 @@ extension ReplayContext {
     func applyAddMessages(_ messages: [StoreMessage], _ location: AddMessagesLocation) {
         if case .UpperHistoryBlock = location {
             YoruPluginHooks.shared.received(transaction: transaction, messages: messages)
+            YoruSyncEngine.received(accountPeerId: accountPeerId, messages: messages)
             yoruRecordHiddenUnread(transaction: transaction, accountPeerId: accountPeerId, messages: messages)
         }
         let atTheTop = location == .UpperHistoryBlock || location == .InOrder
@@ -389,7 +390,7 @@ extension ReplayContext {
                 generatedEvent = reactionGeneratedEvent(previousMessage.reactionsAttribute, message.reactionsAttribute, message: message, transaction: transaction)
             }
 
-            return .update(yoruMessageWithEditHistory(previous: previousMessage, updated: mergedServerMessageUpdate(previous: previousMessage, updated: message)))
+            return .update(yoruMessageWithEditHistory(accountPeerId: accountPeerId, previous: previousMessage, updated: mergedServerMessageUpdate(previous: previousMessage, updated: message)))
         })
         // A fetch in flight may be bringing the message with its old content, over the edited one or, with none stored
         // here, instead of it; it stores this edit in its place (Postbox's record of recent edits,

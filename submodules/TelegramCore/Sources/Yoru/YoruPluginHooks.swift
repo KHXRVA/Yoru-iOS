@@ -141,7 +141,7 @@ public final class YoruPluginHooks: @unchecked Sendable {
             return
         }
         let values = messages.compactMap { message -> YoruIncomingMessage? in
-            guard case let .Id(id) = message.id, id.namespace == Namespaces.Message.Cloud else {
+            guard case let .Id(id) = message.id, id.namespace == Namespaces.Message.Cloud, !YoruSyncEngine.isChannel(id.peerId) else {
                 return nil
             }
             let authorId = message.authorId ?? id.peerId

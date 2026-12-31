@@ -17,6 +17,9 @@ func yoruKeepDeletedMessage(transaction: Transaction, mediaBox: MediaBox, id: Me
     if let state = transaction.getState() as? AuthorizedAccountState, state.peerId == id.peerId {
         return false
     }
+    if YoruSyncEngine.isChannel(id.peerId) {
+        return false
+    }
     let exclusion = yoruSavingExclusion(peerId: id.peerId)
     if exclusion == .never || (exclusion == .default && !YoruSaveSettings.shared.saveDeletedMessages) {
         return false
@@ -46,17 +49,26 @@ func yoruKeepDeletedMessage(transaction: Transaction, mediaBox: MediaBox, id: Me
         }
     }
     let deletionDate = Int32(CFAbsoluteTimeGetCurrent() + NSTimeIntervalSince1970)
+    yoruMarkDeleted(transaction: transaction, mediaBox: mediaBox, id: id, date: deletionDate)
+    YoruPluginHooks.shared.deleted(message)
+    if let state = transaction.getState() as? AuthorizedAccountState {
+        YoruSyncEngine.deleted(accountPeerId: state.peerId, message: message, date: deletionDate)
+    }
+    return true
+}
+
+func yoruMarkDeleted(transaction: Transaction, mediaBox: MediaBox, id: MessageId, date: Int32) {
     transaction.updateMessage(id, update: { currentMessage in
         let storeForwardInfo = currentMessage.forwardInfo.flatMap(StoreMessageForwardInfo.init)
         var attributes = currentMessage.attributes
-        attributes.append(YoruDeletedMessageAttribute(date: deletionDate))
+        attributes.append(YoruDeletedMessageAttribute(date: date))
         attributes = yoruAttributesWithCurrentState(transaction: transaction, peerId: id.peerId, attributes: attributes)
         return .update(StoreMessage(id: currentMessage.id, customStableId: nil, globallyUniqueId: currentMessage.globallyUniqueId, groupingKey: currentMessage.groupingKey, threadId: currentMessage.threadId, timestamp: currentMessage.timestamp, flags: StoreMessageFlags(currentMessage.flags), tags: currentMessage.tags, globalTags: currentMessage.globalTags, localTags: currentMessage.localTags, forwardInfo: storeForwardInfo, authorId: currentMessage.author?.id, text: currentMessage.text, attributes: attributes, media: currentMessage.media))
     })
-    YoruDeletedMedia.shared(mediaBox: mediaBox).keep(message: message)
-    YoruPluginHooks.shared.deleted(message)
+    if let message = transaction.getMessage(id) {
+        YoruDeletedMedia.shared(mediaBox: mediaBox).keep(message: message)
+    }
     yoruDeletedMessagesUpdates.putNext(id.peerId)
-    return true
 }
 
 private func yoruIsDiscussionGroup(transaction: Transaction, peerId: PeerId) -> Bool {
@@ -129,7 +141,7 @@ func yoruGlobalIdsToDelete(transaction: Transaction, mediaBox: MediaBox, ids: [I
     }
 }
 
-private func yoruAttributesWithCurrentState(transaction: Transaction, peerId: PeerId, attributes: [MessageAttribute]) -> [MessageAttribute] {
+func yoruAttributesWithCurrentState(transaction: Transaction, peerId: PeerId, attributes: [MessageAttribute]) -> [MessageAttribute] {
     guard let pts = (transaction.getPeerChatState(peerId) as? ChannelState)?.pts else {
         return attributes
     }

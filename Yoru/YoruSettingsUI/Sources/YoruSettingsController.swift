@@ -14,7 +14,7 @@ import QrCodeUI
 import YoruSettings
 
 public func yoruSettingsController(context: AccountContext) -> ViewController {
-    return yoruPageController(context: context, title: { _ in "Yoru" }, rows: { rows in
+    return yoruPageController(context: context, title: { _ in "Yoru" }, observes: YoruSyncEngine.didChangeNotification, rows: { rows in
         let page = rows.page
         let ghost = YoruGhostSettings.current(accountId: context.account.peerId.toInt64())
         rows.group()
@@ -24,6 +24,7 @@ public func yoruSettingsController(context: AccountContext) -> ViewController {
         rows.link("saving") { page.push(yoruSavingController(context: context)) }
         rows.link("media") { page.push(yoruMediaController(context: context)) }
         rows.link("filters") { page.push(yoruFiltersController(context: context)) }
+        rows.link("sync", label: rows.text(YoruSyncEngine.current(accountPeerId: context.account.peerId)?.status.isOn == true ? "sync.on" : "filters.off")) { page.push(yoruSyncController(context: context)) }
         rows.group()
         rows.link("appearance") { page.push(yoruAppearanceController(context: context)) }
         rows.link("plugins") { page.push(yoruPluginsController(context: context)) }
