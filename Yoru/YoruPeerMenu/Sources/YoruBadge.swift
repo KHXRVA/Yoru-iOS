@@ -24,15 +24,36 @@ public func yoruHasBadge(_ peer: EnginePeer) -> Bool {
     return yoruBadge(peer) != nil
 }
 
+private var yoruBadgeImages: [String: UIImage] = [:]
+
 public func yoruBadgeImage(_ peer: EnginePeer) -> UIImage? {
     guard let badge = yoruBadge(peer) else {
         return nil
     }
-    let color = UIColor(rgb: badge.color)
-    if let symbol = yoruBadgeSymbols[badge.icon], let image = UIImage(systemName: symbol, withConfiguration: UIImage.SymbolConfiguration(pointSize: 17.0, weight: .semibold)) {
-        return image.withTintColor(color, renderingMode: .alwaysOriginal)
+    let key = "\(badge.icon) \(badge.color)"
+    if let image = yoruBadgeImages[key] {
+        return image
     }
-    return generateTintedImage(image: UIImage(bundleImageName: "YoruBadge"), color: color)
+    let color = UIColor(rgb: badge.color)
+    let image: UIImage?
+    if let symbol = yoruBadgeSymbols[badge.icon], let symbolImage = UIImage(systemName: symbol, withConfiguration: UIImage.SymbolConfiguration(pointSize: 17.0, weight: .semibold)) {
+        image = symbolImage.withTintColor(color, renderingMode: .alwaysOriginal)
+    } else {
+        image = yoruToriiImage(color: color)
+    }
+    yoruBadgeImages[key] = image
+    return image
+}
+
+private func yoruToriiImage(color: UIColor) -> UIImage? {
+    guard let seal = generateTintedImage(image: UIImage(bundleImageName: "YoruBadge"), color: color), let torii = UIImage(bundleImageName: "YoruBadgeTorii") else {
+        return nil
+    }
+    return UIGraphicsImageRenderer(size: seal.size).image { _ in
+        let rect = CGRect(origin: CGPoint(), size: seal.size)
+        seal.draw(in: rect)
+        torii.draw(in: rect)
+    }
 }
 
 public func yoruShowBadge(context: AccountContext, peer: EnginePeer) {
