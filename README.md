@@ -4,7 +4,15 @@
 
 > В разработке: готовой сборки пока нет, функции ниже ещё не проверены на айфоне.
 
-Канал: [@YoruGram](https://t.me/YoruGram) · Версия для ПК: [KHXRVA/Yoru](https://github.com/KHXRVA/Yoru)
+Канал: [@YoruGram](https://t.me/YoruGram)
+
+## Yoru на всех платформах
+
+| Платформа | Где найти |
+|---|---|
+| Windows и Linux | [KHXRVA/Yoru](https://github.com/KHXRVA/Yoru) |
+| Android | [KHXRVA/Yoru-Android](https://github.com/KHXRVA/Yoru-Android), в разработке |
+| iPhone | этот репозиторий, в разработке |
 
 ## Возможности
 
@@ -30,6 +38,8 @@
 Work in progress: there is no tested build yet.
 
 Yoru is an unofficial Telegram client for iPhone with ghost mode, saved deleted messages, edit history, filters and JavaScript plugins. It is built on Swiftgram and Telegram for iOS. To build it, fork the repository, add the two secrets above and push to the `yoru` branch.
+
+Yoru is also available for [Windows and Linux](https://github.com/KHXRVA/Yoru) and is being made for [Android](https://github.com/KHXRVA/Yoru-Android).
 
 ## Благодарности и лицензия
 
