@@ -304,32 +304,51 @@ public func topMessageReactions(context: AccountContext, message: EngineRawMessa
         }
     }
 
+    var isBroadcast = false
+    if let channel = message.peers[message.id.peerId] as? TelegramChannel, case .broadcast = channel.info {
+        isBroadcast = true
+    }
+    let pinned = YoruPinnedReactions.shared.active(isChannel: isBroadcast)
+    let pinnedFileIds = pinned.compactMap { reaction -> Int64? in
+        if case let .custom(fileId) = reaction {
+            return fileId
+        }
+        return nil
+    }
+    let pinnedFiles: Signal<[Int64: TelegramMediaFile], NoError>
+    if context.isPremium && !pinnedFileIds.isEmpty {
+        pinnedFiles = context.engine.stickers.resolveInlineStickers(fileIds: pinnedFileIds)
+        |> take(1)
+        |> timeout(1.0, queue: .mainQueue(), alternate: context.engine.stickers.resolveInlineStickersLocal(fileIds: pinnedFileIds))
+    } else {
+        pinnedFiles = .single([:])
+    }
+
     return combineLatest(
         context.engine.stickers.availableReactions(),
         allowedReactionsWithFiles,
-        topReactions
+        topReactions,
+        pinnedFiles
     )
     |> take(1)
-    |> map { availableReactions, allowedReactionsAndFiles, topReactions -> [ReactionItem] in
+    |> map { availableReactions, allowedReactionsAndFiles, topReactions, pinnedFiles -> [ReactionItem] in
         guard let availableReactions = availableReactions, let allowedReactionsAndFiles = allowedReactionsAndFiles else {
             return []
         }
         
-        var isBroadcast = false
-        if let channel = message.peers[message.id.peerId] as? TelegramChannel, case .broadcast = channel.info {
-            isBroadcast = true
-        }
-        let pinnedReactions = YoruPinnedReactions.shared.active(isChannel: isBroadcast).compactMap { emoji -> RecentReactionItem? in
-            let plain = emoji.replacingOccurrences(of: "\u{fe0f}", with: "")
-            guard let reaction = availableReactions.reactions.first(where: { item in
-                if case let .builtin(value) = item.value {
-                    return value.replacingOccurrences(of: "\u{fe0f}", with: "") == plain
+        let pinnedReactions = pinned.compactMap { pinned -> RecentReactionItem? in
+            switch pinned {
+            case let .custom(fileId):
+                return pinnedFiles[fileId].flatMap { RecentReactionItem(.custom(TelegramMediaFile.Accessor($0))) }
+            case let .emoji(emoji):
+                let plain = emoji.replacingOccurrences(of: "\u{fe0f}", with: "")
+                for item in availableReactions.reactions {
+                    if case let .builtin(value) = item.value, value.replacingOccurrences(of: "\u{fe0f}", with: "") == plain {
+                        return RecentReactionItem(.builtin(value))
+                    }
                 }
-                return false
-            }), case let .builtin(value) = reaction.value else {
                 return nil
             }
-            return RecentReactionItem(.builtin(value))
         }
         
         var result: [ReactionItem] = []

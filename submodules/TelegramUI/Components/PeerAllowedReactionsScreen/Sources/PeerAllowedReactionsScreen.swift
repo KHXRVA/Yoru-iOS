@@ -31,15 +31,18 @@ final class PeerAllowedReactionsScreenComponent: Component {
     let context: AccountContext
     let peerId: EnginePeer.Id
     let initialContent: PeerAllowedReactionsScreen.Content
+    let yoru: YoruPinnedReactionsMode?
 
     init(
         context: AccountContext,
         peerId: EnginePeer.Id,
-        initialContent: PeerAllowedReactionsScreen.Content
+        initialContent: PeerAllowedReactionsScreen.Content,
+        yoru: YoruPinnedReactionsMode?
     ) {
         self.context = context
         self.peerId = peerId
         self.initialContent = initialContent
+        self.yoru = yoru
     }
 
     static func ==(lhs: PeerAllowedReactionsScreenComponent, rhs: PeerAllowedReactionsScreenComponent) -> Bool {
@@ -132,6 +135,8 @@ final class PeerAllowedReactionsScreenComponent: Component {
         
         private var cachedChevronImage: (UIImage, PresentationTheme)?
         
+        private var yoruSaved: (isOn: Bool, reactions: [MessageReaction.Reaction])?
+        
         override init(frame: CGRect) {
             self.scrollView = UIScrollView()
             self.scrollView.showsVerticalScrollIndicator = true
@@ -167,7 +172,7 @@ final class PeerAllowedReactionsScreenComponent: Component {
             guard let component = self.component else {
                 return true
             }
-            if self.isApplyingSettings {
+            if self.isApplyingSettings || component.yoru != nil {
                 return true
             }
             guard var enabledReactions = self.enabledReactions else {
@@ -1025,7 +1030,17 @@ final class PeerAllowedReactionsScreenComponent: Component {
                 })
             }
             
-            if self.boostStatusDisposable == nil {
+            if let yoru = component.yoru {
+                let reactions = enabledReactions.map(\.reaction)
+                if let saved = self.yoruSaved {
+                    if saved.isOn != self.isEnabled || saved.reactions != reactions {
+                        self.yoruSaved = (self.isEnabled, reactions)
+                        yoru.save(self.isEnabled, reactions)
+                    }
+                } else {
+                    self.yoruSaved = (self.isEnabled, reactions)
+                }
+            } else if self.boostStatusDisposable == nil {
                 self.boostStatusDisposable = (component.context.engine.peers.getChannelBoostStatus(peerId: component.peerId)
                 |> deliverOnMainQueue).start(next: { [weak self] boostStatus in
                     guard let self else {
@@ -1050,7 +1065,7 @@ final class PeerAllowedReactionsScreenComponent: Component {
                 transition: transition,
                 component: AnyComponent(ListSwitchItemComponent(
                     theme: environment.theme,
-                    title: environment.strings.PeerInfo_AllowedReactions_AllowAllText,
+                    title: component.yoru?.switchTitle ?? environment.strings.PeerInfo_AllowedReactions_AllowAllText,
                     value: self.isEnabled,
                     valueUpdated: { [weak self] value in
                         guard let self else {
@@ -1061,7 +1076,7 @@ final class PeerAllowedReactionsScreenComponent: Component {
                             self.selectedReactionRange = nil
                             
                             if self.isEnabled {
-                                if var enabledReactions = self.enabledReactions, enabledReactions.isEmpty {
+                                if component.yoru == nil, var enabledReactions = self.enabledReactions, enabledReactions.isEmpty {
                                     if let availableReactions = self.availableReactions {
                                         for reactionItem in availableReactions.reactions.filter({ $0.isEnabled }) {
                                             enabledReactions.append(EmojiComponentReactionItem(reaction: reactionItem.value, file: reactionItem.selectAnimation))
@@ -1100,7 +1115,7 @@ final class PeerAllowedReactionsScreenComponent: Component {
                 transition: .immediate,
                 component: AnyComponent(MultilineTextComponent(
                     text: .plain(NSAttributedString(
-                        string: environment.strings.ChannelReactions_GeneralInfoLabel,
+                        string: component.yoru?.switchInfo ?? environment.strings.ChannelReactions_GeneralInfoLabel,
                         font: Font.regular(13.0),
                         textColor: environment.theme.list.freeTextColor
                     )),
@@ -1268,7 +1283,7 @@ final class PeerAllowedReactionsScreenComponent: Component {
                 let reactionsInfoTextSize = reactionsInfoText.update(
                     transition: .immediate,
                     component: AnyComponent(MultilineTextComponent(
-                        text: .markdown(text: environment.strings.ChannelReactions_ReactionsInfoLabel, attributes: attributes),
+                        text: .markdown(text: component.yoru?.info ?? environment.strings.ChannelReactions_ReactionsInfoLabel, attributes: attributes),
                         maximumNumberOfLines: 0,
                         highlightAction: { attributes in
                             if let _ = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)] {
@@ -1327,84 +1342,86 @@ final class PeerAllowedReactionsScreenComponent: Component {
                 contentHeight += reactionsInfoTextSize.height
                 contentHeight += 6.0
                 
-                contentHeight += 32.0
+                if component.yoru == nil {
+                    contentHeight += 32.0
                 
-                let reactionCountSection: ComponentView<Empty>
-                if let current = self.reactionCountSection {
-                    reactionCountSection = current
-                } else {
-                    reactionCountSection = ComponentView()
-                    self.reactionCountSection = reactionCountSection
-                }
-                
-                let reactionCountValueList = (1 ... 11).map { i -> String in
-                    return "\(i)"
-                }
-                let sliderTitle: String = environment.strings.PeerInfo_AllowedReactions_MaxCountValue(Int32(self.allowedReactionCount))
-                let reactionCountSectionSize = reactionCountSection.update(
-                    transition: transition,
-                    component: AnyComponent(ListSectionComponent(
-                        theme: environment.theme,
-                        style: .glass,
-                        header: AnyComponent(MultilineTextComponent(
-                            text: .plain(NSAttributedString(
-                                string: environment.strings.PeerInfo_AllowedReactions_MaxCountSectionTitle,
-                                font: Font.regular(13.0),
-                                textColor: environment.theme.list.freeTextColor
-                            )),
-                            maximumNumberOfLines: 0
-                        )),
-                        footer: AnyComponent(MultilineTextComponent(
-                            text: .plain(NSAttributedString(
-                                string: environment.strings.PeerInfo_AllowedReactions_MaxCountSectionFooter,
-                                font: Font.regular(13.0),
-                                textColor: environment.theme.list.freeTextColor
-                            )),
-                            maximumNumberOfLines: 0
-                        )),
-                        items: [
-                            AnyComponentWithIdentity(id: 0, component: AnyComponent(ListItemSliderSelectorComponent(
-                                theme: environment.theme,
-                                content: .discrete(ListItemSliderSelectorComponent.Discrete(
-                                    values: reactionCountValueList.map { item in
-                                        return item
-                                    },
-                                    markPositions: false,
-                                    selectedIndex: max(0, min(reactionCountValueList.count - 1, self.allowedReactionCount - 1)),
-                                    title: sliderTitle,
-                                    selectedIndexUpdated: { [weak self] index in
-                                        guard let self else {
-                                            return
-                                        }
-                                        let index = max(1, min(reactionCountValueList.count, index + 1))
-                                        self.allowedReactionCount = index
-                                        self.state?.updated(transition: .immediate)
-                                    }
-                                )),
-                                preferNative: true,
-                                accessibilityLabel: environment.strings.PeerInfo_AllowedReactions_MaxCountSectionTitle
-                            )))
-                        ],
-                        displaySeparators: false
-                    )),
-                    environment: {},
-                    containerSize: CGSize(width: availableSize.width - sideInset - rightSideInset, height: 10000.0)
-                )
-                let reactionCountSectionFrame = CGRect(origin: CGPoint(x: sideInset, y: contentHeight), size: reactionCountSectionSize)
-                if let reactionCountSectionView = reactionCountSection.view {
-                    if reactionCountSectionView.superview == nil {
-                        self.scrollView.addSubview(reactionCountSectionView)
-                    }
-                    if animateIn {
-                        reactionCountSectionView.frame = reactionCountSectionFrame
-                        if !transition.animation.isImmediate {
-                            reactionCountSectionView.layer.animateAlpha(from: 0.0, to: 1.0, duration: 0.2)
-                        }
+                    let reactionCountSection: ComponentView<Empty>
+                    if let current = self.reactionCountSection {
+                        reactionCountSection = current
                     } else {
-                        transition.setFrame(view: reactionCountSectionView, frame: reactionCountSectionFrame)
+                        reactionCountSection = ComponentView()
+                        self.reactionCountSection = reactionCountSection
                     }
+                
+                    let reactionCountValueList = (1 ... 11).map { i -> String in
+                        return "\(i)"
+                    }
+                    let sliderTitle: String = environment.strings.PeerInfo_AllowedReactions_MaxCountValue(Int32(self.allowedReactionCount))
+                    let reactionCountSectionSize = reactionCountSection.update(
+                        transition: transition,
+                        component: AnyComponent(ListSectionComponent(
+                            theme: environment.theme,
+                            style: .glass,
+                            header: AnyComponent(MultilineTextComponent(
+                                text: .plain(NSAttributedString(
+                                    string: environment.strings.PeerInfo_AllowedReactions_MaxCountSectionTitle,
+                                    font: Font.regular(13.0),
+                                    textColor: environment.theme.list.freeTextColor
+                                )),
+                                maximumNumberOfLines: 0
+                            )),
+                            footer: AnyComponent(MultilineTextComponent(
+                                text: .plain(NSAttributedString(
+                                    string: environment.strings.PeerInfo_AllowedReactions_MaxCountSectionFooter,
+                                    font: Font.regular(13.0),
+                                    textColor: environment.theme.list.freeTextColor
+                                )),
+                                maximumNumberOfLines: 0
+                            )),
+                            items: [
+                                AnyComponentWithIdentity(id: 0, component: AnyComponent(ListItemSliderSelectorComponent(
+                                    theme: environment.theme,
+                                    content: .discrete(ListItemSliderSelectorComponent.Discrete(
+                                        values: reactionCountValueList.map { item in
+                                            return item
+                                        },
+                                        markPositions: false,
+                                        selectedIndex: max(0, min(reactionCountValueList.count - 1, self.allowedReactionCount - 1)),
+                                        title: sliderTitle,
+                                        selectedIndexUpdated: { [weak self] index in
+                                            guard let self else {
+                                                return
+                                            }
+                                            let index = max(1, min(reactionCountValueList.count, index + 1))
+                                            self.allowedReactionCount = index
+                                            self.state?.updated(transition: .immediate)
+                                        }
+                                    )),
+                                    preferNative: true,
+                                    accessibilityLabel: environment.strings.PeerInfo_AllowedReactions_MaxCountSectionTitle
+                                )))
+                            ],
+                            displaySeparators: false
+                        )),
+                        environment: {},
+                        containerSize: CGSize(width: availableSize.width - sideInset - rightSideInset, height: 10000.0)
+                    )
+                    let reactionCountSectionFrame = CGRect(origin: CGPoint(x: sideInset, y: contentHeight), size: reactionCountSectionSize)
+                    if let reactionCountSectionView = reactionCountSection.view {
+                        if reactionCountSectionView.superview == nil {
+                            self.scrollView.addSubview(reactionCountSectionView)
+                        }
+                        if animateIn {
+                            reactionCountSectionView.frame = reactionCountSectionFrame
+                            if !transition.animation.isImmediate {
+                                reactionCountSectionView.layer.animateAlpha(from: 0.0, to: 1.0, duration: 0.2)
+                            }
+                        } else {
+                            transition.setFrame(view: reactionCountSectionView, frame: reactionCountSectionFrame)
+                        }
+                    }
+                    contentHeight += reactionCountSectionSize.height
                 }
-                contentHeight += reactionCountSectionSize.height
                 
                 if component.initialContent.isStarReactionAvailable {
                     contentHeight += 32.0
@@ -1761,7 +1778,7 @@ final class PeerAllowedReactionsScreenComponent: Component {
                     self.addSubview(buttonView)
                 }
                 transition.setFrame(view: buttonView, frame: buttonFrame)
-                transition.setAlpha(view: buttonView, alpha: self.isEnabled ? 1.0 : 0.0)
+                transition.setAlpha(view: buttonView, alpha: self.isEnabled && component.yoru == nil ? 1.0 : 0.0)
             }
             
             let contentSize = CGSize(width: availableSize.width, height: contentHeight)
@@ -1861,17 +1878,19 @@ public class PeerAllowedReactionsScreen: ViewControllerComponentContainer {
     public init(
         context: AccountContext,
         peerId: EnginePeer.Id,
-        initialContent: Content
+        initialContent: Content,
+        yoru: YoruPinnedReactionsMode? = nil
     ) {
         self.context = context
         
         super.init(context: context, component: PeerAllowedReactionsScreenComponent(
             context: context,
             peerId: peerId,
-            initialContent: initialContent
+            initialContent: initialContent,
+            yoru: yoru
         ), navigationBarAppearance: .default, theme: .default)
         
-        self.title = context.sharedContext.currentPresentationData.with({ $0 }).strings.ChannelReactions_Reactions
+        self.title = yoru?.title ?? context.sharedContext.currentPresentationData.with({ $0 }).strings.ChannelReactions_Reactions
         
         self.scrollToTop = { [weak self] in
             guard let self, let componentView = self.node.hostView.componentView as? PeerAllowedReactionsScreenComponent.View else {

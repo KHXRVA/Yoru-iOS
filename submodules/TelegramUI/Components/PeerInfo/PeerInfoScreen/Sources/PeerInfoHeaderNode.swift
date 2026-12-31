@@ -46,6 +46,7 @@ import BundleIconComponent
 import MarqueeComponent
 import EdgeEffect
 import PeerInfoData
+import YoruPeerMenu
 
 final class PeerInfoHeaderRegularContentNode: SparseNode {
     /// VoiceOver: the action buttons' container spans the header from its top, so the frame sort would read the buttons
@@ -145,6 +146,10 @@ final class PeerInfoHeaderNode: ASDisplayNode {
     var verifiedIconSize: CGSize?
     let titleExpandedVerifiedIconView: ComponentHostView<Empty>
     var titleExpandedVerifiedIconSize: CGSize?
+    
+    private let yoruBadgeView = UIImageView()
+    private let yoruExpandedBadgeView = UIImageView()
+    private var yoruBadgePeer: EnginePeer?
     
     let titleStatusIconView: ComponentHostView<Empty>
     var statusIconSize: CGSize?
@@ -334,6 +339,9 @@ final class PeerInfoHeaderNode: ASDisplayNode {
         self.titleExpandedStatusIconView = ComponentHostView<Empty>()
         self.titleNode.stateNode(forKey: TitleNodeStateExpanded)?.view.addSubview(self.titleExpandedStatusIconView)
         
+        self.titleNode.stateNode(forKey: TitleNodeStateRegular)?.view.addSubview(self.yoruBadgeView)
+        self.titleNode.stateNode(forKey: TitleNodeStateExpanded)?.view.addSubview(self.yoruExpandedBadgeView)
+        
         self.subtitleNodeContainer = ASDisplayNode()
         self.subtitleNodeRawContainer = ASDisplayNode()
         self.subtitleNode = MultiScaleTextNode(stateKeys: [TitleNodeStateRegular, TitleNodeStateExpanded])
@@ -387,6 +395,15 @@ final class PeerInfoHeaderNode: ASDisplayNode {
         self.animationRenderer = context.animationRenderer
         
         super.init()
+        
+        for badgeView in [self.yoruBadgeView, self.yoruExpandedBadgeView] {
+            badgeView.image = UIImage(bundleImageName: "YoruBadge")
+            badgeView.isHidden = true
+            badgeView.isUserInteractionEnabled = true
+            badgeView.isAccessibilityElement = true
+            badgeView.accessibilityLabel = "Yoru"
+            badgeView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(self.yoruBadgePressed)))
+        }
                 
         requestUpdateLayoutImpl = { [weak self] in
             self?.requestUpdateLayout?(false)
@@ -577,6 +594,12 @@ final class PeerInfoHeaderNode: ASDisplayNode {
         self.avatarListNode.listContainerNode.updateEntryIsHidden(entry: entry)
     }
         
+    @objc private func yoruBadgePressed() {
+        if let peer = self.yoruBadgePeer {
+            yoruShowBadge(context: self.context, peer: peer)
+        }
+    }
+    
     private enum CredibilityIcon: Equatable {
         case none
         case premium
@@ -733,6 +756,11 @@ final class PeerInfoHeaderNode: ASDisplayNode {
             if let verificationIconFileId = peer.verificationIconFileId {
                 verifiedIcon = .emojiStatus(PeerEmojiStatus(content: .emoji(fileId: verificationIconFileId), expirationDate: nil))
             }
+        }
+        
+        self.yoruBadgePeer = nil
+        if let peer, peer.id != self.context.account.peerId || self.isSettings || self.isMyProfile, yoruHasBadge(peer) {
+            self.yoruBadgePeer = peer
         }
         
         var isForum = false
@@ -1792,6 +1820,15 @@ final class PeerInfoHeaderNode: ASDisplayNode {
                 nextIconX += 4.0 + verifiedIconSize.width
                 nextExpandedIconX += 4.0 + titleExpandedVerifiedIconSize.width
             }
+        }
+        
+        self.yoruBadgeView.isHidden = self.yoruBadgePeer == nil
+        self.yoruExpandedBadgeView.isHidden = self.yoruBadgePeer == nil
+        if self.yoruBadgePeer != nil {
+            let badgeSize = CGSize(width: 26.0, height: 26.0)
+            titleHorizontalOffset -= (badgeSize.width + 4.0) / 2.0
+            transition.updateFrame(view: self.yoruBadgeView, frame: CGRect(origin: CGPoint(x: nextIconX + 4.0, y: floor((titleSize.height - badgeSize.height) / 2.0)), size: badgeSize))
+            transition.updateFrame(view: self.yoruExpandedBadgeView, frame: CGRect(origin: CGPoint(x: nextExpandedIconX + 4.0, y: floor((titleExpandedSize.height - badgeSize.height) / 2.0) + 1.0), size: badgeSize))
         }
         
         var titleFrame: CGRect
@@ -2953,6 +2990,12 @@ final class PeerInfoHeaderNode: ASDisplayNode {
         }
         
         if !(self.state?.isEditing ?? false) {
+            if self.yoruBadgePeer != nil {
+                let badgeView = self.isAvatarExpanded ? self.yoruExpandedBadgeView : self.yoruBadgeView
+                if badgeView.convert(badgeView.bounds, to: self.view).contains(point) {
+                    return badgeView
+                }
+            }
             switch self.currentCredibilityIcon {
             case .premium:
                 let iconFrame = self.titleCredibilityIconView.convert(self.titleCredibilityIconView.bounds, to: self.view)

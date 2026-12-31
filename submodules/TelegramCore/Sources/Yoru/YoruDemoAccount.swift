@@ -1,6 +1,7 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
+import YoruSettings
 
 public let yoruDemoEnabled: Bool = {
     #if targetEnvironment(simulator)
@@ -176,6 +177,7 @@ func yoruSeedDemoAccount(transaction: Transaction) -> AuthorizedAccountState {
         return updated
     })
     transaction.replaceContactPeerIds(Set([alice.id]))
+    YoruPeople.shared.update("{\"supporters\": [\(alice.id.id._internalGetInt64Value()), \(me.id.id._internalGetInt64Value())]}")
     transaction.updatePeerPresencesInternal(presences: [
         alice.id: TelegramUserPresence(status: .present(until: now + 86400), lastActivity: now),
         max.id: TelegramUserPresence(status: .present(until: now - 5400), lastActivity: now - 5400)

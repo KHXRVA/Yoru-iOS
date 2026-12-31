@@ -85,11 +85,20 @@ check(yoruCleanName(nil) == nil && yoruCleanName("") == "", "missing names stay"
 YoruFlag.filterZalgo.set(false)
 
 let reactions = YoruPinnedReactions.shared
-reactions.setText("\u{1F525} text1 \u{1F44D}\u{1F525}\u{2764}\u{FE0F}", isChannel: true)
-check(reactions.emojis(isChannel: true) == ["\u{1F525}", "\u{1F44D}", "\u{2764}\u{FE0F}"], "pinned reactions")
+check(reactions.reactions(isChannel: true) == [.emoji("\u{1F44D}"), .emoji("\u{2764}"), .emoji("\u{1F525}")], "default pinned reactions")
+reactions.setReactions([.emoji("\u{1F525}"), .custom(-5), .emoji("\u{2764}\u{FE0F}"), .custom(7), .custom(7)], isChannel: true)
+check(reactions.reactions(isChannel: true) == [.emoji("\u{1F525}"), .custom(-5), .emoji("\u{2764}\u{FE0F}"), .custom(7)], "pinned reactions")
+reactions.setReactions([], isChannel: true)
+check(reactions.reactions(isChannel: true).isEmpty, "no pinned reactions")
+reactions.setReactions([.emoji("\u{1F525}"), .custom(1), .custom(2)], isChannel: true)
 check(reactions.active(isChannel: true).isEmpty, "pinned reactions are off by default")
 YoruFlag.pinnedReactionsInChannels.set(true)
 check(reactions.active(isChannel: true).count == 3, "pinned reactions on")
+
+YoruPeople.shared.update("{\"developers\": [12], \"supporters\": [\"34\", -1005, 12]}")
+check(YoruPeople.shared.role(id: "12") == .developer && YoruPeople.shared.role(id: "34") == .supporter && YoruPeople.shared.role(id: "-1005") == .supporter, "badges")
+YoruPeople.shared.update("broken")
+check(YoruPeople.shared.role(id: "34") == .supporter && YoruPeople.shared.role(id: "5") == nil, "a broken list is ignored")
 
 let ghost = YoruGhostSettings.shared
 check(!ghost.isGhostModeActive && !ghost.suppressReadMessages, "ghost is off by default")
@@ -133,6 +142,10 @@ let header = "// @id demo.one\n// @name Demo\n// @permissions send, network\n\ny
 let info = YoruPluginInfo(source: header)
 check(info?.id == "demo.one" && info?.permissions == [.send, .network] && info?.version == "1.0", "plugin header")
 check(YoruPluginInfo(source: "// @name X\n") == nil && YoruPluginInfo(source: "// @id ../x\n// @name X") == nil, "bad plugin header")
+
+yoruResetSettings()
+check(YoruFlag.keepOneTimeMedia.isOn && !YoruFlag.pinnedReactionsInChannels.isOn && !YoruGhostSettings.shared.isGhostModeActive, "reset returns the defaults")
+check(YoruPeople.shared.role(id: "34") == .supporter, "reset keeps the badges")
 
 print(failures == 0 ? "All checks passed" : "\(failures) failed")
 exit(failures == 0 ? 0 : 1)

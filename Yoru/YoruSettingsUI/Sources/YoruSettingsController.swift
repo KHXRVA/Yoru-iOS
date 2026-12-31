@@ -9,6 +9,8 @@ import TelegramStringFormatting
 import AccountContext
 import SGSettingsUI
 import YoruPeerMenu
+import PeerAllowedReactionsScreen
+import QrCodeUI
 import YoruSettings
 
 public func yoruSettingsController(context: AccountContext) -> ViewController {
@@ -27,9 +29,10 @@ public func yoruSettingsController(context: AccountContext) -> ViewController {
         rows.link("plugins") { page.push(yoruPluginsController(context: context)) }
         rows.link("general") { page.push(yoruGeneralController(context: context)) }
         rows.link("more") { page.push(sgSettingsController(context: context)) }
+        rows.link("other") { page.push(yoruOtherController(context: context)) }
         rows.group()
         rows.link("channel", label: "@YoruGram") {
-            context.sharedContext.openExternalUrl(context: context, urlContext: .generic, url: "https://t.me/YoruGram", forceExternal: false, presentationData: page.presentationData, navigationController: page.viewController?.navigationController as? NavigationController, dismissInput: {})
+            page.open("YoruGram")
         }
     })
 }
@@ -142,17 +145,18 @@ private func yoruMediaController(context: AccountContext) -> ViewController {
 }
 
 private func yoruAppearanceController(context: AccountContext) -> ViewController {
-    return yoruPageController(context: context, title: { yoruText("appearance", $0) }, rows: { rows in
+    return yoruPageController(context: context, title: { yoruText("appearance", $0) }, observes: yoruSettingsDidChangeNotification, rows: { rows in
         let refilter = { YoruFilters.shared.notify() }
         rows.group("appearance.reactions")
         rows.flag(.hideChannelReactions, changed: refilter)
         rows.flag(.hideGroupReactions, changed: refilter)
         rows.flag(.hidePrivateReactions, changed: refilter)
         rows.group("appearance.pinned")
-        rows.flag(.pinnedReactionsInChats)
-        rows.flag(.pinnedReactionsInChannels)
-        rows.link("pinned.chats", label: YoruPinnedReactions.shared.emojis(isChannel: false).joined()) { rows.page.push(yoruPinnedReactionsController(context: context, isChannel: false)) }
-        rows.link("pinned.channels", label: YoruPinnedReactions.shared.emojis(isChannel: true).joined()) { rows.page.push(yoruPinnedReactionsController(context: context, isChannel: true)) }
+        for isChannel in [false, true] {
+            let reactions = YoruPinnedReactions.shared
+            let label = reactions.isOn(isChannel: isChannel) ? "\(reactions.reactions(isChannel: isChannel).count)" : rows.text("filters.off")
+            rows.link(isChannel ? "pinned.channels" : "pinned.chats", label: label) { yoruOpenPinnedReactions(context: context, isChannel: isChannel, page: rows.page) }
+        }
         rows.notice("pinned.note")
         rows.group("appearance.chat")
         rows.flag(.disableCustomBackgrounds)
@@ -168,13 +172,40 @@ private func yoruAppearanceController(context: AccountContext) -> ViewController
     })
 }
 
-private func yoruPinnedReactionsController(context: AccountContext, isChannel: Bool) -> ViewController {
-    return yoruPageController(context: context, title: { yoruText(isChannel ? "pinned.channels" : "pinned.chats", $0) }, rows: { rows in
-        rows.group()
-        rows.input(YoruPinnedReactions.shared.emojis(isChannel: isChannel).joined(), placeholder: "pinned.placeholder") { text in
-            YoruPinnedReactions.shared.setText(text, isChannel: isChannel)
+private func yoruOpenPinnedReactions(context: AccountContext, isChannel: Bool, page: YoruPage) {
+    let lang = page.lang
+    let settings = YoruPinnedReactions.shared
+    let mode = YoruPinnedReactionsMode(
+        title: yoruText(isChannel ? "pinned.channels" : "pinned.chats", lang),
+        switchTitle: yoruText("pinned.enabled", lang),
+        switchInfo: yoruText("pinned.note", lang),
+        info: yoruText("pinned.edit.note", lang),
+        save: { isOn, reactions in
+            settings.setOn(isOn, isChannel: isChannel)
+            settings.setReactions(reactions.compactMap { reaction -> YoruPinnedReaction? in
+                switch reaction {
+                case let .builtin(value):
+                    return .emoji(value)
+                case let .custom(fileId):
+                    return .custom(fileId)
+                case .stars:
+                    return nil
+                }
+            }, isChannel: isChannel)
         }
-        rows.notice("pinned.edit.note")
+    )
+    let reactions = settings.reactions(isChannel: isChannel).map { reaction -> MessageReaction.Reaction in
+        switch reaction {
+        case let .emoji(value):
+            return .builtin(value)
+        case let .custom(fileId):
+            return .custom(fileId)
+        }
+    }
+    let _ = (yoruPinnedReactionsScreen(context: context, isOn: settings.isOn(isChannel: isChannel), reactions: reactions, mode: mode)
+    |> take(1)
+    |> deliverOnMainQueue).start(next: { [weak page] controller in
+        page?.push(controller)
     })
 }
 
@@ -240,5 +271,41 @@ private func yoruCheckNotificationAccess(context: AccountContext, page: YoruPage
                 context.sharedContext.applicationBindings.openSettings()
             }
         }
+    })
+}
+
+private let yoruContactName = "shxdw"
+
+private let yoruWallets: [(name: String, address: String)] = [
+    ("Tron", "TAMaimjaJ2zCqCwhcCjxF6vqQ71PrTjduu"),
+    ("Bitcoin", "1G7tk7sLLJGhbPt1LMVWduNKLieERKvJEZ"),
+    ("Litecoin", "LXHGtgx7NuVHmdGYcPuueFg3J7aPQTr2k5"),
+]
+
+private func yoruOtherController(context: AccountContext) -> ViewController {
+    return yoruPageController(context: context, title: { yoruText("other", $0) }, rows: { rows in
+        let page = rows.page
+        rows.group("other.support")
+        for wallet in yoruWallets {
+            let icon = "YoruCoin" + wallet.name
+            rows.link(id: wallet.name, icon: icon, title: wallet.name, label: String(wallet.address.prefix(5)) + "\u{2026}" + String(wallet.address.suffix(5))) { [weak page] in
+                guard let page else {
+                    return
+                }
+                page.viewController?.present(QrCodeScreen(context: context, subject: .address(title: wallet.name, value: wallet.address, icon: icon, copyTitle: yoruText("other.copy", page.lang), copiedText: yoruText("other.copied", page.lang))), in: .window(.root))
+            }
+        }
+        rows.notice("other.support.note")
+        rows.group()
+        rows.link("other.contact", label: "@" + yoruContactName) { page.open(yoruContactName) }
+        rows.group()
+        rows.button("other.reset", destructive: true) {
+            page.confirm(yoruText("other.reset.text", page.lang), actionTitle: yoruText("other.reset.action", page.lang)) {
+                yoruResetSettings()
+                NotificationCenter.default.post(name: yoruStreamerModeDidChangeNotification, object: nil)
+                YoruFilters.shared.notify()
+            }
+        }
+        rows.notice("other.reset.note")
     })
 }

@@ -21,6 +21,8 @@ import LottieComponent
 import MtProtoKit
 import SegmentControlComponent
 import UrlEscaping
+import UndoUI
+import AppBundle
 
 private func shareQrCode(sharedContext: SharedAccountContext, subject: QrCodeScreen.Subject, asImage: Bool, view: UIView) {
     let shareImpl: (Any) -> Void = { item in
@@ -181,6 +183,9 @@ private final class SheetContent: CombinedComponent {
             case .proxy:
                 titleString = ""
                 textString = strings.SocksProxySetup_ShareQRCodeInfo
+            case let .address(title, value, _, _, _):
+                titleString = title
+                textString = value
             default:
                 titleString = ""
                 textString = ""
@@ -315,6 +320,10 @@ private final class SheetContent: CombinedComponent {
             contentSize.height += 23.0
                                                 
             let buttonInsets = ContainerViewLayout.concentricInsets(bottomInset: environment.safeInsets.bottom, innerDiameter: 52.0, sideInset: 30.0)
+            var buttonTitle = strings.InviteLink_QRCode_Share
+            if case let .address(_, _, _, copyTitle, _) = component.subject {
+                buttonTitle = copyTitle
+            }
             let button = button.update(
                 component: ButtonComponent(
                     background: ButtonComponent.Background(
@@ -325,11 +334,17 @@ private final class SheetContent: CombinedComponent {
                     ),
                     content: AnyComponentWithIdentity(
                         id: AnyHashable(0),
-                        component: AnyComponent(MultilineTextComponent(text: .plain(NSMutableAttributedString(string: strings.InviteLink_QRCode_Share, font: Font.semibold(17.0), textColor: theme.list.itemCheckColors.foregroundColor, paragraphAlignment: .center))))
+                        component: AnyComponent(MultilineTextComponent(text: .plain(NSMutableAttributedString(string: buttonTitle, font: Font.semibold(17.0), textColor: theme.list.itemCheckColors.foregroundColor, paragraphAlignment: .center))))
                     ),
                     isEnabled: true,
                     displaysProgress: false,
                     action: { [weak controller] in
+                        if case let .address(_, value, _, _, copiedText) = component.subject {
+                            UIPasteboard.general.string = value
+                            let presentationData = component.sharedContext.currentPresentationData.with { $0 }
+                            controller?.present(UndoOverlayController(presentationData: presentationData, content: .copy(text: copiedText), elevatedLayout: false, action: { _ in return false }), in: .window(.root))
+                            return
+                        }
                         if let view = controller?.view {
                             shareQrCode(sharedContext: component.sharedContext, subject: effectiveSubject, asImage: true, view: view)
                         }
@@ -527,6 +542,7 @@ public final class QrCodeScreen: ViewControllerComponentContainer {
         case invite(invite: ExportedInvitation, type: SubjectType)
         case chatFolder(slug: String)
         case proxy(server: ProxyServerSettings, externalLink: Bool)
+        case address(title: String, value: String, icon: String, copyTitle: String, copiedText: String)
         
         var link: String {
             switch self {
@@ -563,12 +579,14 @@ public final class QrCodeScreen: ViewControllerComponentContainer {
                     link = webProxySettingsLink(server) ?? ""
                 }
                 return link
+            case let .address(_, value, _, _, _):
+                return value
             }
         }
         
         var ecl: String {
             switch self {
-            case .peer, .invite, .chatFolder, .proxy:
+            case .peer, .invite, .chatFolder, .proxy, .address:
                 return "Q"
             }
         }
@@ -579,6 +597,8 @@ public final class QrCodeScreen: ViewControllerComponentContainer {
                 return .custom(UIImage(bundleImageName: "Chat/Links/QrLogo"))
             case .proxy:
                 return .proxy
+            case let .address(_, _, icon, _, _):
+                return .custom(UIImage(bundleImageName: icon))
             }
         }
     }
@@ -720,12 +740,18 @@ private final class QrCodeComponent: Component {
             if !isProxy, let qrCodeSize = self.qrCodeSize {
                 let (_, cutoutFrame, _) = qrCodeCutout(size: qrCodeSize, dimensions: imageSize, scale: nil)
                 
-                let _ = self.icon.update(
-                    transition: .immediate,
-                    component: AnyComponent(LottieComponent(
+                let icon: AnyComponent<Empty>
+                if case let .address(_, _, name, _, _) = component.subject {
+                    icon = AnyComponent(BundleIconComponent(name: name, tintColor: nil))
+                } else {
+                    icon = AnyComponent(LottieComponent(
                         content: LottieComponent.AppBundleContent(name: "PlaneLogo"),
                         loop: true
-                    )),
+                    ))
+                }
+                let _ = self.icon.update(
+                    transition: .immediate,
+                    component: icon,
                     environment: {},
                     containerSize: cutoutFrame.size
                 )

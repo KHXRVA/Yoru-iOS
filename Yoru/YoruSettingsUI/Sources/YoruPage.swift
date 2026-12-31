@@ -28,7 +28,7 @@ private struct YoruRow: ItemListNodeEntry {
         case notice(String)
         case toggle(key: String, title: String, value: Bool, enabled: Bool, set: (Bool) -> Void)
         case choice(title: String, titles: [String], selected: Int, enabled: Bool, select: (Int) -> Void)
-        case link(key: String, title: String, label: String, action: () -> Void)
+        case link(key: String, icon: String?, title: String, label: String, action: () -> Void)
         case button(key: String, title: String, isDestructive: Bool, action: () -> Void)
         case input(text: String, placeholder: String, changed: (String) -> Void)
         case multiline(text: String, placeholder: String, changed: (String) -> Void)
@@ -43,7 +43,7 @@ private struct YoruRow: ItemListNodeEntry {
                 return "toggle:\(key)"
             case let .choice(title, _, _, _, _):
                 return "choice:\(title)"
-            case let .link(key, _, _, _):
+            case let .link(key, _, _, _, _):
                 return "link:\(key)"
             case let .button(key, _, _, _):
                 return "button:\(key)"
@@ -73,8 +73,8 @@ private struct YoruRow: ItemListNodeEntry {
             return lhsKey == rhsKey && lhsTitle == rhsTitle && lhsValue == rhsValue && lhsEnabled == rhsEnabled
         case let (.choice(lhsTitle, lhsTitles, lhsSelected, lhsEnabled, _), .choice(rhsTitle, rhsTitles, rhsSelected, rhsEnabled, _)):
             return lhsTitle == rhsTitle && lhsTitles == rhsTitles && lhsSelected == rhsSelected && lhsEnabled == rhsEnabled
-        case let (.link(lhsKey, lhsTitle, lhsLabel, _), .link(rhsKey, rhsTitle, rhsLabel, _)):
-            return lhsKey == rhsKey && lhsTitle == rhsTitle && lhsLabel == rhsLabel
+        case let (.link(lhsKey, lhsIcon, lhsTitle, lhsLabel, _), .link(rhsKey, rhsIcon, rhsTitle, rhsLabel, _)):
+            return lhsKey == rhsKey && lhsIcon == rhsIcon && lhsTitle == rhsTitle && lhsLabel == rhsLabel
         case let (.button(lhsKey, lhsTitle, lhsDestructive, _), .button(rhsKey, rhsTitle, rhsDestructive, _)):
             return lhsKey == rhsKey && lhsTitle == rhsTitle && lhsDestructive == rhsDestructive
         case let (.input(lhsText, lhsPlaceholder, _), .input(rhsText, rhsPlaceholder, _)):
@@ -108,8 +108,8 @@ private struct YoruRow: ItemListNodeEntry {
             return ItemListDisclosureItem(presentationData: presentationData, systemStyle: .glass, title: title, enabled: enabled, label: label, sgLabelMaximumNumberOfLines: 2, sectionId: self.section, style: .blocks, disclosureStyle: .optionArrows, action: {
                 page.presentChoice(index: index, titles: titles, selected: selected, select: select)
             }, tag: YoruRowTag(id: index))
-        case let .link(_, title, label, action):
-            return ItemListDisclosureItem(presentationData: presentationData, systemStyle: .glass, title: title, label: label, sectionId: self.section, style: .blocks, action: action)
+        case let .link(_, icon, title, label, action):
+            return ItemListDisclosureItem(presentationData: presentationData, systemStyle: .glass, icon: icon.flatMap(yoruRowIcon), title: title, label: label, sectionId: self.section, style: .blocks, action: action)
         case let .button(_, title, isDestructive, action):
             return ItemListActionItem(presentationData: presentationData, systemStyle: .glass, title: title, kind: isDestructive ? .destructive : .generic, alignment: .natural, sectionId: self.section, style: .blocks, action: action)
         case let .input(text, placeholder, changed):
@@ -123,6 +123,16 @@ private struct YoruRow: ItemListNodeEntry {
                 page.refresh()
             })
         }
+    }
+}
+
+private func yoruRowIcon(_ name: String) -> UIImage? {
+    guard let image = UIImage(bundleImageName: name) else {
+        return nil
+    }
+    let size = CGSize(width: 30.0, height: 30.0)
+    return UIGraphicsImageRenderer(size: size).image { _ in
+        image.draw(in: CGRect(origin: CGPoint(), size: size))
     }
 }
 
@@ -165,6 +175,10 @@ final class YoruPage {
 
     func close() {
         let _ = (self.controller?.navigationController as? NavigationController)?.popViewController(animated: true)
+    }
+
+    func open(_ username: String) {
+        self.context.sharedContext.openExternalUrl(context: self.context, urlContext: .generic, url: "https://t.me/" + username, forceExternal: false, presentationData: self.presentationData, navigationController: self.controller?.navigationController as? NavigationController, dismissInput: {})
     }
 
     func alert(_ text: String) {
@@ -270,11 +284,11 @@ final class YoruRows {
     }
 
     func link(_ key: String, label: String = "", _ action: @escaping () -> Void) {
-        self.add(.link(key: key, title: self.text(key), label: label, action: action))
+        self.add(.link(key: key, icon: nil, title: self.text(key), label: label, action: action))
     }
 
-    func link(id: String, title: String, label: String = "", _ action: @escaping () -> Void) {
-        self.add(.link(key: id, title: title, label: label, action: action))
+    func link(id: String, icon: String? = nil, title: String, label: String = "", _ action: @escaping () -> Void) {
+        self.add(.link(key: id, icon: icon, title: title, label: label, action: action))
     }
 
     func button(_ key: String, suffix: String = "", destructive: Bool = false, _ action: @escaping () -> Void) {

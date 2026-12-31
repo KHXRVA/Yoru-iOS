@@ -191,6 +191,7 @@ final class AuthorizedApplicationContext {
         
         self.rootController = TelegramRootController(context: context)
         YoruPluginManager.shared.attach(context: context)
+        YoruPeopleLoader.shared.load()
         YoruPeerMenuActions.shared.filtersController = { context, dialogId in
             return yoruFiltersController(context: context, dialogId: dialogId)
         }

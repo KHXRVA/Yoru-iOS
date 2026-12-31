@@ -3,10 +3,16 @@ import SGAppGroupIdentifier
 
 public let yoruSettingsDidChangeNotification = YoruSettingsStore.didChangeNotification
 
+public func yoruResetSettings() {
+    YoruSettingsStore.shared.reset()
+}
+
 final class YoruSettingsStore: @unchecked Sendable {
     static let shared = YoruSettingsStore()
 
     static let didChangeNotification = Notification.Name("YoruSettingsDidChange")
+
+    private static let keptPrefixes = ["yoru.filters", "yoru.shadowBan", "yoru.exclusions", "yoru.notifyFirst", "yoru.hiddenUnread", "yoru.plugin", "yoru.people", "yoru.ghost.lastSeen", "yoru.ghost.accounts"]
 
     let userDefaults: UserDefaults
     private let lock = NSRecursiveLock()
@@ -105,6 +111,17 @@ final class YoruSettingsStore: @unchecked Sendable {
         if notify {
             NotificationCenter.default.post(name: YoruSettingsStore.didChangeNotification, object: nil)
         }
+    }
+
+    func reset() {
+        self.lock.lock()
+        for key in self.userDefaults.dictionaryRepresentation().keys where key.hasPrefix("yoru.") && !YoruSettingsStore.keptPrefixes.contains(where: { key.hasPrefix($0) }) {
+            self.userDefaults.removeObject(forKey: key)
+        }
+        self.values.removeAll()
+        self.explicitlyWrittenKeys.removeAll()
+        self.lock.unlock()
+        NotificationCenter.default.post(name: YoruSettingsStore.didChangeNotification, object: nil)
     }
 
     private func setValue<Value: Equatable>(_ value: Value, _ key: String) {

@@ -16,6 +16,7 @@ final class YoruScreens: XCTestCase {
         "install": "Install", "quality": "Voice Quality", "silent": "Send Without Sound", "mark": "Deleted Mark",
         "details": "Details", "shot": "Message Screenshot", "history": "Edit History",
         "filtersOn": "Enable Filters", "filtersInChats": "Filter in Chats and Groups", "removePlugin": "Delete Plugin", "deletedList": "View Deleted",
+        "other": "Other", "pinnedOn": "My Reactions First",
     ]
     private let russian: [String: String] = [
         "ghost": "Настройки призрака", "saving": "Удалённые и правки", "media": "Медиа удалённых", "filters": "Фильтры",
@@ -24,6 +25,7 @@ final class YoruScreens: XCTestCase {
         "install": "Установить", "quality": "Качество голосовых", "silent": "Отправка без звука", "mark": "Пометка удалённых",
         "details": "Подробности", "shot": "Скриншот сообщения", "history": "История правок",
         "filtersOn": "Включить фильтры", "filtersInChats": "Фильтровать в чатах и группах", "removePlugin": "Удалить плагин", "deletedList": "Посмотреть удалёнки",
+        "other": "Другое", "pinnedOn": "Свои реакции первыми",
     ]
     private var words: [String: String] = [:]
 
@@ -423,7 +425,7 @@ final class YoruScreens: XCTestCase {
             return
         }
         self.captureWhole("yoru")
-        for key in ["ghost", "saving", "media", "filters", "appearance", "plugins", "general", "more"] {
+        for key in ["ghost", "saving", "media", "filters", "appearance", "plugins", "general", "more", "other"] {
             guard self.tap(self.word(key)) else {
                 self.capture("missing-" + key)
                 continue
@@ -477,8 +479,16 @@ final class YoruScreens: XCTestCase {
             }
         case "appearance":
             if self.tap(self.word("pinned")) {
+                sleep(1)
                 self.capture("appearance-pinned")
+                if !self.isSecondPass {
+                    self.flip(self.word("pinnedOn"))
+                }
+                self.point(0.5, 0.36).tap()
+                sleep(3)
+                self.capture("appearance-pinned-keyboard")
                 self.back()
+                self.capture("appearance-pinned-back")
             }
         case "plugins":
             let plugin = "Калькулятор"
@@ -507,6 +517,12 @@ final class YoruScreens: XCTestCase {
             }
         case "general":
             self.walkChoice("quality")
+        case "other":
+            if self.tap("Tron") {
+                sleep(2)
+                self.capture("other-wallet")
+                self.closeSheet()
+            }
         default:
             break
         }

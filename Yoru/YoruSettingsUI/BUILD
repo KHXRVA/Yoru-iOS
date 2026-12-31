@@ -20,6 +20,8 @@ swift_library(
         "//Yoru/YoruPeerMenu:YoruPeerMenu",
         "//Yoru/YoruPlugins:YoruPlugins",
         "//submodules/LegacyMediaPickerUI:LegacyMediaPickerUI",
+        "//submodules/QrCodeUI:QrCodeUI",
+        "//submodules/TelegramUI/Components/PeerAllowedReactionsScreen:PeerAllowedReactionsScreen",
         "//Swiftgram/SGItemListUI:SGItemListUI",
         "//Swiftgram/SGSettingsUI:SGSettingsUI",
         "//submodules/SSignalKit/SwiftSignalKit:SwiftSignalKit",
