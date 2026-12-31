@@ -14,6 +14,12 @@ private let yoruAuthorColors: [UInt32] = [0xe15052, 0xe0802b, 0xa05ff3, 0x27a910
 public func yoruPresentMessageShot(context: AccountContext, messageIds: [EngineMessage.Id], from controller: UIViewController) {
     let presentationData = context.sharedContext.currentPresentationData.with { $0 }
     let lang = presentationData.strings.baseLanguageCode
+    if let offText = YoruRemote.shared.offText(.shots, lang: lang) {
+        let alert = UIAlertController(title: nil, message: offText, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: presentationData.strings.Common_OK, style: .default))
+        controller.present(alert, animated: true)
+        return
+    }
     let _ = (context.engine.data.get(TelegramEngine.EngineData.Item.Messages.Messages(ids: Set(messageIds)))
     |> mapToSignal { messages -> Signal<([EngineMessage], [EnginePeer.Id: UIImage]), NoError> in
         let sorted = messages.values.sorted(by: { $0.index < $1.index })

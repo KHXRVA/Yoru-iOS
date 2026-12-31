@@ -24,10 +24,11 @@ public func yoruSettingsController(context: AccountContext) -> ViewController {
         rows.link("saving") { page.push(yoruSavingController(context: context)) }
         rows.link("media") { page.push(yoruMediaController(context: context)) }
         rows.link("filters") { page.push(yoruFiltersController(context: context)) }
-        rows.link("sync", label: rows.text(YoruSyncEngine.current(accountPeerId: context.account.peerId)?.status.isOn == true ? "sync.on" : "filters.off")) { page.push(yoruSyncController(context: context)) }
+        let syncLabel = YoruRemote.shared.isOff(.sync) ? "remote.off.label" : YoruSyncEngine.current(accountPeerId: context.account.peerId)?.status.isOn == true ? "sync.on" : "filters.off"
+        rows.link("sync", label: rows.text(syncLabel)) { page.push(yoruSyncController(context: context)) }
         rows.group()
         rows.link("appearance") { page.push(yoruAppearanceController(context: context)) }
-        rows.link("plugins") { page.push(yoruPluginsController(context: context)) }
+        rows.link("plugins", label: YoruRemote.shared.isOff(.plugins) ? rows.text("remote.off.label") : "") { page.push(yoruPluginsController(context: context)) }
         rows.link("general") { page.push(yoruGeneralController(context: context)) }
         rows.link("more") { page.push(sgSettingsController(context: context)) }
         rows.link("other") { page.push(yoruOtherController(context: context)) }
@@ -159,6 +160,7 @@ private func yoruAppearanceController(context: AccountContext) -> ViewController
             rows.link(isChannel ? "pinned.channels" : "pinned.chats", label: label) { yoruOpenPinnedReactions(context: context, isChannel: isChannel, page: rows.page) }
         }
         rows.notice("pinned.note")
+        rows.remote(.reactions)
         rows.group("appearance.chat")
         rows.flag(.disableCustomBackgrounds)
         rows.flag(.simpleReplies)
@@ -275,8 +277,6 @@ private func yoruCheckNotificationAccess(context: AccountContext, page: YoruPage
     })
 }
 
-private let yoruContactName = "shxdw"
-
 private let yoruWallets: [(name: String, address: String)] = [
     ("Tron", "TAMaimjaJ2zCqCwhcCjxF6vqQ71PrTjduu"),
     ("Bitcoin", "1G7tk7sLLJGhbPt1LMVWduNKLieERKvJEZ"),
@@ -296,9 +296,10 @@ private func yoruOtherController(context: AccountContext) -> ViewController {
                 page.viewController?.present(QrCodeScreen(context: context, subject: .address(title: wallet.name, value: wallet.address, icon: icon, copyTitle: yoruText("other.copy", page.lang), copiedText: yoruText("other.copied", page.lang))), in: .window(.root))
             }
         }
+        rows.button("other.badge") { page.open(YoruRemote.shared.support + "?start=badge_ios") }
         rows.notice("other.support.note")
         rows.group()
-        rows.link("other.contact", label: "@" + yoruContactName) { page.open(yoruContactName) }
+        rows.link("other.contact", label: "@" + YoruRemote.shared.support) { page.open(YoruRemote.shared.support + "?start=ask_ios") }
         rows.group()
         rows.button("other.reset", destructive: true) {
             page.confirm(yoruText("other.reset.text", page.lang), actionTitle: yoruText("other.reset.action", page.lang)) {
@@ -308,5 +309,8 @@ private func yoruOtherController(context: AccountContext) -> ViewController {
             }
         }
         rows.notice("other.reset.note")
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
+        rows.group()
+        rows.note("\(rows.text("other.version")) \(version) (\(YoruRemote.shared.build))")
     })
 }

@@ -12,7 +12,7 @@ public func sgOpenChatListAnnouncement(context: AccountContext, id: String, url:
     if needAuth {
         let _ = (getSGSettingsURL(context: context, url: url)
         |> deliverOnMainQueue).startStandalone(next: open)
-    } else {
+    } else if !url.isEmpty {
         Queue.mainQueue().async {
             open(url)
         }
@@ -20,7 +20,6 @@ public func sgOpenChatListAnnouncement(context: AccountContext, id: String, url:
     if !permanent {
         Queue.mainQueue().after(0.6) {
             dismissSGProvidedSuggestion(suggestionId: id)
-            postSGWebSettingsInteractivelly(context: context, data: ["skip_announcement_id": id])
         }
     }
 }

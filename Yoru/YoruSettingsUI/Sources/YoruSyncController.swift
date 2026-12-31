@@ -18,6 +18,7 @@ func yoruSyncController(context: AccountContext) -> ViewController {
         guard let engine = YoruSyncEngine.current(accountPeerId: context.account.peerId) else {
             return
         }
+        rows.remote(.sync)
         let status = engine.status
         if let keyText = status.keyText {
             yoruSyncConnectedRows(context: context, rows: rows, engine: engine, status: status, keyText: keyText)

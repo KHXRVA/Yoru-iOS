@@ -3,6 +3,7 @@ import SGSimpleSettings
 import Foundation
 import Postbox
 import SwiftSignalKit
+import YoruSettings
 
 private var sgDismissedSuggestionsPromise = ValuePromise<Set<String>>(Set())
 private var sgDismissedSuggestions: Set<String> = Set() {
@@ -16,41 +17,27 @@ public func dismissSGProvidedSuggestion(suggestionId: String) {
     SGSimpleSettings.shared.dismissedSGSuggestions.append(suggestionId)
 }
 
-public func getSGProvidedSuggestions(account: Account) -> Signal<Data?, NoError> {
-    let key: PostboxViewKey = .preferences(keys: Set([PreferencesKeys.appConfiguration]))
-
-    return combineLatest(account.postbox.combinedView(keys: [key]), sgDismissedSuggestionsPromise.get())
-    |> map { views, dismissedSuggestionsValue -> Data? in
-        guard let view = views.views[key] as? PreferencesView,
-              let appConfiguration = view.values[PreferencesKeys.appConfiguration]?.get(AppConfiguration.self) else {
-            return nil
+private func yoruRemoteChanges() -> Signal<Void, NoError> {
+    return Signal { subscriber in
+        subscriber.putNext(Void())
+        let observer = NotificationCenter.default.addObserver(forName: YoruRemote.didChangeNotification, object: nil, queue: .main, using: { _ in
+            subscriber.putNext(Void())
+        })
+        return ActionDisposable {
+            NotificationCenter.default.removeObserver(observer)
         }
+    }
+}
 
-        func parseAnnouncements(from string: String?) -> [[String: Any]] {
-            guard let string = string,
-                  let data = string.data(using: .utf8),
-                  let json = try? JSONSerialization.jsonObject(with: data, options: []),
-                  let array = json as? [[String: Any]] else {
-                return []
-            }
-            return array
+public func getSGProvidedSuggestions(lang: String) -> Signal<Data?, NoError> {
+    return combineLatest(yoruRemoteChanges(), sgDismissedSuggestionsPromise.get())
+    |> map { _, dismissed -> Data? in
+        let items = YoruRemote.shared.news(lang: lang).filter { item in
+            return !dismissed.contains(item.id) && !SGSimpleSettings.shared.dismissedSGSuggestions.contains(item.id)
+        }.map { item -> [String: Any] in
+            return ["id": item.id, "type": "SG_URL", "title": item.title, "text": item.text, "url": item.url]
         }
-
-        let ghSuggestions = parseAnnouncements(from: appConfiguration.sgGHSettings.announcementsData)
-        let webSuggestions = parseAnnouncements(from: appConfiguration.sgWebSettings.global.announcementsData)
-        let combinedSuggestions = ghSuggestions + webSuggestions
-        let filteredSuggestions = combinedSuggestions.filter { suggestion in
-            guard let id = suggestion["id"] as? String else {
-                return true
-            }
-            return !dismissedSuggestionsValue.contains(id)
-                && !SGSimpleSettings.shared.dismissedSGSuggestions.contains(id)
-        }
-
-        guard let modifiedData = try? JSONSerialization.data(withJSONObject: filteredSuggestions, options: []) else {
-            return nil
-        }
-        return modifiedData
+        return try? JSONSerialization.data(withJSONObject: items, options: [.sortedKeys])
     }
     |> distinctUntilChanged
 }

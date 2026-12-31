@@ -8,6 +8,7 @@ import TelegramPresentationData
 import AccountContext
 import UndoUI
 import PresentationDataUtils
+import YoruSettings
 
 public let yoruPluginsDidChangeNotification = Notification.Name("YoruPluginsDidChange")
 
@@ -32,6 +33,7 @@ public final class YoruPluginManager: @unchecked Sendable {
     private var loaded: [String: YoruPlugin] = [:]
     private weak var context: AccountContext?
     private var isStarted = false
+    private var remoteObserver: NSObjectProtocol?
 
     private init() {
     }
@@ -50,7 +52,16 @@ public final class YoruPluginManager: @unchecked Sendable {
 
     public func attach(context: AccountContext) {
         self.context = context
-        if self.isStarted {
+        if self.remoteObserver == nil {
+            self.remoteObserver = NotificationCenter.default.addObserver(forName: YoruRemote.didChangeNotification, object: nil, queue: .main, using: { [weak self] _ in
+                self?.start()
+            })
+        }
+        self.start()
+    }
+
+    private func start() {
+        if self.isStarted || YoruRemote.shared.isOff(.plugins) {
             return
         }
         self.isStarted = true
@@ -169,6 +180,9 @@ public final class YoruPluginManager: @unchecked Sendable {
     }
 
     private func processOutgoing(peerId: EnginePeer.Id, text: String) -> YoruOutgoingTextResult {
+        if YoruRemote.shared.isOff(.plugins) {
+            return .unchanged
+        }
         let dialogId = yoruDialogId(peerId)
         let result = Atomic<YoruOutgoingTextResult>(value: .unchanged)
         let semaphore = DispatchSemaphore(value: 0)
@@ -193,6 +207,9 @@ public final class YoruPluginManager: @unchecked Sendable {
     }
 
     private func received(_ event: YoruMessageEvent, _ messages: [YoruIncomingMessage]) {
+        if YoruRemote.shared.isOff(.plugins) {
+            return
+        }
         self.queue.async {
             for plugin in self.loaded.values where plugin.surface.events.contains(event) {
                 for message in messages {
@@ -203,6 +220,9 @@ public final class YoruPluginManager: @unchecked Sendable {
     }
 
     public func menuItems() -> [YoruPluginMenuItem] {
+        if YoruRemote.shared.isOff(.plugins) {
+            return []
+        }
         return self.locked {
             return self.surfaces.sorted(by: { $0.key < $1.key }).flatMap { id, surface in
                 return surface.menu.enumerated().map { YoruPluginMenuItem(pluginId: id, index: $0.offset, title: $0.element) }

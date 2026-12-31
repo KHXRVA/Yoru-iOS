@@ -177,7 +177,16 @@ func yoruSeedDemoAccount(transaction: Transaction) -> AuthorizedAccountState {
         return updated
     })
     transaction.replaceContactPeerIds(Set([alice.id]))
-    YoruPeople.shared.update("{\"supporters\": [\(alice.id.id._internalGetInt64Value()), \(me.id.id._internalGetInt64Value())]}")
+    let remote = """
+    {"t": \(now), "bots": [], "support": "", "versions": {}, "badges": [
+    {"id": "dev", "icon": "torii", "color": "E5383B", "ru": "{name} делает Yoru", "en": "{name} makes Yoru"},
+    {"id": "sup", "icon": "heart", "color": "B57BFF", "ru": "{name} поддерживает Yoru", "en": "{name} supports Yoru"}],
+    "people": {"dev": [\(me.id.id._internalGetInt64Value())], "sup": [\(alice.id.id._internalGetInt64Value())]},
+    "news": [{"id": "demo", "os": ["ios"], "from": \(now - 60), "until": \(now + 86400), "url": "",
+    "ru": {"title": "Новый канал Yoru", "text": "Там выходят обновления и плагины"}, "en": {"title": "New Yoru channel", "text": "Updates and plugins are posted there"}}],
+    "off": [{"f": "links", "os": ["ios"], "min": 0, "max": 0, "until": \(now + 86400), "ru": "", "en": ""}]}
+    """
+    YoruRemote.shared.update(Data(remote.utf8), certificate: 0)
     transaction.updatePeerPresencesInternal(presences: [
         alice.id: TelegramUserPresence(status: .present(until: now + 86400), lastActivity: now),
         max.id: TelegramUserPresence(status: .present(until: now - 5400), lastActivity: now - 5400)

@@ -397,7 +397,7 @@ final class PeerInfoHeaderNode: ASDisplayNode {
         super.init()
         
         for badgeView in [self.yoruBadgeView, self.yoruExpandedBadgeView] {
-            badgeView.image = UIImage(bundleImageName: "YoruBadge")
+            badgeView.contentMode = .center
             badgeView.isHidden = true
             badgeView.isUserInteractionEnabled = true
             badgeView.isAccessibilityElement = true
@@ -761,6 +761,9 @@ final class PeerInfoHeaderNode: ASDisplayNode {
         self.yoruBadgePeer = nil
         if let peer, peer.id != self.context.account.peerId || self.isSettings || self.isMyProfile, yoruHasBadge(peer) {
             self.yoruBadgePeer = peer
+            let badgeImage = yoruBadgeImage(peer)
+            self.yoruBadgeView.image = badgeImage
+            self.yoruExpandedBadgeView.image = badgeImage
         }
         
         var isForum = false

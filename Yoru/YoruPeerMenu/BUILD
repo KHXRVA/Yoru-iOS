@@ -11,6 +11,7 @@ swift_library(
     ],
     deps = [
         "//Yoru/YoruSettings:YoruSettings",
+        "//Yoru/YoruSync:YoruSync",
         "//submodules/SSignalKit/SwiftSignalKit:SwiftSignalKit",
         "//submodules/Display:Display",
         "//submodules/ContextUI:ContextUI",

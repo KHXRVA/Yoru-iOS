@@ -273,9 +273,19 @@ final class YoruRows {
     }
 
     func flag(_ flag: YoruFlag, enabled: Bool = true, changed: @escaping () -> Void = {}) {
-        self.toggle("flag.\(flag.rawValue)", flag.isOn, enabled: enabled) { value in
+        let offText = flag.remoteFeature.flatMap { YoruRemote.shared.offText($0, lang: self.lang) }
+        self.toggle("flag.\(flag.rawValue)", flag.isChosen, enabled: enabled && offText == nil) { value in
             flag.set(value)
             changed()
+        }
+        if let offText {
+            self.note(offText)
+        }
+    }
+
+    func remote(_ feature: YoruRemote.Feature) {
+        if let text = YoruRemote.shared.offText(feature, lang: self.lang) {
+            self.note(text)
         }
     }
 

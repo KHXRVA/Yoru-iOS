@@ -339,7 +339,7 @@ public final class GlobalControlPanelsContext {
                 let starsSubscriptionsContextPromise = Promise<StarsSubscriptionsContext?>(nil)
                 
                 let suggestedChatListNoticeSignal: Signal<ChatListNotice?, NoError> = combineLatest(
-                    getSGProvidedSuggestions(account: context.account), // MARK: Swiftgram
+                    getSGProvidedSuggestions(lang: context.sharedContext.currentPresentationData.with({ $0 }).strings.baseLanguageCode), // MARK: Swiftgram
                     context.engine.notices.getServerProvidedSuggestions(),
                     context.engine.notices.getServerDismissedSuggestions(),
                     needsPasswordSetup,
@@ -671,6 +671,8 @@ public final class GlobalControlPanelsContext {
                 let _ = self.context.engine.notices.dismissServerProvidedSuggestion(suggestion: ServerProvidedSuggestion.starsSubscriptionLowBalance.id).startStandalone()
             case let .link(id, _, _, _):
                 let _ = self.context.engine.notices.dismissServerProvidedSuggestion(suggestion: id).startStandalone()
+            case let .sgUrl(id, _, _, _, _, _):
+                dismissSGProvidedSuggestion(suggestionId: id)
             default:
                 break
             }

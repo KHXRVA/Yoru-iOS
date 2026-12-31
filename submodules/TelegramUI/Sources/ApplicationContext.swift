@@ -190,8 +190,8 @@ final class AuthorizedApplicationContext {
         self.notificationController = NotificationContainerController(context: context)
         
         self.rootController = TelegramRootController(context: context)
+        YoruRemoteLoader.shared.attach(context: context)
         YoruPluginManager.shared.attach(context: context)
-        YoruPeopleLoader.shared.load()
         YoruSyncEngine.deviceName = UIDevice.current.model
         YoruPeerMenuActions.shared.filtersController = { context, dialogId in
             return yoruFiltersController(context: context, dialogId: dialogId)

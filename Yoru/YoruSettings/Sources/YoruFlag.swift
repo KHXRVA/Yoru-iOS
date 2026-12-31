@@ -40,8 +40,27 @@ public enum YoruFlag: String, CaseIterable {
     case ghostPerAccount
     case backgroundNotifications
 
-    public var isOn: Bool {
+    public var remoteFeature: YoruRemote.Feature? {
+        switch self {
+        case .backgroundNotifications:
+            return .background
+        case .pinnedReactionsInChats, .pinnedReactionsInChannels:
+            return .reactions
+        case .improveLinks:
+            return .links
+        case .localPremium:
+            return .premium
+        default:
+            return nil
+        }
+    }
+
+    public var isChosen: Bool {
         return YoruSettingsStore.shared.bool("yoru.flag.\(self.rawValue)")
+    }
+
+    public var isOn: Bool {
+        return self.isChosen && !(self.remoteFeature.map { YoruRemote.shared.isOff($0) } ?? false)
     }
 
     public func set(_ value: Bool) {

@@ -336,7 +336,7 @@ public final class YoruSyncEngine {
     }
 
     private func tick() {
-        guard self.config?.isOn == true, let state = self.state, self.codec != nil else {
+        guard self.config?.isOn == true, let state = self.state, self.codec != nil, !YoruRemote.shared.isOff(.sync) else {
             return
         }
         if self.account == nil {

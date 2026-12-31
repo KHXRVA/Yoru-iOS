@@ -42,6 +42,7 @@ public func yoruInstallPlugin(context: AccountContext, source: String, present: 
 public func yoruPluginsController(context: AccountContext) -> ViewController {
     return yoruPageController(context: context, title: { yoruText("plugins", $0) }, observes: yoruPluginsDidChangeNotification, rows: { rows in
         let page = rows.page
+        rows.remote(.plugins)
         let install: (String) -> Void = { [weak page] source in
             yoruInstallPlugin(context: context, source: source, present: { controller in
                 page?.viewController?.present(controller, in: .window(.root))

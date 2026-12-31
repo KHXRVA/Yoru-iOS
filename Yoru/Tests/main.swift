@@ -95,10 +95,44 @@ check(reactions.active(isChannel: true).isEmpty, "pinned reactions are off by de
 YoruFlag.pinnedReactionsInChannels.set(true)
 check(reactions.active(isChannel: true).count == 3, "pinned reactions on")
 
-YoruPeople.shared.update("{\"developers\": [12], \"supporters\": [\"34\", -1005, 12]}")
-check(YoruPeople.shared.role(id: "12") == .developer && YoruPeople.shared.role(id: "34") == .supporter && YoruPeople.shared.role(id: "-1005") == .supporter, "badges")
-YoruPeople.shared.update("broken")
-check(YoruPeople.shared.role(id: "34") == .supporter && YoruPeople.shared.role(id: "5") == nil, "a broken list is ignored")
+let remote = YoruRemote.shared
+remote.build = 30
+check(remote.support == "YoruHelp_bot" && remote.bots == ["YoruHelp_bot"] && remote.news(lang: "ru").isEmpty && !remote.isOff(.sync), "no remote settings yet")
+let remoteText = """
+{"v": 1, "n": 4, "t": 1000, "bots": ["Second"], "server": "", "support": "Second",
+"badges": [{"id": "dev", "icon": "torii", "color": "E5383B", "ru": "{name} р", "en": "{name} e"}, {"id": "sup", "icon": "heart", "color": "B57BFF", "ru": "п", "en": "s"}],
+"people": {"dev": [12], "sup": [12, 34, -1005], "gone": [5]},
+"news": [
+{"id": "n1", "os": ["ios", "win"], "from": 900, "until": 2000, "url": "", "ru": {"title": "Р", "text": "т"}, "en": {"title": "E", "text": "t"}},
+{"id": "n2", "os": ["android"], "from": 900, "until": 2000, "url": "", "ru": {"title": "Р", "text": "т"}, "en": {"title": "E", "text": "t"}},
+{"id": "n3", "os": ["ios"], "from": 900, "until": 2000, "url": "", "only": [77], "ru": {"title": "Р", "text": "т"}, "en": {"title": "E", "text": "t"}}],
+"versions": {"ios": {"build": 31, "name": "1.2", "url": "https://t.me/a", "ru": "раз\\nдва", "en": "one"}},
+"off": [
+{"f": "links", "os": ["ios"], "min": 20, "max": 30, "until": 2000, "ru": "", "en": "broken"},
+{"f": "sync", "os": ["ios"], "min": 0, "max": 29, "until": 2000, "ru": "", "en": ""},
+{"f": "plugins", "os": ["win"], "min": 0, "max": 0, "until": 2000, "ru": "", "en": ""},
+{"f": "shots", "os": ["ios"], "min": 0, "max": 0, "until": 2000, "ru": "", "en": "", "only": [77]}]}
+"""
+check(remote.update(Data(remoteText.utf8), certificate: 2, now: 1000) && remote.certificate == 2, "remote settings are accepted")
+check(remote.badge(id: 12)?.icon == "torii" && remote.badge(id: 34)?.color == 0xb57bff && remote.badge(id: -1005)?.text("en") == "s" && remote.badge(id: 5) == nil, "badges")
+check(remote.bots == ["Second", "YoruHelp_bot"] && remote.support == "Second", "bots")
+let news = remote.news(lang: "ru", now: 1000)
+check(news.map { $0.id } == ["yoru-version-31", "yoru-n1-900"] && news[0].text == "раз два" && news[0].title.contains("1.2") && news[1].title == "Р", "news")
+check(remote.news(lang: "en", now: 2000).count == 1, "news end in time")
+check(remote.isOff(.links, now: 1000) && !remote.isOff(.links, now: 2000) && !remote.isOff(.sync, now: 1000) && !remote.isOff(.plugins, now: 1000) && !remote.isOff(.shots, now: 1000), "remote switches")
+check(remote.offText(.links, lang: "en", now: 1000) == "broken" && remote.offText(.links, lang: "ru", now: 1000) == yoruText("remote.off", "ru"), "remote switch texts")
+remote.addAccount(77)
+check(remote.isOff(.shots, now: 1000) && remote.news(lang: "ru", now: 1000).count == 3, "only for chosen accounts")
+remote.build = 31
+check(!remote.isOff(.links, now: 1000) && remote.news(lang: "ru", now: 1000).count == 2, "a new build")
+check(!remote.update(Data("broken".utf8), certificate: 2, now: 1000) && !remote.update(Data(remoteText.replacingOccurrences(of: "1000", with: "999").utf8), certificate: 2, now: 1000) && remote.badge(id: 34) != nil, "broken and old settings are ignored")
+check(!remote.update(Data(remoteText.replacingOccurrences(of: "1000", with: "999999999").utf8), certificate: 2, now: 1000), "settings from the future are ignored")
+let far = Int(Date().timeIntervalSince1970) + 1000
+YoruFlag.localPremium.set(true)
+check(YoruFlag.localPremium.isOn, "flag before the remote switch")
+remote.update(Data(remoteText.replacingOccurrences(of: "\"f\": \"links\"", with: "\"f\": \"premium\"").replacingOccurrences(of: "\"max\": 30, \"until\": 2000", with: "\"max\": 0, \"until\": \(far)").utf8), certificate: 2, now: 1000)
+check(!YoruFlag.localPremium.isOn && YoruFlag.localPremium.isChosen, "a remote switch keeps the choice")
+YoruFlag.localPremium.set(false)
 
 let ghost = YoruGhostSettings.shared
 check(!ghost.isGhostModeActive && !ghost.suppressReadMessages, "ghost is off by default")
@@ -145,7 +179,7 @@ check(YoruPluginInfo(source: "// @name X\n") == nil && YoruPluginInfo(source: "/
 
 yoruResetSettings()
 check(YoruFlag.keepOneTimeMedia.isOn && !YoruFlag.pinnedReactionsInChannels.isOn && !YoruGhostSettings.shared.isGhostModeActive, "reset returns the defaults")
-check(YoruPeople.shared.role(id: "34") == .supporter, "reset keeps the badges")
+check(YoruRemote.shared.badge(id: 34) != nil && YoruRemote.shared.certificate == 2, "reset keeps the remote settings")
 
 print(failures == 0 ? "All checks passed" : "\(failures) failed")
 exit(failures == 0 ? 0 : 1)
