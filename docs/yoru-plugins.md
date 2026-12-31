@@ -1,6 +1,6 @@
 # Плагины Yoru
 
-Плагин это один файл `.js`. Пришлите его в любой чат и выберите «Yoru → Установить плагин» в меню сообщения или откройте его в Настройки → Yoru → Плагины. Там же есть готовые плагины, их код лежит в [YoruPluginCatalog.swift](../Yoru/YoruPlugins/Sources/YoruPluginCatalog.swift).
+Плагин это один файл `.js`. Пришлите его в любой чат и выберите «Yoru → Установить плагин» в меню сообщения или откройте его в Настройки → Yoru → Плагины. Там же есть готовые плагины, их код лежит в [YoruPluginCatalog.swift](../Yoru/YoruPlugins/Sources/YoruPluginCatalog.swift), а версии для английского интерфейса в [YoruPluginCatalogEnglish.swift](../Yoru/YoruPlugins/Sources/YoruPluginCatalogEnglish.swift).
 
 ## Начало файла
 
