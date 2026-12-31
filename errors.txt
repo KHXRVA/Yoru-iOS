@@ -1,0 +1,91 @@
+404 |         var error: NSError?
+405 |         let assistant = TGRichTextInputDecPerformReturningObject({
+    :
+415 |     /// exactly that canvas property). See `IDTextEditorBackend.swift`'s Step-4 doc comment for why
+416 |     /// this container's identity is already stable by the time ANY backend attaches.
+417 |     func interactionContainerView() -> UIView? {
+
+506 |         var error: NSError?
+507 |         _ = TGRichTextInputDecPerform({
+    :
+512 |     }
+513 | 
+514 |     func isNativeContinuousSpellCheckingEnabled() -> Bool {
+
+404 |         var error: NSError?
+405 |         let assistant = TGRichTextInputDecPerformReturningObject({
+    :
+415 |     /// exactly that canvas property). See `IDTextEditorBackend.swift`'s Step-4 doc comment for why
+416 |     /// this container's identity is already stable by the time ANY backend attaches.
+417 |     func interactionContainerView() -> UIView? {
+
+506 |         var error: NSError?
+507 |         _ = TGRichTextInputDecPerform({
+    :
+512 |     }
+513 | 
+514 |     func isNativeContinuousSpellCheckingEnabled() -> Bool {
+
+ld: warning: ignoring duplicate libraries: '../../tdtl/libtdtl.a'
+ld: warning: ignoring duplicate libraries: '../../tdtl/libtdtl.a'
+Write file td/mtproto/mtproto_api.cpp
+Write file td/mtproto/mtproto_api.h
+Write file td/mtproto/mtproto_api.hpp
+Write file td/telegram/telegram_api.cpp
+
+ld: warning: ignoring duplicate libraries: '../../tdtl/libtdtl.a'
+Write file td/mtproto/mtproto_api.cpp
+Write file td/mtproto/mtproto_api.h
+Write file td/mtproto/mtproto_api.hpp
+Write file td/telegram/telegram_api.cpp
+Write file td/telegram/telegram_api.h
+
+ERROR: /Users/runner/work/Yoru-iOS/Yoru-iOS/submodules/TelegramCore/BUILD:24:14: Generating derived files for Swift module //submodules/TelegramCore:TelegramCore failed: (Exit 1): worker failed: error executing SwiftDeriveFiles command (from swift_library rule target //submodules/TelegramCore:TelegramCore) 
+  (cd /Users/runner/Library/Caches/bazel/_bazel_runner/d50ab8db1b820921e582b1f48130760d/execroot/_main && \
+  exec env - \
+    APPLE_SDK_PLATFORM=iPhoneOS \
+    APPLE_SDK_VERSION_OVERRIDE=26.5 \
+    PATH=/bin:/usr/bin:/usr/local/bin \
+
+submodules/TelegramCore/Sources/Yoru/YoruDeletedMessages.swift:102:13: error: value of optional type 'AccountStateManager?' must be unwrapped to refer to member 'notifyDeletedMessages' of wrapped base type 'AccountStateManager'
+100 |         if !ids.isEmpty {
+101 |             _internal_deleteMessages(transaction: transaction, mediaBox: mediaBox, ids: ids)
+102 |             stateManager.notifyDeletedMessages(messageIds: ids)
+    |             |- error: value of optional type 'AccountStateManager?' must be unwrapped to refer to member 'notifyDeletedMessages' of wrapped base type 'AccountStateManager'
+    |             |- note: chain the optional using '?' to access member 'notifyDeletedMessages' only for non-'nil' base values
+
+    |             |- error: value of optional type 'AccountStateManager?' must be unwrapped to refer to member 'notifyDeletedMessages' of wrapped base type 'AccountStateManager'
+    |             |- note: chain the optional using '?' to access member 'notifyDeletedMessages' only for non-'nil' base values
+    |             `- note: force-unwrap using '!' to abort execution if the optional value contains 'nil'
+103 |         }
+104 |         return ids.count
+[13,257 / 16,687] Compiling Swift module //submodules/Display:Display; 88s disk-cache, worker ... (3 actions, 2 running)
+
+ERROR: /Users/runner/work/Yoru-iOS/Yoru-iOS/submodules/TelegramCore/BUILD:24:14: Compiling Swift module //submodules/TelegramCore:TelegramCore failed: (Exit 1): worker failed: error executing SwiftCompile command (from swift_library rule target //submodules/TelegramCore:TelegramCore) 
+  (cd /Users/runner/Library/Caches/bazel/_bazel_runner/d50ab8db1b820921e582b1f48130760d/execroot/_main && \
+  exec env - \
+    APPLE_SDK_PLATFORM=iPhoneOS \
+    APPLE_SDK_VERSION_OVERRIDE=26.5 \
+    PATH=/bin:/usr/bin:/usr/local/bin \
+
+submodules/TelegramCore/Sources/Yoru/YoruDeletedMessages.swift:102:13: error: value of optional type 'AccountStateManager?' must be unwrapped to refer to member 'notifyDeletedMessages' of wrapped base type 'AccountStateManager'
+100 |         if !ids.isEmpty {
+101 |             _internal_deleteMessages(transaction: transaction, mediaBox: mediaBox, ids: ids)
+102 |             stateManager.notifyDeletedMessages(messageIds: ids)
+    |             |- error: value of optional type 'AccountStateManager?' must be unwrapped to refer to member 'notifyDeletedMessages' of wrapped base type 'AccountStateManager'
+    |             |- note: chain the optional using '?' to access member 'notifyDeletedMessages' only for non-'nil' base values
+
+    |             |- error: value of optional type 'AccountStateManager?' must be unwrapped to refer to member 'notifyDeletedMessages' of wrapped base type 'AccountStateManager'
+    |             |- note: chain the optional using '?' to access member 'notifyDeletedMessages' only for non-'nil' base values
+    |             `- note: force-unwrap using '!' to abort execution if the optional value contains 'nil'
+103 |         }
+104 |         return ids.count
+[13,431 / 16,687] Compiling Swift module //submodules/lottie-ios:Lottie; 33s disk-cache, worker ... (3 actions, 2 running)
+
+ERROR: Build did NOT complete successfully
+Traceback (most recent call last):
+  File "/Users/runner/work/Yoru-iOS/Yoru-iOS/build-system/Make/Make.py", line 1500, in <module>
+    build(bazel=bazel_path, arguments=args)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/Yoru-iOS/Yoru-iOS/build-system/Make/Make.py", line 697, in build
+
