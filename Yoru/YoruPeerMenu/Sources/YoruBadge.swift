@@ -8,12 +8,12 @@ import AccountContext
 import UndoUI
 import YoruSettings
 
-private let yoruBadgeSymbols: [String: String] = [
-    "heart": "heart.fill",
-    "star": "star.fill",
-    "moon": "moon.fill",
-    "bug": "ladybug.fill",
-    "crown": "crown.fill",
+private let yoruBadgeIcons: [String: String] = [
+    "heart": "YoruBadgeHeart",
+    "star": "YoruBadgeStar",
+    "moon": "YoruBadgeMoon",
+    "bug": "YoruBadgeBug",
+    "crown": "YoruBadgeCrown",
 ]
 
 private func yoruBadge(_ peer: EnginePeer) -> YoruRemote.Badge? {
@@ -34,26 +34,9 @@ public func yoruBadgeImage(_ peer: EnginePeer) -> UIImage? {
     if let image = yoruBadgeImages[key] {
         return image
     }
-    let color = UIColor(rgb: badge.color)
-    let image: UIImage?
-    if let symbol = yoruBadgeSymbols[badge.icon], let symbolImage = UIImage(systemName: symbol, withConfiguration: UIImage.SymbolConfiguration(pointSize: 17.0, weight: .semibold)) {
-        image = symbolImage.withTintColor(color, renderingMode: .alwaysOriginal)
-    } else {
-        image = yoruToriiImage(color: color)
-    }
+    let image = generateTintedImage(image: UIImage(bundleImageName: yoruBadgeIcons[badge.icon] ?? "YoruBadgeTorii"), color: UIColor(rgb: badge.color))
     yoruBadgeImages[key] = image
     return image
-}
-
-private func yoruToriiImage(color: UIColor) -> UIImage? {
-    guard let seal = generateTintedImage(image: UIImage(bundleImageName: "YoruBadge"), color: color), let torii = UIImage(bundleImageName: "YoruBadgeTorii") else {
-        return nil
-    }
-    return UIGraphicsImageRenderer(size: seal.size).image { _ in
-        let rect = CGRect(origin: CGPoint(), size: seal.size)
-        seal.draw(in: rect)
-        torii.draw(in: rect)
-    }
 }
 
 public func yoruShowBadge(context: AccountContext, peer: EnginePeer) {
