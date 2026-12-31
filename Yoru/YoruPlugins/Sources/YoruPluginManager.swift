@@ -19,6 +19,7 @@ public final class YoruPluginManager: @unchecked Sendable {
         public let info: YoruPluginInfo
         public let isEnabled: Bool
         public let hasFailed: Bool
+        public let trust: YoruPluginTrust
         public let settings: [YoruPluginSetting]
         public let commands: [String]
     }
@@ -27,6 +28,7 @@ public final class YoruPluginManager: @unchecked Sendable {
     private let queue = DispatchQueue(label: "org.yoru.plugins", qos: .userInitiated)
     private let lock = NSRecursiveLock()
     private var infos: [String: YoruPluginInfo] = [:]
+    private var identities: [String: YoruPluginIdentity] = [:]
     private var surfaces: [String: YoruPluginSurface] = [:]
     private var failed: Set<String> = []
     private var logs: [String: [String]] = [:]
@@ -55,9 +57,26 @@ public final class YoruPluginManager: @unchecked Sendable {
         if self.remoteObserver == nil {
             self.remoteObserver = NotificationCenter.default.addObserver(forName: YoruRemote.didChangeNotification, object: nil, queue: .main, using: { [weak self] _ in
                 self?.start()
+                self?.disableBlocked()
             })
         }
         self.start()
+        self.disableBlocked()
+    }
+
+    private var language: String {
+        return self.context?.sharedContext.currentPresentationData.with({ $0 }).strings.baseLanguageCode ?? "en"
+    }
+
+    private func isBlocked(id: String) -> Bool {
+        return self.locked { self.identities[id] }?.trust("en").isBlocked ?? false
+    }
+
+    private func disableBlocked() {
+        for info in self.locked({ Array(self.infos.values) }) where self.store.isEnabled(info.id) && self.isBlocked(id: info.id) {
+            self.setEnabled(false, id: info.id)
+            self.toast(title: info.name, text: yoruText("plugins.blocked.notice", self.language))
+        }
     }
 
     private func start() {
@@ -67,8 +86,11 @@ public final class YoruPluginManager: @unchecked Sendable {
         self.isStarted = true
         for source in self.store.sources() {
             if let info = YoruPluginInfo(source: source) {
-                self.locked { self.infos[info.id] = info }
-                if self.store.isEnabled(info.id) {
+                self.locked {
+                    self.infos[info.id] = info
+                    self.identities[info.id] = YoruPluginIdentity(source: source, info: info)
+                }
+                if self.store.isEnabled(info.id) && !self.isBlocked(id: info.id) {
                     self.load(info: info, source: source)
                 }
             }
@@ -76,10 +98,11 @@ public final class YoruPluginManager: @unchecked Sendable {
     }
 
     public func list() -> [Installed] {
+        let language = self.language
         return self.locked {
             return self.infos.values.sorted(by: { $0.name.lowercased() < $1.name.lowercased() }).map { info in
                 let surface = self.surfaces[info.id]
-                return Installed(info: info, isEnabled: self.store.isEnabled(info.id), hasFailed: self.failed.contains(info.id), settings: surface?.settings ?? [], commands: surface?.commands ?? [])
+                return Installed(info: info, isEnabled: self.store.isEnabled(info.id), hasFailed: self.failed.contains(info.id), trust: self.identities[info.id]?.trust(language) ?? .unknown, settings: surface?.settings ?? [], commands: surface?.commands ?? [])
             }
         }
     }
@@ -89,13 +112,18 @@ public final class YoruPluginManager: @unchecked Sendable {
     }
 
     public func install(source: String) -> YoruPluginInfo? {
-        guard let info = YoruPluginInfo(source: source), self.store.save(source: source, id: info.id) else {
+        guard let info = YoruPluginInfo(source: source) else {
+            return nil
+        }
+        let identity = YoruPluginIdentity(source: source, info: info)
+        guard !identity.trust("en").isBlocked, self.store.save(source: source, id: info.id) else {
             return nil
         }
         self.unload(id: info.id)
         self.store.setEnabled(true, info.id)
         self.locked {
             self.infos[info.id] = info
+            self.identities[info.id] = identity
             self.logs[info.id] = nil
         }
         self.load(info: info, source: source)
@@ -103,6 +131,9 @@ public final class YoruPluginManager: @unchecked Sendable {
     }
 
     public func setEnabled(_ value: Bool, id: String) {
+        if value && self.isBlocked(id: id) {
+            return
+        }
         self.store.setEnabled(value, id)
         self.unload(id: id)
         if value, let source = self.store.source(id: id), let info = YoruPluginInfo(source: source) {
@@ -116,6 +147,7 @@ public final class YoruPluginManager: @unchecked Sendable {
         self.store.remove(id: id)
         self.locked {
             self.infos[id] = nil
+            self.identities[id] = nil
             self.logs[id] = nil
         }
         self.notify()
@@ -133,7 +165,7 @@ public final class YoruPluginManager: @unchecked Sendable {
     }
 
     private func load(info: YoruPluginInfo, source: String) {
-        let language = self.context?.sharedContext.currentPresentationData.with({ $0 }).strings.baseLanguageCode ?? "en"
+        let language = self.language
         let store = self.store
         let environment = YoruPluginEnvironment(
             language: language,

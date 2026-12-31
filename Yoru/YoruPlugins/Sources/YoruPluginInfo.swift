@@ -6,6 +6,11 @@ public enum YoruPluginPermission: String, CaseIterable {
     case network
 }
 
+private let yoruSimilarLetters: [Character: Character] = [
+    "\u{0430}": "a", "\u{0435}": "e", "\u{043E}": "o", "\u{0440}": "p", "\u{0441}": "c", "\u{0443}": "y", "\u{0445}": "x",
+    "\u{0455}": "s", "\u{0456}": "i", "\u{0501}": "d", "\u{051D}": "w", "\u{04BB}": "h", "\u{0433}": "r", "0": "o",
+]
+
 public struct YoruPluginInfo: Equatable {
     public let id: String
     public let name: String
@@ -13,6 +18,12 @@ public struct YoruPluginInfo: Equatable {
     public let author: String
     public let about: String
     public let permissions: Set<YoruPluginPermission>
+
+    public var claimsYoru: Bool {
+        let author = self.author.precomposedStringWithCompatibilityMapping.lowercased()
+        let plain = String(author.filter { $0.isLetter || $0.isNumber }.map { yoruSimilarLetters[$0] ?? $0 })
+        return plain == "yoru" || ["yorugram", "yoruhelp", "shxdw"].contains(where: { plain.contains($0) })
+    }
 
     public init?(source: String) {
         var values: [String: String] = [:]

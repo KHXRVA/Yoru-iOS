@@ -127,6 +127,10 @@ remote.build = 31
 check(!remote.isOff(.links, now: 1000) && remote.news(lang: "ru", now: 1000).count == 2, "a new build")
 check(!remote.update(Data("broken".utf8), certificate: 2, now: 1000) && !remote.update(Data(remoteText.replacingOccurrences(of: "1000", with: "999").utf8), certificate: 2, now: 1000) && remote.badge(id: 34) != nil, "broken and old settings are ignored")
 check(!remote.update(Data(remoteText.replacingOccurrences(of: "1000", with: "999999999").utf8), certificate: 2, now: 1000), "settings from the future are ignored")
+let pluginsText = remoteText.replacingOccurrences(of: "\"off\": [", with: "\"plugins\": {\"ok\": [\"aa\", 5, \"bb\"], \"bad\": [{\"h\": \"bb\", \"ru\": \"р\", \"en\": \"e\"}, {\"ru\": \"x\"}, \"cc\", {\"h\": \"dd\"}]}, \"off\": [")
+check(remote.pluginTrust(hash: "aa", lang: "ru") == .unknown, "no plugin list yet")
+check(remote.update(Data(pluginsText.utf8), certificate: 2, now: 1000) && remote.pluginTrust(hash: "aa", lang: "ru") == .verified && remote.pluginTrust(hash: "bb", lang: "ru") == .blocked("р") && remote.pluginTrust(hash: "bb", lang: "de") == .blocked("e") && remote.pluginTrust(hash: "cc", lang: "ru") == .unknown && remote.pluginTrust(hash: "dd", lang: "ru") == .blocked(""), "plugin list")
+check(remote.update(Data(remoteText.replacingOccurrences(of: "\"off\": [", with: "\"plugins\": [1], \"off\": [").utf8), certificate: 2, now: 1000) && remote.badge(id: 34) != nil && remote.pluginTrust(hash: "aa", lang: "ru") == .unknown, "a broken plugin list keeps the rest")
 let far = Int(Date().timeIntervalSince1970) + 1000
 YoruFlag.localPremium.set(true)
 check(YoruFlag.localPremium.isOn, "flag before the remote switch")
@@ -176,6 +180,8 @@ let header = "// @id demo.one\n// @name Demo\n// @permissions send, network\n\ny
 let info = YoruPluginInfo(source: header)
 check(info?.id == "demo.one" && info?.permissions == [.send, .network] && info?.version == "1.0", "plugin header")
 check(YoruPluginInfo(source: "// @name X\n") == nil && YoruPluginInfo(source: "// @id ../x\n// @name X") == nil, "bad plugin header")
+let claims = ["\u{0423}\u{043E}ru Gram", "@SHXDW", "Y0ru", "Yoruichi", ""].map { YoruPluginInfo(source: "// @id demo\n// @name X\n// @author \($0)")?.claimsYoru }
+check(claims == [true, true, true, false, false], "false Yoru authors")
 
 yoruResetSettings()
 check(YoruFlag.keepOneTimeMedia.isOn && !YoruFlag.pinnedReactionsInChannels.isOn && !YoruGhostSettings.shared.isGhostModeActive, "reset returns the defaults")

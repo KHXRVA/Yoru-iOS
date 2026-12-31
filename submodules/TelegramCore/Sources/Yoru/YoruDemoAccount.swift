@@ -184,7 +184,10 @@ func yoruSeedDemoAccount(transaction: Transaction) -> AuthorizedAccountState {
     "people": {"dev": [\(me.id.id._internalGetInt64Value())], "sup": [\(alice.id.id._internalGetInt64Value())]},
     "news": [{"id": "demo", "os": ["ios"], "from": \(now - 60), "until": \(now + 86400), "url": "",
     "ru": {"title": "Новый канал Yoru", "text": "Там выходят обновления и плагины"}, "en": {"title": "New Yoru channel", "text": "Updates and plugins are posted there"}}],
-    "off": [{"f": "links", "os": ["ios"], "min": 0, "max": 0, "until": \(now + 86400), "ru": "", "en": ""}]}
+    "off": [{"f": "links", "os": ["ios"], "min": 0, "max": 0, "until": \(now + 86400), "ru": "", "en": ""}],
+    "plugins": {"ok": [], "bad": [
+    {"h": "360bc668370269bff24c0c2c18665bcffaa3b022fc3bbf8bdf8064887e30ddf6", "ru": "Тормозит чаты.", "en": "Slows down chats."},
+    {"h": "4ffae56c1856b11955ef996223c83e6d0ae07f6514465d63794ac9fec75e411e", "ru": "Тормозит чаты.", "en": "Slows down chats."}]}}
     """
     YoruRemote.shared.update(Data(remote.utf8), certificate: 0)
     transaction.updatePeerPresencesInternal(presences: [

@@ -16,7 +16,7 @@ final class YoruScreens: XCTestCase {
         "install": "Install", "quality": "Voice Quality", "silent": "Send Without Sound", "mark": "Deleted Mark",
         "details": "Details", "shot": "Message Screenshot", "history": "Edit History",
         "filtersOn": "Enable Filters", "filtersInChats": "Filter in Chats and Groups", "removePlugin": "Delete Plugin", "deletedList": "View Deleted",
-        "other": "Other", "sync": "Sync", "createChannel": "Create a Channel", "pinnedOn": "My Reactions First",
+        "other": "Other", "sync": "Sync", "createChannel": "Create a Channel", "pinnedOn": "My Reactions First", "blockedPlugin": "Word Counter",
     ]
     private let russian: [String: String] = [
         "ghost": "Настройки призрака", "saving": "Удалённые и правки", "media": "Медиа удалённых", "filters": "Фильтры",
@@ -25,7 +25,7 @@ final class YoruScreens: XCTestCase {
         "install": "Установить", "quality": "Качество голосовых", "silent": "Отправка без звука", "mark": "Пометка удалённых",
         "details": "Подробности", "shot": "Скриншот сообщений", "history": "История правок",
         "filtersOn": "Включить фильтры", "filtersInChats": "Фильтровать в чатах и группах", "removePlugin": "Удалить плагин", "deletedList": "Посмотреть удалёнки",
-        "other": "Другое", "sync": "Синхронизация", "createChannel": "Создать канал", "pinnedOn": "Свои реакции первыми",
+        "other": "Другое", "sync": "Синхронизация", "createChannel": "Создать канал", "pinnedOn": "Свои реакции первыми", "blockedPlugin": "Счётчик слов",
     ]
     private var words: [String: String] = [:]
 
@@ -523,6 +523,14 @@ final class YoruScreens: XCTestCase {
                 self.capture("plugins-removed")
             } else {
                 self.back()
+            }
+            if self.tap(self.word("blockedPlugin")) {
+                self.capture("plugins-blocked")
+                let button = self.app.buttons["OK"].firstMatch
+                if button.exists {
+                    button.tap()
+                    sleep(1)
+                }
             }
         case "general":
             self.walkChoice("quality")

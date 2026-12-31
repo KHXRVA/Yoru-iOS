@@ -33,6 +33,31 @@ public final class YoruRemote: @unchecked Sendable {
         public let url: String
     }
 
+    public enum PluginTrust: Equatable {
+        case unknown
+        case verified
+        case blocked(String)
+    }
+
+    private struct Lossy<T: Decodable>: Decodable {
+        let value: T?
+
+        init(from decoder: Decoder) throws {
+            self.value = try? T(from: decoder)
+        }
+    }
+
+    private struct BlockedPlugin: Decodable {
+        let h: String
+        let ru: String?
+        let en: String?
+    }
+
+    private struct Plugins: Decodable {
+        let ok: Lossy<[Lossy<String>]>?
+        let bad: Lossy<[Lossy<BlockedPlugin>]>?
+    }
+
     private struct Config: Decodable {
         struct BadgeItem: Decodable {
             let id: String
@@ -86,6 +111,7 @@ public final class YoruRemote: @unchecked Sendable {
         let news: [NewsItem]
         let versions: [String: Version]
         let off: [Off]
+        let plugins: Lossy<Plugins>?
     }
 
     private static let key = "yoru.remote"
@@ -97,6 +123,8 @@ public final class YoruRemote: @unchecked Sendable {
     private let lock = NSLock()
     private var config: Config?
     private var badges: [Int64: Badge] = [:]
+    private var verifiedPlugins: Set<String> = []
+    private var blockedPlugins: [String: BlockedPlugin] = [:]
     private var accounts: Set<Int64> = []
 
     public var build = Int(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "") ?? 0
@@ -119,9 +147,13 @@ public final class YoruRemote: @unchecked Sendable {
                 badges[id] = badge
             }
         }
+        let verified = config.plugins?.value?.ok?.value?.compactMap { $0.value } ?? []
+        let blocked = config.plugins?.value?.bad?.value?.compactMap { $0.value } ?? []
         self.lock.lock()
         self.config = config
         self.badges = badges
+        self.verifiedPlugins = Set(verified)
+        self.blockedPlugins = Dictionary(blocked.map { ($0.h, $0) }, uniquingKeysWith: { first, _ in first })
         self.lock.unlock()
     }
 
@@ -174,6 +206,15 @@ public final class YoruRemote: @unchecked Sendable {
         self.lock.lock()
         defer { self.lock.unlock() }
         return self.badges[id]
+    }
+
+    public func pluginTrust(hash: String, lang: String) -> PluginTrust {
+        self.lock.lock()
+        defer { self.lock.unlock() }
+        if let item = self.blockedPlugins[hash] {
+            return .blocked((lang.hasPrefix("ru") ? item.ru : item.en) ?? "")
+        }
+        return self.verifiedPlugins.contains(hash) ? .verified : .unknown
     }
 
     private func isShown(_ only: [Int64]?, _ accounts: Set<Int64>) -> Bool {
