@@ -52,6 +52,26 @@ private func yoruHidesPreview(_ messages: [Message], accountPeerId: PeerId) -> B
     return filters.matches(yoruFilterText(messages.map { YoruFilterContent(text: $0.text, attributes: $0.attributes, media: $0.media) }), dialogId: dialogId, cacheKey: "\(key)_\(message.stableVersion)_\(messages.count)")
 }
 
+public func yoruVisibleMessages(_ messages: [EngineMessage.Id: EngineMessage], accountPeerId: EnginePeer.Id) -> [EngineMessage.Id: EngineMessage] {
+    var groups: [Int64: [Message]] = [:]
+    var singles: [[Message]] = []
+    for message in messages.values {
+        let rawMessage = message._asMessage()
+        if let groupingKey = rawMessage.groupingKey {
+            groups[groupingKey, default: []].append(rawMessage)
+        } else {
+            singles.append([rawMessage])
+        }
+    }
+    var result = messages
+    for group in singles + groups.values.map({ $0.sorted(by: { $0.id < $1.id }) }) where yoruHidesPreview(group, accountPeerId: accountPeerId) {
+        for message in group {
+            result[message.id] = nil
+        }
+    }
+    return result
+}
+
 public func yoruPreviewMessages(_ messages: [EngineMessage], accountPeerId: EnginePeer.Id) -> [EngineMessage] {
     let rawMessages = messages.map { $0._asMessage() }
     guard let message = rawMessages.last, yoruHidesPreview(rawMessages, accountPeerId: accountPeerId) else {

@@ -4739,7 +4739,7 @@ final class PeerInfoScreenNode: ViewControllerTracingNode, PeerInfoScreenNodePro
         return result
     }
     
-    private func requestLayout(animated: Bool = false) {
+    fileprivate func requestLayout(animated: Bool = false) {
         self.headerNode.requestUpdateLayout?(animated)
     }
     
@@ -7359,6 +7359,7 @@ public final class PeerInfoScreenImpl: ViewController, PeerInfoScreen, KeyShortc
         self.controllerNode.initialExpandPanes = false
         
         if self.isSettings {
+            self.controllerNode.requestLayout()
             preheatQrCode()
         }
     }

@@ -17,6 +17,10 @@ public enum MessageWidgetAvailability {
         return !YoruFlag.disableBotWidgets.isOn && !MessageWidgetKillSwitch.isEngaged && MessageWidgetIsolation.placement != .disabled
     }
 
+    public static var profileRenderingEnabled: Bool {
+        return self.renderingEnabled && !YoruFlag.tapToRunWidgets.isOn
+    }
+
     /// Posts `didChangeNotification` on the main queue, on a later turn.
     public static func noteChange() {
         DispatchQueue.main.async {

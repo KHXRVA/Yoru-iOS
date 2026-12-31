@@ -345,10 +345,10 @@ public final class ChatMessageSelectionInputPanelNode: ChatInputPanelNode {
     }
     
     @objc private func shotButtonPressed() {
-        guard let context = self.context, !self.selectedMessages.isEmpty, let controller = self.view.window?.rootViewController else {
+        guard let context = self.context, let state = self.presentationInterfaceState, !self.selectedMessages.isEmpty, let controller = self.view.window?.rootViewController else {
             return
         }
-        yoruPresentMessageShot(context: context, messageIds: Array(self.selectedMessages), from: controller)
+        yoruPresentMessageShot(context: context, messageIds: Array(self.selectedMessages), theme: state.theme, wallpaper: state.chatWallpaper, from: controller)
     }
     
     @objc private func tagButtonPressed() {

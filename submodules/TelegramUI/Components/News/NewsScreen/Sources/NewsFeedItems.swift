@@ -26,9 +26,9 @@ func newsFeedMessages(engine: TelegramEngine, ids: Signal<[EngineMessage.Id], No
     |> mapToSignal { ids -> Signal<NewsFeedMessages, NoError> in
         // One view for all the feed's messages, not one per message: the feed's own queue is the main queue, and a
         // key per message made each load-more's subscribe grow with the feed's length.
-        return engine.data.subscribe(TelegramEngine.EngineData.Item.Messages.Messages(ids: Set(ids)))
+        return yoruRepeatingOnFilterChange(engine.data.subscribe(TelegramEngine.EngineData.Item.Messages.Messages(ids: Set(ids))))
         |> map { messages -> NewsFeedMessages in
-            return NewsFeedMessages(ids: ids, messages: messages)
+            return NewsFeedMessages(ids: ids, messages: yoruVisibleMessages(messages, accountPeerId: engine.account.peerId))
         }
     }
 }

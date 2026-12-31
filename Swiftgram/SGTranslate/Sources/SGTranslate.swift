@@ -77,11 +77,26 @@ func sgGTranslate(text: String, fromLang: String? = nil, toLang: String) -> Sign
     }
 }
 
+func yoruTranslateWithMicrosoft(text: String, fromLang: String? = nil, toLang: String) -> Signal<(String, [MessageTextEntity])?, TranslationError> {
+    return yoruMicrosoftTranslate(text, toLang)
+    |> map { translatedText -> (String, [MessageTextEntity])? in
+        sgTranslationDebugSuccess(backend: .microsoft, inputLength: text.count, outputLength: translatedText.count, fromLang: fromLang, toLang: toLang)
+        return (translatedText, [])
+    }
+    |> `catch` { error -> Signal<(String, [MessageTextEntity])?, TranslationError> in
+        sgTranslationDebugError(backend: .microsoft, inputLength: text.count, fromLang: fromLang, toLang: toLang, error: error)
+        sgTranslationDebugFallback(backend: .microsoft, inputLength: text.count, fromLang: fromLang, toLang: toLang)
+        return sgGTranslate(text: text, fromLang: fromLang, toLang: toLang)
+    }
+}
+
 func sgWrappedTranslateSingle(text: String, toLang: String, `default`: Signal<(String, [MessageTextEntity])?, TranslationError>) -> Signal<(String, [MessageTextEntity])?, TranslationError> {
     let backend = SGSimpleSettings.shared.translationBackendEnum
     switch backend {
     case .gtranslate:
         return sgGTranslate(text: text, toLang: toLang)
+    case .microsoft:
+        return yoruTranslateWithMicrosoft(text: text, toLang: toLang)
     case .system:
         guard let engineExperimentalInternalTranslationService else {
             sgTranslationDebugError(backend: backend, inputLength: text.count, fromLang: nil, toLang: toLang, error: "unavailable")
@@ -127,6 +142,11 @@ func sgWrappedTranslateMultiple(texts: [(String, [MessageTextEntity])], toLang: 
     switch backend {
     case .gtranslate:
         return sgGTranslate(texts: texts, toLang: toLang)
+    case .microsoft:
+        return combineLatest(texts.map { text, _ in
+            yoruTranslateWithMicrosoft(text: text, toLang: toLang)
+            |> map { $0 ?? ("", []) }
+        })
     case .system:
         guard let engineExperimentalInternalTranslationService else {
             sgTranslationDebugError(backend: backend, inputLength: texts.reduce(0) { $0 + $1.0.count }, fromLang: nil, toLang: toLang, error: "unavailable")
@@ -201,6 +221,9 @@ func sgTranslateRawText(account: Account, text: String, fromLang: String?, toLan
     let backend = SGSimpleSettings.shared.translationBackendEnum
     if forceGTranslate || backend == .gtranslate {
         return sgGTranslate(text: text, fromLang: fromLang, toLang: toLang)
+    }
+    if backend == .microsoft {
+        return yoruTranslateWithMicrosoft(text: text, fromLang: fromLang, toLang: toLang)
     }
     if backend == .system {
         guard let engineExperimentalInternalTranslationService else {

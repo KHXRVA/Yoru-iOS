@@ -261,6 +261,9 @@ public func stringForMessageTimestampStatus(
         }
     }
     
+    if YoruFlag.showForwardsCount.isOn, let forwards = message.attributes.first(where: { $0 is ForwardCountMessageAttribute }) as? ForwardCountMessageAttribute, forwards.count > 0 {
+        dateText = "\u{21AA}\u{FE0E}\u{2009}" + compactNumericCountString(forwards.count, decimalSeparator: dateTimeFormat.decimalSeparator) + " " + dateText
+    }
     if message.attributes.contains(where: { $0 is YoruDeletedMessageAttribute }) {
         let mark = YoruDeletedSettings.shared.mark
         if !mark.isEmpty {

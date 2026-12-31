@@ -650,7 +650,7 @@ public func sgUsesSystemTranslation(context: AccountContext) -> Bool {
     switch SGSimpleSettings.shared.translationBackendEnum {
     case .system:
         return true
-    case .gtranslate:
+    case .gtranslate, .microsoft:
         return false
     case .default:
         if case .system = TranslationConfiguration.with(appConfiguration: context.currentAppConfiguration.with { $0 }).manual {

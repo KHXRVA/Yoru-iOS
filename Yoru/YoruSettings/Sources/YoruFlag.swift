@@ -39,6 +39,9 @@ public enum YoruFlag: String, CaseIterable {
     case hideFilteredFromCounter
     case ghostPerAccount
     case backgroundNotifications
+    case showForwardsCount
+    case tapToRunWidgets
+    case hideWallet
 
     public var remoteFeature: YoruRemote.Feature? {
         switch self {

@@ -190,6 +190,8 @@ func yoruSeedDemoAccount(transaction: Transaction) -> AuthorizedAccountState {
     {"h": "4ffae56c1856b11955ef996223c83e6d0ae07f6514465d63794ac9fec75e411e", "ru": "Тормозит чаты.", "en": "Slows down chats."}]}}
     """
     YoruRemote.shared.update(Data(remote.utf8), certificate: 0)
+    YoruFlag.showForwardsCount.set(yoruDemoIsDark)
+    YoruFlag.tapToRunWidgets.set(yoruDemoIsDark)
     transaction.updatePeerPresencesInternal(presences: [
         alice.id: TelegramUserPresence(status: .present(until: now + 86400), lastActivity: now),
         max.id: TelegramUserPresence(status: .present(until: now - 5400), lastActivity: now - 5400)
@@ -275,10 +277,11 @@ func yoruSeedDemoAccount(transaction: Transaction) -> AuthorizedAccountState {
     yoruAddDemoChat(transaction: transaction, peer: channel, accountPeerId: me.id, firstId: 1, topDate: now - 10800, unread: 1, messages: [
         YoruDemoMessage(channel, "The bridge is closed until Monday", attributes: [ViewCountMessageAttribute(count: 1200)]),
         YoruDemoMessage(channel, "A post that was removed from the channel", attributes: [ViewCountMessageAttribute(count: 900), YoruDeletedMessageAttribute(date: now - 9000)]),
-        YoruDemoMessage(channel, "The museum works until midnight on Saturday. Entrance is free, but you have to sign up in advance.", attributes: [ViewCountMessageAttribute(count: 15400)])
+        YoruDemoMessage(channel, "The museum works until midnight on Saturday. Entrance is free, but you have to sign up in advance.", attributes: [ViewCountMessageAttribute(count: 15400), ForwardCountMessageAttribute(count: 67)])
     ])
     yoruAddDemoChat(transaction: transaction, peer: bot, accountPeerId: me.id, firstId: 401, topDate: now - 90000, unread: 0, messages: [
         YoruDemoMessage(me, "/start"),
+        YoruDemoMessage(bot, "", media: [TelegramMediaWidget(html: "<body><b>-3°</b> light wind</body>", width: 260, height: 90)].compactMap { $0 }),
         YoruDemoMessage(bot, "Clear sky, -3°, light wind")
     ])
     yoruAddDemoChat(transaction: transaction, peer: me, accountPeerId: me.id, firstId: 501, topDate: now - 180000, unread: 0, messages: [

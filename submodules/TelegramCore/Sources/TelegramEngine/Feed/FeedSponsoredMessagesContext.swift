@@ -3,6 +3,7 @@ import Postbox
 import SwiftSignalKit
 import MtProtoKit
 internal import TelegramApi
+import YoruSettings
 
 /// The feed whose ads `feed.getSponsoredMessages` gives: For you's with `for_you`, Added's without (layer 236).
 public enum EngineFeedSponsoredMessagesFeed: UInt8 {
@@ -248,6 +249,9 @@ public final class FeedSponsoredMessagesContext {
                 },
                 loadCache: {
                     return account.postbox.transaction { transaction -> CachedFeedSponsoredMessages? in
+                        if YoruGeneralSettings.shared.disableAds {
+                            return nil
+                        }
                         return transaction.retrieveItemCacheEntry(id: entryId)?.get(CachedFeedSponsoredMessages.self)
                     }
                     |> deliverOn(queue)

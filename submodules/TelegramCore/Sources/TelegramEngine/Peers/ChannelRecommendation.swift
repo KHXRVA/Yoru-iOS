@@ -54,7 +54,7 @@ private func appsEntryId() -> ItemCacheEntryId {
 }
 
 func _internal_requestRecommendedChannels(account: Account, peerId: EnginePeer.Id?, forceUpdate: Bool) -> Signal<Never, NoError> {
-    if peerId != nil, YoruFlag.hideSimilarChannels.isOn {
+    if YoruFlag.hideSimilarChannels.isOn {
         return .complete()
     }
     return account.postbox.transaction { transaction -> (Peer?, Bool) in
@@ -219,7 +219,7 @@ public struct RecommendedChannels: Equatable {
 }
 
 func _internal_recommendedChannelPeerIds(account: Account, peerId: EnginePeer.Id?) -> Signal<[EnginePeer.Id]?, NoError> {
-    if peerId != nil, YoruFlag.hideSimilarChannels.isOn {
+    if YoruFlag.hideSimilarChannels.isOn {
         return .single(nil)
     }
     let key = PostboxViewKey.cachedItem(entryId(peerId: peerId))
@@ -244,8 +244,8 @@ func _internal_recommendedAppPeerIds(account: Account) -> Signal<[EnginePeer.Id]
 }
 
 func _internal_recommendedChannels(account: Account, peerId: EnginePeer.Id?) -> Signal<RecommendedChannels?, NoError> {
-    if peerId != nil, YoruFlag.hideSimilarChannels.isOn {
-        return .single(nil)
+    if YoruFlag.hideSimilarChannels.isOn {
+        return .single(peerId == nil ? RecommendedChannels(channels: [], count: 0, isHidden: false) : nil)
     }
     let key = PostboxViewKey.cachedItem(entryId(peerId: peerId))
     return account.postbox.combinedView(keys: [key])

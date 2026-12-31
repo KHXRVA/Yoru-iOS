@@ -237,6 +237,7 @@ public class SGSimpleSettings {
     public enum TranslationBackend: String, CaseIterable {
         case `default`
         case gtranslate
+        case microsoft
         case system
         // Make sure to update TranslationConfiguration
     }
@@ -306,7 +307,7 @@ public class SGSimpleSettings {
         Keys.showDC.rawValue: false,
         Keys.showCreationDate.rawValue: false,
         Keys.showRegDate.rawValue: true,
-        Keys.showJoinDate.rawValue: false,
+        Keys.showJoinDate.rawValue: true,
         Keys.regDateCache.rawValue: [:],
         Keys.compactChatList.rawValue: false,
         Keys.chatListLines.rawValue: ChatListLines.defaultValue.rawValue,

@@ -16,7 +16,7 @@ final class YoruScreens: XCTestCase {
         "install": "Install", "quality": "Voice Quality", "silent": "Send Without Sound", "mark": "Deleted Mark",
         "details": "Details", "shot": "Message Screenshot", "history": "Edit History",
         "filtersOn": "Enable Filters", "filtersInChats": "Filter in Chats and Groups", "removePlugin": "Delete Plugin", "deletedList": "View Deleted",
-        "other": "Other", "sync": "Sync", "createChannel": "Create a Channel", "pinnedOn": "My Reactions First", "blockedPlugin": "Word Counter",
+        "other": "Other", "sync": "Sync", "createChannel": "Create a Channel", "pinnedOn": "My Reactions First", "blockedPlugin": "Word Counter", "runWidget": "Run",
     ]
     private let russian: [String: String] = [
         "ghost": "Настройки призрака", "saving": "Удалённые и правки", "media": "Медиа удалённых", "filters": "Фильтры",
@@ -25,7 +25,7 @@ final class YoruScreens: XCTestCase {
         "install": "Установить", "quality": "Качество голосовых", "silent": "Отправка без звука", "mark": "Пометка удалённых",
         "details": "Подробности", "shot": "Скриншот сообщений", "history": "История правок",
         "filtersOn": "Включить фильтры", "filtersInChats": "Фильтровать в чатах и группах", "removePlugin": "Удалить плагин", "deletedList": "Посмотреть удалёнки",
-        "other": "Другое", "sync": "Синхронизация", "createChannel": "Создать канал", "pinnedOn": "Свои реакции первыми", "blockedPlugin": "Счётчик слов",
+        "other": "Другое", "sync": "Синхронизация", "createChannel": "Создать канал", "pinnedOn": "Свои реакции первыми", "blockedPlugin": "Счётчик слов", "runWidget": "Запустить",
     ]
     private var words: [String: String] = [:]
 
@@ -86,6 +86,9 @@ final class YoruScreens: XCTestCase {
         self.openChat("Night Walks", name: "group")
         self.openChat("City News", name: "channel")
         self.openChat("Maximilian", name: "unread")
+        if self.isSecondPass {
+            self.walkWidget()
+        }
         self.walkSettings()
         self.capture("end")
     }
@@ -293,6 +296,26 @@ final class YoruScreens: XCTestCase {
         chat.tap()
         sleep(2)
         self.capture(name)
+        self.back()
+    }
+
+    private func walkWidget() {
+        let chat = self.row("Weather Bot")
+        guard chat.waitForExistence(timeout: 5.0), chat.isHittable else {
+            self.capture("no-widget")
+            return
+        }
+        chat.tap()
+        sleep(2)
+        self.capture("widget")
+        let button = self.app.buttons[self.word("runWidget")].firstMatch
+        if button.exists && button.isHittable {
+            button.tap()
+            sleep(3)
+            self.capture("widget-running")
+        } else {
+            self.note("MISSING widget button in " + self.prefix)
+        }
         self.back()
     }
 

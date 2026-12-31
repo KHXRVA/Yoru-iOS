@@ -12,6 +12,9 @@ private let yoruReadMessageFunctions: Set<String> = [
     "messages.readEncryptedHistory",
     "messages.readMessageContents",
     "channels.readMessageContents",
+    "messages.reportReadMetrics",
+    "messages.reportMusicListen",
+    "feed.readFeed",
 ]
 
 private let yoruReadStoryFunctions: Set<String> = [
@@ -27,6 +30,7 @@ private let yoruTypingFunctions: Set<String> = [
 private let yoruAdFunctions: Set<String> = [
     "messages.getSponsoredMessages",
     "contacts.getSponsoredPeers",
+    "feed.getSponsoredMessages",
 ]
 
 private let yoruMessageSendingFunctions: Set<String> = [
@@ -100,6 +104,13 @@ func yoruSuppressesReadState(accountId: Int64?, peerId: PeerId) -> Bool {
     case .default:
         return YoruGhostSettings.current(accountId: accountId).suppressReadMessages
     }
+}
+
+func yoruHidesFeedEvent(accountId: Int64, peerId: PeerId, action: EngineFeedAction) -> Bool {
+    if case .hideChannel = action {
+        return false
+    }
+    return yoruSuppressesReadState(accountId: accountId, peerId: peerId)
 }
 
 func yoruSuppressesTyping(accountId: Int64?, peerId: PeerId) -> Bool {

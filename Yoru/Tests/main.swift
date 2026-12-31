@@ -186,6 +186,70 @@ check(claimedNames.filter { !yoruClaimsName($0) }.isEmpty, "names that pretend t
 check(ordinaryNames.filter(yoruClaimsName).isEmpty, "ordinary names")
 check(YoruPluginInfo(source: "// @id demo\n// @name Yoru Tools\n// @author Someone")?.claimsYoru == true && YoruPluginInfo(source: "// @id demo\n// @name Tools\n// @author Someone")?.claimsYoru == false, "a plugin name counts too")
 
+let photoOrigins: [(String, String?)] = [
+    ("/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojc=", "iOS"),
+    ("/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDI=", "macOS"),
+    ("/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAQDAwQDAwQEAwQFBAQFBgoHBgYGBg0JCggKDw0QEA8NDw4RExgUERIXEg4PFRwVFxkZGxsbEBQdHx0aHxgaGxo=", "Desktop"),
+    ("/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSg=", nil),
+]
+check(photoOrigins.allSatisfy { yoruPhotoOrigin(Data(base64Encoded: $0.0)!) == $0.1 }, "where a photo was sent from")
+check(yoruPhotoOrigin(Data()) == nil && yoruPhotoOrigin(Data([0xff, 0xd8, 0xff, 0xe0, 0xff, 0xff])) == nil, "broken photos")
+
+func joined(_ parts: Data...) -> Data {
+    var result = Data()
+    for part in parts {
+        result.append(part)
+    }
+    return result
+}
+func zeros(_ count: Int) -> Data {
+    return Data(repeating: 0, count: count)
+}
+func ascii(_ text: String) -> Data {
+    return text.data(using: .isoLatin1)!
+}
+func oggPage(_ packets: Data...) -> Data {
+    var lacing: [UInt8] = []
+    var content = Data()
+    for packet in packets {
+        lacing.append(contentsOf: Array(repeating: UInt8(255), count: packet.count / 255))
+        lacing.append(UInt8(packet.count % 255))
+        content.append(packet)
+    }
+    return joined(ascii("OggS"), zeros(22), Data([UInt8(lacing.count)]), Data(lacing), content)
+}
+func opusTags(_ vendor: String) -> Data {
+    return joined(ascii("OpusTags"), Data([UInt8(vendor.count), 0, 0, 0]), ascii(vendor), zeros(300))
+}
+let opusHead = joined(ascii("OpusHead"), zeros(11))
+let twoPages = joined(oggPage(opusHead), oggPage(opusTags("libopus 1.5.1")))
+check(yoruVoiceOrigin(twoPages) == "iOS" && yoruVoiceOrigin(oggPage(opusHead, opusTags("Lavf58.76.100"))) == "Desktop", "where a voice message was sent from")
+check(yoruVoiceOrigin(oggPage(opusHead, opusTags("something"))) == nil && yoruVoiceOrigin(oggPage(opusTags("tweb"))) == nil && yoruVoiceOrigin(ascii("OggS")) == nil, "unknown voice messages")
+
+func box(_ type: String, _ content: Data) -> Data {
+    let size = content.count + 8
+    return joined(Data([UInt8(size >> 24), UInt8((size >> 16) & 255), UInt8((size >> 8) & 255), UInt8(size & 255)]), ascii(type), content)
+}
+func movieTrack(_ type: String, _ name: String) -> Data {
+    let code = (21 << 10) | (14 << 5) | 4
+    let header = box("mdhd", joined(zeros(20), Data([UInt8(code >> 8), UInt8(code & 255), 0, 0])))
+    let handler = box("hdlr", joined(zeros(8), ascii(type), zeros(12), ascii(name), zeros(1)))
+    return box("trak", box("mdia", joined(header, handler)))
+}
+let appleMovie = joined(
+    box("ftyp", joined(ascii("mp42"), Data([0, 0, 0, 1]), ascii("isommp41mp42"))),
+    box("moov", joined(movieTrack("vide", "Core Media Video"), movieTrack("soun", "Core Media Audio"))),
+    box("mdat", zeros(40))
+)
+let encoderName = box("\u{A9}too", box("data", joined(Data([0, 0, 0, 1, 0, 0, 0, 0]), ascii("Lavf60.3.100"))))
+let encoderTags = box("udta", box("meta", joined(zeros(4), box("ilst", encoderName))))
+let desktopMovie = joined(
+    box("ftyp", joined(ascii("isom"), Data([0, 0, 2, 0]), ascii("isomiso2avc1mp41"))),
+    box("moov", joined(movieTrack("vide", "VideoHandler"), movieTrack("soun", "SoundHandler"), encoderTags))
+)
+check(yoruRoundVideoOrigin(appleMovie) == "iOS" && yoruRoundVideoOrigin(desktopMovie) == "Desktop", "where a round video was sent from")
+check(yoruRoundVideoOrigin(Data(appleMovie.dropLast(3))) == nil && yoruRoundVideoOrigin(joined(appleMovie, box("moof", Data()))) == nil && yoruRoundVideoOrigin(Data()) == nil, "unknown round videos")
+
 yoruResetSettings()
 check(YoruFlag.keepOneTimeMedia.isOn && !YoruFlag.pinnedReactionsInChannels.isOn && !YoruGhostSettings.shared.isGhostModeActive, "reset returns the defaults")
 check(YoruRemote.shared.badge(id: 34) != nil && YoruRemote.shared.certificate == 2, "reset keeps the remote settings")

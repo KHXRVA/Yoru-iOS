@@ -18,6 +18,13 @@ import UnsupportedContentPill
 import WallpaperBackgroundNode
 import MessageWidgetStorage
 import UndoUI
+import YoruSettings
+
+private let yoruStartedWidgets = Atomic<[EngineMessage.Id: String]>(value: [:])
+
+private func yoruWidgetWaitsForTap(_ message: EngineRawMessage, source: String, isPreview: Bool) -> Bool {
+    return YoruFlag.tapToRunWidgets.isOn && !isPreview && yoruStartedWidgets.with { $0[message.id] } != source
+}
 
 /// Whether widget messages render as widgets: on unless the app configuration's kill switch is engaged (on by
 /// default since 2026-10-22, when the debug flag went). Off, a widget message shows as unsupported media with its
@@ -152,6 +159,15 @@ public final class ChatMessageWidgetBubbleContentNode: ChatMessageBubbleContentN
 
         self.pillView.action = { [weak self] in
             guard let item = self?.item else {
+                return
+            }
+            if let source = (item.message.media.first(where: { $0 is TelegramMediaWidget }) as? TelegramMediaWidget)?.html(), chatMessageWidgetRenderingEnabled(), yoruWidgetWaitsForTap(item.message, source: source, isPreview: item.presentationData.isPreview) {
+                let _ = yoruStartedWidgets.modify { current in
+                    var current = current
+                    current[item.message.id] = source
+                    return current
+                }
+                item.controllerInteraction.requestMessageUpdate(item.message.id, false, nil)
                 return
             }
             item.controllerInteraction.openAppStorePage()
@@ -342,7 +358,9 @@ public final class ChatMessageWidgetBubbleContentNode: ChatMessageBubbleContentN
             let enabled = chatMessageWidgetRenderingEnabled()
             let placement = MessageWidgetIsolation.placement
             let engine = MessageWidgetEngine.engine(for: placement)
-            let renderable = enabled && !source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            let hasSource = !source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            let waitsForTap = enabled && hasSource && yoruWidgetWaitsForTap(item.message, source: source, isPreview: item.presentationData.isPreview)
+            let renderable = enabled && hasSource && !waitsForTap
             let heightKey = AnyHashable(item.message.stableId)
             // A standalone preview of a message not sent yet (a Mini App's Share Message sheet): the widget runs as an
             // inline result's preview does (sdk-v1 §2.16), cut off at `MessageWidgetPreviewLayout.maximumBubbleHeight`.
@@ -573,7 +591,8 @@ public final class ChatMessageWidgetBubbleContentNode: ChatMessageBubbleContentN
                     statusApply = nil
                 }
                 let presentationData = item.presentationData
-                let pillStrings = UnsupportedContentPillStrings(strings: presentationData.strings)
+                let lang = presentationData.strings.baseLanguageCode
+                let pillStrings = waitsForTap ? UnsupportedContentPillStrings(title: yoruText("widget.title", lang), text: yoruText("widget.text", lang), action: yoruText("widget.run", lang)) : UnsupportedContentPillStrings(strings: presentationData.strings)
                 let pillColors = UnsupportedContentPillColors(
                     fill: selectDateFillStaticColor(theme: presentationData.theme.theme, wallpaper: presentationData.theme.wallpaper),
                     primaryText: serviceMessageColorComponents(theme: presentationData.theme.theme, wallpaper: presentationData.theme.wallpaper).primaryText,

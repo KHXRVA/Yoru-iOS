@@ -52,6 +52,7 @@ sgProfileDeps = [
 
 # MARK: Swiftgram
 sgSettingsDeps = [
+    "//Yoru/YoruSettings:YoruSettings",
     "//Yoru/YoruSettingsUI:YoruSettingsUI",
     "//Yoru/YoruPeerMenu:YoruPeerMenu",
     "//Swiftgram/SGDebugUI:SGDebugUI",

@@ -51,6 +51,7 @@
 "Settings.Translation.Backend.default" = "Telegram";
 /* Do not translate */
 "Settings.Translation.Backend.gtranslate" = "GTranslate";
+"Settings.Translation.Backend.microsoft" = "Microsoft";
 "Settings.Translation.Backend.system" = "Система";
 "Settings.Translation.Backend.Notice" = "Yoru будет использовать %@, если выбранный сервис перевода недоступен.";
 

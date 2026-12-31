@@ -11,8 +11,8 @@ import YoruSettings
 
 private let yoruAuthorColors: [UInt32] = [0xe15052, 0xe0802b, 0xa05ff3, 0x27a910, 0x27acce, 0x3391d4, 0xdd4371]
 
-public func yoruPresentMessageShot(context: AccountContext, messageIds: [EngineMessage.Id], from controller: UIViewController) {
-    let presentationData = context.sharedContext.currentPresentationData.with { $0 }
+public func yoruPresentMessageShot(context: AccountContext, messageIds: [EngineMessage.Id], theme: PresentationTheme, wallpaper: TelegramWallpaper, from controller: UIViewController) {
+    let presentationData = context.sharedContext.currentPresentationData.with { $0 }.withUpdated(theme: theme).withUpdated(chatWallpaper: wallpaper)
     let lang = presentationData.strings.baseLanguageCode
     if let offText = YoruRemote.shared.offText(.shots, lang: lang) {
         let alert = UIAlertController(title: nil, message: offText, preferredStyle: .alert)

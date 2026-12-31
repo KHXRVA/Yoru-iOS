@@ -5678,7 +5678,7 @@ private func botProfileIsWidgetPage(context: AccountContext, botId: EnginePeer.I
     if MessageWidgetProfilePageDebug.hasNextOpen {
         return true
     }
-    guard botProfileWidgetApiIsAvailable, MessageWidgetAvailability.renderingEnabled else {
+    guard botProfileWidgetApiIsAvailable, MessageWidgetAvailability.profileRenderingEnabled else {
         return false
     }
     let cachedData = await context.engine.data.get(TelegramEngine.EngineData.Item.Peer.CachedData(id: botId)).get()

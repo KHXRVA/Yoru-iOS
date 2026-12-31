@@ -1,5 +1,6 @@
 import Foundation
 import UIKit
+import ImageIO
 import Display
 import TelegramCore
 import LocalizedPeerData
@@ -103,7 +104,7 @@ func yoruMessageSubmenuItems(context: AccountContext, controllerInteraction: Cha
         guard let controller = rootController() else {
             return
         }
-        let details = YoruMessageDetailsController(lang: lang, rows: yoruMessageDetails(message, strings: chatPresentationInterfaceState.strings, dateTimeFormat: chatPresentationInterfaceState.dateTimeFormat, lang: lang))
+        let details = YoruMessageDetailsController(lang: lang, rows: yoruMessageDetails(context: context, message, strings: chatPresentationInterfaceState.strings, dateTimeFormat: chatPresentationInterfaceState.dateTimeFormat, lang: lang))
         let navigationController = UINavigationController(rootViewController: details)
         navigationController.overrideUserInterfaceStyle = chatPresentationInterfaceState.theme.overallDarkAppearance ? .dark : .light
         controller.present(navigationController, animated: true)
@@ -111,7 +112,7 @@ func yoruMessageSubmenuItems(context: AccountContext, controllerInteraction: Cha
     if !isProtected {
         items.append(action("menu.shot", "Image", {
             if let controller = rootController() {
-                yoruPresentMessageShot(context: context, messageIds: messages.map { $0.id }, from: controller)
+                yoruPresentMessageShot(context: context, messageIds: messages.map { $0.id }, theme: chatPresentationInterfaceState.theme, wallpaper: chatPresentationInterfaceState.chatWallpaper, from: controller)
             }
         }))
     }
@@ -176,7 +177,23 @@ private func yoruChatLog(_ messages: [EngineRawMessage], strings: PresentationSt
     return lines.joined(separator: "\n\n")
 }
 
-private func yoruMessageDetails(_ message: EngineRawMessage, strings: PresentationStrings, dateTimeFormat: PresentationDateTimeFormat, lang: String) -> [(String, String)] {
+private func yoruImageLocation(path: String) -> String? {
+    guard let source = CGImageSourceCreateWithURL(URL(fileURLWithPath: path) as CFURL, nil), let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [String: Any], let gps = properties[kCGImagePropertyGPSDictionary as String] as? [String: Any], let latitude = gps[kCGImagePropertyGPSLatitude as String] as? Double, let longitude = gps[kCGImagePropertyGPSLongitude as String] as? Double, latitude != 0.0 || longitude != 0.0 else {
+        return nil
+    }
+    let isSouth = gps[kCGImagePropertyGPSLatitudeRef as String] as? String == "S"
+    let isWest = gps[kCGImagePropertyGPSLongitudeRef as String] as? String == "W"
+    return String(format: "%.6f, %.6f", isSouth ? -latitude : latitude, isWest ? -longitude : longitude)
+}
+
+private func yoruMediaOrigin(context: AccountContext, resource: TelegramMediaResource, parse: (Data) -> String?) -> (platform: String?, path: String)? {
+    guard let path = context.engine.resources.completedResourcePath(id: EngineMediaResource.Id(resource.id)), let data = try? Data(contentsOf: URL(fileURLWithPath: path), options: .mappedIfSafe) else {
+        return nil
+    }
+    return (parse(data), path)
+}
+
+private func yoruMessageDetails(context: AccountContext, _ message: EngineRawMessage, strings: PresentationStrings, dateTimeFormat: PresentationDateTimeFormat, lang: String) -> [(String, String)] {
     let formatter = DateFormatter()
     formatter.dateStyle = .medium
     formatter.timeStyle = .medium
@@ -211,12 +228,34 @@ private func yoruMessageDetails(_ message: EngineRawMessage, strings: Presentati
             }
             if let duration = file.duration {
                 rows.append(("details.duration", String(format: "%.1f", duration)))
+                if let size = file.size, duration > 0.0 {
+                    rows.append(("details.bitrate", "\(Int(Double(size) * 8.0 / duration / 1000.0)) kbps"))
+                }
+            }
+            var parse: ((Data) -> String?)?
+            if file.isVoice {
+                parse = yoruVoiceOrigin
+            } else if file.isInstantVideo {
+                parse = yoruRoundVideoOrigin
+            } else if file.mimeType.hasPrefix("image/"), !file.isSticker {
+                parse = yoruPhotoOrigin
+            }
+            if let parse, let origin = yoruMediaOrigin(context: context, resource: file.resource, parse: parse) {
+                if let platform = origin.platform {
+                    rows.append(("details.platform", platform))
+                }
+                if file.mimeType.hasPrefix("image/"), let location = yoruImageLocation(path: origin.path) {
+                    rows.append(("details.location", location))
+                }
             }
             if let resource = file.resource as? CloudDocumentMediaResource {
                 rows.append(("details.dc", "\(resource.datacenterId)"))
             }
         } else if let image = media as? TelegramMediaImage, let representation = largestImageRepresentation(image.representations) {
             rows.append(("details.resolution", "\(representation.dimensions.width) \u{00D7} \(representation.dimensions.height)"))
+            if let platform = yoruMediaOrigin(context: context, resource: representation.resource, parse: yoruPhotoOrigin)?.platform {
+                rows.append(("details.platform", platform))
+            }
             if let resource = representation.resource as? CloudPhotoSizeMediaResource {
                 rows.append(("details.dc", "\(resource.datacenterId)"))
             }

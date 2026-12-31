@@ -165,6 +165,7 @@ private func yoruAppearanceController(context: AccountContext) -> ViewController
         rows.flag(.disableCustomBackgrounds)
         rows.flag(.simpleReplies)
         rows.flag(.hideShareButton)
+        rows.flag(.showForwardsCount)
         rows.flag(.hidePremiumStatuses)
         rows.flag(.disableGreeting)
         rows.flag(.filterZalgo, changed: refilter)
@@ -172,6 +173,7 @@ private func yoruAppearanceController(context: AccountContext) -> ViewController
         rows.flag(.hideSimilarChannels)
         rows.flag(.hideFolderCounters)
         rows.flag(.hideBadge)
+        rows.flag(.hideWallet)
     })
 }
 
@@ -246,6 +248,7 @@ private func yoruGeneralController(context: AccountContext) -> ViewController {
         rows.flag(.hideReplyOnForward)
         rows.notice("general.restricted.note")
         rows.group("general.bots")
+        rows.flag(.tapToRunWidgets, enabled: !YoruFlag.disableBotWidgets.isOn)
         rows.flag(.disableBotWidgets)
         rows.flag(.webAppsAsAndroid)
         rows.notice("flag.webAppsAsAndroid.note")
