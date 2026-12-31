@@ -23,9 +23,6 @@ public final class YoruPinnedReactionsMode {
 
 public func yoruPinnedReactionsScreen(context: AccountContext, isOn: Bool, reactions: [MessageReaction.Reaction], mode: YoruPinnedReactionsMode) -> Signal<ViewController, NoError> {
     return context.engine.stickers.availableReactions()
-    |> filter { $0 != nil }
-    |> take(1)
-    |> timeout(2.0, queue: .mainQueue(), alternate: .single(nil))
     |> take(1)
     |> mapToSignal { availableReactions -> Signal<ViewController, NoError> in
         let fileIds = reactions.compactMap { reaction -> Int64? in

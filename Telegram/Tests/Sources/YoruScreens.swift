@@ -494,7 +494,7 @@ final class YoruScreens: XCTestCase {
                 self.capture("appearance-pinned-back")
             }
         case "plugins":
-            let plugin = "Калькулятор"
+            let plugin = "Calculator"
             guard self.tap(plugin) else {
                 return
             }
@@ -533,7 +533,14 @@ final class YoruScreens: XCTestCase {
             if self.tap("Tron") {
                 sleep(2)
                 self.capture("other-wallet")
-                self.closeSheet()
+                let close = self.app.buttons["Close"].firstMatch
+                if close.exists && close.isHittable {
+                    close.tap()
+                    sleep(1)
+                } else {
+                    self.closeSheet()
+                }
+                self.capture("other-closed")
             }
         default:
             break

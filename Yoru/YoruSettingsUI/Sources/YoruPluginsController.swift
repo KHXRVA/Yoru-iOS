@@ -77,7 +77,7 @@ public func yoruPluginsController(context: AccountContext) -> ViewController {
         }
         rows.notice("plugins.note")
         let installedIds = Set(plugins.map { $0.info.id })
-        let available = yoruPluginCatalog.compactMap { source -> (YoruPluginInfo, String)? in
+        let available = yoruPluginCatalog(rows.lang).compactMap { source -> (YoruPluginInfo, String)? in
             guard let info = YoruPluginInfo(source: source), !installedIds.contains(info.id) else {
                 return nil
             }

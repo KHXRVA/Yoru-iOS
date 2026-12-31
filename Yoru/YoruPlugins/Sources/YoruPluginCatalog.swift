@@ -1,6 +1,10 @@
 import Foundation
 
-public let yoruPluginCatalog: [String] = [
+public func yoruPluginCatalog(_ lang: String) -> [String] {
+    return lang.hasPrefix("ru") ? yoruRussianPlugins : yoruEnglishPlugins
+}
+
+private let yoruRussianPlugins: [String] = [
 #"""
 // @id yoru.reminders
 // @name Напоминания
