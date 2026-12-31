@@ -249,7 +249,7 @@ enum SettingsRowBuilder {
                 case .business:
                     cardRows.append(disclosure("business", icon: PresentationResourcesSettings.business, title: strings.Settings_Business, destination: .businessSetup))
                 case .sendGift:
-                    cardRows.append(disclosure("sendGift", icon: PresentationResourcesSettings.premiumGift, title: "Telegram Gifts" /* MARK: Swiftgram */, destination: .premiumGift))
+                    cardRows.append(disclosure("sendGift", icon: PresentationResourcesSettings.premiumGift, title: strings.Settings_SendGift, destination: .premiumGift))
                 case .passport:
                     cardRows.append(disclosure("passport", icon: PresentationResourcesSettings.passport, title: strings.Settings_Passport, destination: .passport))
                 case .watch:
@@ -314,13 +314,9 @@ func settingsFacts(data: PeerInfoScreenData, context: AccountContext) -> Setting
         f.hasWatchApp = settings.hasWatchApp
     }
     // MARK: Swiftgram
-    let webSettings = (data.appConfiguration ?? appConfiguration).sgWebSettings.global
     f.sgShowsAddAccount = data.globalSettings != nil
     f.sgShowsSwiftgramPro = false
-    f.sgCanGrantGifts = webSettings.canGrant
-    if SGSimpleSettings.shared.showProfileId, let peer = data.peer {
-        f.sgProfileId = String(peer.id.id._internalGetInt64Value())
-    }
+    f.sgCanGrantGifts = true
     //
     #if DEBUG
     // `SIMCTL_CHILD_TG_SETTINGS_V2_FAKE_ROWS=1`: a password check's notice and this account again as another account (its

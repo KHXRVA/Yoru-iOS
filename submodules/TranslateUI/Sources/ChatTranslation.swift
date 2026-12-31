@@ -254,7 +254,7 @@ public func translateMessageIds(context: AccountContext, messageIds: [EngineMess
     // MARK: Swiftgram
     let sgBackend = SGSimpleSettings.shared.translationBackendEnum
     var sgUseMessageIds = true
-    if viaText || !context.isPremium || sgBackend != .default {
+    if viaText || sgBackend != .default {
         sgUseMessageIds = false
     }
     //
@@ -352,7 +352,7 @@ public func translateMessageIds(context: AccountContext, messageIds: [EngineMess
                 SGLogger.shared.log("Translate", "[\(SGSimpleSettings.TranslationBackend.gtranslate.rawValue)] attempting GTranslate fallback for \(sgInputLength) chars\(fromLang.flatMap { " from '\($0)'" } ?? "") to '\(toLang)'")
             }
             //
-            guard !messageDictToTranslate.isEmpty else {
+            guard sgBackend != .default, !messageDictToTranslate.isEmpty else {
                 return .complete()
             }
             return context.engine.messages.translateMessagesViaText(messagesDict: messageDictToTranslate, fromLang: fromLang, toLang: toLang, generateEntitiesFunction: { text in

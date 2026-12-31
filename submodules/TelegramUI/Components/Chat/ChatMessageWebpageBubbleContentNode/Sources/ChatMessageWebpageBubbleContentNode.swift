@@ -54,8 +54,7 @@ public final class ChatMessageWebpageBubbleContentNode: ChatMessageBubbleContent
                         return
                     } else {
                         if content.embedUrl == nil && (content.title != nil || content.text != nil) && content.story == nil {
-                            // MARK: Swiftgram
-                            var shouldOpenUrl = false
+                            var shouldOpenUrl = true
                             if let file = content.file {
                                 if file.isVideo {
                                     shouldOpenUrl = false
@@ -579,12 +578,9 @@ public final class ChatMessageWebpageBubbleContentNode: ChatMessageBubbleContent
             } else if let adAttribute = item.message.adAttribute {
                 switch adAttribute.messageType {
                 case .sponsored:
-                    title = item.presentationData.strings.sgTelegramAdLabel // MARK: Swiftgram
+                    title = item.presentationData.strings.Message_AdSponsoredLabel
                 case .recommended:
-                    // MARK: Swiftgram
-                    let status = item.presentationData.strings.Message_AdRecommendedLabel
-                    title = adAttribute.canReport ? status : item.presentationData.strings.sgTelegramAdRecommendedLabel(status: status)
-                    //
+                    title = item.presentationData.strings.Message_AdRecommendedLabel
                 }
                 subtitle = item.message.author.flatMap {
                     NSAttributedString(string: EnginePeer($0).compactDisplayTitle, font: titleFont)
@@ -605,7 +601,7 @@ public final class ChatMessageWebpageBubbleContentNode: ChatMessageBubbleContent
                 }
 
                 if adAttribute.canReport {
-                    titleBadge = item.presentationData.strings.sgAboutTelegramAd // MARK: Swiftgram
+                    titleBadge = item.presentationData.strings.Message_AdWhatIsThis
                 }
                 
                 actionTitle = adAttribute.buttonText.uppercased()

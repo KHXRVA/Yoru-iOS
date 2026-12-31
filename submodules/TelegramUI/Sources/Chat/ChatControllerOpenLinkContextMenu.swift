@@ -302,22 +302,6 @@ extension ChatControllerImpl {
                         }
                         self.present(UndoOverlayController(presentationData: self.presentationData, content: content, elevatedLayout: false, animateInAsReplacement: false, action: { _ in return false }), in: .current)
                     })))
-                    // MARK: Swiftgram
-                    items.append(.action(ContextMenuActionItem(text: self.presentationData.strings.Conversation_ContextMenuForward, icon: { theme in return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Forward"), color: theme.contextMenu.primaryColor) }, action: { [weak self] _, f in
-                        f(.default)
-                        guard let self else {
-                            return
-                        }
-                        self.present(self.context.sharedContext.makeShareScreen(context: self.context, params: sgLinkForwardShareParams(url: url)), in: .window(.root))
-                    })))
-                    items.append(.action(ContextMenuActionItem(text: self.presentationData.strings.Conversation_ContextMenuShare, icon: { theme in return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Share"), color: theme.contextMenu.primaryColor) }, action: { [weak self] _, f in
-                        f(.default)
-                        guard let self else {
-                            return
-                        }
-                        self.context.sharedContext.presentExternalShare(context: self.context, subject: .url(url), shareAsLink: false)
-                    })))
-                    //
                     if canAddToReadingList {
                         items.append(.action(ContextMenuActionItem(text: self.presentationData.strings.Conversation_AddToReadingList, icon: { theme in return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/ReadingList"), color: theme.contextMenu.primaryColor) }, action: { _, f in
                             f(.default)
@@ -383,23 +367,7 @@ extension ChatControllerImpl {
                     }
                     self.present(UndoOverlayController(presentationData: self.presentationData, content: content, elevatedLayout: false, animateInAsReplacement: false, action: { _ in return false }), in: .current)
                 }))
-                // MARK: Swiftgram
-            items.append(ActionSheetButtonItem(title: self.presentationData.strings.Conversation_ContextMenuForward, color: .accent, action: { [weak actionSheet, weak self] in
-                actionSheet?.dismissAnimated()
-                guard let self else {
-                    return
-                }
-                self.present(self.context.sharedContext.makeShareScreen(context: self.context, params: sgLinkForwardShareParams(url: url)), in: .window(.root))
-            }))
-            items.append(ActionSheetButtonItem(title: self.presentationData.strings.Conversation_ContextMenuShare, color: .accent, action: { [weak actionSheet, weak self] in
-                actionSheet?.dismissAnimated()
-                guard let self else {
-                    return
-                }
-                self.context.sharedContext.presentExternalShare(context: self.context, subject: .url(url), shareAsLink: false)
-            }))
-            //
-            if canAddToReadingList {
+                if canAddToReadingList {
                     items.append(ActionSheetButtonItem(title: self.presentationData.strings.Conversation_AddToReadingList, color: .accent, action: { [weak actionSheet] in
                         actionSheet?.dismissAnimated()
                         if let link = URL(string: url) {
@@ -503,31 +471,7 @@ extension ChatControllerImpl {
                 }))
             )
 
-            // MARK: Swiftgram
-        items.append(
-            .action(ContextMenuActionItem(text: self.presentationData.strings.Conversation_ContextMenuForward, icon: { theme in return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Forward"), color: theme.contextMenu.primaryColor) }, action: { [weak self]  _, f in
-                f(.default)
-
-                guard let self else {
-                    return
-                }
-
-                self.present(self.context.sharedContext.makeShareScreen(context: self.context, params: sgLinkForwardShareParams(url: url)), in: .window(.root))
-            }))
-        )
-        items.append(
-            .action(ContextMenuActionItem(text: self.presentationData.strings.Conversation_ContextMenuShare, icon: { theme in return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Share"), color: theme.contextMenu.primaryColor) }, action: { [weak self]  _, f in
-                f(.default)
-
-                guard let self else {
-                    return
-                }
-
-                self.context.sharedContext.presentExternalShare(context: self.context, subject: .url(url), shareAsLink: false)
-            }))
-        )
-        //
-        if canAddToReadingList {
+            if canAddToReadingList {
                 items.append(
                     .action(ContextMenuActionItem(text: self.presentationData.strings.Conversation_AddToReadingList, icon: { theme in return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/ReadingList"), color: theme.contextMenu.primaryColor) }, action: { _, f in
                         f(.default)
@@ -552,14 +496,3 @@ extension ChatControllerImpl {
         self.window?.presentInGlobalOverlay(controller)
     }
 }
-
-
-
-// MARK: Swiftgram
-/// The link menu's Forward always opens the share screen, even with "Force System Share Sheet" on (Share is the system sheet).
-private func sgLinkForwardShareParams(url: String) -> ShareControllerParams {
-    let params = ShareControllerParams(subject: .url(url))
-    params.sgAllowsForcedSystemSharing = false
-    return params
-}
-//

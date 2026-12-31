@@ -5,6 +5,7 @@ import YoruSettings
 private let yoruMaxEditHistoryEntries = 50
 
 func yoruMessageWithEditHistory(previous: Message, updated: StoreMessage) -> StoreMessage {
+    YoruPluginHooks.shared.edited(previous: previous, updated: updated)
     let exclusion = yoruSavingExclusion(peerId: previous.id.peerId)
     if exclusion == .never {
         return updated

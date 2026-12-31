@@ -1,9 +1,10 @@
 import Foundation
 import JavaScriptCore
+import TelegramCore
 
 private let yoruBootstrap = """
 (function (host) {
-  var hooks = { send: [], message: [] };
+  var hooks = { send: [], message: [], edited: [], deleted: [] };
   var commands = {};
   var menu = [];
   var settings = [];
@@ -17,7 +18,7 @@ private let yoruBootstrap = """
     language: host.language,
     on: function (name, handler) {
       if (!hooks[name]) { throw new Error("Unknown event: " + name); }
-      if (name === "message") { host.require("messages"); }
+      if (name !== "send") { host.require("messages"); }
       hooks[name].push(handler);
     },
     command: function (name, handler) { commands[String(name).toLowerCase()] = handler; },
@@ -30,7 +31,13 @@ private let yoruBootstrap = """
     },
     get: function (key, fallback) { return values[key] === undefined ? fallback : values[key]; },
     set: function (key, value) { values[key] = value; save(); },
-    send: function (chatId, value) { host.require("send"); host.send(String(chatId), text(value)); },
+    send: function (chatId, value, options) { host.require("send"); host.send(String(chatId), text(value), Number(options && options.replyTo) || 0); },
+    edit: function (chatId, id, value) { host.require("send"); host.edit(String(chatId), Number(id) || 0, text(value)); },
+    history: function (chatId, limit) {
+      host.require("messages");
+      return new Promise(function (resolve) { host.history(String(chatId), Number(limit) || 50, function (json) { resolve(JSON.parse(json)); }); });
+    },
+    notify: function (title, value, delay) { host.notify(text(title), value === undefined ? "" : text(value), Number(delay) || 0); },
     toast: function (value) { host.toast(text(value)); },
     alert: function (title, value) { host.alert(text(title), value === undefined ? "" : text(value)); },
     copy: function (value) { host.copy(text(value)); },
@@ -46,6 +53,15 @@ private let yoruBootstrap = """
     return id;
   };
   globalThis.clearTimeout = function (id) { delete timers[id]; };
+  globalThis.setInterval = function (handler, delay) {
+    var id = nextTimer++;
+    var step = Math.max(Number(delay) || 0, 1000);
+    function tick() { timers[id] = tick; host.timer(id, step); handler(); }
+    timers[id] = tick;
+    host.timer(id, step);
+    return id;
+  };
+  globalThis.clearInterval = globalThis.clearTimeout;
   globalThis.fetch = function (url, options) {
     host.require("network");
     return new Promise(function (resolve, reject) {
@@ -74,7 +90,7 @@ private let yoruBootstrap = """
       }
       return value;
     },
-    message: function (json) { var message = JSON.parse(json); hooks.message.forEach(function (handler) { handler(message); }); },
+    event: function (name, json) { var message = JSON.parse(json); hooks[name].forEach(function (handler) { handler(message); }); },
     menu: function (index, json) { menu[index].handler(JSON.parse(json)); },
     change: function (key, json) {
       values[key] = JSON.parse(json).value;
@@ -85,7 +101,7 @@ private let yoruBootstrap = """
     describe: function () {
       return JSON.stringify({
         hasSend: hooks.send.length > 0,
-        hasMessage: hooks.message.length > 0,
+        events: ["message", "edited", "deleted"].filter(function (name) { return hooks[name].length > 0; }),
         commands: Object.keys(commands),
         menu: menu.map(function (item) { return item.title; }),
         settings: settings.map(function (item) { return { key: item.key || "", type: item.type || "note", title: item.title || "", options: item.options || [] }; }),
@@ -98,7 +114,7 @@ private let yoruBootstrap = """
 
 struct YoruPluginSurface: Equatable {
     var hasSend = false
-    var hasMessage = false
+    var events: Set<YoruMessageEvent> = []
     var commands: [String] = []
     var menu: [String] = []
     var settings: [YoruPluginSetting] = []
@@ -109,7 +125,10 @@ struct YoruPluginEnvironment {
     let language: String
     let loadValues: () -> String
     let saveValues: (String) -> Void
-    let send: (Int64, String) -> Void
+    let send: (Int64, String, Int32?) -> Void
+    let edit: (Int64, Int32, String) -> Void
+    let history: (Int64, Int, @escaping ([YoruIncomingMessage]) -> Void) -> Void
+    let notify: (String, String, Double) -> Void
     let toast: (String) -> Void
     let alert: (String, String) -> Void
     let copy: (String) -> Void
@@ -187,12 +206,36 @@ final class YoruPlugin {
             }
         }
         set("require", unsafeBitCast(require, to: AnyObject.self))
-        let send: @convention(block) (String, String) -> Void = { chatId, text in
+        let send: @convention(block) (String, String, Double) -> Void = { chatId, text, replyTo in
             if permissions.contains(.send), let chatId = Int64(chatId), !text.isEmpty {
-                environment.send(chatId, text)
+                let replyToId = Int32(exactly: replyTo) ?? 0
+                environment.send(chatId, text, replyToId > 0 ? replyToId : nil)
             }
         }
         set("send", unsafeBitCast(send, to: AnyObject.self))
+        let edit: @convention(block) (String, Double, String) -> Void = { chatId, id, text in
+            if permissions.contains(.send), let chatId = Int64(chatId), let id = Int32(exactly: id), id > 0, !text.isEmpty {
+                environment.edit(chatId, id, text)
+            }
+        }
+        set("edit", unsafeBitCast(edit, to: AnyObject.self))
+        let history: @convention(block) (String, Double, JSValue) -> Void = { [weak self] chatId, limit, resolve in
+            guard permissions.contains(.messages), let chatId = Int64(chatId) else {
+                resolve.call(withArguments: ["[]"])
+                return
+            }
+            environment.history(chatId, Int(max(1.0, min(limit, 500.0))), { [weak self] messages in
+                self?.queue.async {
+                    guard let self, self.context != nil else {
+                        return
+                    }
+                    resolve.call(withArguments: [self.json(messages.map(self.values))])
+                }
+            })
+        }
+        set("history", unsafeBitCast(history, to: AnyObject.self))
+        let notify: @convention(block) (String, String, Double) -> Void = { environment.notify($0, $1, $2) }
+        set("notify", unsafeBitCast(notify, to: AnyObject.self))
         let toast: @convention(block) (String) -> Void = { environment.toast($0) }
         set("toast", unsafeBitCast(toast, to: AnyObject.self))
         let alert: @convention(block) (String, String) -> Void = { environment.alert($0, $1) }
@@ -262,7 +305,7 @@ final class YoruPlugin {
         }
         var surface = YoruPluginSurface()
         surface.hasSend = value["hasSend"] as? Bool ?? false
-        surface.hasMessage = value["hasMessage"] as? Bool ?? false
+        surface.events = Set((value["events"] as? [String] ?? []).compactMap(YoruMessageEvent.init(rawValue:)))
         surface.commands = value["commands"] as? [String] ?? []
         surface.menu = value["menu"] as? [String] ?? []
         surface.settings = (value["settings"] as? [[String: Any]] ?? []).compactMap { item in
@@ -285,30 +328,36 @@ final class YoruPlugin {
         return result.isString ? result.toString() : text
     }
 
-    private func json(_ value: [String: Any]) -> String {
+    private func json(_ value: Any) -> String {
         guard let data = try? JSONSerialization.data(withJSONObject: value) else {
             return "{}"
         }
         return String(data: data, encoding: .utf8) ?? "{}"
     }
 
-    private func json(_ message: YoruPluginMessage) -> String {
-        return self.json([
+    private func values(_ message: YoruIncomingMessage) -> [String: Any] {
+        var values: [String: Any] = [
             "id": message.id,
             "chatId": NSNumber(value: message.dialogId),
+            "chatTitle": message.chatTitle,
             "authorId": NSNumber(value: message.authorId),
             "authorName": message.authorName,
             "text": message.text,
             "isOutgoing": message.isOutgoing,
-        ])
+            "date": message.timestamp,
+        ]
+        if let replyToId = message.replyToId {
+            values["replyTo"] = replyToId
+        }
+        return values
     }
 
-    func received(_ message: YoruPluginMessage) {
-        let _ = self.bridge?.invokeMethod("message", withArguments: [self.json(message)])
+    func received(_ event: YoruMessageEvent, _ message: YoruIncomingMessage) {
+        let _ = self.bridge?.invokeMethod("event", withArguments: [event.rawValue, self.json(self.values(message))])
     }
 
-    func pressMenu(index: Int, message: YoruPluginMessage) {
-        let _ = self.bridge?.invokeMethod("menu", withArguments: [index, self.json(message)])
+    func pressMenu(index: Int, message: YoruIncomingMessage) {
+        let _ = self.bridge?.invokeMethod("menu", withArguments: [index, self.json(self.values(message))])
     }
 
     func change(key: String, value: Any) {

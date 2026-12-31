@@ -4009,7 +4009,7 @@ Unused sets are archived when you add more.";
 "AttachmentMenu.WebSearch" = "Web Search";
 
 "Conversation.UnsupportedMediaPlaceholder" = "This message is not supported on your version of Yoru. Please update to the latest version."; // MARK: Swiftgram
-"Conversation.UpdateTelegram" = "UPDATE SWIFTGRAM"; // MARK: Swiftgram
+"Conversation.UpdateTelegram" = "UPDATE YORU";
 "Conversation.UnsupportedMedia.Title" = "Unsupported message";
 "Conversation.UnsupportedMedia.Text" = "Update Yoru to view this message"; // MARK: Swiftgram
 "Conversation.UnsupportedMedia.Action" = "Update";
@@ -7628,7 +7628,7 @@ Sorry for the inconvenience.";
 "WebApp.RemoveConfirmationText" = "Remove **%@** from the attachment menu?";
 
 "Notifications.SystemTones" = "SYSTEM TONES";
-"Notifications.TelegramTones" = "SWIFTGRAM TONES";
+"Notifications.TelegramTones" = "TELEGRAM TONES";
 
 "Notifications.UploadSound" = "Upload Sound";
 "Notifications.MessageSoundInfo" = "Press and hold a short voice note or mp3 file in any chat and select \"Save for Notifications\". It will appear here.";

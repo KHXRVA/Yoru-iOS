@@ -63,7 +63,7 @@ public extension Peer {
                 }
                 if rule.appliesTo(platform: platform, contentSettings: contentSettings) {
                     if !contentSettings.ignoreContentRestrictionReasons.contains(rule.reason) {
-                        return rule.text + "\n" + "\(rule.reason)-\(rule.platform)"
+                        return rule.text
                     }
                 }
             }

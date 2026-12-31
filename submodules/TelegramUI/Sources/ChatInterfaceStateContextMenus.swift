@@ -1619,8 +1619,6 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
         let showJsonAction = sgMakeContextMenuAction(.json(controllerInteraction: controllerInteraction, context: context), chatPresentationInterfaceState: chatPresentationInterfaceState, message: message)
         if SGSimpleSettings.shared.contextShowJson {
             actions.append(showJsonAction)
-        } else {
-            sgActions.append(showJsonAction)
         }
         //
         
@@ -2019,8 +2017,6 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
                     let action = sgMakeContextMenuAction(.saveToCloud(interfaceInteraction: interfaceInteraction, selectAll: selectAll, isImage: isImage, messages: messages), chatPresentationInterfaceState: chatPresentationInterfaceState, message: message)
                     if SGSimpleSettings.shared.contextShowSaveToCloud {
                         actions.append(action)
-                    } else {
-                        sgActions.append(action)
                     }
                     //
                 }
@@ -2028,8 +2024,6 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
                 let action = sgMakeContextMenuAction(.hideForwardName(interfaceInteraction: interfaceInteraction, selectAll: selectAll, isImage: isImage, messages: messages), chatPresentationInterfaceState: chatPresentationInterfaceState, message: message)
                 if SGSimpleSettings.shared.contextShowHideForwardName {
                     actions.append(action)
-                } else {
-                    sgActions.append(action)
                 }
                 //
             }
@@ -3738,7 +3732,7 @@ private final class ChatReadReportContextItemNode: ASDisplayNode, ContextMenuCus
     private var validLayout: (calculatedWidth: CGFloat, maximumWidth: CGFloat?, size: CGSize)?
 
     private func timestampText(_ timestamp: Int32, today: @escaping (String) -> String, yesterday: @escaping (String) -> String, date: @escaping (String) -> String) -> String {
-        return humanReadableStringForTimestamp(strings: self.presentationData.strings, dateTimeFormat: self.presentationData.dateTimeFormat, timestamp: timestamp, alwaysShowTime: true, sgWithSeconds: true /* MARK: Swiftgram */, allowYesterday: true, format: HumanReadableStringFormat(
+        return humanReadableStringForTimestamp(strings: self.presentationData.strings, dateTimeFormat: self.presentationData.dateTimeFormat, timestamp: timestamp, alwaysShowTime: true, allowYesterday: true, format: HumanReadableStringFormat(
             dateFormatString: { value in
                 return PresentationStrings.FormattedString(string: date(value), ranges: [])
             },
@@ -3868,7 +3862,7 @@ private final class ChatReadReportContextItemNode: ASDisplayNode, ContextMenuCus
                     }
                 }
             } else if self.item.message.id.peerId.namespace == Namespaces.Peer.CloudUser, let timestamp = currentStats.readTimestamps.first?.value {
-                let dateText = humanReadableStringForTimestamp(strings: self.presentationData.strings, dateTimeFormat: self.presentationData.dateTimeFormat, timestamp: timestamp, alwaysShowTime: true, sgWithSeconds: true /* MARK: Swiftgram */, allowYesterday: true, format: HumanReadableStringFormat(
+                let dateText = humanReadableStringForTimestamp(strings: self.presentationData.strings, dateTimeFormat: self.presentationData.dateTimeFormat, timestamp: timestamp, alwaysShowTime: true, allowYesterday: true, format: HumanReadableStringFormat(
                     dateFormatString: { value in
                         return PresentationStrings.FormattedString(string: self.presentationData.strings.Chat_PrivateMessageSeenTimestamp_Date(value).string, ranges: [])
                     },

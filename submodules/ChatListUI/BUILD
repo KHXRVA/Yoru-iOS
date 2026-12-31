@@ -4,6 +4,7 @@ load("@build_bazel_rules_apple//apple/testing/default_runner:ios_test_runner.bzl
 
 sgdeps = [
     "//Yoru/YoruSettings:YoruSettings",
+    "//Yoru/YoruPeerMenu:YoruPeerMenu",
     "//Swiftgram/SGSimpleSettings:SGSimpleSettings",
     "//Swiftgram/SGAPIWebSettings:SGAPIWebSettings",
     "//Swiftgram/SGAPIToken:SGAPIToken"

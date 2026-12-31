@@ -17,7 +17,7 @@ func yoruTransformOutgoingMessages(accountPeerId: PeerId, peerId: PeerId, messag
     case .always:
         sendSilently = true
     }
-    let schedule = settings.useScheduledMessages && peerId != accountPeerId && peerId.namespace != Namespaces.Peer.SecretChat
+    let schedule = settings.useScheduledMessages && peerId != accountPeerId && peerId.namespace != Namespaces.Peer.SecretChat && !YoruExclusions.shared.isGhostExcluded(peerId: peerId.toInt64())
     if !sendSilently && !schedule {
         return messages
     }

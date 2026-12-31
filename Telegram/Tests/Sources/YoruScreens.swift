@@ -12,18 +12,18 @@ final class YoruScreens: XCTestCase {
     private let english: [String: String] = [
         "ghost": "Ghost Settings", "saving": "Deleted and Edited", "media": "Deleted Media", "filters": "Filters",
         "appearance": "Appearance", "plugins": "Plugins", "general": "General", "more": "More",
-        "add": "Add Filter", "shadow": "Shadow Ban", "pinned": "Reactions for Chats", "example": "Example: Calculator",
+        "add": "Add Filter", "shadow": "Shadow Ban", "pinned": "Reactions for Chats", "shotButton": "Screenshot",
         "install": "Install", "quality": "Voice Quality", "silent": "Send Without Sound", "mark": "Deleted Mark",
         "details": "Details", "shot": "Message Screenshot", "history": "Edit History",
-        "filtersOn": "Enable Filters", "filtersInChats": "Filter in Chats and Groups", "removePlugin": "Delete Plugin",
+        "filtersOn": "Enable Filters", "filtersInChats": "Filter in Chats and Groups", "removePlugin": "Delete Plugin", "deletedList": "View Deleted",
     ]
     private let russian: [String: String] = [
         "ghost": "Настройки призрака", "saving": "Удалённые и правки", "media": "Медиа удалённых", "filters": "Фильтры",
         "appearance": "Оформление", "plugins": "Плагины", "general": "Общие", "more": "Дополнительно",
-        "add": "Добавить фильтр", "shadow": "Теневой бан", "pinned": "Реакции для чатов", "example": "Пример: калькулятор",
+        "add": "Добавить фильтр", "shadow": "Теневой бан", "pinned": "Реакции для чатов", "shotButton": "Скриншот",
         "install": "Установить", "quality": "Качество голосовых", "silent": "Отправка без звука", "mark": "Пометка удалённых",
         "details": "Подробности", "shot": "Скриншот сообщения", "history": "История правок",
-        "filtersOn": "Включить фильтры", "filtersInChats": "Фильтровать в чатах и группах", "removePlugin": "Удалить плагин",
+        "filtersOn": "Включить фильтры", "filtersInChats": "Фильтровать в чатах и группах", "removePlugin": "Удалить плагин", "deletedList": "Посмотреть удалёнки",
     ]
     private var words: [String: String] = [:]
 
@@ -270,6 +270,9 @@ final class YoruScreens: XCTestCase {
         chat.press(forDuration: 1.2)
         sleep(1)
         self.capture("chats-menu")
+        if self.tap("Yoru", scrolls: 0) {
+            self.capture("chats-menu-yoru")
+        }
         self.closeMenu()
     }
 
@@ -337,7 +340,7 @@ final class YoruScreens: XCTestCase {
         if self.openMenu("Look at this", name: "link-menu") {
             if self.tap("Yoru", scrolls: 0) {
                 self.capture("link-menu-yoru")
-                if self.tap(self.word("shot"), scrolls: 0) {
+                if self.tap(self.word("shotButton"), scrolls: 0) {
                     sleep(4)
                     self.capture("message-shot")
                     self.closeSheet()
@@ -349,6 +352,35 @@ final class YoruScreens: XCTestCase {
             }
         }
         let input = self.app.textViews.firstMatch
+        if self.openMenu("This one was deleted", name: "deleted-reply-menu") {
+            if self.tap("Reply", scrolls: 0), input.waitForExistence(timeout: 5.0) {
+                input.tap()
+                input.typeText("Sure")
+                self.tap("Send", scrolls: 0)
+                sleep(1)
+                self.capture("deleted-reply")
+            } else {
+                self.closeMenu()
+            }
+        }
+        if self.openMenu("Let us meet at ten", name: "select-menu") {
+            if self.tap("Select", scrolls: 0) {
+                self.message("Look at this").tap()
+                sleep(1)
+                self.capture("selection")
+                if self.tap(self.word("shot"), scrolls: 0) {
+                    sleep(4)
+                    self.capture("selection-shot")
+                    self.closeSheet()
+                }
+                if self.app.buttons["Cancel"].firstMatch.exists {
+                    self.app.buttons["Cancel"].firstMatch.tap()
+                    sleep(1)
+                }
+            } else {
+                self.closeMenu()
+            }
+        }
         if input.waitForExistence(timeout: 5.0) {
             input.tap()
             input.typeText(self.isSecondPass ? ".calc 2+2*2" : "2+2=")
@@ -369,6 +401,11 @@ final class YoruScreens: XCTestCase {
             self.capture("profile-menu")
             if self.tap("Yoru", scrolls: 0) {
                 self.capture("profile-menu-yoru")
+                if self.tap(self.word("deletedList"), scrolls: 0) {
+                    sleep(2)
+                    self.capture("deleted-list")
+                    self.back()
+                }
             }
             self.closeMenu()
         }
@@ -444,23 +481,29 @@ final class YoruScreens: XCTestCase {
                 self.back()
             }
         case "plugins":
-            if self.tap(self.word("example")) {
+            let plugin = "Калькулятор"
+            guard self.tap(plugin) else {
+                return
+            }
+            if self.app.buttons[self.word("install")].firstMatch.exists {
                 self.capture("plugins-install")
                 self.tap(self.word("install"), scrolls: 0)
                 sleep(1)
                 self.capture("plugins-installed")
-                if self.tap("Calculator") {
-                    self.captureWhole("plugins-page")
-                    if self.isSecondPass, self.tap(self.word("removePlugin")) {
-                        self.capture("plugins-remove")
-                        let buttons = self.app.buttons.matching(NSPredicate(format: "label == %@", self.word("removePlugin")))
-                        buttons.element(boundBy: buttons.count - 1).tap()
-                        sleep(2)
-                        self.capture("plugins-removed")
-                    } else {
-                        self.back()
-                    }
+                self.app.swipeDown()
+                guard self.tap(plugin) else {
+                    return
                 }
+            }
+            self.captureWhole("plugins-page")
+            if self.isSecondPass, self.tap(self.word("removePlugin")) {
+                self.capture("plugins-remove")
+                let buttons = self.app.buttons.matching(NSPredicate(format: "label == %@", self.word("removePlugin")))
+                buttons.element(boundBy: buttons.count - 1).tap()
+                sleep(2)
+                self.capture("plugins-removed")
+            } else {
+                self.back()
             }
         case "general":
             self.walkChoice("quality")

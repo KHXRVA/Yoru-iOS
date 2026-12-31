@@ -110,8 +110,7 @@ func sgWrappedTranslateSingle(text: String, toLang: String, `default`: Signal<(S
         }
         |> `catch` { error in
             sgTranslationDebugError(backend: backend, inputLength: text.count, fromLang: nil, toLang: toLang, error: error)
-            sgTranslationDebugFallback(backend: backend, inputLength: text.count, fromLang: nil, toLang: toLang)
-            return sgGTranslate(text: text, toLang: toLang)
+            return .fail(error)
         }
     }
 }
@@ -164,8 +163,7 @@ func sgWrappedTranslateMultiple(texts: [(String, [MessageTextEntity])], toLang: 
         }
         |> `catch` { error in
             sgTranslationDebugError(backend: backend, inputLength: texts.reduce(0) { $0 + $1.0.count }, fromLang: nil, toLang: toLang, error: error)
-            sgTranslationDebugFallback(backend: backend, inputLength: texts.reduce(0) { $0 + $1.0.count }, fromLang: nil, toLang: toLang)
-            return sgGTranslate(texts: texts, toLang: toLang)
+            return .fail(error)
         }
     }
 }
@@ -232,8 +230,7 @@ func sgTranslateRawText(account: Account, text: String, fromLang: String?, toLan
     }
     |> `catch` { error in
         sgTranslationDebugError(backend: backend, inputLength: text.count, fromLang: fromLang, toLang: toLang, error: error)
-        sgTranslationDebugFallback(backend: backend, inputLength: text.count, fromLang: fromLang, toLang: toLang)
-        return sgGTranslate(text: text, fromLang: fromLang, toLang: toLang)
+        return .fail(error)
     }
 }
 

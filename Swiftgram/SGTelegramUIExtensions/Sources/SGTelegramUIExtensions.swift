@@ -129,6 +129,14 @@ func sgMakeSelectFromUserContextMenuAction(context: AccountContext, chatPresenta
     guard let authorId = message.author?.id else {
         return nil
     }
+    let chatPeer = message.peers[message.id.peerId]
+    var isGroup = chatPeer is TelegramGroup
+    if let channel = chatPeer as? TelegramChannel, case .group = channel.info {
+        isGroup = true
+    }
+    if !isGroup {
+        return nil
+    }
     return .action(ContextMenuActionItem(text: i18n("ContextMenu.SelectFromUser", chatPresentationInterfaceState.strings.baseLanguageCode), icon: { theme in
         return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/SelectAll"), color: theme.actionSheet.primaryTextColor)
     }, action: { _, f in

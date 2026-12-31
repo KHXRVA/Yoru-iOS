@@ -1,6 +1,7 @@
 // MARK: Swiftgram
 import SGRegDateScheme
 import SGRegDate
+import SGSimpleSettings
 //
 import Foundation
 import UIKit
@@ -2838,8 +2839,8 @@ public func peerInfoHeaderButtons(peer: EnginePeer?, cachedData: EngineCachedPee
                 result.append(.message)
             }
             result.append(.mute)
-            /* /* MARK: Swiftgram */ if case let .broadcast(info) = channel.info, info.flags.contains(.hasMonoforum), !channel.hasPermission(.manageDirect) {
-            } else*/ if hasDiscussion {
+            if case let .broadcast(info) = channel.info, info.flags.contains(.hasMonoforum), !channel.hasPermission(.manageDirect) {
+            } else if hasDiscussion {
                 result.append(.discussion)
             }
             result.append(.search)
@@ -3022,6 +3023,9 @@ public func peerInfoSharedMediaChatLocation(peerId: EnginePeer.Id, chatLocation:
 
 // MARK: Swiftgram
 private func getFirstMessage(context: AccountContext, peerId: EnginePeer.Id) -> Signal<EngineMessage?, NoError> {
+    if !SGSimpleSettings.shared.showCreationDate {
+        return .single(nil)
+    }
     return context.engine.messages.getMessagesLoadIfNecessary([EngineMessage.Id(peerId: peerId, namespace: Namespaces.Message.Cloud, id: 1)])
     |> `catch` { _ in
         return .single(.result([]))

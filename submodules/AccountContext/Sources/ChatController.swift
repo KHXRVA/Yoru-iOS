@@ -1418,6 +1418,11 @@ public enum ChatCustomContentsKind: Equatable {
     case welcomeMessages
 }
 
+public protocol YoruTitledChatContents: AnyObject {
+    var yoruTitle: String { get }
+    var yoruEmptyText: String { get }
+}
+
 public protocol ChatCustomContentsProtocol: AnyObject {
     var kind: ChatCustomContentsKind { get }
     var historyView: Signal<(EngineRawMessageHistoryView, EngineViewUpdateType), NoError> { get }

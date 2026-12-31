@@ -1,5 +1,6 @@
 import Foundation
 import UIKit
+import UserNotifications
 import Display
 import SwiftSignalKit
 import TelegramCore
@@ -127,7 +128,10 @@ public final class YoruPluginManager: @unchecked Sendable {
             language: language,
             loadValues: { store.values(id: info.id) },
             saveValues: { store.setValues($0, id: info.id) },
-            send: { [weak self] dialogId, text in self?.send(dialogId: dialogId, text: text) },
+            send: { [weak self] dialogId, text, replyToId in self?.send(dialogId: dialogId, text: text, replyToId: replyToId) },
+            edit: { [weak self] dialogId, id, text in self?.edit(dialogId: dialogId, id: id, text: text, pluginId: info.id) },
+            history: { [weak self] dialogId, limit, completion in self?.history(dialogId: dialogId, limit: limit, completion: completion) },
+            notify: { [weak self] title, text, delay in self?.notify(title: title, text: text, delay: delay) },
             toast: { [weak self] text in self?.toast(title: info.name, text: text) },
             alert: { [weak self] title, text in self?.alert(title: title, text: text) },
             copy: { text in DispatchQueue.main.async { UIPasteboard.general.string = text } },
@@ -154,14 +158,14 @@ public final class YoruPluginManager: @unchecked Sendable {
     private func updateHooks() {
         let surfaces = self.loaded.values.map { $0.surface }
         let hasSend = surfaces.contains(where: { $0.hasSend || !$0.commands.isEmpty })
-        let hasMessage = surfaces.contains(where: { $0.hasMessage })
+        let hasEvents = surfaces.contains(where: { !$0.events.isEmpty })
         let outgoing: (EnginePeer.Id, String) -> YoruOutgoingTextResult = { [weak self] peerId, text in
             return self?.processOutgoing(peerId: peerId, text: text) ?? .unchanged
         }
-        let incoming: ([YoruIncomingMessage]) -> Void = { [weak self] messages in
-            self?.received(messages)
+        let incoming: (YoruMessageEvent, [YoruIncomingMessage]) -> Void = { [weak self] event, messages in
+            self?.received(event, messages)
         }
-        YoruPluginHooks.shared.set(outgoing: hasSend ? outgoing : nil, incoming: hasMessage ? incoming : nil)
+        YoruPluginHooks.shared.set(outgoing: hasSend ? outgoing : nil, incoming: hasEvents ? incoming : nil)
     }
 
     private func processOutgoing(peerId: EnginePeer.Id, text: String) -> YoruOutgoingTextResult {
@@ -188,11 +192,11 @@ public final class YoruPluginManager: @unchecked Sendable {
         return result.with { $0 }
     }
 
-    private func received(_ messages: [YoruIncomingMessage]) {
+    private func received(_ event: YoruMessageEvent, _ messages: [YoruIncomingMessage]) {
         self.queue.async {
-            for plugin in self.loaded.values where plugin.surface.hasMessage {
+            for plugin in self.loaded.values where plugin.surface.events.contains(event) {
                 for message in messages {
-                    plugin.received(YoruPluginMessage(id: message.id, dialogId: message.dialogId, authorId: message.authorId, authorName: message.authorName, text: message.text, isOutgoing: message.isOutgoing))
+                    plugin.received(event, message)
                 }
             }
         }
@@ -206,7 +210,7 @@ public final class YoruPluginManager: @unchecked Sendable {
         }
     }
 
-    public func press(menuItem: YoruPluginMenuItem, message: YoruPluginMessage) {
+    public func press(menuItem: YoruPluginMenuItem, message: YoruIncomingMessage) {
         self.queue.async {
             self.loaded[menuItem.pluginId]?.pressMenu(index: menuItem.index, message: message)
         }
@@ -247,7 +251,7 @@ public final class YoruPluginManager: @unchecked Sendable {
         self.notify()
     }
 
-    private func send(dialogId: Int64, text: String) {
+    private func resolve(dialogId: Int64, _ f: @escaping (AccountContext, EnginePeer.Id) -> Void) {
         DispatchQueue.main.async {
             guard let context = self.context else {
                 return
@@ -261,15 +265,46 @@ public final class YoruPluginManager: @unchecked Sendable {
             }
             let _ = (context.engine.data.get(EngineDataMap(candidates.map(TelegramEngine.EngineData.Item.Peer.Peer.init(id:))))
             |> deliverOnMainQueue).start(next: { peers in
-                guard let peerId = candidates.first(where: { peers[$0].flatMap({ $0 }) != nil }) else {
-                    return
+                if let peerId = candidates.first(where: { peers[$0].flatMap({ $0 }) != nil }) {
+                    f(context, peerId)
                 }
-                let signal = YoruPluginHooks.shared.skippingOutgoing {
-                    return enqueueMessages(account: context.account, peerId: peerId, messages: [.message(text: text, attributes: [], inlineStickers: [:], mediaReference: nil, threadId: nil, replyToMessageId: nil, replyToStoryId: nil, localGroupingKey: nil, correlationId: nil, bubbleUpEmojiOrStickersets: [])])
-                }
-                let _ = signal.start()
             })
         }
+    }
+
+    private func send(dialogId: Int64, text: String, replyToId: Int32?) {
+        self.resolve(dialogId: dialogId) { context, peerId in
+            let reply = replyToId.flatMap { EngineMessageReplySubject(messageId: EngineMessage.Id(peerId: peerId, namespace: Namespaces.Message.Cloud, id: $0), quote: nil, innerSubject: nil) }
+            let signal = YoruPluginHooks.shared.skippingOutgoing {
+                return enqueueMessages(account: context.account, peerId: peerId, messages: [.message(text: text, attributes: [], inlineStickers: [:], mediaReference: nil, threadId: nil, replyToMessageId: reply, replyToStoryId: nil, localGroupingKey: nil, correlationId: nil, bubbleUpEmojiOrStickersets: [])])
+            }
+            let _ = signal.start()
+        }
+    }
+
+    private func edit(dialogId: Int64, id: Int32, text: String, pluginId: String) {
+        self.resolve(dialogId: dialogId) { [weak self] context, peerId in
+            let messageId = EngineMessage.Id(peerId: peerId, namespace: Namespaces.Message.Cloud, id: id)
+            let _ = context.engine.messages.requestEditMessage(messageId: messageId, text: text, media: .keep, entities: nil, richText: nil, inlineStickers: [:]).start(error: { error in
+                self?.append(log: "edit: \(error)", id: pluginId)
+            })
+        }
+    }
+
+    private func history(dialogId: Int64, limit: Int, completion: @escaping ([YoruIncomingMessage]) -> Void) {
+        self.resolve(dialogId: dialogId) { context, peerId in
+            let _ = yoruRecentMessages(account: context.account, peerId: peerId, limit: limit).start(next: completion)
+        }
+    }
+
+    private func notify(title: String, text: String, delay: Double) {
+        let content = UNMutableNotificationContent()
+        content.title = title
+        content.body = text
+        content.sound = .default
+        content.userInfo = ["yoruPlugin": true]
+        let trigger = delay >= 1.0 ? UNTimeIntervalNotificationTrigger(timeInterval: min(delay, 366.0 * 86400.0), repeats: false) : nil
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "yoru-plugin-\(UUID().uuidString)", content: content, trigger: trigger), withCompletionHandler: nil)
     }
 
     private func toast(title: String, text: String) {

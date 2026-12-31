@@ -11,6 +11,8 @@ import TelegramUIPreferences
 import SwiftSignalKit
 import TelegramCore
 import YoruPlugins
+import YoruPeerMenu
+import YoruSettingsUI
 import Display
 import LegacyComponents
 import DeviceAccess
@@ -189,6 +191,9 @@ final class AuthorizedApplicationContext {
         
         self.rootController = TelegramRootController(context: context)
         YoruPluginManager.shared.attach(context: context)
+        YoruPeerMenuActions.shared.filtersController = { context, dialogId in
+            return yoruFiltersController(context: context, dialogId: dialogId)
+        }
         self.rootController.minimizedContainer = self.sharedApplicationContext.minimizedContainer[context.account.id]
         self.rootController.minimizedContainerUpdated = { [weak self] minimizedContainer in
             guard let self else {

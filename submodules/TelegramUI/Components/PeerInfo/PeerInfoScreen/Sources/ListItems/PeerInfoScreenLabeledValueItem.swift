@@ -15,6 +15,7 @@ import ComponentFlow
 import ButtonComponent
 import ComponentDisplayAdapters
 import TextNodeWithEntities
+import YoruSettings
 
 enum PeerInfoScreenLabeledValueTextColor {
     case primary
@@ -33,6 +34,7 @@ enum PeerInfoScreenLabeledValueLeftIcon {
 enum PeerInfoScreenLabeledValueIcon {
     case qrCode
     case premiumGift
+    case yoruDate
 }
 
 private struct TextLinkItemSource: Equatable {
@@ -597,6 +599,8 @@ private final class PeerInfoScreenLabeledValueItemNode: PeerInfoScreenItemNode {
                 iconImage = UIImage(bundleImageName: "Settings/QrIcon")
             case .premiumGift:
                 iconImage = UIImage(bundleImageName: "Premium/Gift")
+            case .yoruDate:
+                iconImage = UIImage(bundleImageName: "Chat/Context Menu/Calendar")
             }
             self.iconNode.image = generateTintedImage(image: iconImage, color: presentationData.theme.list.itemAccentColor)
             self.iconNode.isHidden = false
@@ -606,6 +610,8 @@ private final class PeerInfoScreenLabeledValueItemNode: PeerInfoScreenItemNode {
                 self.iconButtonNode.accessibilityLabel = presentationData.strings.InviteLink_QRCode_Share
             case .premiumGift:
                 self.iconButtonNode.accessibilityLabel = presentationData.strings.Profile_SendGift
+            case .yoruDate:
+                self.iconButtonNode.accessibilityLabel = yoruText("date", presentationData.strings.baseLanguageCode)
             }
             self.iconButtonNode.accessibilityTraits = .button
         } else {

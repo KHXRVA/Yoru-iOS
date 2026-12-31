@@ -11,6 +11,7 @@ sgdeps = [
     "//Yoru/YoruShot:YoruShot",
     "//Yoru/YoruSettings:YoruSettings",
     "//Yoru/YoruSettingsUI:YoruSettingsUI",
+    "//Yoru/YoruPeerMenu:YoruPeerMenu",
     "//Swiftgram/SGSettingsUI:SGSettingsUI",
     "//Swiftgram/SGConfig:SGConfig",
     "//Swiftgram/SGAPIWebSettings:SGAPIWebSettings",

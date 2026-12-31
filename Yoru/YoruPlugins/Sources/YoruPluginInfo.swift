@@ -63,21 +63,3 @@ public struct YoruPluginMenuItem: Equatable {
     public let index: Int
     public let title: String
 }
-
-public struct YoruPluginMessage {
-    public let id: Int32
-    public let dialogId: Int64
-    public let authorId: Int64
-    public let authorName: String
-    public let text: String
-    public let isOutgoing: Bool
-
-    public init(id: Int32, dialogId: Int64, authorId: Int64, authorName: String, text: String, isOutgoing: Bool) {
-        self.id = id
-        self.dialogId = dialogId
-        self.authorId = authorId
-        self.authorName = authorName
-        self.text = text
-        self.isOutgoing = isOutgoing
-    }
-}

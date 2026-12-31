@@ -10,7 +10,6 @@ struct YoruShotItem {
     let username: String?
     let avatar: UIImage?
     let color: UIColor
-    let isOutgoing: Bool
     let text: String
     let entities: [MessageTextEntity]
     let image: UIImage?
@@ -22,25 +21,16 @@ private func yoruColor(_ value: UInt32) -> UIColor {
     return UIColor(rgb: value)
 }
 
-private let yoruGradients: [(UInt32, UInt32)] = [
-    (0x8e2de2, 0xe100ff),
-    (0x2193b0, 0x6dd5ed),
-    (0xff512f, 0xf09819),
-    (0x11998e, 0x38ef7d),
-    (0x0f2027, 0x2c5364),
-    (0xee9ca7, 0xffdde1),
-]
-
 final class YoruShotRenderer {
-    static let width: CGFloat = 390.0
-
     private let items: [YoruShotItem]
     private let isDark: Bool
+    private let width: CGFloat
     private let settings = YoruShotSettings.shared
 
-    init(items: [YoruShotItem], isDark: Bool) {
+    init(items: [YoruShotItem], isDark: Bool, width: CGFloat) {
         self.items = items
         self.isDark = isDark
+        self.width = width
     }
 
     private var textColor: UIColor {
@@ -56,36 +46,12 @@ final class YoruShotRenderer {
     }
 
     func image() -> UIImage {
-        let content: UIView
-        switch self.settings.value(.style) {
-        case 1:
-            content = self.cards()
-        case 2:
-            content = self.code()
-        default:
-            content = self.bubbles()
-        }
-        let padding: CGFloat = 20.0
-        let size = CGSize(width: YoruShotRenderer.width, height: ceil(content.bounds.height + padding * 2.0))
-        content.frame = CGRect(origin: CGPoint(x: padding, y: padding), size: content.bounds.size)
-        let container = UIView(frame: CGRect(origin: CGPoint(), size: size))
-        let background = self.settings.value(.background)
-        if background >= 1 && background <= yoruGradients.count {
-            let gradient = CAGradientLayer()
-            gradient.frame = container.bounds
-            gradient.colors = [yoruColor(yoruGradients[background - 1].0).cgColor, yoruColor(yoruGradients[background - 1].1).cgColor]
-            gradient.startPoint = CGPoint(x: 0.0, y: 0.0)
-            gradient.endPoint = CGPoint(x: 1.0, y: 1.0)
-            container.layer.addSublayer(gradient)
-        } else {
-            container.backgroundColor = self.isDark ? yoruColor(0x000000) : yoruColor(0xe9edf2)
-        }
-        container.addSubview(content)
+        let content = self.settings.value(.style) == 2 ? self.code() : self.cards()
         let format = UIGraphicsImageRendererFormat()
         format.scale = 3.0
-        format.opaque = true
-        return UIGraphicsImageRenderer(size: size, format: format).image { context in
-            container.layer.render(in: context.cgContext)
+        format.opaque = false
+        return UIGraphicsImageRenderer(size: content.bounds.size, format: format).image { context in
+            content.layer.render(in: context.cgContext)
         }
     }
 
@@ -209,58 +175,8 @@ final class YoruShotRenderer {
         return views
     }
 
-    private func bubbles() -> UIView {
-        let width = YoruShotRenderer.width - 40.0
-        let result = UIView()
-        var y: CGFloat = 0.0
-        let avatarSize: CGFloat = 34.0
-        var previousAuthor: Int64?
-        for item in self.items {
-            let showsAuthor = previousAuthor != item.authorId
-            previousAuthor = item.authorId
-            let avatar = item.isOutgoing ? nil : self.avatarView(item, size: avatarSize)
-            let left: CGFloat = avatar == nil ? 0.0 : avatarSize + 8.0
-            let maximum = floor((width - left) * 0.86) - 24.0
-            let link = item.isOutgoing ? UIColor.white : yoruColor(0x3b8cff)
-            let color = item.isOutgoing ? UIColor.white : self.textColor
-            var views = self.body(item, width: maximum, size: 16.0, color: color, link: link)
-            if showsAuthor && !item.isOutgoing {
-                views.insert(self.nameView(item, size: 14.0, color: item.color, width: maximum), at: 0)
-            }
-            let date = self.dateLabel(item, color: item.isOutgoing ? UIColor(white: 1.0, alpha: 0.7) : self.secondaryColor)
-            var contentWidth = views.map { $0.frame.width }.max() ?? 0.0
-            contentWidth = max(contentWidth, date?.frame.width ?? 0.0)
-            let bubble = UIView()
-            bubble.backgroundColor = item.isOutgoing ? yoruColor(0x6a4cff) : self.surfaceColor
-            bubble.layer.cornerRadius = 17.0
-            var height: CGFloat = 8.0
-            for view in views {
-                view.frame.origin = CGPoint(x: 12.0, y: height)
-                bubble.addSubview(view)
-                height += view.frame.height + 4.0
-            }
-            if let date {
-                date.frame.origin = CGPoint(x: 12.0 + contentWidth - date.frame.width, y: height - 2.0)
-                bubble.addSubview(date)
-                height += date.frame.height
-            }
-            height += 6.0
-            let bubbleWidth = contentWidth + 24.0
-            y += showsAuthor && y > 0.0 ? 10.0 : 0.0
-            bubble.frame = CGRect(x: item.isOutgoing ? width - bubbleWidth : left, y: y, width: bubbleWidth, height: height)
-            result.addSubview(bubble)
-            if let avatar {
-                avatar.frame.origin = CGPoint(x: 0.0, y: y + height - avatarSize)
-                result.addSubview(avatar)
-            }
-            y += height + 3.0
-        }
-        result.bounds = CGRect(origin: CGPoint(), size: CGSize(width: width, height: y))
-        return result
-    }
-
     private func cards() -> UIView {
-        let width = YoruShotRenderer.width - 40.0
+        let width = self.width
         let result = UIView()
         var y: CGFloat = 0.0
         for item in self.items {
@@ -301,7 +217,7 @@ final class YoruShotRenderer {
     }
 
     private func code() -> UIView {
-        let width = YoruShotRenderer.width - 40.0
+        let width = self.width
         let result = UIView()
         result.backgroundColor = yoruColor(0x1e1e2e)
         result.layer.cornerRadius = 14.0

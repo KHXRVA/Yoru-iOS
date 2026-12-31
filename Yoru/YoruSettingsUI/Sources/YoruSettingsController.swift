@@ -1,5 +1,6 @@
 import Foundation
 import UIKit
+import UserNotifications
 import Display
 import SwiftSignalKit
 import TelegramCore
@@ -7,6 +8,7 @@ import TelegramPresentationData
 import TelegramStringFormatting
 import AccountContext
 import SGSettingsUI
+import YoruPeerMenu
 import YoruSettings
 
 public func yoruSettingsController(context: AccountContext) -> ViewController {
@@ -30,15 +32,6 @@ public func yoruSettingsController(context: AccountContext) -> ViewController {
             context.sharedContext.openExternalUrl(context: context, urlContext: .generic, url: "https://t.me/YoruGram", forceExternal: false, presentationData: page.presentationData, navigationController: page.viewController?.navigationController as? NavigationController, dismissInput: {})
         }
     })
-}
-
-public func yoruSetGhostMode(_ value: Bool, context: AccountContext) {
-    let ghost = YoruGhostSettings.current(accountId: context.account.peerId.toInt64())
-    let wasHidden = ghost.suppressOnlineStatus
-    ghost.setGhostModeActive(value)
-    if !wasHidden && ghost.suppressOnlineStatus {
-        YoruGhostLastSeen.shared.recordNow()
-    }
 }
 
 private func yoruGhostController(context: AccountContext) -> ViewController {
@@ -192,6 +185,9 @@ private func yoruGeneralController(context: AccountContext) -> ViewController {
         rows.flag(.streamerMode, changed: { NotificationCenter.default.post(name: yoruStreamerModeDidChangeNotification, object: nil) })
         rows.notice("flag.streamerMode.note")
         rows.group()
+        rows.flag(.backgroundNotifications, changed: { [weak page = rows.page] in yoruCheckNotificationAccess(context: context, page: page) })
+        rows.notice("flag.backgroundNotifications.note")
+        rows.group()
         rows.toggle("general.ads", general.disableAds) { general.disableAds = $0 }
         rows.toggle("general.links", general.disableLinkWarning) { general.disableLinkWarning = $0 }
         rows.notice("general.links.note")
@@ -228,5 +224,21 @@ private func yoruGeneralController(context: AccountContext) -> ViewController {
         rows.group()
         rows.flag(.localPremium)
         rows.notice("flag.localPremium.note")
+    })
+}
+
+private func yoruCheckNotificationAccess(context: AccountContext, page: YoruPage?) {
+    if !YoruFlag.backgroundNotifications.isOn {
+        return
+    }
+    UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound], completionHandler: { isGranted, _ in
+        DispatchQueue.main.async {
+            guard !isGranted, let page else {
+                return
+            }
+            page.confirm(yoruText("notify.denied", page.lang), actionTitle: yoruText("notify.denied.open", page.lang), isDestructive: false) {
+                context.sharedContext.applicationBindings.openSettings()
+            }
+        }
     })
 }

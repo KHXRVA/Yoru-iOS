@@ -11,6 +11,7 @@ import Display
 import AsyncDisplayKit
 import TelegramCore
 import YoruSettingsUI
+import YoruPeerMenu
 import SwiftSignalKit
 import AccountContext
 import WalletContext

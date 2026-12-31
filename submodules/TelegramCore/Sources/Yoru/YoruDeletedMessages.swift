@@ -3,8 +3,18 @@ import Postbox
 import SwiftSignalKit
 import YoruSettings
 
+private let yoruDeletedMessagesUpdates = ValuePipe<PeerId>()
+
+func yoruRemoveKeptMessage(mediaBox: MediaBox, message: Message) {
+    YoruDeletedMedia.shared(mediaBox: mediaBox).remove(message: message)
+    yoruDeletedMessagesUpdates.putNext(message.id.peerId)
+}
+
 func yoruKeepDeletedMessage(transaction: Transaction, mediaBox: MediaBox, id: MessageId) -> Bool {
     if id.namespace != Namespaces.Message.Cloud {
+        return false
+    }
+    if let state = transaction.getState() as? AuthorizedAccountState, state.peerId == id.peerId {
         return false
     }
     let exclusion = yoruSavingExclusion(peerId: id.peerId)
@@ -44,6 +54,8 @@ func yoruKeepDeletedMessage(transaction: Transaction, mediaBox: MediaBox, id: Me
         return .update(StoreMessage(id: currentMessage.id, customStableId: nil, globallyUniqueId: currentMessage.globallyUniqueId, groupingKey: currentMessage.groupingKey, threadId: currentMessage.threadId, timestamp: currentMessage.timestamp, flags: StoreMessageFlags(currentMessage.flags), tags: currentMessage.tags, globalTags: currentMessage.globalTags, localTags: currentMessage.localTags, forwardInfo: storeForwardInfo, authorId: currentMessage.author?.id, text: currentMessage.text, attributes: attributes, media: currentMessage.media))
     })
     YoruDeletedMedia.shared(mediaBox: mediaBox).keep(message: message)
+    YoruPluginHooks.shared.deleted(message)
+    yoruDeletedMessagesUpdates.putNext(id.peerId)
     return true
 }
 
@@ -54,19 +66,40 @@ private func yoruIsDiscussionGroup(transaction: Transaction, peerId: PeerId) -> 
     return linkedPeerId != nil
 }
 
+public func yoruDeletedMessages(account: Account, peerId: PeerId) -> Signal<[Message], NoError> {
+    let postbox = account.postbox
+    let updates = yoruDeletedMessagesUpdates.signal()
+    |> filter { $0 == peerId }
+    return (.single(peerId) |> then(updates))
+    |> mapToThrottled { peerId -> Signal<[Message], NoError> in
+        return postbox.transaction { transaction -> [Message] in
+            var result: [Message] = []
+            transaction.withAllMessages(peerId: peerId, namespace: Namespaces.Message.Cloud, reversed: true, { message in
+                if message.yoruDeletedDate != nil {
+                    result.append(message)
+                }
+                return result.count < 3000
+            })
+            return result.reversed()
+        }
+    }
+}
+
 public func yoruClearDeletedMessages(account: Account, peerId: PeerId) -> Signal<Int, NoError> {
     let mediaBox = account.postbox.mediaBox
+    let stateManager = account.stateManager
     return account.postbox.transaction { transaction -> Int in
         var ids: [MessageId] = []
         transaction.withAllMessages(peerId: peerId, namespace: Namespaces.Message.Cloud, { message in
             if message.yoruDeletedDate != nil {
                 ids.append(message.id)
-                YoruDeletedMedia.shared(mediaBox: mediaBox).remove(message: message)
+                yoruRemoveKeptMessage(mediaBox: mediaBox, message: message)
             }
             return true
         })
         if !ids.isEmpty {
             _internal_deleteMessages(transaction: transaction, mediaBox: mediaBox, ids: ids)
+            stateManager.notifyDeletedMessages(messageIds: ids)
         }
         return ids.count
     }

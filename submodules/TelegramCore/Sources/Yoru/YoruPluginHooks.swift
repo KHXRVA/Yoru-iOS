@@ -14,6 +14,12 @@ public enum YoruOutgoingTextResult {
     case cancel
 }
 
+public enum YoruMessageEvent: String {
+    case message
+    case edited
+    case deleted
+}
+
 public struct YoruIncomingMessage {
     public let id: Int32
     public let dialogId: Int64
@@ -23,6 +29,36 @@ public struct YoruIncomingMessage {
     public let text: String
     public let isOutgoing: Bool
     public let timestamp: Int32
+    public let replyToId: Int32?
+
+    init(id: MessageId, authorId: PeerId, chat: Peer?, author: Peer?, text: String, flags: StoreMessageFlags, timestamp: Int32, attributes: [MessageAttribute]) {
+        self.id = id.id
+        self.dialogId = yoruDialogId(id.peerId)
+        self.authorId = yoruDialogId(authorId)
+        self.chatTitle = chat.flatMap { EnginePeer($0).debugDisplayTitle } ?? ""
+        self.authorName = author.flatMap { EnginePeer($0).debugDisplayTitle } ?? ""
+        self.text = text
+        self.isOutgoing = !flags.contains(.Incoming)
+        self.timestamp = timestamp
+        self.replyToId = attributes.compactMap { ($0 as? ReplyMessageAttribute)?.messageId.id }.first
+    }
+
+    public init(_ message: Message) {
+        self.init(id: message.id, authorId: message.author?.id ?? message.id.peerId, chat: message.peers[message.id.peerId], author: message.author, text: message.text, flags: StoreMessageFlags(message.flags), timestamp: message.timestamp, attributes: message.attributes)
+    }
+}
+
+public func yoruRecentMessages(account: Account, peerId: PeerId, limit: Int) -> Signal<[YoruIncomingMessage], NoError> {
+    return account.postbox.transaction { transaction -> [YoruIncomingMessage] in
+        var result: [YoruIncomingMessage] = []
+        transaction.scanTopMessages(peerId: peerId, namespace: Namespaces.Message.Cloud, limit: limit, { message in
+            if result.count < limit {
+                result.append(YoruIncomingMessage(message))
+            }
+            return result.count < limit
+        })
+        return result.sorted(by: { $0.id < $1.id })
+    }
 }
 
 public final class YoruPluginHooks: @unchecked Sendable {
@@ -30,13 +66,13 @@ public final class YoruPluginHooks: @unchecked Sendable {
 
     private let lock = NSLock()
     private var outgoingHook: ((PeerId, String) -> YoruOutgoingTextResult)?
-    private var incomingHook: (([YoruIncomingMessage]) -> Void)?
+    private var incomingHook: ((YoruMessageEvent, [YoruIncomingMessage]) -> Void)?
     private var isSkipping = false
 
     private init() {
     }
 
-    public func set(outgoing: ((PeerId, String) -> YoruOutgoingTextResult)?, incoming: (([YoruIncomingMessage]) -> Void)?) {
+    public func set(outgoing: ((PeerId, String) -> YoruOutgoingTextResult)?, incoming: ((YoruMessageEvent, [YoruIncomingMessage]) -> Void)?) {
         self.lock.lock()
         self.outgoingHook = outgoing
         self.incomingHook = incoming
@@ -94,11 +130,14 @@ public final class YoruPluginHooks: @unchecked Sendable {
         }
     }
 
-    func received(transaction: Transaction, accountPeerId: PeerId, messages: [StoreMessage]) {
+    private var currentIncomingHook: ((YoruMessageEvent, [YoruIncomingMessage]) -> Void)? {
         self.lock.lock()
-        let hook = self.incomingHook
-        self.lock.unlock()
-        guard let hook else {
+        defer { self.lock.unlock() }
+        return self.incomingHook
+    }
+
+    func received(transaction: Transaction, messages: [StoreMessage]) {
+        guard let hook = self.currentIncomingHook else {
             return
         }
         let values = messages.compactMap { message -> YoruIncomingMessage? in
@@ -106,19 +145,21 @@ public final class YoruPluginHooks: @unchecked Sendable {
                 return nil
             }
             let authorId = message.authorId ?? id.peerId
-            return YoruIncomingMessage(
-                id: id.id,
-                dialogId: yoruDialogId(id.peerId),
-                authorId: yoruDialogId(authorId),
-                chatTitle: transaction.getPeer(id.peerId).flatMap { EnginePeer($0).debugDisplayTitle } ?? "",
-                authorName: transaction.getPeer(authorId).flatMap { EnginePeer($0).debugDisplayTitle } ?? "",
-                text: message.text,
-                isOutgoing: !message.flags.contains(.Incoming),
-                timestamp: message.timestamp
-            )
+            return YoruIncomingMessage(id: id, authorId: authorId, chat: transaction.getPeer(id.peerId), author: transaction.getPeer(authorId), text: message.text, flags: message.flags, timestamp: message.timestamp, attributes: message.attributes)
         }
         if !values.isEmpty {
-            hook(values)
+            hook(.message, values)
         }
+    }
+
+    func deleted(_ message: Message) {
+        self.currentIncomingHook?(.deleted, [YoruIncomingMessage(message)])
+    }
+
+    func edited(previous: Message, updated: StoreMessage) {
+        if previous.text == updated.text || previous.id.namespace != Namespaces.Message.Cloud {
+            return
+        }
+        self.currentIncomingHook?(.edited, [YoruIncomingMessage(previous.withUpdatedText(updated.text))])
     }
 }

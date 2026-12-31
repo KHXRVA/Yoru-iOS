@@ -16,6 +16,7 @@ import TelegramPresentationData
 import TelegramStringFormatting
 import ChatTimerScreen
 import NotificationPeerExceptionController
+import YoruPeerMenu
 
 public func archiveContextMenuItems(context: AccountContext, group: EngineChatList.Group, chatListController: ChatListMenuHost?) -> Signal<[ContextMenuItem], NoError> {
     let presentationData = context.sharedContext.currentPresentationData.with({ $0 })
@@ -560,6 +561,19 @@ public func chatContextMenuItems(context: AccountContext, peerId: EnginePeer.Id,
                                     f(.default)
                                 })))
                             }
+                        }
+
+                        var hasYoruItem = false
+                        switch source {
+                        case .chatList, .search(.search):
+                            hasYoruItem = true
+                        default:
+                            break
+                        }
+                        if hasYoruItem, let yoruItem = yoruPeerMenuItem(context: context, peer: peer, presentationData: presentationData, push: { controller in
+                            (chatListController?.navigationController as? NavigationController)?.pushViewController(controller)
+                        }) {
+                            items.append(yoruItem)
                         }
 
                         if case .chatList = source, peerGroup != nil {

@@ -2522,7 +2522,7 @@ public final class ChatHistoryListNodeImpl: ASDisplayNode, ChatHistoryNode, Chat
                 // }
                 // MARK: Swiftgram
                 var translateToLanguage: (fromLang: String, toLang: String)?
-                if let translationState, (isPremium || autoTranslate || true) && translationState.isEnabled {
+                if let translationState, (isPremium || autoTranslate || SGSimpleSettings.shared.unlocksTranslation) && translationState.isEnabled {
                     translateToLanguage = (normalizeTranslationLanguage(translationState.fromLang), normalizeTranslationLanguage(languageCode))
                 }
                 //

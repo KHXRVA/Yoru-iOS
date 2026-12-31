@@ -223,9 +223,9 @@ public enum MediaQualityPreset: Int32 {
     var audioBitrateKbps: Int {
         switch self {
         case .compressedVeryLow, .compressedLow:
-            return 32 * 2
+            return 32
         case .compressedMedium, .compressedHigh, .compressedVeryHigh, .videoMessage, .videoMessageHD: // MARK: Swiftgram
-            return 64 * 5
+            return 64
         default:
             return 0
         }
@@ -2111,7 +2111,7 @@ public func recommendedVideoExportConfiguration(values: MediaEditorValues, durat
     var values = values
     
     var videoBitrate: Int = 3700
-    var audioBitrate: Int = 64 * 5
+    var audioBitrate: Int = 64
     var audioNumberOfChannels = 2
     if image {
         videoBitrate = 5000

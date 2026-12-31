@@ -8,25 +8,6 @@ import LegacyMediaPickerUI
 import YoruSettings
 import YoruPlugins
 
-private let yoruExamplePlugin = """
-// @id example.calc
-// @name Calculator
-// @version 1.0
-// @author Yoru
-// @description .calc 2+2*2 sends the result
-
-yoru.settings([{ key: "full", type: "switch", title: "Show the expression", default: true }]);
-
-yoru.command("calc", function (args) {
-  if (!/^[0-9+*().,%/ -]+$/.test(args)) {
-    yoru.toast("Only numbers and + - * / ( )");
-    return null;
-  }
-  var result = Function("return (" + args.replace(/,/g, ".") + ")")();
-  return yoru.get("full") ? args + " = " + result : String(result);
-});
-"""
-
 private func yoruAuthorText(_ info: YoruPluginInfo, lang: String) -> String {
     if info.author.isEmpty {
         return ""
@@ -94,10 +75,22 @@ public func yoruPluginsController(context: AccountContext) -> ViewController {
         rows.button("plugins.clipboard") {
             install(UIPasteboard.general.string ?? "")
         }
-        rows.button("plugins.example") {
-            install(yoruExamplePlugin)
-        }
         rows.notice("plugins.note")
+        let installedIds = Set(plugins.map { $0.info.id })
+        let available = yoruPluginCatalog.compactMap { source -> (YoruPluginInfo, String)? in
+            guard let info = YoruPluginInfo(source: source), !installedIds.contains(info.id) else {
+                return nil
+            }
+            return (info, source)
+        }
+        if !available.isEmpty {
+            rows.group("plugins.ready")
+            for (info, source) in available {
+                rows.button(id: info.id, title: info.name) {
+                    install(source)
+                }
+            }
+        }
     })
 }
 

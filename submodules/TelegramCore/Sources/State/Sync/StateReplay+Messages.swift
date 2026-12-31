@@ -12,7 +12,7 @@ import EncryptionProvider
 extension ReplayContext {
     func applyAddMessages(_ messages: [StoreMessage], _ location: AddMessagesLocation) {
         if case .UpperHistoryBlock = location {
-            YoruPluginHooks.shared.received(transaction: transaction, accountPeerId: accountPeerId, messages: messages)
+            YoruPluginHooks.shared.received(transaction: transaction, messages: messages)
             yoruRecordHiddenUnread(transaction: transaction, accountPeerId: accountPeerId, messages: messages)
         }
         let atTheTop = location == .UpperHistoryBlock || location == .InOrder

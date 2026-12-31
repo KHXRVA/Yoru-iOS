@@ -884,32 +884,7 @@ public final class TabBarComponent: Component {
         func update(component: TabBarComponent, availableSize: CGSize, state: EmptyComponentState, environment: Environment<Empty>, transition: ComponentTransition) -> CGSize {
             let innerInset: CGFloat = 4.0
             let isSystemLayout = component.axis == .horizontal && !component.isCompact && component.usesSystemLayout
-            var availableSize = CGSize(width: isSystemLayout ? availableSize.width : min(500.0, availableSize.width), height: availableSize.height) // MARK: Swiftgram
-            // MARK: Swiftgram
-            let sgUnreducedAvailableWidth = availableSize.width
-            // Compact layouts already size the bar for the visible items and search button.
-            if component.axis == .horizontal && !component.isCompact && !(SGSimpleSettings.shared.wideTabBar || component.search?.isActive ?? false) {
-                let widthReducer: CGFloat
-
-                switch component.items.count {
-                case 1:
-                    widthReducer = 1.75
-                case 2:
-                    widthReducer = 1.5
-                case 3:
-                    widthReducer = 1.25
-                case 4:
-                    widthReducer = 1.0
-                default:
-                    widthReducer = 1.0
-                }
-                availableSize.width = availableSize.width / widthReducer
-                if component.search == nil { // MARK: Swiftgram
-                    availableSize.width -= 48.0
-                    availableSize.width -= innerInset * 2.0
-                }
-            }
-            //
+            let availableSize = CGSize(width: isSystemLayout ? availableSize.width : min(500.0, availableSize.width), height: availableSize.height)
 
             let previousComponent = self.component
             // A new axis or mode is applied without animation, so the capsule does not morph through
@@ -973,22 +948,13 @@ public final class TabBarComponent: Component {
                 titleWidths.append(itemSize.width)
             }
 
-            // MARK: Swiftgram
-            if isSystemLayout && (1 ... 3).contains(component.items.count) && !SGSimpleSettings.shared.wideTabBar && search?.isActive != true {
-                // Keep the compact width, but never squeeze the tabs below Telegram's content-fitting width.
-                let searchWidth: CGFloat = search == nil ? 0.0 : barHeight + 8.0
-                let nativeTabsWidth = tabBarSystemItemsLayout(fittedItemWidths: titleWidths, availableLength: max(0.0, sgUnreducedAvailableWidth - searchWidth), hasAccessory: false).size.width
-                availableSize.width = min(sgUnreducedAvailableWidth, max(availableSize.width, nativeTabsWidth + searchWidth))
-            }
-            //
-
             var availableLength: CGFloat = availableSize.width
             if search != nil {
                 availableLength -= barHeight + 8.0
             }
             var itemsLayout: TabBarItemsLayout // MARK: Swiftgram
             if isSystemLayout {
-                itemsLayout = tabBarSystemItemsLayout(fittedItemWidths: titleWidths, availableLength: availableLength, hasAccessory: search != nil || SGSimpleSettings.shared.wideTabBar /* MARK: Swiftgram */)
+                itemsLayout = tabBarSystemItemsLayout(fittedItemWidths: titleWidths, availableLength: availableLength, hasAccessory: search != nil)
             } else {
                 itemsLayout = tabBarItemsLayout(axis: component.axis, isCompact: component.isCompact, unboundItemWidths: titleWidths.map { $0 + 10.0 * 2.0 }, availableLength: availableLength)
             }

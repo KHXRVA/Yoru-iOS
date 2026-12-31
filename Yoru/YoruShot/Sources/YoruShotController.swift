@@ -92,7 +92,6 @@ public func yoruPresentMessageShot(context: AccountContext, messageIds: [EngineM
                 username: author?.addressName,
                 avatar: author.flatMap { avatars[$0.id] },
                 color: UIColor(rgb: yoruAuthorColors[Int(abs(authorValue) % Int64(yoruAuthorColors.count))]),
-                isOutgoing: author?.id == context.account.peerId,
                 text: message.text,
                 entities: entities,
                 image: image,
@@ -101,24 +100,23 @@ public func yoruPresentMessageShot(context: AccountContext, messageIds: [EngineM
             )
         }
         let isDark = presentationData.theme.overallDarkAppearance
-        let navigationController = UINavigationController(rootViewController: YoruShotController(items: items, lang: lang, isDark: isDark))
+        let shotView = YoruShotView(context: context, messages: messages, items: items, presentationData: presentationData)
+        let navigationController = UINavigationController(rootViewController: YoruShotController(shotView: shotView, lang: lang))
         navigationController.overrideUserInterfaceStyle = isDark ? .dark : .light
         controller.present(navigationController, animated: true)
     })
 }
 
 private final class YoruShotController: UIViewController {
-    private let items: [YoruShotItem]
+    private let shotView: YoruShotView
     private let lang: String
-    private let isDark: Bool
     private let scrollView = UIScrollView()
-    private let imageView = UIImageView()
-    private var image: UIImage?
+    private let clippingView = UIView()
+    private var shownWidth: CGFloat?
 
-    init(items: [YoruShotItem], lang: String, isDark: Bool) {
-        self.items = items
+    init(shotView: YoruShotView, lang: String) {
+        self.shotView = shotView
         self.lang = lang
-        self.isDark = isDark
         super.init(nibName: nil, bundle: nil)
         self.title = yoruText("shot", lang)
     }
@@ -132,45 +130,47 @@ private final class YoruShotController: UIViewController {
         self.view.backgroundColor = .systemGroupedBackground
         self.scrollView.alwaysBounceVertical = true
         self.view.addSubview(self.scrollView)
-        self.imageView.contentMode = .scaleAspectFit
-        self.imageView.layer.cornerRadius = 16.0
-        self.imageView.clipsToBounds = true
-        self.scrollView.addSubview(self.imageView)
+        self.clippingView.layer.cornerRadius = 16.0
+        self.clippingView.clipsToBounds = true
+        self.scrollView.addSubview(self.clippingView)
+        self.clippingView.addSubview(self.shotView)
         self.navigationItem.leftBarButtonItem = UIBarButtonItem(barButtonSystemItem: .done, target: self, action: #selector(self.donePressed))
         self.navigationItem.rightBarButtonItem = UIBarButtonItem(barButtonSystemItem: .action, target: self, action: #selector(self.sharePressed))
         self.navigationController?.setToolbarHidden(false, animated: false)
-        self.reload()
+        self.updateToolbar()
     }
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         self.scrollView.frame = self.view.bounds
-        self.updateImageFrame()
-    }
-
-    private func updateImageFrame() {
-        guard let image = self.image, image.size.width > 0.0 else {
-            return
+        let width = floor(min(self.view.bounds.width - 16.0, 480.0))
+        if width > 0.0 && self.shownWidth != width {
+            self.shownWidth = width
+            self.reload()
         }
-        let width = min(self.view.bounds.width - 32.0, 480.0)
-        let height = floor(width * image.size.height / image.size.width)
-        self.imageView.frame = CGRect(x: floor((self.view.bounds.width - width) / 2.0), y: 16.0, width: width, height: height)
-        self.scrollView.contentSize = CGSize(width: self.view.bounds.width, height: height + 32.0)
     }
 
     private func reload() {
-        let image = YoruShotRenderer(items: self.items, isDark: self.isDark).image()
-        self.image = image
-        self.imageView.image = image
-        self.updateImageFrame()
+        guard let width = self.shownWidth else {
+            return
+        }
+        let size = self.shotView.reload(width: width)
+        self.shotView.frame = CGRect(origin: CGPoint(), size: size)
+        self.clippingView.frame = CGRect(origin: CGPoint(x: floor((self.view.bounds.width - size.width) / 2.0), y: 16.0), size: size)
+        self.scrollView.contentSize = CGSize(width: self.view.bounds.width, height: size.height + 32.0)
+    }
+
+    private func updateToolbar() {
         let flexible = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
-        let buttons = [
+        var buttons = [
             self.option(.style, icon: "rectangle.3.group", titles: ["shot.style.0", "shot.style.1", "shot.style.2"]),
             self.option(.background, icon: "paintpalette", titles: (0 ... 6).map { "shot.background.\($0)" }),
             self.option(.avatars, icon: "person.crop.circle", titles: (0 ... 3).map { "shot.avatars.\($0)" }),
             self.option(.names, icon: "textformat", titles: (0 ... 2).map { "shot.names.\($0)" }),
-            self.option(.hideDate, icon: "clock", titles: ["shot.date.0", "shot.date.1"]),
         ]
+        if YoruShotSettings.shared.value(.style) != 0 {
+            buttons.append(self.option(.hideDate, icon: "clock", titles: ["shot.date.0", "shot.date.1"]))
+        }
         var items: [UIBarButtonItem] = []
         for button in buttons {
             if !items.isEmpty {
@@ -186,6 +186,7 @@ private final class YoruShotController: UIViewController {
         let actions = titles.enumerated().map { index, title in
             return UIAction(title: yoruText(title, self.lang), state: index == current ? .on : .off, handler: { [weak self] _ in
                 YoruShotSettings.shared.set(index, key)
+                self?.updateToolbar()
                 self?.reload()
             })
         }
@@ -199,10 +200,7 @@ private final class YoruShotController: UIViewController {
     }
 
     @objc private func sharePressed() {
-        guard let image = self.image else {
-            return
-        }
-        let controller = UIActivityViewController(activityItems: [image], applicationActivities: nil)
+        let controller = UIActivityViewController(activityItems: [self.shotView.image()], applicationActivities: nil)
         controller.popoverPresentationController?.barButtonItem = self.navigationItem.rightBarButtonItem
         self.present(controller, animated: true)
     }

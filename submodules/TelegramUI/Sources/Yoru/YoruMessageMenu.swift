@@ -124,12 +124,6 @@ func yoruMessageSubmenuItems(context: AccountContext, controllerInteraction: Cha
         items.append(action("menu.log", "Copy", {
             UIPasteboard.general.string = yoruChatLog(messages, strings: chatPresentationInterfaceState.strings)
         }))
-        if canSendMessagesToChat(chatPresentationInterfaceState), message.yoruDeletedDate == nil, !message.media.contains(where: { $0 is TelegramMediaAction }) {
-            items.append(action("menu.repeat", "Resend", {
-                let attributes: [EngineMessage.Attribute] = [ForwardOptionsMessageAttribute(hideNames: true, hideCaptions: false)]
-                let _ = enqueueMessages(account: context.account, peerId: message.id.peerId, messages: messages.map { .forward(source: $0.id, threadId: chatPresentationInterfaceState.chatLocation.threadId, grouping: .auto, attributes: attributes, correlationId: nil) }).startStandalone()
-            }))
-        }
     }
     if let file = message.media.first(where: { $0 is TelegramMediaFile }) as? TelegramMediaFile, let fileName = file.fileName, fileName.lowercased().hasSuffix(".js"), let path = context.engine.resources.completedResourcePath(id: EngineMediaResource.Id(file.resource.id)), let source = try? String(contentsOfFile: path, encoding: .utf8), YoruPluginInfo(source: source) != nil {
         items.append(action("plugins.installThis", "Download", {
@@ -138,7 +132,7 @@ func yoruMessageSubmenuItems(context: AccountContext, controllerInteraction: Cha
             })
         }))
     }
-    let pluginMessage = YoruPluginMessage(id: message.id.id, dialogId: yoruDialogId(message.id.peerId), authorId: message.author.flatMap { yoruDialogId($0.id) } ?? 0, authorName: message.author.flatMap { EnginePeer($0).displayTitle(strings: chatPresentationInterfaceState.strings, displayOrder: .firstLast) } ?? "", text: message.text, isOutgoing: !message.flags.contains(.Incoming))
+    let pluginMessage = YoruIncomingMessage(message)
     for item in YoruPluginManager.shared.menuItems() {
         items.append(.action(ContextMenuActionItem(text: item.title, icon: { theme in
             return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Bots"), color: theme.actionSheet.primaryTextColor)

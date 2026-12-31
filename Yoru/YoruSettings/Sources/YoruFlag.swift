@@ -38,6 +38,7 @@ public enum YoruFlag: String, CaseIterable {
     case webAppsAsAndroid
     case hideFilteredFromCounter
     case ghostPerAccount
+    case backgroundNotifications
 
     public var isOn: Bool {
         return YoruSettingsStore.shared.bool("yoru.flag.\(self.rawValue)")

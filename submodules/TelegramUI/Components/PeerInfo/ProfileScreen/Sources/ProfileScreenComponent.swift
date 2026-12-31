@@ -11,6 +11,7 @@ import TelegramUIPreferences
 import TranslateUI
 import ContextUI
 import YoruSettingsUI
+import YoruPeerMenu
 import TextFormat
 import TelegramStringFormatting
 import PeerInfoCommon
@@ -1353,7 +1354,7 @@ final class ProfileScreenComponent: Component {
                 // MARK: Swiftgram
                 var infoRows = ProfileScreenComponent.infoRows(content.infoRows, rowContext: snapshot.rowContext, textContext: textContext, strings: environment.strings, colors: .textSentinels)
                 if !snapshot.isMediaOnly, let data = component.data {
-                    infoRows.insert(contentsOf: ProfileScreenComponent.sgProfileRows(data: data, context: component.context, strings: environment.strings, membership: self.controller?.sgMembership, isMyProfile: snapshot.isMyProfile), at: 0)
+                    infoRows.insert(contentsOf: ProfileScreenComponent.sgProfileRows(data: data, context: component.context, strings: environment.strings, membership: self.controller?.sgMembership, isMyProfile: snapshot.isMyProfile), at: infoRows.count)
                 }
                 //
                 var infoInteractions = Dictionary(infoRows.map { ($0.row.id, $0.interaction) }, uniquingKeysWith: { first, _ in first })
@@ -1415,12 +1416,7 @@ final class ProfileScreenComponent: Component {
                     stackFooters["infoFooter"] = infoFooter
                 }
                 // MARK: Swiftgram
-                var sections = content.sections
-                if let data = component.data, case let .channel(channel) = data.peer,
-                   channel.hasPermission(.banMembers) || channel.flags.contains(.isCreator),
-                   let index = sections.firstIndex(where: { $0.id == .channelMembers || $0.id == .peerSettings }) {
-                    sections[index].rows.append(.sgRecentActions)
-                }
+                let sections = content.sections
                 //
                 for section in sections {
                     var rows: [ProfileInfoCardView.Row] = []

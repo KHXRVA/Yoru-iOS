@@ -10,6 +10,7 @@ import Display
 import SwiftSignalKit
 import TelegramCore
 import YoruSettingsUI
+import YoruPeerMenu
 import TelegramPresentationData
 import AccountContext
 import ComponentFlow

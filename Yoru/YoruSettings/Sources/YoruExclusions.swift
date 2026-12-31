@@ -44,4 +44,13 @@ public final class YoruExclusions: @unchecked Sendable {
         }
         self.store.setIntDictionary(entries, self.key(kind))
     }
+
+    public func isGhostExcluded(peerId: Int64) -> Bool {
+        return self.mode(.read, peerId: peerId) == .always && self.mode(.typing, peerId: peerId) == .always
+    }
+
+    public func setGhostExcluded(_ value: Bool, peerId: Int64) {
+        self.setMode(value ? .always : .default, kind: .read, peerId: peerId)
+        self.setMode(value ? .always : .default, kind: .typing, peerId: peerId)
+    }
 }

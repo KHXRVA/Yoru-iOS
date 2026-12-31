@@ -262,6 +262,7 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
     private var isActiveValue = false
     private let chatReadHold = ApplicationChatReadHold()
     let hasActiveAudioSession = Promise<Bool>(false)
+    private var yoruBackgroundConnection: YoruBackgroundConnection?
     
     private let sharedContextPromise = Promise<SharedApplicationContext>()
 
@@ -1382,6 +1383,9 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
                 return sharedContext.currentPresentationData.with({ $0 })
             })
             let sharedApplicationContext = SharedApplicationContext(sharedContext: sharedContext, notificationManager: notificationManager, wakeupManager: wakeupManager)
+            self.yoruBackgroundConnection = YoruBackgroundConnection(sharedContext: sharedContext, inForeground: applicationBindings.applicationInForeground, hasActiveAudioSession: self.hasActiveAudioSession.get(), setKeepsConnection: { [weak wakeupManager] value in
+                wakeupManager?.yoruSetKeepsConnection(value)
+            })
             // The dictation's speech models follow the accounts' stored lists (messages.getTranscriptionModels).
             ChatInputDictationModels.bind(sharedContext: sharedContext)
             #if DEBUG
@@ -1625,13 +1629,6 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
                     let _ = (context.context.sharedContext.presentationData.start(next: { presentationData in
                         SGLocalizationManager.shared.downloadLocale(presentationData.strings.baseLanguageCode)
                     }))
-                    if #available(iOS 13.0, *) {
-                        let _ = Task {
-                            let primaryContext = await self.getPrimaryContext(anyContext: context.context)
-                            SGLogger.shared.log("SGIAP", "Verifying Status \(primaryContext.sharedContext.immediateSGStatus.status) for: \(primaryContext.account.peerId.id._internalGetInt64Value())")
-                            let _ = await self.fetchSGStatus(primaryContext: primaryContext)
-                        }
-                    }
                     //
                     
                 }))
@@ -1709,11 +1706,6 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
         }))
         
         
-        // MARK: Swiftgram
-        if #available(iOS 13.0, *) {
-            self.setupIAP()
-        }
-        //
 
 
         let logoutDataSignal: Signal<(AccountManager, Set<PeerId>), NoError> = self.sharedContextPromise.get()
@@ -3580,6 +3572,10 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
         if notification.request.content.userInfo[CallUnlockVideoNotificationState.userInfoKey] != nil {
             completionHandler([])
+            return
+        }
+        if notification.request.content.userInfo["yoruPlugin"] != nil {
+            completionHandler([.banner, .list, .sound])
             return
         }
         

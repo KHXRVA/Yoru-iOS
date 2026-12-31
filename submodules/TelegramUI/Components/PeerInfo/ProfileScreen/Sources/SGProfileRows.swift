@@ -130,9 +130,6 @@ extension ProfileScreenComponent {
                 append("sgProfileRegistrationDate", i18n("Chat.RegDate", locale), text, menu: copy(text, title: strings.Chat_Context_Date_Copy, copiedKey: "Chat.RegDate.Copied"))
             }
         }
-        if !isMyProfile, case let .user(user) = peer, user.flags.contains(.mutualContact) {
-            append("sgProfileMutualContact", i18n("MutualContact.Label", locale))
-        }
         return rows
     }
 }

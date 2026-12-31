@@ -20,7 +20,7 @@ import BoostLevelIconComponent
 import PeerInfoData
 
 private let enabledPublicBioEntities: EnabledEntityTypes = [.allUrl, .mention, .hashtag]
-private let enabledPrivateBioEntities: EnabledEntityTypes = [.allUrl, .mention, .hashtag] // MARK: Swiftgram
+private let enabledPrivateBioEntities: EnabledEntityTypes = [.internalUrl, .mention, .hashtag]
 
 private func peerVerificationDescriptionEntities(_ verification: PeerVerification) -> [MessageTextEntity] {
     var result = verification.descriptionEntities
@@ -43,9 +43,6 @@ private func peerVerificationDescriptionEntities(_ verification: PeerVerificatio
 enum InfoSection: Int, CaseIterable {
     case unofficial
     case community
-    // MARK: Swiftgram
-    case swiftgram
-    //
     case calls
     case personalChannel
     case peerInfo
@@ -447,6 +444,8 @@ func infoItems(
             }
         }
         
+        items[currentPeerInfoSection]!.append(contentsOf: yoruPeerIdItems(data: data, context: context, presentationData: presentationData, interaction: interaction))
+        
         if !isMyProfile {
             if !data.isContact, user.botInfo == nil {
                 items[currentPeerInfoSection]!.append(PeerInfoScreenActionItem(id: ItemAddToContacts, text: presentationData.strings.PeerInfo_AddToContacts, action: {
@@ -646,8 +645,6 @@ func infoItems(
             }
         }
     } else if case let .channel(channel) = data.peer {
-        let ItemSGRecentActions = 20 // MARK: Swiftgram
-        
         let ItemUsername = 1
         let ItemUsernameInfo = 2
         let ItemAbout = 3
@@ -773,6 +770,8 @@ func infoItems(
                     }))
                 }
                 
+                items[currentPeerInfoSection]!.append(contentsOf: yoruPeerIdItems(data: data, context: context, presentationData: presentationData, interaction: interaction))
+                
                 if let verification = (data.cachedData as? CachedChannelData)?.verification {
                     let attributedPrefix = NSMutableAttributedString(string: "  ")
                     attributedPrefix.addAttribute(ChatTextInputAttributes.customEmoji, value: ChatTextInputTextCustomEmojiAttribute(interactivelySelectedFromPackId: nil, fileId: verification.iconFileId, file: nil), range: NSMakeRange(0, 1))
@@ -802,7 +801,7 @@ func infoItems(
 
                 if case .broadcast = channel.info {
                     var canEditMembers = false
-                    if channel.adminRights != nil || channel.flags.contains(.isCreator) { // MARK: Swiftgram
+                    if channel.hasPermission(.banMembers) {
                         canEditMembers = true
                     }
                     if canEditMembers {
@@ -884,14 +883,6 @@ func infoItems(
                     items[section]!.append(PeerInfoScreenDisclosureItem(id: ItemEdit, label: .none, text: settingsTitle, icon: PresentationResourcesSettings.settings, action: {
                         interaction.openEditing()
                     }))
-     
-                    // MARK: Swiftgram
-                    if channel.hasPermission(.banMembers) || channel.flags.contains(.isCreator) {
-                        items[section]!.append(PeerInfoScreenDisclosureItem(id: ItemSGRecentActions, label: .none, text: presentationData.strings.Group_Info_AdminLog, icon: PresentationResourcesSettings.recentActions, action: {
-                            interaction.openRecentActions()
-                        }))
-                    }
-                    //
                 }
                 
                 if channel.hasPermission(.manageDirect), let personalChannel = data.personalChannel {
@@ -931,6 +922,7 @@ func infoItems(
                 }))
             }
         }
+        items[currentPeerInfoSection]!.append(contentsOf: yoruPeerIdItems(data: data, context: context, presentationData: presentationData, interaction: interaction))
     }
     
     if let peer = data.peer, let members = data.members, case let .shortList(_, memberList) = members {
@@ -987,8 +979,6 @@ func infoItems(
             }))
         }
     }
-    
-    items[.swiftgram]!.append(contentsOf: sgPeerInfoProfileItems(nearestChatParticipant: nearestChatParticipant, data: data, context: context, presentationData: presentationData, interaction: interaction, isMyProfile: isMyProfile)) // MARK: Swiftgram
     
     
     var result: [(AnyHashable, [PeerInfoScreenItem])] = []
@@ -1392,7 +1382,7 @@ func editingItems(data: PeerInfoScreenData?, boostStatus: ChannelBoostStatus?, s
                 }
                 
                 var canEditMembers = false
-                if /*channel.hasPermission(.banMembers) &&*/ (channel.adminRights != nil || channel.flags.contains(.isCreator)) { // MARK: Swiftgram
+                if channel.hasPermission(.banMembers) && (channel.adminRights != nil || channel.flags.contains(.isCreator)) {
                     canEditMembers = true
                 }
                 if canEditMembers {

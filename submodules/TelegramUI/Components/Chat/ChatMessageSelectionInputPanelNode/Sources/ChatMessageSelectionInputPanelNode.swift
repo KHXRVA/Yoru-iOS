@@ -129,17 +129,6 @@ private final class GlassButtonView: UIView {
     var menuSourceView: UIView {
         return self.backgroundView
     }
-
-    // MARK: Swiftgram
-    var image: UIImage? {
-        didSet {
-            self.iconView.image = image?.withRenderingMode(.alwaysTemplate)
-            if let params = self.params {
-                self.updateImpl(params: params, transition: .immediate)
-            }
-        }
-    }
-    //
     
     override init(frame: CGRect) {
         self.backgroundView = GlassBackgroundView()
@@ -200,11 +189,8 @@ public final class ChatMessageSelectionInputPanelNode: ChatInputPanelNode {
     private let deleteButton: GlassButtonView
     private let reportButton: GlassButtonView
     private let forwardButton: GlassButtonView
-    // MARK: Swiftgram
-    private let cloudButton: GlassButtonView
-    private let forwardHideNamesButton: GlassButtonView
-    //
     private let shareButton: GlassButtonView
+    private let shotButton: GlassButtonView
     private let tagButton: GlassButtonView
     private let tagEditButton: GlassButtonView
     
@@ -247,23 +233,17 @@ public final class ChatMessageSelectionInputPanelNode: ChatInputPanelNode {
         self.forwardButton.icon = "Chat/Input/Accessory Panels/MessageSelectionForward"
         self.forwardButton.isAccessibilityElement = true
         self.forwardButton.accessibilityLabel = strings.VoiceOver_MessageContextForward
-
-        // MARK: Swiftgram
-        self.cloudButton = GlassButtonView()
-        self.cloudButton.icon = "SaveToCloud"
-        self.cloudButton.isAccessibilityElement = true
-        self.cloudButton.accessibilityLabel = "Save To Cloud"
-
-        self.forwardHideNamesButton = GlassButtonView()
-        self.forwardHideNamesButton.image = generateTintedImage(image: UIImage(bundleImageName: "Avatar/AnonymousSenderIcon"), color: theme.chat.inputPanel.panelControlAccentColor, customSize: CGSize(width: 28.0, height: 28.0))
-        self.forwardHideNamesButton.isAccessibilityElement = true
-        self.forwardHideNamesButton.accessibilityLabel = "Hide Sender Name"
-        //
         
         self.shareButton = GlassButtonView()
         self.shareButton.icon = "Chat/Input/Accessory Panels/MessageSelectionAction"
         self.shareButton.isAccessibilityElement = true
         self.shareButton.accessibilityLabel = strings.VoiceOver_MessageContextShare
+        
+        self.shotButton = GlassButtonView()
+        self.shotButton.icon = "Chat/Context Menu/Image"
+        self.shotButton.isEnabled = false
+        self.shotButton.isAccessibilityElement = true
+        self.shotButton.accessibilityLabel = yoruText("shot", strings.baseLanguageCode)
         
         self.tagButton = GlassButtonView()
         self.tagButton.icon = "Chat/Input/Accessory Panels/TagIcon"
@@ -282,9 +262,8 @@ public final class ChatMessageSelectionInputPanelNode: ChatInputPanelNode {
         self.view.addSubview(self.deleteButton)
         self.view.addSubview(self.reportButton)
         self.view.addSubview(self.forwardButton)
-        self.view.addSubview(self.cloudButton) // MARK: Swiftgram
-        self.view.addSubview(self.forwardHideNamesButton) // MARK: Swiftgram
         self.view.addSubview(self.shareButton)
+        self.view.addSubview(self.shotButton)
         self.view.addSubview(self.tagButton)
         self.view.addSubview(self.tagEditButton)
         
@@ -292,29 +271,14 @@ public final class ChatMessageSelectionInputPanelNode: ChatInputPanelNode {
         
         self.forwardButton.isImplicitlyDisabled = true
         self.shareButton.isImplicitlyDisabled = true
-        // MARK: Swiftgram
-        self.cloudButton.isImplicitlyDisabled = true
-        self.forwardHideNamesButton.isImplicitlyDisabled = true
-        //
         
         self.deleteButton.button.addTarget(self, action: #selector(self.deleteButtonPressed), for: .touchUpInside)
         self.reportButton.button.addTarget(self, action: #selector(self.reportButtonPressed), for: .touchUpInside)
         self.forwardButton.button.addTarget(self, action: #selector(self.forwardButtonPressed), for: .touchUpInside)
-        // MARK: Swiftgram
-        self.cloudButton.button.addTarget(self, action: #selector(self.cloudButtonPressed), for: .touchUpInside)
-        self.forwardHideNamesButton.button.addTarget(self, action: #selector(self.forwardHideNamesButtonPressed), for: .touchUpInside)
-        //
         self.shareButton.button.addTarget(self, action: #selector(self.shareButtonPressed), for: .touchUpInside)
+        self.shotButton.button.addTarget(self, action: #selector(self.shotButtonPressed), for: .touchUpInside)
         self.tagButton.button.addTarget(self, action: #selector(self.tagButtonPressed), for: .touchUpInside)
         self.tagEditButton.button.addTarget(self, action: #selector(self.tagButtonPressed), for: .touchUpInside)
-        self.shareButton.button.menu = UIMenu(children: [
-            UIAction(title: yoruText("shot", strings.baseLanguageCode), image: UIImage(systemName: "camera.viewfinder"), handler: { [weak self] _ in
-                guard let self, let context = self.context, !self.selectedMessages.isEmpty, let controller = self.view.window?.rootViewController else {
-                    return
-                }
-                yoruPresentMessageShot(context: context, messageIds: Array(self.selectedMessages), from: controller)
-            })
-        ])
     }
     
     deinit {
@@ -323,10 +287,7 @@ public final class ChatMessageSelectionInputPanelNode: ChatInputPanelNode {
     
     private func updateActions() {
         self.forwardButton.isEnabled = self.selectedMessages.count != 0
-        // MARK: Swiftgram
-        self.cloudButton.isEnabled = self.forwardButton.isEnabled
-        self.forwardHideNamesButton.isEnabled = self.forwardButton.isEnabled
-        //
+        self.shotButton.isEnabled = self.selectedMessages.count != 0
         
         if self.selectedMessages.isEmpty {
             self.actions = nil
@@ -372,29 +333,6 @@ public final class ChatMessageSelectionInputPanelNode: ChatInputPanelNode {
         }
     }
     
-    // MARK: Swiftgram
-    @objc private func cloudButtonPressed() {
-        if let _ = self.presentationInterfaceState?.renderedPeer?.peer as? TelegramSecretChat {
-            return
-        }
-        if let actions = self.actions, actions.isCopyProtected {
-            self.interfaceInteraction?.displayCopyProtectionTip(self.cloudButton, false)
-        } else {
-            self.interfaceInteraction?.forwardSelectedMessages("toCloud")
-        }
-    }
-
-    @objc private func forwardHideNamesButtonPressed() {
-        if let _ = self.presentationInterfaceState?.renderedPeer?.peer as? TelegramSecretChat {
-            return
-        }
-        if let actions = self.actions, actions.isCopyProtected {
-            self.interfaceInteraction?.displayCopyProtectionTip(self.forwardHideNamesButton, false)
-        } else {
-            self.interfaceInteraction?.forwardSelectedMessages("hideNames")
-        }
-    }
-    
     @objc private func shareButtonPressed() {
         if let _ = self.presentationInterfaceState?.renderedPeer?.peer as? TelegramSecretChat {
             return
@@ -404,6 +342,13 @@ public final class ChatMessageSelectionInputPanelNode: ChatInputPanelNode {
         } else if !self.shareButton.isImplicitlyDisabled {
             self.interfaceInteraction?.shareSelectedMessages()
         }
+    }
+    
+    @objc private func shotButtonPressed() {
+        guard let context = self.context, !self.selectedMessages.isEmpty, let controller = self.view.window?.rootViewController else {
+            return
+        }
+        yoruPresentMessageShot(context: context, messageIds: Array(self.selectedMessages), from: controller)
     }
     
     @objc private func tagButtonPressed() {
@@ -545,9 +490,6 @@ public final class ChatMessageSelectionInputPanelNode: ChatInputPanelNode {
             self.deleteButton.isEnabled = false
             self.reportButton.isEnabled = false
             self.forwardButton.isImplicitlyDisabled = !actions.options.contains(.forward)
-            // MARK: Swiftgram
-            self.cloudButton.isImplicitlyDisabled = self.forwardButton.isImplicitlyDisabled
-            self.forwardHideNamesButton.isImplicitlyDisabled = self.forwardButton.isImplicitlyDisabled
             
             if self.peerMedia {
                 self.deleteButton.isEnabled = !actions.options.intersection([.deleteLocally, .deleteGlobally]).isEmpty
@@ -587,9 +529,6 @@ public final class ChatMessageSelectionInputPanelNode: ChatInputPanelNode {
             self.tagEditButton.isHidden = true
             self.tagButton.isHidden = true
             self.tagEditButton.isHidden = true
-            // MARK: Swiftgram
-            self.cloudButton.isImplicitlyDisabled = self.forwardButton.isImplicitlyDisabled
-            self.forwardHideNamesButton.isImplicitlyDisabled = self.forwardButton.isImplicitlyDisabled
         }
         
         if self.reportButton.isHidden || (self.peerMedia && self.deleteButton.isHidden && self.reportButton.isHidden) {
@@ -612,7 +551,7 @@ public final class ChatMessageSelectionInputPanelNode: ChatInputPanelNode {
             tagButton = self.tagEditButton
         }
         
-        var buttons: [GlassButtonView] = []
+        var buttons: [GlassButtonView]
         if self.reportButton.isHidden {
             if let tagButton {
                 buttons = [
@@ -664,20 +603,12 @@ public final class ChatMessageSelectionInputPanelNode: ChatInputPanelNode {
             }
         }
         
+        self.shotButton.isHidden = self.peerMedia || (self.actions?.isCopyProtected ?? false)
+        if !self.shotButton.isHidden, let index = buttons.lastIndex(where: { $0 === self.forwardButton }) {
+            buttons.insert(self.shotButton, at: index)
+        }
+        
         let buttonSize = CGSize(width: 40.0, height: 40.0)
-
-        // MARK: Swiftgram
-        reportButton.isHidden = true
-        buttons = [
-            self.deleteButton,
-            self.reportButton,
-            tagButton ?? self.tagButton,
-            self.shareButton,
-            self.cloudButton,
-            self.forwardHideNamesButton,
-            self.forwardButton
-        ].filter { !$0.isHidden }
-        //
         
         let availableWidth = width - leftInset - rightInset
         let spacing: CGFloat = floor((availableWidth - buttonSize.width * CGFloat(buttons.count)) / CGFloat(buttons.count - 1))

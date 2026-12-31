@@ -670,7 +670,7 @@ private final class ChatEmptyNodeCloudChatContent: ASDisplayNode, ChatEmptyNodeC
                     
                     self.businessLink = link
                 case .hashTagSearch:
-                    titleString = ""
+                    titleString = (customChatContents as? YoruTitledChatContents)?.yoruEmptyText ?? ""
                     strings = []
                 case .welcomeMessages:
                     iconName = "Chat/Empty Chat/GreetingShortcut"

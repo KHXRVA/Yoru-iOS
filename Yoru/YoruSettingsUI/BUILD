@@ -17,6 +17,7 @@ swift_library(
     ],
     deps = [
         "//Yoru/YoruSettings:YoruSettings",
+        "//Yoru/YoruPeerMenu:YoruPeerMenu",
         "//Yoru/YoruPlugins:YoruPlugins",
         "//submodules/LegacyMediaPickerUI:LegacyMediaPickerUI",
         "//Swiftgram/SGItemListUI:SGItemListUI",

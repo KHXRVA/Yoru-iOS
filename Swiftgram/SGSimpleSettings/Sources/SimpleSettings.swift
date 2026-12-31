@@ -260,7 +260,7 @@ public class SGSimpleSettings {
     }
     
     public static let defaultValues: [String: Any] = [
-        Keys.hidePhoneInSettings.rawValue: true,
+        Keys.hidePhoneInSettings.rawValue: false,
         Keys.showTabNames.rawValue: true,
         Keys.hideNewsTab.rawValue: false,
         Keys.startTelescopeWithRearCam.rawValue: false,
@@ -272,7 +272,7 @@ public class SGSimpleSettings {
         Keys.lastAccountFolders.rawValue: [:],
         Keys.localDNSForProxyHost.rawValue: false,
         Keys.sendLargePhotos.rawValue: false,
-        Keys.outgoingPhotoQuality.rawValue: 70,
+        Keys.outgoingPhotoQuality.rawValue: 0,
         Keys.storyStealthMode.rawValue: false,
         Keys.canUseStealthMode.rawValue: true,
         Keys.disableSwipeToRecordStory.rawValue: false,
@@ -280,11 +280,11 @@ public class SGSimpleSettings {
         Keys.outgoingLanguageTranslation.rawValue: [:],
         Keys.hideReactions.rawValue: false,
         Keys.showRepostToStory.rawValue: true,
-        Keys.contextShowSelectFromUser.rawValue: true,
-        Keys.contextShowSaveToCloud.rawValue: true,
+        Keys.contextShowSelectFromUser.rawValue: false,
+        Keys.contextShowSaveToCloud.rawValue: false,
         Keys.contextShowRestrict.rawValue: true,
         // Keys.contextShowBan.rawValue: true,
-        Keys.contextShowHideForwardName.rawValue: true,
+        Keys.contextShowHideForwardName.rawValue: false,
         Keys.contextShowReport.rawValue: true,
         Keys.contextShowReply.rawValue: true,
         Keys.contextShowPin.rawValue: true,
@@ -304,9 +304,9 @@ public class SGSimpleSettings {
         Keys.hideRecordingButton.rawValue: false,
         Keys.hideTabBar.rawValue: false,
         Keys.showDC.rawValue: false,
-        Keys.showCreationDate.rawValue: true,
+        Keys.showCreationDate.rawValue: false,
         Keys.showRegDate.rawValue: true,
-        Keys.showJoinDate.rawValue: true,
+        Keys.showJoinDate.rawValue: false,
         Keys.regDateCache.rawValue: [:],
         Keys.compactChatList.rawValue: false,
         Keys.chatListLines.rawValue: ChatListLines.defaultValue.rawValue,
@@ -321,7 +321,7 @@ public class SGSimpleSettings {
         Keys.hideChannelBottomButton.rawValue: false,
         Keys.secondsInMessages.rawValue: false,
         Keys.forceSystemSharing.rawValue: false,
-        Keys.confirmCalls.rawValue: true,
+        Keys.confirmCalls.rawValue: false,
         Keys.videoPIPSwipeDirection.rawValue: VideoPIPSwipeDirection.up.rawValue,
         Keys.messageFilterKeywords.rawValue: [],
         Keys.inputToolbar.rawValue: false,
@@ -334,7 +334,7 @@ public class SGSimpleSettings {
         Keys.canUseNY.rawValue: false,
         Keys.nyStyle.rawValue: NYStyle.default.rawValue,
         Keys.wideTabBar.rawValue: false,
-        Keys.tabBarSearchEnabled.rawValue: true,
+        Keys.tabBarSearchEnabled.rawValue: false,
         Keys.hideStories.rawValue: false,
         Keys.warnOnStoriesOpen.rawValue: false,
         Keys.showProfileId.rawValue: true,
@@ -400,12 +400,22 @@ public class SGSimpleSettings {
         didSet { yoruGroupDefaults()?.set(self.outgoingPhotoQuality, forKey: Keys.outgoingPhotoQuality.rawValue) }
     }
 
+    public func photoQuality(_ standard: Double) -> Double {
+        let value = self.outgoingPhotoQuality
+        return value > 0 ? Double(min(value, 100)) / 100.0 : standard
+    }
+
+    public var unlocksTranslation: Bool {
+        return self.translationBackendEnum != .default
+    }
+
     // Read fresh values across processes; extension-local defaults do not contain the app's preferences.
     public var sharePhotoSettings: (sendLargePhotos: Bool, quality: Double) {
         let defaults = yoruGroupDefaults()
         let large = defaults?.object(forKey: Keys.sendLargePhotos.rawValue) as? Bool ?? false
         let quality = defaults?.object(forKey: Keys.outgoingPhotoQuality.rawValue) as? NSNumber
-        return (large, Double(min(100, max(0, quality?.intValue ?? 70))) / 100.0)
+        let value = quality?.intValue ?? 0
+        return (large, value > 0 ? Double(min(100, value)) / 100.0 : 0.54)
     }
 
     @UserDefault(key: Keys.hideStories.rawValue)

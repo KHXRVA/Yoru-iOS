@@ -1,6 +1,6 @@
 # Плагины Yoru
 
-Плагин это один файл `.js`. Пришлите его в любой чат и выберите «Yoru → Установить плагин» в меню сообщения или откройте его в Настройки → Yoru → Плагины. Готовые примеры лежат в [Yoru/Examples](../Yoru/Examples).
+Плагин это один файл `.js`. Пришлите его в любой чат и выберите «Yoru → Установить плагин» в меню сообщения или откройте его в Настройки → Yoru → Плагины. Там же есть готовые плагины, их код лежит в [YoruPluginCatalog.swift](../Yoru/YoruPlugins/Sources/YoruPluginCatalog.swift).
 
 ## Начало файла
 
@@ -17,8 +17,8 @@
 
 | Разрешение | Что даёт |
 |---|---|
-| `messages` | читать новые сообщения: `yoru.on("message")` |
-| `send` | отправлять сообщения: `yoru.send` |
+| `messages` | читать сообщения: `yoru.on("message")`, `"edited"`, `"deleted"` и `yoru.history` |
+| `send` | отправлять и править сообщения: `yoru.send`, `yoru.edit` |
 | `network` | выходить в интернет: `fetch` |
 
 ## Что умеет плагин
@@ -31,14 +31,14 @@ yoru.menu("Мой пункт", function (message) { yoru.toast(message.text); })
 ```
 
 - `on("send")` получает `{ chatId, text }`. Верните строку, чтобы изменить сообщение, `null`, чтобы не отправлять его, или ничего, чтобы оставить как есть.
-- `on("message")` и `menu` получают `{ id, chatId, authorId, authorName, text, isOutgoing }`. `chatId` личного чата положительный, группы и канала отрицательный.
+- `on("message")`, `on("edited")`, `on("deleted")` и `menu` получают `{ id, chatId, chatTitle, authorId, authorName, text, isOutgoing, date, replyTo }`. Событие `deleted` приходит, если для чата включено сохранение удалённых. `chatId` личного чата положительный, группы и канала отрицательный.
 - `command("ping")` срабатывает, когда вы отправляете `.ping`. Верните текст, который уйдёт вместо команды, или `null`. Команда может быть `async`, тогда ответ отправится, когда будет готов, и нужно разрешение `send`.
 
 Обработчик отправки должен уложиться в 1,5 секунды, иначе сообщение уйдёт без изменений.
 
 ## Функции
 
-`yoru.send(chatId, text)`, `yoru.toast(text)`, `yoru.alert(title, text)`, `yoru.copy(text)`, `yoru.open(url)`, `yoru.log(...)`, `yoru.get(key, запасное)`, `yoru.set(key, value)`, `yoru.language`, а также `fetch`, `setTimeout`, `clearTimeout` и `console.log`.
+`yoru.send(chatId, text, { replyTo: id })`, `yoru.edit(chatId, id, text)`, `yoru.history(chatId, сколько)` (возвращает Promise со списком сообщений, сохранённых на телефоне, до 500), `yoru.notify(title, text, секунд)` (уведомление сразу или через указанное время, приходит и при закрытом приложении), `yoru.toast(text)`, `yoru.alert(title, text)`, `yoru.copy(text)`, `yoru.open(url)`, `yoru.log(...)`, `yoru.get(key, запасное)`, `yoru.set(key, value)`, `yoru.language`, а также `fetch`, `setTimeout`, `setInterval`, `clearTimeout`, `clearInterval` и `console.log`. Таймеры идут, только пока приложение работает.
 
 ## Настройки
 

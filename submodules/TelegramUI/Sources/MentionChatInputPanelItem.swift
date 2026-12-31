@@ -145,16 +145,7 @@ final class MentionChatInputPanelItemNode: ListViewItemNode, UIGestureRecognizer
         let recognizer = ItemListRevealOptionsGestureRecognizer(target: self, action: #selector(self.revealGesture(_:)))
         self.recognizer = recognizer
         recognizer.allowAnyDirection = false
-        // MARK: Swiftgram
-        recognizer.delegate = self
-        //
         self.view.addGestureRecognizer(recognizer)
-        
-        // MARK: Swiftgram
-        let longPressRecognizer = UILongPressGestureRecognizer(target: self, action: #selector(self.longPressed(_:)))
-        longPressRecognizer.minimumPressDuration = 0.3
-        longPressRecognizer.delegate = self
-        self.view.addGestureRecognizer(longPressRecognizer)
     }
     
     override public func layoutForParams(_ params: ListViewItemLayoutParams, item: ListViewItem, neighbors: ListViewItemNeighbors) {
