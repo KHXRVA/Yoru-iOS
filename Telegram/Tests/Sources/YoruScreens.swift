@@ -16,7 +16,7 @@ final class YoruScreens: XCTestCase {
         "install": "Install", "quality": "Voice Quality", "silent": "Send Without Sound", "mark": "Deleted Mark",
         "details": "Details", "shot": "Message Screenshot", "history": "Edit History",
         "filtersOn": "Enable Filters", "filtersInChats": "Filter in Chats and Groups", "removePlugin": "Delete Plugin", "deletedList": "View Deleted",
-        "other": "Other", "pinnedOn": "My Reactions First",
+        "other": "Other", "sync": "Sync", "createChannel": "Create a Channel", "pinnedOn": "My Reactions First",
     ]
     private let russian: [String: String] = [
         "ghost": "Настройки призрака", "saving": "Удалённые и правки", "media": "Медиа удалённых", "filters": "Фильтры",
@@ -25,7 +25,7 @@ final class YoruScreens: XCTestCase {
         "install": "Установить", "quality": "Качество голосовых", "silent": "Отправка без звука", "mark": "Пометка удалённых",
         "details": "Подробности", "shot": "Скриншот сообщения", "history": "История правок",
         "filtersOn": "Включить фильтры", "filtersInChats": "Фильтровать в чатах и группах", "removePlugin": "Удалить плагин", "deletedList": "Посмотреть удалёнки",
-        "other": "Другое", "pinnedOn": "Свои реакции первыми",
+        "other": "Другое", "sync": "Синхронизация", "createChannel": "Создать канал", "pinnedOn": "Свои реакции первыми",
     ]
     private var words: [String: String] = [:]
 
@@ -425,7 +425,7 @@ final class YoruScreens: XCTestCase {
             return
         }
         self.captureWhole("yoru")
-        for key in ["ghost", "saving", "media", "filters", "appearance", "plugins", "general", "more", "other"] {
+        for key in ["ghost", "saving", "media", "filters", "sync", "appearance", "plugins", "general", "more", "other"] {
             guard self.tap(self.word(key)) else {
                 self.capture("missing-" + key)
                 continue
@@ -517,6 +517,15 @@ final class YoruScreens: XCTestCase {
             }
         case "general":
             self.walkChoice("quality")
+        case "sync":
+            if self.tap(self.word("createChannel")) {
+                self.capture("sync-warning")
+                let button = self.app.buttons["Cancel"].firstMatch
+                if button.exists {
+                    button.tap()
+                    sleep(1)
+                }
+            }
         case "other":
             if self.tap("Tron") {
                 sleep(2)
