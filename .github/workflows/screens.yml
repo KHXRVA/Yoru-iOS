@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: write
   contents: write
 
 concurrency:
@@ -210,3 +211,13 @@ jobs:
         with:
           path: ${{ env.DISK_CACHE }}
           key: bazel-disk-debug_sim_arm64-xcode${{ env.XCODE_VERSION }}-${{ github.run_id }}
+
+      - name: Drop older compiled objects
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREFIX: bazel-disk-debug_sim_arm64-xcode${{ env.XCODE_VERSION }}-
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/caches?key=$PREFIX&ref=$GITHUB_REF&sort=created_at&direction=desc&per_page=100" --jq '.actions_caches[1:][].id' | while read -r id; do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/caches/$id" || true
+          done
