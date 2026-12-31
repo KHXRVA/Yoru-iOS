@@ -99,7 +99,7 @@ public func yoruClearDeletedMessages(account: Account, peerId: PeerId) -> Signal
         })
         if !ids.isEmpty {
             _internal_deleteMessages(transaction: transaction, mediaBox: mediaBox, ids: ids)
-            stateManager.notifyDeletedMessages(messageIds: ids)
+            stateManager?.notifyDeletedMessages(messageIds: ids)
         }
         return ids.count
     }
