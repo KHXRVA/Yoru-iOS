@@ -21,6 +21,7 @@ Yoru ("night" in Japanese) is an unofficial Telegram client based on [Swiftgram]
 - **Filters:** words and regular expressions, for all chats or a single one, shadow ban. Same format as in Yoru for the desktop.
 - **Chats:** message screenshots, details, forwarding from protected chats, pinned reactions, voice quality, streamer mode.
 - **Plugins:** in JavaScript, see the [description](docs/yoru-plugins.md) (in Russian).
+- **Badges and announcements:** once an hour, while the app is open, Yoru asks [@YoruHelp_bot](https://t.me/YoruHelp_bot) for supporter badges, news and features that are temporarily turned off. The answer is signed. Like any inline bot, it can see which account asks. It saves the ID only when a badge given out by username is waiting for that account.
 
 Settings: Settings → Yoru.
 
