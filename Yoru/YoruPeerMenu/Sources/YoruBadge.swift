@@ -34,7 +34,14 @@ public func yoruBadgeImage(_ peer: EnginePeer) -> UIImage? {
     if let image = yoruBadgeImages[key] {
         return image
     }
-    let image = generateTintedImage(image: UIImage(bundleImageName: yoruBadgeIcons[badge.icon] ?? "YoruBadgeTorii"), color: UIColor(rgb: badge.color))
+    guard let seal = generateTintedImage(image: UIImage(bundleImageName: "YoruBadgeSeal"), color: UIColor(rgb: badge.color)), let icon = UIImage(bundleImageName: yoruBadgeIcons[badge.icon] ?? "YoruBadgeTorii") else {
+        return nil
+    }
+    let image = UIGraphicsImageRenderer(size: seal.size).image { _ in
+        let rect = CGRect(origin: CGPoint(), size: seal.size)
+        seal.draw(in: rect)
+        icon.draw(in: rect)
+    }
     yoruBadgeImages[key] = image
     return image
 }
