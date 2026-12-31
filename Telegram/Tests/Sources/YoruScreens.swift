@@ -75,6 +75,12 @@ final class YoruScreens: XCTestCase {
         self.dismissSystemAlerts()
         self.dismissIntroductions()
         self.capture("chats")
+        let closeNotice = self.app.buttons["Close"].firstMatch
+        if closeNotice.exists && closeNotice.isHittable {
+            closeNotice.tap()
+            sleep(2)
+            self.capture("chats-notice-closed")
+        }
         self.walkChatList()
         self.walkChat()
         self.openChat("Night Walks", name: "group")
