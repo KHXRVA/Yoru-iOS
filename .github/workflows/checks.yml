@@ -26,7 +26,7 @@ jobs:
             swift --version
             swiftc -emit-module -emit-library -static -parse-as-library -module-name SGAppGroupIdentifier -emit-module-path out/SGAppGroupIdentifier.swiftmodule -o out/libSGAppGroupIdentifier.a Swiftgram/SGAppGroupIdentifier/Sources/*.swift &&
             swiftc -emit-module -emit-library -static -parse-as-library -warnings-as-errors -module-name YoruSettings -I out -emit-module-path out/YoruSettings.swiftmodule -o out/libYoruSettings.a Yoru/YoruSettings/Sources/*.swift &&
-            swiftc -I out -L out -o out/checks Yoru/Tests/main.swift Yoru/YoruPlugins/Sources/YoruPluginInfo.swift -lYoruSettings -lSGAppGroupIdentifier &&
+            swiftc -I out -L out -o out/checks Yoru/Tests/main.swift Yoru/YoruPlugins/Sources/YoruPluginInfo.swift Yoru/YoruPlugins/Sources/YoruPluginNames.swift -lYoruSettings -lSGAppGroupIdentifier &&
             ./out/checks &&
             swift test --package-path Yoru/YoruSync --scratch-path "$RUNNER_TEMP/yoru-sync" 2>&1 | grep -v "^\["
           } 2>&1 | tee checks.log

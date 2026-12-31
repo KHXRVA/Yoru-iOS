@@ -57,25 +57,28 @@ public final class YoruPluginManager: @unchecked Sendable {
         if self.remoteObserver == nil {
             self.remoteObserver = NotificationCenter.default.addObserver(forName: YoruRemote.didChangeNotification, object: nil, queue: .main, using: { [weak self] _ in
                 self?.start()
-                self?.disableBlocked()
+                self?.disableForbidden()
             })
         }
         self.start()
-        self.disableBlocked()
+        self.disableForbidden()
     }
 
     private var language: String {
         return self.context?.sharedContext.currentPresentationData.with({ $0 }).strings.baseLanguageCode ?? "en"
     }
 
-    private func isBlocked(id: String) -> Bool {
-        return self.locked { self.identities[id] }?.trust("en").isBlocked ?? false
+    private func trust(id: String) -> YoruPluginTrust {
+        return self.locked { self.identities[id] }?.trust(self.language) ?? .unknown
     }
 
-    private func disableBlocked() {
-        for info in self.locked({ Array(self.infos.values) }) where self.store.isEnabled(info.id) && self.isBlocked(id: info.id) {
-            self.setEnabled(false, id: info.id)
-            self.toast(title: info.name, text: yoruText("plugins.blocked.notice", self.language))
+    private func disableForbidden() {
+        for info in self.locked({ Array(self.infos.values) }) where self.store.isEnabled(info.id) {
+            let trust = self.trust(id: info.id)
+            if !trust.isRunnable {
+                self.setEnabled(false, id: info.id)
+                self.toast(title: info.name, text: yoruText(trust == .impostor ? "plugins.impostor.notice" : "plugins.blocked.notice", self.language))
+            }
         }
     }
 
@@ -90,7 +93,7 @@ public final class YoruPluginManager: @unchecked Sendable {
                     self.infos[info.id] = info
                     self.identities[info.id] = YoruPluginIdentity(source: source, info: info)
                 }
-                if self.store.isEnabled(info.id) && !self.isBlocked(id: info.id) {
+                if self.store.isEnabled(info.id) && self.trust(id: info.id).isRunnable {
                     self.load(info: info, source: source)
                 }
             }
@@ -116,7 +119,7 @@ public final class YoruPluginManager: @unchecked Sendable {
             return nil
         }
         let identity = YoruPluginIdentity(source: source, info: info)
-        guard !identity.trust("en").isBlocked, self.store.save(source: source, id: info.id) else {
+        guard identity.trust(self.language).isInstallable, self.store.save(source: source, id: info.id) else {
             return nil
         }
         self.unload(id: info.id)
@@ -131,7 +134,7 @@ public final class YoruPluginManager: @unchecked Sendable {
     }
 
     public func setEnabled(_ value: Bool, id: String) {
-        if value && self.isBlocked(id: id) {
+        if value && !self.trust(id: id).isInstallable {
             return
         }
         self.store.setEnabled(value, id)

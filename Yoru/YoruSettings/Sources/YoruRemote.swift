@@ -169,6 +169,10 @@ public final class YoruRemote: @unchecked Sendable {
         self.lock.unlock()
     }
 
+    public var isKnown: Bool {
+        return self.current().config != nil
+    }
+
     public var certificate: Int {
         return Int(self.store.string(YoruRemote.certificateKey)) ?? 0
     }

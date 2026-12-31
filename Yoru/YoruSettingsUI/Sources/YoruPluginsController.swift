@@ -46,15 +46,14 @@ public func yoruInstallPlugin(context: AccountContext, source: String, present: 
     let title = "\(info.name) \(info.version)"
     let trust = yoruPluginTrust(source: source, info: info, lang: lang)
     let trustText = yoruTrustText(trust, info: info, lang: lang)
-    if trust.isBlocked {
+    if !trust.isInstallable {
         present(yoruAlert(context: context, title: title, text: trustText, actionTitle: nil, action: {}))
         return
     }
     let warning = trust == .verified ? "" : yoruText("plugins.warning", lang)
     let paragraphs: [String] = [info.about, yoruAuthorText(info, lang: lang), trustText, yoruPermissionsText(info, lang: lang), warning]
     let text = paragraphs.filter { !$0.isEmpty }.joined(separator: "\n\n")
-    let actionTitle = yoruText(trust == .impostor ? "plugins.installAnyway" : "plugins.install", lang)
-    present(yoruAlert(context: context, title: title, text: text, actionTitle: actionTitle, action: {
+    present(yoruAlert(context: context, title: title, text: text, actionTitle: yoruText("plugins.install", lang), action: {
         if YoruPluginManager.shared.install(source: source) != nil {
             installed()
         }
@@ -77,8 +76,8 @@ public func yoruPluginsController(context: AccountContext) -> ViewController {
             rows.group("plugins.installed")
             for plugin in plugins {
                 let label: String
-                if plugin.trust.isBlocked {
-                    label = rows.text("plugins.blocked")
+                if !plugin.isEnabled && !plugin.trust.isInstallable {
+                    label = rows.text(plugin.trust == .impostor ? "plugins.impostor" : "plugins.blocked")
                 } else if plugin.hasFailed {
                     label = rows.text("plugins.failed")
                 } else {
@@ -134,7 +133,7 @@ private func yoruPluginController(context: AccountContext, id: String) -> ViewCo
             return
         }
         rows.group()
-        rows.toggle("plugins.enabled", plugin.isEnabled, enabled: !plugin.trust.isBlocked) { manager.setEnabled($0, id: id) }
+        rows.toggle("plugins.enabled", plugin.isEnabled, enabled: plugin.isEnabled || plugin.trust.isInstallable) { manager.setEnabled($0, id: id) }
         let commands: [String] = plugin.commands.map { "." + $0 }
         let details: [String] = [plugin.info.about, yoruAuthorText(plugin.info, lang: rows.lang), yoruTrustText(plugin.trust, info: plugin.info, lang: rows.lang), commands.joined(separator: ", "), yoruPermissionsText(plugin.info, lang: rows.lang)]
         rows.note(details.filter { !$0.isEmpty }.joined(separator: "\n\n"))

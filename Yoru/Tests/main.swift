@@ -180,8 +180,11 @@ let header = "// @id demo.one\n// @name Demo\n// @permissions send, network\n\ny
 let info = YoruPluginInfo(source: header)
 check(info?.id == "demo.one" && info?.permissions == [.send, .network] && info?.version == "1.0", "plugin header")
 check(YoruPluginInfo(source: "// @name X\n") == nil && YoruPluginInfo(source: "// @id ../x\n// @name X") == nil, "bad plugin header")
-let claims = ["\u{0423}\u{043E}ru Gram", "@SHXDW", "Y0ru", "Yoruichi", ""].map { YoruPluginInfo(source: "// @id demo\n// @name X\n// @author \($0)")?.claimsYoru }
-check(claims == [true, true, true, false, false], "false Yoru authors")
+let claimedNames = ["YoruGram", "@YoruGram", "Yoru", "yoru", "YorugramChat", "@YorugramChat", "YoruHelp", "@YoruHelp_bot", "Yoru Gram", "Y o r u G r a m", "y.o.r.u.gram", "Y\u{043E}rugram", "\u{0423}\u{043E}ru", "Y0ruGram", "Yoru Team", "YoruTeam", "yoru_official", "by Yoru", "\u{041F}\u{043B}\u{0430}\u{0433}\u{0438}\u{043D} \u{043E}\u{0442} Yoru", "\u{041F}\u{0440}\u{043E}\u{0432}\u{0435}\u{0440}\u{043A}\u{0430} Yoru", "\u{0419}\u{043E}\u{0440}\u{0443}", "\u{0419}\u{043E}\u{0440}\u{0443}\u{0413}\u{0440}\u{0430}\u{043C}", "\u{0439}\u{043E}\u{0440}\u{0443} \u{0433}\u{0440}\u{0430}\u{043C}", "\u{FF39}\u{FF4F}\u{FF52}\u{FF55}\u{FF27}\u{FF52}\u{FF41}\u{FF4D}", "Yo\u{200B}ru", "Y\u{00F6}rugram", "shxdw", "@shxdw, @other", "YORU", "Yoru!", "YoruPlugins", "\u{1D418}\u{1D428}\u{1D42B}\u{1D42E}\u{1D406}\u{1D42B}\u{1D41A}\u{1D426}", "\u{03A5}\u{03BF}ru"]
+let ordinaryNames = ["", "@someone", "Yoruichi", "Yoruba", "AyuGram", "exteraGram", "@mihailkotovski", "\u{041F}\u{043E}\u{0433}\u{043E}\u{0434}\u{0430}", "your plugin", "Your name", "shadow", "Mayor U", "\u{0439}\u{043E}\u{0440}\u{0443}\u{043C}", "Yor", "@immat0x1", "YoRHa", "Kaoru"]
+check(claimedNames.filter { !yoruClaimsName($0) }.isEmpty, "names that pretend to be Yoru")
+check(ordinaryNames.filter(yoruClaimsName).isEmpty, "ordinary names")
+check(YoruPluginInfo(source: "// @id demo\n// @name Yoru Tools\n// @author Someone")?.claimsYoru == true && YoruPluginInfo(source: "// @id demo\n// @name Tools\n// @author Someone")?.claimsYoru == false, "a plugin name counts too")
 
 yoruResetSettings()
 check(YoruFlag.keepOneTimeMedia.isOn && !YoruFlag.pinnedReactionsInChannels.isOn && !YoruGhostSettings.shared.isGhostModeActive, "reset returns the defaults")

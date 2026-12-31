@@ -8,11 +8,12 @@ public enum YoruPluginTrust: Equatable {
     case impostor
     case blocked(String)
 
-    public var isBlocked: Bool {
-        if case .blocked = self {
-            return true
-        }
-        return false
+    public var isInstallable: Bool {
+        return self == .verified || self == .unknown
+    }
+
+    var isRunnable: Bool {
+        return self.isInstallable || (self == .impostor && !YoruRemote.shared.isKnown)
     }
 }
 
