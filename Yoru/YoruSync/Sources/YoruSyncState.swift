@@ -45,6 +45,7 @@ public struct YoruSyncState: Codable {
     var uploads: [String: Upload] = [:]
     var seen: [String: Double] = [:]
     var ackSince: Double?
+    var arrivedMedia: [String: Double] = [:]
 
     public init(dev: String) {
         self.dev = dev
@@ -105,6 +106,16 @@ public struct YoruSyncState: Codable {
         self.outbox.append(Outgoing(event: event, notBefore: now + delay))
     }
 
+    public mutating func request(_ key: String, from dev: String, now: Double) {
+        if self.arrivedMedia[key] != nil {
+            return
+        }
+        var event = YoruSyncEvent(kind: .need)
+        event.k = key
+        event.to = dev
+        self.enqueue(event, now: now)
+    }
+
     public mutating func receive(_ packet: YoruSyncPacket, postIds: [Int32], now: Double) -> [YoruSyncEvent] {
         let isMine = packet.dev == self.dev
         let lastPost = postIds.max() ?? 0
@@ -157,6 +168,8 @@ public struct YoruSyncState: Codable {
         let isMine = header.dev == self.dev
         self.register(postId, dev: header.dev, time: time, isProcessed: isMine)
         self.uploads[header.k] = nil
+        self.arrivedMedia[header.k] = now
+        self.outbox.removeAll(where: { $0.event.kind == .need && $0.event.k == header.k })
         if !isMine && self.ackSince == nil {
             self.ackSince = now
         }
@@ -260,5 +273,6 @@ public struct YoruSyncState: Codable {
             self.posts[id]?.isProcessed = true
         }
         self.uploads = self.uploads.filter { $0.value.date > now - yoruSyncExpiration }
+        self.arrivedMedia = self.arrivedMedia.filter { $0.value > now - yoruSyncExpiration }
     }
 }

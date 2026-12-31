@@ -10,28 +10,30 @@ public struct YoruSyncKey: Equatable {
 
     public let accountId: Int64
     public let channelId: Int64
+    public let accessHash: Int64
     public let secret: Data
 
-    public init(accountId: Int64, channelId: Int64, secret: Data) {
+    public init(accountId: Int64, channelId: Int64, accessHash: Int64, secret: Data) {
         self.accountId = accountId
         self.channelId = channelId
+        self.accessHash = accessHash
         self.secret = secret
     }
 
-    public init(accountId: Int64, channelId: Int64) {
-        self.init(accountId: accountId, channelId: channelId, secret: yoruSyncRandomData(32))
+    public init(accountId: Int64, channelId: Int64, accessHash: Int64) {
+        self.init(accountId: accountId, channelId: channelId, accessHash: accessHash, secret: yoruSyncRandomData(32))
     }
 
     public init?(text: String) {
         let parts = text.trimmingCharacters(in: .whitespacesAndNewlines).components(separatedBy: ":")
-        guard parts.count == 5, parts[0] == YoruSyncKey.prefix, parts[1] == "1", let accountId = Int64(parts[2]), let channelId = Int64(parts[3]), let secret = Data(yoruSyncBase64: parts[4]), secret.count == 32 else {
+        guard parts.count == 6, parts[0] == YoruSyncKey.prefix, parts[1] == "1", let accountId = Int64(parts[2]), let channelId = Int64(parts[3]), let accessHash = Int64(parts[4]), let secret = Data(yoruSyncBase64: parts[5]), secret.count == 32 else {
             return nil
         }
-        self.init(accountId: accountId, channelId: channelId, secret: secret)
+        self.init(accountId: accountId, channelId: channelId, accessHash: accessHash, secret: secret)
     }
 
     public var text: String {
-        return "\(YoruSyncKey.prefix):1:\(self.accountId):\(self.channelId):\(self.secret.yoruSyncBase64)"
+        return "\(YoruSyncKey.prefix):1:\(self.accountId):\(self.channelId):\(self.accessHash):\(self.secret.yoruSyncBase64)"
     }
 
     var packetKey: SymmetricKey {

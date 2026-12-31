@@ -2,7 +2,7 @@ import XCTest
 import Foundation
 @testable import YoruSync
 
-private let keyText = "yoru-sync:1:777:1234567890:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+private let keyText = "yoru-sync:1:777:1234567890:-5:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
 private let packetText = "YORU1:AAAAAAAAAAAA:1:1:AAECAwQFBgcICQoLNoIy8qIBuTAcWF3xziHQvrZF4MyH1_2T9h_yR9wMiO_xJZEx0x80ZHSozR8xK2ejcYFuF07mSF_DnxFe4bkJXSmR-Clbua0m50VBoavMSQLfxuiAVUCIM1dTVyllF5LtHJHO6uIls8zJym4mtiqEOBaZUg6JtDHTr6yOJ1G_SUozN5Vmh0WKrV7dZV788IoYBq_CgPjapk-nkccNv9dHMUfNbiOhKccR_BD0u5l-DehnzCLJqSa1rtRo0lSgscTon7EO2hblA6izTYqYtpMYrcvyIzRA5E6oZtxBJvIFDMhv9Svf"
 private let mediaText = "YORU1M:AAAAAAAAAAAA:AAECAwQFBgcICQoLNoI14qYBuSdUH0_Vmi_I9_AatPiRyeXBohHqb85UjqWqYIMn0xwibGf5-vxzBzJ8Iz_ymQZ1yWXOLA"
 private let smallFile = "594f52554d4544310909090909090909090909090909090909090909090909090909090909090909ee89075a70ea77289616b74977fca61d2fcebd878810d1245f47"
@@ -33,16 +33,14 @@ private final class Client {
 
     func step(_ channel: Channel, now: Double) {
         self.state.expire(now: now)
+        var needs: [(String, String)] = []
         for (id, text) in channel.posts.sorted(by: { $0.key < $1.key }) where id > self.state.cursor && !self.state.isProcessed(id) {
             switch self.codec.decode(text, postId: id) {
             case let .packet(packet, postIds):
                 for event in self.state.receive(packet, postIds: postIds, now: now) {
                     self.applied.append(event)
                     if event.media?.has == true, let key = event.messageKey, !self.files.contains(key) {
-                        var need = YoruSyncEvent(kind: .need)
-                        need.k = key
-                        need.to = packet.dev
-                        self.state.enqueue(need, now: now)
+                        needs.append((key, packet.dev))
                     }
                 }
                 self.state.finish(postIds)
@@ -56,6 +54,9 @@ private final class Client {
             case .foreign:
                 self.state.passed(id)
             }
+        }
+        for (key, dev) in needs {
+            self.state.request(key, from: dev, now: now)
         }
         if let packet = self.state.nextPacket(name: self.state.dev, os: "test", now: now) {
             for text in self.codec.encode(packet) {
@@ -111,7 +112,7 @@ final class YoruSyncTests: XCTestCase {
 
     func testVectors() {
         XCTAssertEqual(self.key.text, keyText)
-        XCTAssertNil(YoruSyncKey(text: "yoru-sync:1:777:5:AAEC"))
+        XCTAssertNil(YoruSyncKey(text: "yoru-sync:1:777:5:6:AAEC"))
         let codec = YoruSyncCodec(key: self.key)
         guard case let .packet(packet, postIds) = codec.decode(packetText, postId: 9) else {
             return XCTFail("packet")
@@ -121,7 +122,7 @@ final class YoruSyncTests: XCTestCase {
         XCTAssertEqual(codec.encode(packet, id: "AAAAAAAAAAAA", nonce: Data(0 ..< 12)), [packetText])
         XCTAssertEqual(codec.decode(mediaText, postId: 1), .media(YoruSyncMediaHeader(dev: "devA", k: "u42:7", size: 10)))
         XCTAssertEqual(codec.encode(YoruSyncMediaHeader(dev: "devA", k: "u42:7", size: 10), id: "AAAAAAAAAAAA", nonce: Data(0 ..< 12)), mediaText)
-        let other = YoruSyncCodec(key: YoruSyncKey(accountId: 778, channelId: 1, secret: self.key.secret))
+        let other = YoruSyncCodec(key: YoruSyncKey(accountId: 778, channelId: 1, accessHash: 2, secret: self.key.secret))
         XCTAssertEqual(other.decode(packetText, postId: 1), .unreadable)
         XCTAssertEqual(codec.decode("hello", postId: 1), .foreign)
         XCTAssertEqual(codec.decode("YORU1:a:1:0:AA", postId: 1), .unreadable)
