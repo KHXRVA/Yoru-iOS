@@ -7,6 +7,7 @@ import TelegramCore
 import AccountContext
 import DualRoundVideoModel
 import ChatSendMessageActionUI
+import SGSimpleSettings
 
 /// The dual round video's recording screen as a Display controller, for the chat to present over itself: it hosts the
 /// ported `DualVideoMessageCameraController` (iOS 17 and later; below that it shows nothing and forwards nothing), with
@@ -165,8 +166,9 @@ public final class DualVideoMessageCameraScreen: ViewController {
         }
         let audioSessionHost = ManagedDualCameraAudioSessionHost(context: self.context)
         let source = DualCameraSourceFactory.makeDefault(audioSessionHost: audioSessionHost)
-        let pipeline = DualRoundVideoPipeline(source: source, state: DualRoundVideoState(mainCamera: .front, isDualEnabled: false))
-        let controller = DualVideoMessageCameraController(sourceRect: self.host.sourceRect, pipeline: pipeline, strings: DualVideoMessageStrings(strings: self.context.sharedContext.currentPresentationData.with({ $0 }).strings))
+        let startState = DualRoundVideoState(mainCamera: SGSimpleSettings.shared.startTelescopeWithRearCam ? .back : .front, isDualEnabled: false)
+        let pipeline = DualRoundVideoPipeline(source: source, state: startState)
+        let controller = DualVideoMessageCameraController(sourceRect: self.host.sourceRect, pipeline: pipeline, startState: startState, strings: DualVideoMessageStrings(strings: self.context.sharedContext.currentPresentationData.with({ $0 }).strings))
         controller.musicOn = audioSessionHost.initiallyAllowsOtherAudio
         controller.viewOnceAvailable = self.viewOnceAvailable
         controller.inputRow = self.host.inputRow

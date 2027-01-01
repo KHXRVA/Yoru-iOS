@@ -11,13 +11,12 @@ import EncryptionProvider
 /// delivery reports.
 extension ReplayContext {
     func applyAddMessages(_ messages: [StoreMessage], _ location: AddMessagesLocation) {
-        if case .UpperHistoryBlock = location {
+        let atTheTop = location == .UpperHistoryBlock || location == .InOrder
+        if atTheTop {
             YoruPluginHooks.shared.received(transaction: transaction, messages: messages)
             YoruSyncEngine.received(accountPeerId: accountPeerId, messages: messages)
             yoruRecordHiddenUnread(transaction: transaction, accountPeerId: accountPeerId, messages: messages)
-        }
-        let atTheTop = location == .UpperHistoryBlock || location == .InOrder
-        if atTheTop {
+            
             for message in messages {
                 if case let .Id(id) = message.id {
                     if let threadId = message.threadId {

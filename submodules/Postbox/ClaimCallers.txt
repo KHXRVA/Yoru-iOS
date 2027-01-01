@@ -27,6 +27,7 @@
 .UpperHistoryBlock submodules/TelegramCore/Sources/State/Sync/SyncResolve.swift 1
 .UpperHistoryBlock submodules/TelegramCore/Sources/State/Sync/UpdateInterpreter+Messages.swift 1
 .UpperHistoryBlock submodules/TelegramCore/Sources/TelegramEngine/Peers/ChatListFiltering.swift 1
+.UpperHistoryBlock submodules/TelegramCore/Sources/Yoru/YoruDemoAccount.swift 1
 clearHistoryToTop submodules/TelegramCore/Sources/TelegramEngine/Messages/DeleteMessages.swift 1
 closeHistoryRange submodules/TelegramCore/Sources/State/Holes.swift 1
 closeHistoryRange submodules/TelegramCore/Sources/State/ProvedHistoryWrites.swift 1
@@ -53,4 +54,5 @@ storeSentMessageInPlace submodules/TelegramCore/Sources/State/DeferredCloudIds.s
 synchronizedUntilMessageId: submodules/TelegramCore/Sources/State/HistoryAnchors.swift 2
 synchronizedUntilMessageId: submodules/TelegramCore/Sources/State/ResetState.swift 1
 synchronizedUntilMessageId: submodules/TelegramCore/Sources/SyncCore/SyncCore_ChannelState.swift 1
+synchronizedUntilMessageId: submodules/TelegramCore/Sources/Yoru/YoruDemoAccount.swift 1
 withUpdatedSynchronizedUntilMessageId submodules/TelegramCore/Sources/State/HistoryAnchors.swift 1

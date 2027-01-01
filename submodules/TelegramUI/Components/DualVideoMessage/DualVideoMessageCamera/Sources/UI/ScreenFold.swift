@@ -44,11 +44,13 @@ public enum ScreenFold: Equatable {
             return
         }
         #endif
+        #if compiler(>=6.4)
         if #available(iOS 27.1, *) {
             view.addInteraction(UIHingeInteraction { _, hingeUpdate in
                 update(hingeUpdate.hinge.map { $0.status == .partiallyOpen && $0.angle < 0.86 * .pi } ?? false)
             })
         }
+        #endif
     }
 
     #if DEBUG

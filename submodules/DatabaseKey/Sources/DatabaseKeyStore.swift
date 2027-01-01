@@ -129,6 +129,22 @@ private func unavailable(_ reason: String, _ log: (String) -> Void) -> DatabaseK
     return .unavailable(reason)
 }
 
+private func yoruResolveWithoutKeychain(files: DatabaseKeyFiles, isMainApp: Bool, randomBytes: (Int) -> Data?, log: (String) -> Void) -> DatabaseKeyResult {
+    guard isMainApp else {
+        return unavailable("no access to the keychain group", log)
+    }
+    guard accountDatabasesANewKeyWouldLose(rootPath: files.rootPath).isEmpty else {
+        return unavailable("no access to the keychain group beside an encrypted account database", log)
+    }
+    guard let bytes = randomBytes(databaseKeyByteCount), bytes.count == databaseKeyByteCount else {
+        return unavailable("no random bytes for the key", log)
+    }
+    guard files.writeAtomically(bytes) else {
+        return unavailable("the key file could not be written and read back", log)
+    }
+    return resolved(bytes, .file, log)
+}
+
 public func resolveDatabaseKey(files: DatabaseKeyFiles, keychain: DatabaseKeychain, isMainApp: Bool, randomBytes: (Int) -> Data? = databaseKeyRandomBytes, log: (String) -> Void) -> DatabaseKeyResult {
     return files.withLock(log: log) { () -> DatabaseKeyResult in
         switch databaseKeyFileDecision(files.read()) {
@@ -153,6 +169,9 @@ public func resolveDatabaseKey(files: DatabaseKeyFiles, keychain: DatabaseKeycha
         let read = keychain.read()
         if case let .failed(status) = read {
             log("DatabaseKey: keychain read status \(status)")
+            if status == errSecMissingEntitlement {
+                return yoruResolveWithoutKeychain(files: files, isMainApp: isMainApp, randomBytes: randomBytes, log: log)
+            }
         }
         switch databaseKeychainDecision(read) {
         case let .use(bytes):
@@ -207,6 +226,9 @@ public func resolveDatabaseKey(files: DatabaseKeyFiles, keychain: DatabaseKeycha
                 }
             case let .failed(status):
                 log("DatabaseKey: keychain add status \(status)")
+                if status == errSecMissingEntitlement {
+                    return yoruResolveWithoutKeychain(files: files, isMainApp: isMainApp, randomBytes: randomBytes, log: log)
+                }
                 return unavailable("the keychain add failed (status \(status))", log)
             }
         }

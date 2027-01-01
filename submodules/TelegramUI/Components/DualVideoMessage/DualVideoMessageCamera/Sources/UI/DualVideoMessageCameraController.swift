@@ -272,9 +272,9 @@ public final class DualVideoMessageCameraController: UIViewController {
     /// Opens the app's Premium screen over this one, and calls back once it has gone. Set by the host.
     var openPremiumScreen: ((_ closed: @escaping () -> Void) -> Void)?
 
-    /// `pipeline` starts in `DualRoundVideoState(mainCamera: .front, isDualEnabled: false)`.
-    public init(sourceRect: CGRect, pipeline: DualRoundVideoPipeline, strings: DualVideoMessageStrings) {
-        self.state = DualRoundVideoState(mainCamera: .front, isDualEnabled: false)
+    /// `pipeline` starts in `startState`.
+    public init(sourceRect: CGRect, pipeline: DualRoundVideoPipeline, startState: DualRoundVideoState = DualRoundVideoState(mainCamera: .front, isDualEnabled: false), strings: DualVideoMessageStrings) {
+        self.state = startState
         self.pipeline = pipeline
         self.features = DualVideoMessageFeatures.resolve(killswitchValue: nil, isPremium: true, isPurchaseBlocked: false, isDualSupported: pipeline.isDualSupported)
         self.sourceRect = sourceRect

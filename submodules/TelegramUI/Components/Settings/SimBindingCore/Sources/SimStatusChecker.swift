@@ -40,13 +40,18 @@ public enum SimPlanStatus {
             return true
         }
         #endif
+        #if compiler(>=6.4)
         if #available(iOS 27.0, *) {
             return true
         } else {
             return false
         }
+        #else
+        return false
+        #endif
     }
 
+    #if compiler(>=6.4)
     @available(iOS 27.0, *)
     @MainActor
     public static func authorizationStatus(phoneNumber: String) async throws -> CTCellularPlanStatusAuthorization {
@@ -134,6 +139,7 @@ public enum SimPlanStatus {
         }
         return SimCheckObservation(authorization: authorization, authorizationBefore: authorizationBefore, hint: hint, interactive: interactive, checkDate: checkDate)
     }
+    #endif
 }
 
 /// The app's SIM check for TelegramCore (`setSimStatusChecker`, the main app only), on the main queue. Only
@@ -186,6 +192,7 @@ public final class SimStatusChecker: SimStatusChecking {
                 #else
                 let _ = presentDebugPermissionAlert
                 #endif
+                #if compiler(>=6.4)
                 guard #available(iOS 27.0, *), let number = SimPlanStatus.normalizedPhoneNumber(phoneNumber) else {
                     complete(SimCheckObservation(authorization: nil, authorizationBefore: nil, hint: nil, interactive: interactive, checkDate: checkDate))
                     return
@@ -194,6 +201,9 @@ public final class SimStatusChecker: SimStatusChecking {
                     let observation = await SimPlanStatus.observe(phoneNumber: number, interactive: interactive)
                     complete(observation)
                 }
+                #else
+                complete(SimCheckObservation(authorization: nil, authorizationBefore: nil, hint: nil, interactive: interactive, checkDate: checkDate))
+                #endif
             }
             return ActionDisposable {
                 let _ = finished.swap(true)

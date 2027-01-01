@@ -422,7 +422,11 @@ extension ChatControllerImpl {
         // paid-message rewrites below never apply: in those chats today's screen records.)
         switch action.dualRecorderRoute(hasAudioRecorder: self.audioRecorderValue != nil, hasDualScreen: dualVideoRecorderValue != nil) {
         case .sendHeldRecording:
-            dualVideoRecorderValue?.sendHeldRecording()
+            if YoruGeneralSettings.shared.confirms(.round) {
+                dualVideoRecorderValue?.stopHeldRecording()
+            } else {
+                dualVideoRecorderValue?.sendHeldRecording()
+            }
             return
         case .stopHeldRecording:
             dualVideoRecorderValue?.stopHeldRecording()

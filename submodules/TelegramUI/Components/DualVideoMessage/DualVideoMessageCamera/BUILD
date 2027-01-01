@@ -24,6 +24,7 @@ swift_library(
         "-warnings-as-errors",
     ],
     deps = [
+        "//Swiftgram/SGSimpleSettings:SGSimpleSettings",
         "//submodules/TelegramUI/Components/DualVideoMessage/DualRoundVideoModel",
         "//submodules/TelegramUI/Components/DualVideoMessage/DualRoundVideoFile",
         "//submodules/TelegramUI/Components/DualVideoMessage/DualRoundVideoMessageData",

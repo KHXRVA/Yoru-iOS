@@ -173,7 +173,7 @@ func makeBridgeMedia(message: EngineRawMessage, strings: PresentationStrings, ch
                 
                 for attribute in file.attributes {
                     switch attribute {
-                        case let .Video(duration, size, flags, _, _, _):
+                        case let .Video(duration, size, flags, _, _, _, _):
                             bridgeVideo.duration = Int32(duration)
                             bridgeVideo.dimensions = size.cgSize
                             bridgeVideo.round = flags.contains(.instantRoundVideo)

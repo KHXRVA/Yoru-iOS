@@ -228,14 +228,14 @@ jobs:
           PY
 
       - name: Save compiled objects
-        if: always()
+        if: always() && github.ref_name != 'ci-next'
         uses: actions/cache/save@v4
         with:
           path: ${{ env.DISK_CACHE }}
           key: bazel-disk-${{ env.CONFIGURATION }}-xcode${{ env.XCODE_VERSION }}-${{ github.run_id }}
 
       - name: Drop older compiled objects
-        if: always()
+        if: always() && github.ref_name != 'ci-next'
         env:
           GH_TOKEN: ${{ github.token }}
           PREFIX: bazel-disk-${{ env.CONFIGURATION }}-xcode${{ env.XCODE_VERSION }}-

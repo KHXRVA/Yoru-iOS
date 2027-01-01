@@ -215,7 +215,7 @@ private func yoruSyncMedia(_ message: Message) -> YoruSyncMedia? {
     result.thumb = file.immediateThumbnailData?.base64EncodedString()
     for attribute in file.attributes {
         switch attribute {
-        case let .Video(duration, _, _, _, _, _):
+        case let .Video(duration, _, _, _, _, _, _):
             result.dur = duration
         case let .Audio(_, duration, title, performer, waveform):
             result.dur = Double(duration)
