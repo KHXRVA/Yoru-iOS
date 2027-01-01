@@ -309,9 +309,22 @@ final class YoruRows {
         self.filter = nil
     }
 
+    private func startsNewBlock(_ content: YoruRow.Content) -> Bool {
+        guard self.rows.count > 1, let last = self.rows.last, last.section == self.section, case .notice = last.content else {
+            return false
+        }
+        if case .notice = content {
+            return false
+        }
+        if case .header = self.rows[self.rows.count - 2].content {
+            return false
+        }
+        return true
+    }
+
     private func add(_ content: YoruRow.Content) {
         if let filter = self.filter {
-            guard let text = content.searchText, (text + "\n" + (filter.group ?? "")).localizedCaseInsensitiveContains(filter.query) else {
+            guard let text = content.searchText, yoruTextMatches([text, filter.group].compactMap { $0 }, query: filter.query) else {
                 return
             }
             self.filter = nil
@@ -322,6 +335,9 @@ final class YoruRows {
             self.add(content)
             self.filter = (filter.query, filter.page, filter.group, true)
             return
+        }
+        if self.startsNewBlock(content) {
+            self.section += 1
         }
         let id = content.id
         let count = self.idCounts[id] ?? 0

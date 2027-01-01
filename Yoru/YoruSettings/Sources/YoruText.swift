@@ -133,7 +133,7 @@ private let yoruTexts: [String: (ru: String, en: String)] = [
     "app.foldersBottom": (ru: "Папки снизу", en: "Folders at the Bottom"),
     "app.hideAllChats": (ru: "Убрать папку «Все чаты»", en: "Hide the All Chats Folder"),
     "app.allChatsTitle": (ru: "Название папки «Все чаты»", en: "Name of the All Chats Folder"),
-    "app.allChatsTitle.default": (ru: "Как в Telegram", en: "Default"),
+    "app.allChatsTitle.default": (ru: "Обычное", en: "Default"),
     "app.tightFolders": (ru: "Папки ближе друг к другу", en: "Folders Closer Together"),
     "app.lastFolder": (ru: "Открывать последнюю папку", en: "Open the Last Folder"),
     "lists.chats": (ru: "Чаты", en: "Chats"),
@@ -496,4 +496,19 @@ public func yoruText(_ key: String, _ lang: String) -> String {
         return key
     }
     return lang.hasPrefix("ru") ? text.ru : text.en
+}
+
+private let yoruTranslations: [String: String] = {
+    var result: [String: String] = [:]
+    for text in yoruTexts.values where text.ru != text.en {
+        result[text.ru, default: ""] += text.en + "\n"
+        result[text.en, default: ""] += text.ru + "\n"
+    }
+    return result
+}()
+
+public func yoruTextMatches(_ texts: [String], query: String) -> Bool {
+    return texts.contains { text in
+        return text.localizedCaseInsensitiveContains(query) || yoruTranslations[text]?.localizedCaseInsensitiveContains(query) == true
+    }
 }

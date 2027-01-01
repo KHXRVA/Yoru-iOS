@@ -285,6 +285,8 @@ check(!notify.keepsConnection && notify.chosenToken == nil, "regular notificatio
 let chatLink = YoruChatLink(link: URL(string: "yoru://open?u=5&c=77&m=12&t=3")!)
 check(chatLink?.accountId == 5 && chatLink?.peer == .channel(77) && chatLink?.messageId == 12 && chatLink?.threadId == 3 && YoruChatLink(link: URL(string: "yoru://open?p=-4")!)?.peer == nil && YoruChatLink(link: pushLink) == nil, "chat links")
 
+check(yoruTextMatches(["Стикеры и эмодзи"], query: "EMOJI") && yoruTextMatches(["Stickers and Emoji"], query: "эмодзи") && yoruTextMatches(["Чаты"], query: "чат") && !yoruTextMatches(["Чаты"], query: "emoji"), "settings search in both languages")
+
 yoruResetSettings()
 check(YoruFlag.keepOneTimeMedia.isOn && !YoruFlag.pinnedReactionsInChannels.isOn && !YoruGhostSettings.shared.isGhostModeActive, "reset returns the defaults")
 check(YoruRemote.shared.badge(id: 34) != nil && YoruRemote.shared.certificate == 2, "reset keeps the remote settings")

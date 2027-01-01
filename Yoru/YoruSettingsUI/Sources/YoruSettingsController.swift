@@ -64,7 +64,7 @@ private func yoruSettingsSearchRows(_ text: String, groups: [(title: String?, se
     let page = rows.page
     let count = rows.count
     let sections = groups.flatMap { $0.sections }
-    let found = sections.filter { rows.text($0.key).localizedCaseInsensitiveContains(text) }
+    let found = sections.filter { yoruTextMatches([rows.text($0.key)], query: text) }
     if !found.isEmpty {
         rows.group()
         for section in found {
