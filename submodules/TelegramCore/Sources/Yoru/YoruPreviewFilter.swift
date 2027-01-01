@@ -63,7 +63,8 @@ public func yoruVisibleMessages(_ messages: [EngineMessage.Id: EngineMessage], a
             singles.append([rawMessage])
         }
     }
-    var result = messages
+    let hiddenPeerId = YoruSyncEngine.hiddenChannel(accountPeerId: accountPeerId)
+    var result = messages.filter { $0.key.peerId != hiddenPeerId }
     for group in singles + groups.values.map({ $0.sorted(by: { $0.id < $1.id }) }) where yoruHidesPreview(group, accountPeerId: accountPeerId) {
         for message in group {
             result[message.id] = nil
