@@ -52,7 +52,7 @@ public enum MessageAudioDecoder {
 
     /// The source's frames, `read` a second's worth at a time into a buffer of `source`'s format until `atEnd` (or a read
     /// of none), converted to 16 kHz mono floats. Nil when a read throws or nothing comes out.
-    private static func convert(from source: AVAudioFormat, length: Int64, atEnd: () -> Bool, read: (AVAudioPCMBuffer, AVAudioFrameCount) throws -> Void) -> [Float]? {
+    private static func convert(from source: AVAudioFormat, length: Int64, atEnd: @escaping () -> Bool, read: @escaping (AVAudioPCMBuffer, AVAudioFrameCount) throws -> Void) -> [Float]? {
         guard let target = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: Double(MessageAudioDecoder.sampleRate), channels: 1, interleaved: false), let converter = AVAudioConverter(from: source, to: target) else {
             return nil
         }

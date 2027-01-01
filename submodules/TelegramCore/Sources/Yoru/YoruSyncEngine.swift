@@ -668,7 +668,7 @@ public final class YoruSyncEngine {
         }
         let media = Api.InputMedia.inputMediaUploadedDocument(.init(flags: 1 << 4, file: file, thumb: nil, mimeType: "application/octet-stream", attributes: [.documentAttributeFilename(.init(fileName: name))], stickers: nil, videoCover: nil, videoTimestamp: nil, ttlSeconds: nil))
         let account = self.account
-        return self.network.request(Api.functions.messages.sendMedia(flags: flags, peer: inputPeer, replyTo: nil, media: media, message: caption, randomId: Int64.random(in: Int64.min ... Int64.max), replyMarkup: nil, entities: entities, scheduleDate: scheduleDate, scheduleRepeatPeriod: nil, sendAs: nil, quickReplyShortcut: nil, effect: nil, allowPaidStars: nil, suggestedPost: nil))
+        return self.network.request(Api.functions.messages.sendMedia(flags: flags, peer: inputPeer, replyTo: nil, media: media, message: caption, transcriptionTimestamps: nil, randomId: Int64.random(in: Int64.min ... Int64.max), replyMarkup: nil, entities: entities, scheduleDate: scheduleDate, scheduleRepeatPeriod: nil, sendAs: nil, quickReplyShortcut: nil, effect: nil, allowPaidStars: nil, suggestedPost: nil))
         |> map { updates -> Bool in
             account?.stateManager.addUpdates(updates)
             return true
