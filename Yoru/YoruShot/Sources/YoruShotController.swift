@@ -98,6 +98,7 @@ public func yoruPresentMessageShot(context: AccountContext, messageIds: [EngineM
                 username: author?.addressName,
                 avatar: author.flatMap { avatars[$0.id] },
                 color: UIColor(rgb: yoruAuthorColors[Int(abs(authorValue) % Int64(yoruAuthorColors.count))]),
+                nameColor: yoruAuthorNameColor(context: context, peer: author, isDark: presentationData.theme.overallDarkAppearance),
                 text: message.text,
                 entities: entities,
                 image: image,
@@ -111,6 +112,17 @@ public func yoruPresentMessageShot(context: AccountContext, messageIds: [EngineM
         navigationController.overrideUserInterfaceStyle = isDark ? .dark : .light
         controller.present(navigationController, animated: true)
     })
+}
+
+private func yoruAuthorNameColor(context: AccountContext, peer: EnginePeer?, isDark: Bool) -> UIColor {
+    switch peer?.nameColor {
+    case let .preset(color):
+        return context.peerNameColors.get(color, dark: isDark).main
+    case let .collectible(color):
+        return color.peerNameColors(dark: isDark).main
+    default:
+        return context.peerNameColors.get(.blue, dark: isDark).main
+    }
 }
 
 private final class YoruShotController: UIViewController {
@@ -168,15 +180,13 @@ private final class YoruShotController: UIViewController {
 
     private func updateToolbar() {
         let flexible = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
-        var buttons = [
+        let buttons = [
             self.option(.style, icon: "rectangle.3.group", titles: ["shot.style.0", "shot.style.1", "shot.style.2"]),
             self.option(.background, icon: "paintpalette", titles: (0 ... 6).map { "shot.background.\($0)" }),
             self.option(.avatars, icon: "person.crop.circle", titles: (0 ... 3).map { "shot.avatars.\($0)" }),
             self.option(.names, icon: "textformat", titles: (0 ... 2).map { "shot.names.\($0)" }),
+            self.option(.hideDate, icon: "clock", titles: ["shot.date.0", "shot.date.1"]),
         ]
-        if YoruShotSettings.shared.value(.style) != 0 {
-            buttons.append(self.option(.hideDate, icon: "clock", titles: ["shot.date.0", "shot.date.1"]))
-        }
         var items: [UIBarButtonItem] = []
         for button in buttons {
             if !items.isEmpty {

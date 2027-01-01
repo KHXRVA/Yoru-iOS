@@ -178,7 +178,7 @@ func yoruSeedDemoAccount(transaction: Transaction) -> AuthorizedAccountState {
     })
     transaction.replaceContactPeerIds(Set([alice.id]))
     let remote = """
-    {"t": \(now), "bots": [], "support": "", "versions": {}, "badges": [
+    {"t": \(now), "push": "https://push.example", "bots": [], "support": "", "versions": {}, "badges": [
     {"id": "dev", "icon": "torii", "color": "E5383B", "ru": "{name} делает Yoru", "en": "{name} makes Yoru"},
     {"id": "sup", "icon": "heart", "color": "B57BFF", "ru": "{name} поддерживает Yoru", "en": "{name} supports Yoru"}],
     "people": {"dev": [\(me.id.id._internalGetInt64Value())], "sup": [\(alice.id.id._internalGetInt64Value())]},

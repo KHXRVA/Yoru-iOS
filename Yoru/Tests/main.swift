@@ -250,9 +250,33 @@ let desktopMovie = joined(
 check(yoruRoundVideoOrigin(appleMovie) == "iOS" && yoruRoundVideoOrigin(desktopMovie) == "Desktop", "where a round video was sent from")
 check(yoruRoundVideoOrigin(Data(appleMovie.dropLast(3))) == nil && yoruRoundVideoOrigin(joined(appleMovie, box("moof", Data()))) == nil && yoruRoundVideoOrigin(Data()) == nil, "unknown round videos")
 
+let notify = YoruNotifySettings.shared
+check(notify.mode == .connection && notify.keepsConnection && notify.remindsWhenClosed && notify.subscription == nil && notify.chosenToken == nil, "notifications keep the connection by default")
+let pushLink = URL(string: "yoru://push?d=eyJlbmRwb2ludCI6ICJodHRwczovL3dlYi5wdXNoLmFwcGxlLmNvbS9RQWJjLV8xIiwgImtleXMiOiB7InAyNTZkaCI6ICJCQUFCQWdNRUJRWUhDQWtLQ3d3TkRnOFFFUklURkJVV0Z4Z1pHaHNjSFI0ZklDRWlJeVFsSmljb0tTb3JMQzB1THpBeE1qTTBOVFkzT0RrNk96dzlQajg9IiwgImF1dGgiOiAiQUFFQ0F3UUZCZ2NJQ1FvTERBME9EdyJ9fQ")!
+let subscription = YoruWebPushSubscription(link: pushLink)
+check(subscription?.endpoint == "https://web.push.apple.com/QAbc-_1" && subscription?.auth == "AAECAwQFBgcICQoLDA0ODw", "a push link")
+check(YoruWebPushSubscription(link: URL(string: "yoru://push?d=eyJlbmRwb2ludCI6ICJodHRwczovL2V2aWwuZXhhbXBsZS9wdXNoLmFwcGxlLmNvbSIsICJrZXlzIjogeyJwMjU2ZGgiOiAiQkFBQkFnTUVCUVlIQ0FrS0N3d05EZzhRRVJJVEZCVVdGeGdaR2hzY0hSNGZJQ0VpSXlRbEppY29LU29yTEMwdUx6QXhNak0wTlRZM09EazZPenc5UGo4IiwgImF1dGgiOiAiQUFFQ0F3UUZCZ2NJQ1FvTERBME9EdyJ9fQ")!) == nil && YoruWebPushSubscription(link: URL(string: "yoru://push?d=AAAA")!) == nil && YoruWebPushSubscription(link: URL(string: "yoru://open?p=5")!) == nil, "foreign push links")
+check(!notify.isPairing(now: 5000), "no pairing yet")
+notify.beginPairing(now: 5000)
+check(notify.isPairing(now: 5010) && !notify.isPairing(now: 4000) && !notify.isPairing(now: 9000), "pairing takes an hour")
+notify.mode = .web
+notify.setSubscription(subscription)
+check(!notify.isPairing(now: 5010) && notify.chosenToken == nil && notify.keepsConnection, "no relay, so the connection stays")
+remote.update(Data(remoteText.replacingOccurrences(of: "\"off\": [", with: "\"push\": \"https://push.example/\", \"off\": [").utf8), certificate: 2, now: 1000)
+check(remote.pushRelay == "https://push.example" && notify.chosenToken == "{\"endpoint\":\"https://push.example/w/aHR0cHM6Ly93ZWIucHVzaC5hcHBsZS5jb20vUUFiYy1fMQ\",\"keys\":{\"auth\":\"AAECAwQFBgcICQoLDA0ODw\",\"p256dh\":\"BAABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8\"}}" && !notify.keepsConnection, "a push token")
+notify.setRejected(notify.chosenToken)
+check(notify.isRejected && notify.keepsConnection, "a rejected token brings the connection back")
+notify.setSubscription(subscription)
+check(!notify.isRejected, "a new subscription is not rejected")
+notify.mode = .system
+check(!notify.keepsConnection && notify.chosenToken == nil, "regular notifications only")
+let chatLink = YoruChatLink(link: URL(string: "yoru://open?u=5&c=77&m=12&t=3")!)
+check(chatLink?.accountId == 5 && chatLink?.peer == .channel(77) && chatLink?.messageId == 12 && chatLink?.threadId == 3 && YoruChatLink(link: URL(string: "yoru://open?p=-4")!)?.peer == nil && YoruChatLink(link: pushLink) == nil, "chat links")
+
 yoruResetSettings()
 check(YoruFlag.keepOneTimeMedia.isOn && !YoruFlag.pinnedReactionsInChannels.isOn && !YoruGhostSettings.shared.isGhostModeActive, "reset returns the defaults")
 check(YoruRemote.shared.badge(id: 34) != nil && YoruRemote.shared.certificate == 2, "reset keeps the remote settings")
+check(notify.mode == .connection && notify.subscription == subscription, "reset keeps the push subscription")
 
 print(failures == 0 ? "All checks passed" : "\(failures) failed")
 exit(failures == 0 ? 0 : 1)

@@ -7,7 +7,7 @@ import YoruSettings
 import YoruSync
 
 private let yoruSyncPollInterval: Double = 60.0
-private let yoruSyncTextDelay: Int32 = 12
+private let yoruSyncPacketDelay: Int32 = 12
 private let yoruSyncMediaDelay: Int32 = 30
 private let yoruSyncMaxFileSize: Int64 = 2_000_000_000
 
@@ -58,6 +58,7 @@ public final class YoruSyncEngine {
 
     private static let engines = Atomic<[PeerId: YoruSyncEngine]>(value: [:])
     private static let channels = Atomic<[PeerId: PeerId]>(value: [:])
+    private static let hiddenChannels = Atomic<[PeerId: PeerId]>(value: [:])
 
     static func start(account: Account) {
         let engine = YoruSyncEngine(account: account)
@@ -80,6 +81,10 @@ public final class YoruSyncEngine {
             return false
         }
         return self.channels.with { $0.values.contains(peerId) }
+    }
+
+    static func hiddenChannel(accountPeerId: PeerId) -> PeerId? {
+        return self.hiddenChannels.with { $0[accountPeerId] }
     }
 
     static func deleted(accountPeerId: PeerId, message: Message, date: Int32) {
@@ -138,6 +143,7 @@ public final class YoruSyncEngine {
     private var isSending = false
     private var isUploading = false
     private var downloads: [Download] = []
+    private var packets: [Int32: Data] = [:]
     private var isDownloading = false
     private let disposables = DisposableSet()
 
@@ -224,12 +230,18 @@ public final class YoruSyncEngine {
         self.isUploading = false
         self.isDownloading = false
         self.downloads.removeAll()
+        self.packets.removeAll()
         let isActive = self.config?.isOn == true && self.key != nil
         let accountPeerId = self.accountPeerId
         let channelId = self.key.flatMap { PeerId(namespace: Namespaces.Peer.CloudChannel, id: PeerId.Id._internalFromInt64Value($0.channelId)) }
         let _ = YoruSyncEngine.channels.modify { channels in
             var channels = channels
             channels[accountPeerId] = isActive ? channelId : nil
+            return channels
+        }
+        let _ = YoruSyncEngine.hiddenChannels.modify { channels in
+            var channels = channels
+            channels[accountPeerId] = channelId
             return channels
         }
         if isActive, let key = self.key {
@@ -294,9 +306,7 @@ public final class YoruSyncEngine {
         self.queue.async {
             if self.config?.isOn == true, let codec = self.codec, let state = self.state, let inputPeer = self.inputPeer {
                 let packet = YoruSyncPacket(dev: state.dev, name: YoruSyncEngine.deviceName, os: "ios", time: Int32(yoruSyncNow()), cur: state.cursor, ev: [YoruSyncEvent(kind: .bye)])
-                for text in codec.encode(packet) {
-                    let _ = self.send(text: text, media: nil, inputPeer: inputPeer.peer).start()
-                }
+                let _ = self.send(packet: packet, codec: codec, inputPeer: inputPeer.peer).start()
             }
             self.config = nil
             self.key = nil
@@ -503,8 +513,51 @@ public final class YoruSyncEngine {
         }
         let post = posts[index]
         let rest = Array(posts[(index + 1)...])
+        if let data = self.packets[post.id] {
+            self.process(codec.decodeFile(data, postId: post.id), post: post, rest: rest, needs: needs, completion: completion)
+        } else if let file = post.file, YoruSyncCodec.isPacketFile(name: file.fileName, size: file.size) {
+            self.perform(self.load(file: file), { engine, data in
+                if let data {
+                    if engine.packets.count > 100 {
+                        engine.packets.removeAll()
+                    }
+                    engine.packets[post.id] = data
+                    engine.process(codec.decodeFile(data, postId: post.id), post: post, rest: rest, needs: needs, completion: completion)
+                } else {
+                    engine.state?.waiting(post.id, time: post.date)
+                    engine.process(posts: rest, needs: needs, completion: completion)
+                }
+            })
+        } else {
+            self.process(codec.decode(post.text, postId: post.id), post: post, rest: rest, needs: needs, completion: completion)
+        }
+    }
+
+    private func load(file: TelegramMediaFile) -> Signal<Data?, NoError> {
+        let mediaBox = self.postbox.mediaBox
+        let resource = file.resource
+        return fetchedMediaResource(mediaBox: mediaBox, userLocation: .other, userContentType: .file, reference: .standalone(resource: resource))
+        |> ignoreValues
+        |> `catch` { _ -> Signal<Never, NoError> in
+            return .complete()
+        }
+        |> map { _ -> Data? in
+        }
+        |> then(Signal<Data?, NoError> { subscriber in
+            Queue.concurrentBackgroundQueue().async {
+                let data = mediaBox.completedResourcePath(resource).flatMap { try? Data(contentsOf: URL(fileURLWithPath: $0)) }
+                let _ = mediaBox.removeCachedResources([resource.id], force: true).start()
+                subscriber.putNext(data)
+                subscriber.putCompletion()
+            }
+            return EmptyDisposable
+        })
+        |> timeout(60.0, queue: Queue.concurrentDefaultQueue(), alternate: .single(nil))
+    }
+
+    private func process(_ content: YoruSyncPost, post: YoruSyncChannelPost, rest: [YoruSyncChannelPost], needs: [(key: String, dev: String)], completion: @escaping (YoruSyncEngine, [(key: String, dev: String)]) -> Void) {
         let now = yoruSyncNow()
-        switch codec.decode(post.text, postId: post.id) {
+        switch content {
         case .foreign:
             self.state?.passed(post.id)
         case .partial:
@@ -560,7 +613,7 @@ public final class YoruSyncEngine {
         }
         self.isSending = true
         self.saveState()
-        self.sendParts(codec.encode(packet), inputPeer: inputPeer, completion: { engine, isSuccess in
+        self.perform(self.send(packet: packet, codec: codec, inputPeer: inputPeer), { engine, isSuccess in
             engine.isSending = false
             if isSuccess {
                 engine.state?.sent(packet, now: yoruSyncNow())
@@ -573,42 +626,49 @@ public final class YoruSyncEngine {
         })
     }
 
-    private func sendParts(_ parts: [String], inputPeer: Api.InputPeer, completion: @escaping (YoruSyncEngine, Bool) -> Void) {
-        guard let text = parts.first else {
-            completion(self, true)
-            return
+    private func send(packet: YoruSyncPacket, codec: YoruSyncCodec, inputPeer: Api.InputPeer) -> Signal<Bool, NoError> {
+        guard let (name, data) = codec.encodeFile(packet) else {
+            return .single(false)
         }
-        let rest = Array(parts.dropFirst())
-        let signal = self.send(text: text, media: nil, inputPeer: inputPeer)
-        |> mapToSignal { result -> Signal<Bool, NoError> in
-            return .single(result)
-            |> delay(rest.isEmpty ? 0.0 : 1.0, queue: Queue.concurrentDefaultQueue())
-        }
-        self.perform(signal, { engine, isSuccess in
-            if isSuccess {
-                engine.sendParts(rest, inputPeer: inputPeer, completion: completion)
-            } else {
-                completion(engine, false)
+        return self.upload(source: .data(data), size: Int64(data.count))
+        |> mapToSignal { [weak self] inputFile -> Signal<Bool, NoError> in
+            guard let self, let inputFile else {
+                return .single(false)
             }
-        })
+            return self.send(file: inputFile, name: name, caption: "", delay: yoruSyncPacketDelay, inputPeer: inputPeer)
+        }
     }
 
-    private func send(text: String, media: Api.InputMedia?, inputPeer: Api.InputPeer) -> Signal<Bool, NoError> {
+    private func upload(source: MultipartUploadSource, size: Int64?) -> Signal<Api.InputFile?, NoError> {
+        return multipartUpload(network: self.network, postbox: self.postbox, source: source, encrypt: false, tag: nil, hintFileSize: size, hintFileIsLarge: false, forceNoBigParts: false)
+        |> mapToSignal { result -> Signal<Api.InputFile, MultipartUploadError> in
+            if case let .inputFile(inputFile) = result {
+                return .single(inputFile)
+            }
+            return .complete()
+        }
+        |> take(1)
+        |> map(Optional.init)
+        |> `catch` { _ -> Signal<Api.InputFile?, NoError> in
+            return .single(nil)
+        }
+    }
+
+    private func send(file: Api.InputFile, name: String, caption: String, delay: Int32, inputPeer: Api.InputPeer) -> Signal<Bool, NoError> {
         var flags: Int32 = 1 << 5
         var scheduleDate: Int32?
         if YoruGhostSettings.current(accountId: self.accountPeerId.toInt64()).suppressOnlineStatus {
             flags |= 1 << 10
-            scheduleDate = Int32(yoruSyncNow()) + (media == nil ? yoruSyncTextDelay : yoruSyncMediaDelay)
+            scheduleDate = Int32(yoruSyncNow()) + delay
         }
-        let randomId = Int64.random(in: Int64.min ... Int64.max)
-        let request: Signal<Api.Updates, MTRpcError>
-        if let media {
-            request = self.network.request(Api.functions.messages.sendMedia(flags: flags, peer: inputPeer, replyTo: nil, media: media, message: text, randomId: randomId, replyMarkup: nil, entities: nil, scheduleDate: scheduleDate, scheduleRepeatPeriod: nil, sendAs: nil, quickReplyShortcut: nil, effect: nil, allowPaidStars: nil, suggestedPost: nil))
-        } else {
-            request = self.network.request(Api.functions.messages.sendMessage(flags: flags | (1 << 1), peer: inputPeer, replyTo: nil, message: text, randomId: randomId, replyMarkup: nil, entities: nil, scheduleDate: scheduleDate, scheduleRepeatPeriod: nil, sendAs: nil, quickReplyShortcut: nil, effect: nil, allowPaidStars: nil, suggestedPost: nil, richMessage: nil))
+        var entities: [Api.MessageEntity]?
+        if !caption.isEmpty {
+            flags |= 1 << 3
+            entities = [.messageEntitySpoiler(.init(offset: 0, length: Int32(caption.utf16.count)))]
         }
+        let media = Api.InputMedia.inputMediaUploadedDocument(.init(flags: 1 << 4, file: file, thumb: nil, mimeType: "application/octet-stream", attributes: [.documentAttributeFilename(.init(fileName: name))], stickers: nil, videoCover: nil, videoTimestamp: nil, ttlSeconds: nil))
         let account = self.account
-        return request
+        return self.network.request(Api.functions.messages.sendMedia(flags: flags, peer: inputPeer, replyTo: nil, media: media, message: caption, randomId: Int64.random(in: Int64.min ... Int64.max), replyMarkup: nil, entities: entities, scheduleDate: scheduleDate, scheduleRepeatPeriod: nil, sendAs: nil, quickReplyShortcut: nil, effect: nil, allowPaidStars: nil, suggestedPost: nil))
         |> map { updates -> Bool in
             account?.stateManager.addUpdates(updates)
             return true
@@ -626,10 +686,8 @@ public final class YoruSyncEngine {
         self.isUploading = true
         let mediaBox = self.postbox.mediaBox
         let file = TempBox.shared.tempFile(fileName: yoruSyncRandomId() + ".yoru")
-        let network = self.network
-        let postbox = self.postbox
         let maxFileSize = self.maxFileSize
-        let prepared = postbox.transaction { transaction -> String? in
+        let prepared = self.postbox.transaction { transaction -> String? in
             return transaction.getMessage(messageId).flatMap { yoruSyncMainMedia($0) }.flatMap { mediaBox.completedResourcePath($0.resource) }
         }
         |> deliverOn(Queue.concurrentBackgroundQueue())
@@ -644,24 +702,12 @@ public final class YoruSyncEngine {
             guard let self, let size, let caption = codec.encode(YoruSyncMediaHeader(dev: dev, k: key, size: size)) else {
                 return .single(false)
             }
-            return multipartUpload(network: network, postbox: postbox, source: .tempFile(file), encrypt: false, tag: nil, hintFileSize: fileSize(file.path), hintFileIsLarge: false, forceNoBigParts: false)
-            |> mapToSignal { result -> Signal<Api.InputFile, MultipartUploadError> in
-                if case let .inputFile(inputFile) = result {
-                    return .single(inputFile)
-                }
-                return .complete()
-            }
-            |> take(1)
-            |> map(Optional.init)
-            |> `catch` { _ -> Signal<Api.InputFile?, NoError> in
-                return .single(nil)
-            }
+            return self.upload(source: .tempFile(file), size: fileSize(file.path))
             |> mapToSignal { [weak self] inputFile -> Signal<Bool, NoError> in
                 guard let self, let inputFile else {
                     return .single(false)
                 }
-                let media = Api.InputMedia.inputMediaUploadedDocument(.init(flags: 1 << 4, file: inputFile, thumb: nil, mimeType: "application/octet-stream", attributes: [.documentAttributeFilename(.init(fileName: yoruSyncRandomId() + ".yoru"))], stickers: nil, videoCover: nil, videoTimestamp: nil, ttlSeconds: nil))
-                return self.send(text: caption, media: media, inputPeer: inputPeer)
+                return self.send(file: inputFile, name: yoruSyncRandomId() + ".yoru", caption: caption, delay: yoruSyncMediaDelay, inputPeer: inputPeer)
             }
         }
         self.perform(uploaded, { engine, isSuccess in

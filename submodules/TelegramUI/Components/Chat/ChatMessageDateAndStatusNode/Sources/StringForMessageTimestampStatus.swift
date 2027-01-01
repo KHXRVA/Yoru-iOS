@@ -140,6 +140,12 @@ public func stringForMessageTimestampStatus(
     }
     
     var format = format
+    if let attribute = message.attributes.first(where: { $0 is YoruShotMessageAttribute }) as? YoruShotMessageAttribute {
+        if attribute.hidesDate {
+            return ""
+        }
+        format = .regular
+    }
     var timestamp: Int32
     var isFullEditedDate = false
     if let scheduleTime = message.scheduleTime {

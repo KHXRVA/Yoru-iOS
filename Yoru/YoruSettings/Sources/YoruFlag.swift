@@ -38,15 +38,12 @@ public enum YoruFlag: String, CaseIterable {
     case webAppsAsAndroid
     case hideFilteredFromCounter
     case ghostPerAccount
-    case backgroundNotifications
     case showForwardsCount
     case tapToRunWidgets
     case hideWallet
 
     public var remoteFeature: YoruRemote.Feature? {
         switch self {
-        case .backgroundNotifications:
-            return .background
         case .pinnedReactionsInChats, .pinnedReactionsInChannels:
             return .reactions
         case .improveLinks:

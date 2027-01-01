@@ -17,6 +17,10 @@ public final class YoruSyncCodec {
     private static let packetPrefix = "YORU1"
     private static let mediaPrefix = "YORU1M"
     private static let partSize = 2900
+    private static let fileMagic = Data("YORUPKT1".utf8)
+    private static let fileSuffix = ".yorusync"
+    private static let fileIdSize = 12
+    private static let maxFileSize: Int64 = 4 * 1024 * 1024
 
     private struct Parts {
         var values: [Int: Data] = [:]
@@ -66,6 +70,33 @@ public final class YoruSyncCodec {
         return pieces.enumerated().map { index, piece in
             return "\(YoruSyncCodec.packetPrefix):\(id):\(index + 1):\(pieces.count):\(piece.yoruSyncBase64)"
         }
+    }
+
+    public func encodeFile(_ packet: YoruSyncPacket) -> (name: String, data: Data)? {
+        return self.encodeFile(packet, id: yoruSyncRandomId(), nonce: yoruSyncRandomData(12))
+    }
+
+    func encodeFile(_ packet: YoruSyncPacket, id: String, nonce: Data) -> (name: String, data: Data)? {
+        guard id.utf8.count == YoruSyncCodec.fileIdSize, let data = self.seal(packet, prefix: YoruSyncCodec.packetPrefix, id: id, nonce: nonce) else {
+            return nil
+        }
+        return (id + YoruSyncCodec.fileSuffix, YoruSyncCodec.fileMagic + Data(id.utf8) + data)
+    }
+
+    public static func isPacketFile(name: String?, size: Int64?) -> Bool {
+        return name?.hasSuffix(self.fileSuffix) == true && (size ?? 0) <= self.maxFileSize
+    }
+
+    public func decodeFile(_ data: Data, postId: Int32) -> YoruSyncPost {
+        let headerSize = YoruSyncCodec.fileMagic.count + YoruSyncCodec.fileIdSize
+        guard data.count > headerSize, data.prefix(YoruSyncCodec.fileMagic.count) == YoruSyncCodec.fileMagic else {
+            return .foreign
+        }
+        let id = String(decoding: data.dropFirst(YoruSyncCodec.fileMagic.count).prefix(YoruSyncCodec.fileIdSize), as: UTF8.self)
+        guard let packet = self.open(YoruSyncPacket.self, Data(data.dropFirst(headerSize)), prefix: YoruSyncCodec.packetPrefix, id: id), packet.v == 1 else {
+            return .unreadable
+        }
+        return .packet(packet, postIds: [postId])
     }
 
     public func encode(_ header: YoruSyncMediaHeader) -> String? {

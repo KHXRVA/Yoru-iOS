@@ -135,6 +135,7 @@ jobs:
           done
           mv build/artifacts/Swiftgram.ipa build/artifacts/Yoru.ipa
           python3 build-system/yoru/check_fixups.py build/artifacts/Yoru.ipa | tee -a build.log
+          (cd build-system/yoru && zip -q ../../build/artifacts/Yoru.ipa iTunesArtwork)
           ls -l build/artifacts
 
       - name: Compress the app

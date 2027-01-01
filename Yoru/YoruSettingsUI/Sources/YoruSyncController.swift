@@ -14,7 +14,7 @@ import YoruSync
 private let yoruSyncSizes = [0, 200, 50, 10, -1]
 
 func yoruSyncController(context: AccountContext) -> ViewController {
-    return yoruPageController(context: context, title: { yoruText("sync", $0) }, observes: YoruSyncEngine.didChangeNotification, rows: { rows in
+    return yoruPageController(context: context, title: { yoruText("sync", $0) }, observes: [YoruSyncEngine.didChangeNotification], rows: { rows in
         guard let engine = YoruSyncEngine.current(accountPeerId: context.account.peerId) else {
             return
         }
@@ -153,7 +153,7 @@ private func yoruSyncConnect(context: AccountContext, channel: EnginePeer, conne
 }
 
 private func yoruSyncCreateChannel(context: AccountContext, page: YoruPage, connect: @escaping (String) -> Void) {
-    let _ = (context.engine.peers.createChannel(title: "Yoru Sync", description: nil)
+    let _ = (context.engine.peers.createChannel(title: "Yoru Sync", description: yoruText("sync.channel.about", page.lang))
     |> deliverOnMainQueue).start(next: { peerId in
         let _ = context.engine.peers.updatePeerMuteSetting(peerId: peerId, threadId: nil, muteInterval: Int32.max).start()
         let _ = context.engine.peers.updatePeersGroupIdInteractively(peerIds: [peerId], groupId: .archive).start()

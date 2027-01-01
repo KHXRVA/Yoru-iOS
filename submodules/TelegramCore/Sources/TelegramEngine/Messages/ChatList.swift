@@ -646,6 +646,16 @@ extension EngineChatList.GroupItem {
     }
 }
 
+private extension EngineChatList.GroupItem {
+    func yoruWithout(_ peerId: EnginePeer.Id) -> EngineChatList.GroupItem? {
+        let items = self.items.filter { $0.peer.peerId != peerId }
+        if items.count == self.items.count {
+            return self
+        }
+        return items.isEmpty ? nil : EngineChatList.GroupItem(id: self.id, topMessage: self.topMessage?.id.peerId == peerId ? nil : self.topMessage, items: items, unreadCount: self.unreadCount)
+    }
+}
+
 extension EngineChatList.AdditionalItem.PromoInfo {
     convenience init(_ item: PromoChatListItem) {
         let content: EngineChatList.AdditionalItem.PromoInfo.Content
@@ -720,9 +730,15 @@ public extension EngineChatList {
             }
         }
 
+        var groupItems = view.groupEntries.map(EngineChatList.GroupItem.init)
+        if let hiddenPeerId = YoruSyncEngine.hiddenChannel(accountPeerId: accountPeerId) {
+            items.removeAll(where: { $0.renderedPeer.peerId == hiddenPeerId })
+            groupItems = groupItems.compactMap { $0.yoruWithout(hiddenPeerId) }
+        }
+
         self.init(
             items: items,
-            groupItems: view.groupEntries.map(EngineChatList.GroupItem.init),
+            groupItems: groupItems,
             additionalItems: view.additionalItemEntries.compactMap(EngineChatList.AdditionalItem.init),
             hasEarlier: view.earlierIndex != nil,
             hasLater: view.laterIndex != nil,

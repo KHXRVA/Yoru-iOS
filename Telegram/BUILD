@@ -325,10 +325,10 @@ filegroup(
 
 # MARK: Swiftgram alternative icons
 alternate_icon_folders = [
-    "YoruDefault",
-    "YoruEye",
-    "YoruBlade",
-    "YoruWings",
+    "Icon1Torii",
+    "Icon2Eye",
+    "Icon3Blade",
+    "Icon4Wings",
 ]
 #
 
@@ -351,6 +351,11 @@ composer_icon_folders = ["Yoru"] # MARK: Swiftgram
         ]),
     ) for name in composer_icon_folders
 ]
+
+filegroup(
+    name = "YoruIcon",
+    srcs = ["Telegram-iOS/YoruIcon/Yoru60x60@3x.png"],
+)
 
 filegroup(
     name = "LaunchScreen",
@@ -449,6 +454,7 @@ plist_fragment(
             <key>CFBundleURLSchemes</key>
             <array>
                 <string>sg</string>
+                <string>yoru</string>
             </array>
         </dict>
     </array>
@@ -2224,6 +2230,7 @@ ios_application(
     resources = [
         ":LaunchScreen",
         #":DefaultAppIcon",
+        ":YoruIcon",
     ] + ([":WidgetRuntimeExtension_ExtensionPoint"] if telegram_has_widget_runtime_extension else []),
     frameworks = [
         ":MtProtoKitFramework",

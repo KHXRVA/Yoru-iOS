@@ -1,97 +1,177 @@
 import Foundation
 import UIKit
-import UserNotifications
 import Display
 import SwiftSignalKit
 import TelegramCore
 import TelegramPresentationData
 import TelegramStringFormatting
 import AccountContext
-import SGSettingsUI
 import YoruPeerMenu
-import PeerAllowedReactionsScreen
 import QrCodeUI
 import YoruSettings
 
+private struct YoruSettingsSection {
+    let key: String
+    let symbol: String
+    let color: UInt32
+    let label: String
+    let rows: ((YoruRows) -> Void)?
+    let open: () -> ViewController
+
+    init(_ key: String, _ symbol: String, _ color: UInt32, label: String = "", rows: ((YoruRows) -> Void)? = nil, open: @escaping () -> ViewController) {
+        self.key = key
+        self.symbol = symbol
+        self.color = color
+        self.label = label
+        self.rows = rows
+        self.open = open
+    }
+}
+
 public func yoruSettingsController(context: AccountContext) -> ViewController {
-    return yoruPageController(context: context, title: { _ in "Yoru" }, observes: YoruSyncEngine.didChangeNotification, rows: { rows in
-        let page = rows.page
-        let ghost = YoruGhostSettings.current(accountId: context.account.peerId.toInt64())
+    let state = YoruSettingsState(context: context)
+    var query = ""
+    return yoruPageController(context: context, title: { _ in "Yoru" }, observes: [YoruSyncEngine.didChangeNotification, yoruSettingsStateDidChangeNotification, yoruSettingsDidChangeNotification], rows: { rows in
         rows.group()
-        rows.toggle("ghost.enable", ghost.isGhostModeActive) { yoruSetGhostMode($0, context: context) }
-        rows.group()
-        rows.link("ghost.settings") { page.push(yoruGhostController(context: context)) }
-        rows.link("saving") { page.push(yoruSavingController(context: context)) }
-        rows.link("media") { page.push(yoruMediaController(context: context)) }
-        rows.link("filters") { page.push(yoruFiltersController(context: context)) }
-        let syncLabel = YoruRemote.shared.isOff(.sync) ? "remote.off.label" : YoruSyncEngine.current(accountPeerId: context.account.peerId)?.status.isOn == true ? "sync.on" : "filters.off"
-        rows.link("sync", label: rows.text(syncLabel)) { page.push(yoruSyncController(context: context)) }
-        rows.group()
-        rows.link("appearance") { page.push(yoruAppearanceController(context: context)) }
-        rows.link("plugins", label: YoruRemote.shared.isOff(.plugins) ? rows.text("remote.off.label") : "") { page.push(yoruPluginsController(context: context)) }
-        rows.link("general") { page.push(yoruGeneralController(context: context)) }
-        rows.link("more") { page.push(sgSettingsController(context: context)) }
-        rows.link("other") { page.push(yoruOtherController(context: context)) }
-        rows.group()
-        rows.link("channel", label: "@YoruGram") {
-            page.open("YoruGram")
+        rows.input(query, placeholder: "settings.search") { query = $0 }
+        let groups = yoruSettingsSections(context: context, state: state, lang: rows.lang)
+        let text = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        if text.isEmpty {
+            yoruSettingsRootRows(context: context, groups: groups, rows: rows)
+        } else {
+            yoruSettingsSearchRows(text, groups: groups, rows: rows)
         }
     })
 }
 
-private func yoruGhostController(context: AccountContext) -> ViewController {
-    return yoruPageController(context: context, title: { yoruText("ghost", $0) }, rows: { rows in
-        let ghost = YoruGhostSettings.current(accountId: context.account.peerId.toInt64())
-        rows.group()
-        rows.toggle("ghost.enable", ghost.isGhostModeActive) { yoruSetGhostMode($0, context: context) }
-        rows.group()
-        rows.toggle("ghost.read", ghost.value(.hideReadMessages)) { ghost.set(.hideReadMessages, $0) }
-        rows.toggle("ghost.stories", ghost.value(.hideReadStories)) { ghost.set(.hideReadStories, $0) }
-        rows.toggle("ghost.online", ghost.value(.hideOnline)) { ghost.set(.hideOnline, $0) }
-        rows.toggle("ghost.typing", ghost.value(.hideTyping)) { ghost.set(.hideTyping, $0) }
-        rows.toggle("ghost.offline", ghost.value(.automaticOffline)) { ghost.set(.automaticOffline, $0) }
-        rows.notice("ghost.note")
-        rows.group()
-        rows.toggle("ghost.markRead", ghost.markReadAfterAction) { ghost.markReadAfterAction = $0 }
-        rows.notice("ghost.markRead.note")
-        rows.group()
-        rows.toggle("ghost.schedule", ghost.value(.useScheduledMessages)) { ghost.useScheduledMessages = $0 }
-        rows.notice("ghost.schedule.note")
-        rows.group()
-        rows.choice("ghost.silent", titles: ["ghost.silent.never", "ghost.silent.ghost", "ghost.silent.always"].map { rows.text($0) }, selected: ghost.sendWithoutSound.rawValue) { index in
-            ghost.sendWithoutSound = YoruGhostSettings.SendWithoutSound(rawValue: index) ?? .never
+private func yoruSettingsRootRows(context: AccountContext, groups: [(title: String?, sections: [YoruSettingsSection])], rows: YoruRows) {
+    let page = rows.page
+    let ghost = YoruGhostSettings.current(accountId: context.account.peerId.toInt64())
+    rows.group()
+    rows.toggle("ghost.enable", ghost.isGhostModeActive) { yoruSetGhostMode($0, context: context) }
+    yoruStreamerRow(rows)
+    for group in groups {
+        rows.group(group.title)
+        for section in group.sections {
+            rows.link(section.key, icon: yoruSymbolIcon(section.symbol, section.color), label: section.label) { page.push(section.open()) }
         }
-        rows.group()
-        rows.flag(.suggestGhostForStories)
-        rows.flag(.ghostByFocus)
-        rows.notice("flag.ghostByFocus.note")
-        rows.group()
-        rows.flag(.ghostPerAccount, changed: { [weak page = rows.page] in page?.refresh() })
-        rows.notice("flag.ghostPerAccount.note")
-    })
+    }
+    rows.group()
+    rows.link("channel", icon: yoruSymbolIcon("megaphone.fill", 0x34aadc), label: "@YoruGram") { page.open("YoruGram") }
 }
 
-private func yoruSavingController(context: AccountContext) -> ViewController {
-    return yoruPageController(context: context, title: { yoruText("saving", $0) }, rows: { rows in
-        let save = YoruSaveSettings.shared
-        let deleted = YoruDeletedSettings.shared
+private func yoruSettingsSearchRows(_ text: String, groups: [(title: String?, sections: [YoruSettingsSection])], rows: YoruRows) {
+    let page = rows.page
+    let count = rows.count
+    let sections = groups.flatMap { $0.sections }
+    let found = sections.filter { rows.text($0.key).localizedCaseInsensitiveContains(text) }
+    if !found.isEmpty {
         rows.group()
-        rows.toggle("saving.deleted", save.saveDeletedMessages) { save.saveDeletedMessages = $0 }
-        rows.toggle("saving.channels", save.saveInChannels, enabled: save.saveDeletedMessages) { save.saveInChannels = $0 }
-        rows.toggle("saving.comments", save.saveInComments, enabled: save.saveDeletedMessages) { save.saveInComments = $0 }
+        for section in found {
+            rows.link(section.key, icon: yoruSymbolIcon(section.symbol, section.color), label: section.label) { page.push(section.open()) }
+        }
+    }
+    rows.search(text, page: "Yoru", yoruStreamerRow)
+    for section in sections {
+        if let content = section.rows {
+            rows.search(text, page: rows.text(section.key), content)
+        }
+    }
+    rows.search(text, page: rows.text("chats.menu")) { yoruMessageMenuRows(rows: $0) }
+    if rows.count == count {
         rows.group()
-        rows.toggle("saving.edits", save.saveMessagesHistory) { save.saveMessagesHistory = $0 }
-        rows.toggle("saving.bots", save.saveForBots, enabled: save.saveDeletedMessages || save.saveMessagesHistory) { save.saveForBots = $0 }
-        rows.toggle("saving.readDate", save.saveReadDate) { save.saveReadDate = $0 }
-        rows.toggle("saving.lastSeen", save.saveLocalOnline) { save.saveLocalOnline = $0 }
-        rows.group()
-        rows.flag(.keepOneTimeMedia)
-        rows.notice("flag.keepOneTimeMedia.note")
-        rows.group()
-        rows.choice("saving.mark", titles: YoruDeletedSettings.marks.map { $0.isEmpty ? rows.text("saving.mark.none") : $0 }, selected: deleted.markIndex) { deleted.markIndex = $0 }
-        rows.choice("saving.edited", titles: [rows.text("saving.edited.default"), "\u{270E}", rows.text("saving.mark.none")], selected: deleted.editedMarkIndex) { deleted.editedMarkIndex = $0 }
-        rows.toggle("saving.transparent", deleted.isTransparent) { deleted.isTransparent = $0 }
-    })
+        rows.notice("settings.search.empty")
+    }
+}
+
+private func yoruStreamerRow(_ rows: YoruRows) {
+    rows.flag(.streamerMode, changed: { NotificationCenter.default.post(name: yoruStreamerModeDidChangeNotification, object: nil) })
+    rows.notice("flag.streamerMode.note")
+}
+
+private func yoruSettingsSections(context: AccountContext, state: YoruSettingsState, lang: String) -> [(title: String?, sections: [YoruSettingsSection])] {
+    let remote = YoruRemote.shared
+    let offLabel = yoruText("remote.off.label", lang)
+    let syncLabel = remote.isOff(.sync) ? offLabel : yoruText(YoruSyncEngine.current(accountPeerId: context.account.peerId)?.status.isOn == true ? "sync.on" : "filters.off", lang)
+    func page(_ key: String, _ symbol: String, _ color: UInt32, label: String = "", observes: [Notification.Name] = [], _ rows: @escaping (YoruRows) -> Void) -> YoruSettingsSection {
+        return YoruSettingsSection(key, symbol, color, label: label, rows: rows, open: {
+            return yoruPageController(context: context, title: { yoruText(key, $0) }, observes: observes, rows: rows)
+        })
+    }
+    let stateChanges = [yoruSettingsStateDidChangeNotification, yoruSettingsDidChangeNotification, YoruRemote.didChangeNotification]
+    let messages: [YoruSettingsSection] = [
+        page("ghost.settings", "eye.slash.fill", 0x5e5ce6) { yoruGhostRows(context: context, rows: $0) },
+        page("saving", "trash.fill", 0xff3b30) { yoruSavingRows(context: context, rows: $0) },
+        YoruSettingsSection("sync", "arrow.triangle.2.circlepath", 0x34c759, label: syncLabel, open: { yoruSyncController(context: context) }),
+        YoruSettingsSection("filters", "line.3.horizontal.decrease.circle.fill", 0xff9500, open: { yoruFiltersController(context: context) }),
+    ]
+    let app: [YoruSettingsSection] = [
+        page("notifications", "bell.fill", 0xff3b30, label: yoruText("notify.mode.\(YoruNotifySettings.shared.mode.rawValue).short", lang), observes: stateChanges) { yoruNotificationRows(context: context, state: state, rows: $0) },
+        page("chats", "bubble.left.and.bubble.right.fill", 0x34c759, observes: [yoruSettingsDidChangeNotification]) { yoruChatRows(context: context, rows: $0) },
+        page("sending", "paperplane.fill", 0x007aff) { yoruSendingRows(context: context, rows: $0) },
+        page("mediaSettings", "photo.fill", 0x32ade6, observes: [yoruSettingsStateDidChangeNotification]) { yoruMediaSettingsRows(context: context, state: state, rows: $0) },
+        page("stickers", "face.smiling.fill", 0xffcc00) { yoruStickerRows(context: context, rows: $0) },
+        page("lists", "list.bullet", 0x5856d6, observes: [yoruSettingsStateDidChangeNotification]) { yoruListRows(context: context, state: state, rows: $0) },
+        page("look", "paintbrush.fill", 0xaf52de) { yoruLookRows(context: context, rows: $0) },
+        page("bots", "link", 0x8e8e93) { yoruBotRows(context: context, rows: $0) },
+    ]
+    let more: [YoruSettingsSection] = [
+        YoruSettingsSection("plugins", "puzzlepiece.fill", 0xff2d55, label: remote.isOff(.plugins) ? offLabel : "", open: { yoruPluginsController(context: context) }),
+        YoruSettingsSection("other", "heart.fill", 0xe5383b, open: { yoruOtherController(context: context) }),
+    ]
+    return [(title: "settings.messages", sections: messages), (title: "settings.app", sections: app), (title: nil, sections: more)]
+}
+
+private func yoruGhostRows(context: AccountContext, rows: YoruRows) {
+    let ghost = YoruGhostSettings.current(accountId: context.account.peerId.toInt64())
+    rows.group()
+    rows.toggle("ghost.enable", ghost.isGhostModeActive) { yoruSetGhostMode($0, context: context) }
+    rows.group()
+    rows.toggle("ghost.read", ghost.value(.hideReadMessages)) { ghost.set(.hideReadMessages, $0) }
+    rows.toggle("ghost.stories", ghost.value(.hideReadStories)) { ghost.set(.hideReadStories, $0) }
+    rows.toggle("ghost.online", ghost.value(.hideOnline)) { ghost.set(.hideOnline, $0) }
+    rows.toggle("ghost.typing", ghost.value(.hideTyping)) { ghost.set(.hideTyping, $0) }
+    rows.toggle("ghost.offline", ghost.value(.automaticOffline)) { ghost.set(.automaticOffline, $0) }
+    rows.notice("ghost.note")
+    rows.group()
+    rows.toggle("ghost.markRead", ghost.markReadAfterAction) { ghost.markReadAfterAction = $0 }
+    rows.notice("ghost.markRead.note")
+    rows.group()
+    rows.toggle("ghost.schedule", ghost.value(.useScheduledMessages)) { ghost.useScheduledMessages = $0 }
+    rows.notice("ghost.schedule.note")
+    rows.group()
+    rows.choice("ghost.silent", titles: ["ghost.silent.never", "ghost.silent.ghost", "ghost.silent.always"].map { rows.text($0) }, selected: ghost.sendWithoutSound.rawValue) { index in
+        ghost.sendWithoutSound = YoruGhostSettings.SendWithoutSound(rawValue: index) ?? .never
+    }
+    rows.group()
+    rows.flag(.suggestGhostForStories)
+    rows.flag(.ghostByFocus)
+    rows.notice("flag.ghostByFocus.note")
+    rows.group()
+    rows.flag(.ghostPerAccount, changed: { [weak page = rows.page] in page?.refresh() })
+    rows.notice("flag.ghostPerAccount.note")
+}
+
+private func yoruSavingRows(context: AccountContext, rows: YoruRows) {
+    let save = YoruSaveSettings.shared
+    let deleted = YoruDeletedSettings.shared
+    rows.group()
+    rows.toggle("saving.deleted", save.saveDeletedMessages) { save.saveDeletedMessages = $0 }
+    rows.toggle("saving.channels", save.saveInChannels, enabled: save.saveDeletedMessages) { save.saveInChannels = $0 }
+    rows.toggle("saving.comments", save.saveInComments, enabled: save.saveDeletedMessages) { save.saveInComments = $0 }
+    rows.link("media") { rows.page.push(yoruMediaController(context: context)) }
+    rows.group()
+    rows.toggle("saving.edits", save.saveMessagesHistory) { save.saveMessagesHistory = $0 }
+    rows.toggle("saving.bots", save.saveForBots, enabled: save.saveDeletedMessages || save.saveMessagesHistory) { save.saveForBots = $0 }
+    rows.toggle("saving.readDate", save.saveReadDate) { save.saveReadDate = $0 }
+    rows.toggle("saving.lastSeen", save.saveLocalOnline) { save.saveLocalOnline = $0 }
+    rows.group()
+    rows.flag(.keepOneTimeMedia)
+    rows.notice("flag.keepOneTimeMedia.note")
+    rows.group()
+    rows.choice("saving.mark", titles: YoruDeletedSettings.marks.map { $0.isEmpty ? rows.text("saving.mark.none") : $0 }, selected: deleted.markIndex) { deleted.markIndex = $0 }
+    rows.choice("saving.edited", titles: [rows.text("saving.edited.default"), "\u{270E}", rows.text("saving.mark.none")], selected: deleted.editedMarkIndex) { deleted.editedMarkIndex = $0 }
+    rows.toggle("saving.transparent", deleted.isTransparent) { deleted.isTransparent = $0 }
 }
 
 private func yoruMediaController(context: AccountContext) -> ViewController {
@@ -141,140 +221,6 @@ private func yoruMediaController(context: AccountContext) -> ViewController {
             rows.button("media.clear", suffix: " (\(dataSizeString(usage.size, formatting: formatting)))", destructive: true) {
                 storage.removeAll()
                 reloadUsage()
-            }
-        }
-    })
-}
-
-private func yoruAppearanceController(context: AccountContext) -> ViewController {
-    return yoruPageController(context: context, title: { yoruText("appearance", $0) }, observes: yoruSettingsDidChangeNotification, rows: { rows in
-        let refilter = { YoruFilters.shared.notify() }
-        rows.group("appearance.reactions")
-        rows.flag(.hideChannelReactions, changed: refilter)
-        rows.flag(.hideGroupReactions, changed: refilter)
-        rows.flag(.hidePrivateReactions, changed: refilter)
-        rows.group("appearance.pinned")
-        for isChannel in [false, true] {
-            let reactions = YoruPinnedReactions.shared
-            let label = reactions.isOn(isChannel: isChannel) ? "\(reactions.reactions(isChannel: isChannel).count)" : rows.text("filters.off")
-            rows.link(isChannel ? "pinned.channels" : "pinned.chats", label: label) { yoruOpenPinnedReactions(context: context, isChannel: isChannel, page: rows.page) }
-        }
-        rows.notice("pinned.note")
-        rows.remote(.reactions)
-        rows.group("appearance.chat")
-        rows.flag(.disableCustomBackgrounds)
-        rows.flag(.simpleReplies)
-        rows.flag(.hideShareButton)
-        rows.flag(.showForwardsCount)
-        rows.flag(.hidePremiumStatuses)
-        rows.flag(.disableGreeting)
-        rows.flag(.filterZalgo, changed: refilter)
-        rows.group("appearance.lists")
-        rows.flag(.hideSimilarChannels)
-        rows.flag(.hideFolderCounters)
-        rows.flag(.hideBadge)
-        rows.flag(.hideWallet)
-    })
-}
-
-private func yoruOpenPinnedReactions(context: AccountContext, isChannel: Bool, page: YoruPage) {
-    let lang = page.lang
-    let settings = YoruPinnedReactions.shared
-    let mode = YoruPinnedReactionsMode(
-        title: yoruText(isChannel ? "pinned.channels" : "pinned.chats", lang),
-        switchTitle: yoruText("pinned.enabled", lang),
-        switchInfo: yoruText("pinned.note", lang),
-        info: yoruText("pinned.edit.note", lang),
-        save: { isOn, reactions in
-            settings.setOn(isOn, isChannel: isChannel)
-            settings.setReactions(reactions.compactMap { reaction -> YoruPinnedReaction? in
-                switch reaction {
-                case let .builtin(value):
-                    return .emoji(value)
-                case let .custom(fileId):
-                    return .custom(fileId)
-                case .stars:
-                    return nil
-                }
-            }, isChannel: isChannel)
-        }
-    )
-    let reactions = settings.reactions(isChannel: isChannel).map { reaction -> MessageReaction.Reaction in
-        switch reaction {
-        case let .emoji(value):
-            return .builtin(value)
-        case let .custom(fileId):
-            return .custom(fileId)
-        }
-    }
-    let _ = (yoruPinnedReactionsScreen(context: context, isOn: settings.isOn(isChannel: isChannel), reactions: reactions, mode: mode)
-    |> take(1)
-    |> deliverOnMainQueue).start(next: { [weak page] controller in
-        page?.push(controller)
-    })
-}
-
-private func yoruGeneralController(context: AccountContext) -> ViewController {
-    return yoruPageController(context: context, title: { yoruText("general", $0) }, rows: { rows in
-        let general = YoruGeneralSettings.shared
-        rows.group()
-        rows.flag(.streamerMode, changed: { NotificationCenter.default.post(name: yoruStreamerModeDidChangeNotification, object: nil) })
-        rows.notice("flag.streamerMode.note")
-        rows.group()
-        rows.flag(.backgroundNotifications, changed: { [weak page = rows.page] in yoruCheckNotificationAccess(context: context, page: page) })
-        rows.notice("flag.backgroundNotifications.note")
-        rows.group()
-        rows.toggle("general.ads", general.disableAds) { general.disableAds = $0 }
-        rows.toggle("general.links", general.disableLinkWarning) { general.disableLinkWarning = $0 }
-        rows.notice("general.links.note")
-        rows.flag(.unlimitedRecentStickers)
-        rows.flag(.onlyOwnStickers)
-        rows.notice("flag.onlyOwnStickers.note")
-        rows.group()
-        rows.flag(.improveLinks)
-        rows.notice("flag.improveLinks.note")
-        rows.group("general.quality")
-        let bitrates = YoruGeneralSettings.voiceBitrates
-        rows.choice("voice.quality", titles: bitrates.map { rows.text("voice.quality.\($0)") }, selected: bitrates.firstIndex(of: general.voiceBitrate) ?? bitrates.count - 1) { general.voiceBitrate = bitrates[$0] }
-        let sizes = YoruGeneralSettings.roundVideoSizes
-        rows.choice("round.size", titles: sizes.map { "\($0)%" }, selected: sizes.firstIndex(of: general.roundVideoSize) ?? 2) { general.roundVideoSize = sizes[$0] }
-        rows.group("general.confirm")
-        for kind in YoruSendKind.allCases {
-            rows.toggle("confirm.\(kind.rawValue)", general.confirms(kind)) { general.setConfirms($0, kind) }
-        }
-        rows.notice("confirm.note")
-        rows.group("general.forward")
-        rows.toggle("general.restricted", !YoruFlag.keepRestrictions.isOn) { YoruFlag.keepRestrictions.set(!$0) }
-        rows.flag(.hideReplyOnForward)
-        rows.notice("general.restricted.note")
-        rows.group("general.bots")
-        rows.flag(.tapToRunWidgets, enabled: !YoruFlag.disableBotWidgets.isOn)
-        rows.flag(.disableBotWidgets)
-        rows.flag(.webAppsAsAndroid)
-        rows.notice("flag.webAppsAsAndroid.note")
-        rows.group("general.hide")
-        rows.flag(.hideDictation)
-        rows.flag(.hideGiftButton)
-        rows.flag(.hideCommandsButton)
-        rows.flag(.hideAutoDeleteButton)
-        rows.flag(.hideAIButton)
-        rows.group()
-        rows.flag(.localPremium)
-        rows.notice("flag.localPremium.note")
-    })
-}
-
-private func yoruCheckNotificationAccess(context: AccountContext, page: YoruPage?) {
-    if !YoruFlag.backgroundNotifications.isOn {
-        return
-    }
-    UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound], completionHandler: { isGranted, _ in
-        DispatchQueue.main.async {
-            guard !isGranted, let page else {
-                return
-            }
-            page.confirm(yoruText("notify.denied", page.lang), actionTitle: yoruText("notify.denied.open", page.lang), isDestructive: false) {
-                context.sharedContext.applicationBindings.openSettings()
             }
         }
     })

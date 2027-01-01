@@ -112,6 +112,7 @@ public final class YoruRemote: @unchecked Sendable {
         let versions: [String: Version]
         let off: [Off]
         let plugins: Lossy<Plugins>?
+        let push: Lossy<String>?
     }
 
     private static let key = "yoru.remote"
@@ -204,6 +205,13 @@ public final class YoruRemote: @unchecked Sendable {
 
     public var support: String {
         return self.current().config.flatMap { $0.support.isEmpty ? nil : $0.support } ?? YoruRemote.defaultBot
+    }
+
+    public var pushRelay: String? {
+        guard let text = self.current().config?.push?.value, let url = URL(string: text), url.scheme == "https", url.host != nil, url.query == nil, url.fragment == nil else {
+            return nil
+        }
+        return text.hasSuffix("/") ? String(text.dropLast()) : text
     }
 
     public func badge(id: Int64) -> Badge? {

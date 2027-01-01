@@ -11,7 +11,9 @@ final class YoruScreens: XCTestCase {
 
     private let english: [String: String] = [
         "ghost": "Ghost Settings", "saving": "Deleted and Edited", "media": "Deleted Media", "filters": "Filters",
-        "appearance": "Appearance", "plugins": "Plugins", "general": "General", "more": "More",
+        "plugins": "Plugins", "notifications": "Notifications", "chats": "Chats", "sending": "Sending", "mediaSettings": "Photos, Videos and Calls",
+        "stickers": "Stickers and Emoji", "lists": "Chat List and Tabs", "look": "Profile and Colors", "bots": "Links, Ads and Bots",
+        "messageMenu": "Message Menu", "notifyMethod": "Method", "notifyPush": "Through Yoru Push", "search": "Search Settings", "searchText": "react",
         "add": "Add Filter", "shadow": "Shadow Ban", "pinned": "Reactions for Chats", "shotButton": "Screenshot",
         "install": "Install", "quality": "Voice Quality", "silent": "Send Without Sound", "mark": "Deleted Mark",
         "details": "Details", "shot": "Message Screenshot", "history": "Edit History",
@@ -20,7 +22,9 @@ final class YoruScreens: XCTestCase {
     ]
     private let russian: [String: String] = [
         "ghost": "Настройки призрака", "saving": "Удалённые и правки", "media": "Медиа удалённых", "filters": "Фильтры",
-        "appearance": "Оформление", "plugins": "Плагины", "general": "Общие", "more": "Дополнительно",
+        "plugins": "Плагины", "notifications": "Уведомления", "chats": "Чаты", "sending": "Отправка", "mediaSettings": "Фото, видео и звонки",
+        "stickers": "Стикеры и эмодзи", "lists": "Список чатов и вкладки", "look": "Профиль и цвета", "bots": "Ссылки, реклама и боты",
+        "messageMenu": "Меню сообщения", "notifyMethod": "Способ", "notifyPush": "Через Yoru Push", "search": "Поиск по настройкам", "searchText": "emoji",
         "add": "Добавить фильтр", "shadow": "Теневой бан", "pinned": "Реакции для чатов", "shotButton": "Скриншот",
         "install": "Установить", "quality": "Качество голосовых", "silent": "Отправка без звука", "mark": "Пометка удалённых",
         "details": "Подробности", "shot": "Скриншот сообщений", "history": "История правок",
@@ -299,6 +303,34 @@ final class YoruScreens: XCTestCase {
         self.back()
     }
 
+    private func walkShot() {
+        let steps = self.isSecondPass ? [("Имена", "Закрасить"), ("Время", "Скрыть время"), ("Стиль", "Карточки"), ("Имена", "Показывать")] : [("Names", "Cover"), ("Time", "Hide Time"), ("Style", "Cards"), ("Names", "Show")]
+        for (index, (button, item)) in steps.enumerated() {
+            let target = self.app.buttons[button].firstMatch
+            guard target.waitForExistence(timeout: 3.0) else {
+                self.note("MISSING " + button + " in " + self.prefix)
+                continue
+            }
+            target.tap()
+            sleep(1)
+            let option = self.app.buttons[item].firstMatch
+            if option.exists {
+                option.tap()
+            } else {
+                self.note("MISSING " + item + " in " + self.prefix)
+                self.point(0.5, 0.3).tap()
+            }
+            sleep(1)
+            self.capture("message-shot-\(index + 1)")
+        }
+        for (button, item) in self.isSecondPass ? [("Стиль", "Как в чате"), ("Время", "Показывать время")] : [("Style", "As in Chat"), ("Time", "Show Time")] {
+            self.app.buttons[button].firstMatch.tap()
+            sleep(1)
+            self.app.buttons[item].firstMatch.tap()
+            sleep(1)
+        }
+    }
+
     private func walkWidget() {
         let chat = self.row("Weather Bot")
         guard chat.waitForExistence(timeout: 5.0), chat.isHittable else {
@@ -374,6 +406,7 @@ final class YoruScreens: XCTestCase {
                 if self.tap(self.word("shotButton"), scrolls: 0) {
                     sleep(4)
                     self.capture("message-shot")
+                    self.walkShot()
                     self.closeSheet()
                 } else {
                     self.closeMenu()
@@ -454,7 +487,8 @@ final class YoruScreens: XCTestCase {
             return
         }
         self.captureWhole("yoru")
-        for key in ["ghost", "saving", "media", "filters", "sync", "appearance", "plugins", "general", "more", "other"] {
+        self.walkSearch()
+        for key in ["ghost", "saving", "sync", "filters", "notifications", "chats", "sending", "mediaSettings", "stickers", "lists", "look", "bots", "plugins", "other"] {
             guard self.tap(self.word(key)) else {
                 self.capture("missing-" + key)
                 continue
@@ -472,6 +506,21 @@ final class YoruScreens: XCTestCase {
         }
     }
 
+    private func walkSearch() {
+        let field = self.app.textFields.firstMatch
+        guard field.waitForExistence(timeout: 4.0) else {
+            self.note("MISSING search in " + self.prefix)
+            return
+        }
+        field.tap()
+        field.typeText(self.word("searchText"))
+        sleep(1)
+        self.capture("yoru-search")
+        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: self.word("searchText").count) + "\n")
+        sleep(1)
+        self.capture("yoru-search-cleared")
+    }
+
     private func walkChoice(_ key: String) {
         if self.tap(self.word(key)) {
             self.capture("choice-" + key)
@@ -485,6 +534,15 @@ final class YoruScreens: XCTestCase {
             self.walkChoice("silent")
         case "saving":
             self.walkChoice("mark")
+            if self.tap(self.word("media")) {
+                self.captureWhole("media")
+                self.back()
+            }
+        case "notifications":
+            self.walkChoice("notifyMethod")
+            if self.tap(self.word("notifyMethod")), self.tap(self.word("notifyPush"), scrolls: 0) {
+                self.captureWhole("notifications-push")
+            }
         case "filters":
             if !self.isSecondPass {
                 self.flip(self.word("filtersOn"))
@@ -506,21 +564,28 @@ final class YoruScreens: XCTestCase {
                 self.capture("filters-shadow")
                 self.back()
             }
-        case "appearance":
+        case "chats":
+            if self.tap(self.word("messageMenu")) {
+                self.captureWhole("chats-menu-settings")
+                self.back()
+            }
+            for _ in 0 ..< 4 {
+                self.app.swipeDown()
+            }
             if self.tap(self.word("pinned")) {
                 guard self.element(self.word("pinnedOn")).waitForExistence(timeout: 10.0) else {
-                    self.capture("appearance-pinned-missing")
+                    self.capture("chats-pinned-missing")
                     return
                 }
-                self.capture("appearance-pinned")
+                self.capture("chats-pinned")
                 if !self.isSecondPass {
                     self.flip(self.word("pinnedOn"))
                 }
                 self.point(0.5, 0.36).tap()
                 sleep(3)
-                self.capture("appearance-pinned-keyboard")
+                self.capture("chats-pinned-keyboard")
                 self.back()
-                self.capture("appearance-pinned-back")
+                self.capture("chats-pinned-back")
             }
         case "plugins":
             let plugin = "Calculator"
@@ -555,7 +620,7 @@ final class YoruScreens: XCTestCase {
                     sleep(1)
                 }
             }
-        case "general":
+        case "mediaSettings":
             self.walkChoice("quality")
         case "sync":
             if self.tap(self.word("createChannel")) {

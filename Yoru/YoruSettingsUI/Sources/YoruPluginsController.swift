@@ -61,7 +61,7 @@ public func yoruInstallPlugin(context: AccountContext, source: String, present: 
 }
 
 public func yoruPluginsController(context: AccountContext) -> ViewController {
-    return yoruPageController(context: context, title: { yoruText("plugins", $0) }, observes: yoruPluginsDidChangeNotification, rows: { rows in
+    return yoruPageController(context: context, title: { yoruText("plugins", $0) }, observes: [yoruPluginsDidChangeNotification], rows: { rows in
         let page = rows.page
         rows.remote(.plugins)
         let install: (String) -> Void = { [weak page] source in
@@ -127,7 +127,7 @@ public func yoruPluginsController(context: AccountContext) -> ViewController {
 private func yoruPluginController(context: AccountContext, id: String) -> ViewController {
     let manager = YoruPluginManager.shared
     let name = manager.list().first(where: { $0.info.id == id })?.info.name ?? id
-    return yoruPageController(context: context, title: { _ in name }, observes: yoruPluginsDidChangeNotification, rows: { rows in
+    return yoruPageController(context: context, title: { _ in name }, observes: [yoruPluginsDidChangeNotification], rows: { rows in
         let page = rows.page
         guard let plugin = manager.list().first(where: { $0.info.id == id }) else {
             return

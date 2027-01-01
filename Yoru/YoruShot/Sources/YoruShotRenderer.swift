@@ -10,6 +10,7 @@ struct YoruShotItem {
     let username: String?
     let avatar: UIImage?
     let color: UIColor
+    let nameColor: UIColor
     let text: String
     let entities: [MessageTextEntity]
     let image: UIImage?
@@ -105,12 +106,9 @@ final class YoruShotRenderer {
         label.numberOfLines = 1
         label.frame.size.height = min(label.frame.height, ceil(size * 1.4))
         if self.settings.value(.names) == 2 {
-            let cover = UIView(frame: CGRect(origin: CGPoint(), size: CGSize(width: min(width, max(60.0, label.frame.width)), height: label.frame.height)))
-            let bar = UIView(frame: cover.bounds.insetBy(dx: 0.0, dy: 3.0))
-            bar.backgroundColor = color.withAlphaComponent(0.35)
-            bar.layer.cornerRadius = bar.bounds.height / 2.0
-            cover.addSubview(bar)
-            return cover
+            let result = UIView(frame: CGRect(origin: CGPoint(), size: CGSize(width: min(width, 140.0, max(60.0, label.frame.width)), height: label.frame.height)))
+            result.addSubview(yoruShotCover(frame: result.bounds, color: color))
+            return result
         }
         return label
     }
@@ -189,7 +187,7 @@ final class YoruShotRenderer {
             if let avatar {
                 card.addSubview(avatar)
             }
-            let name = self.nameView(item, size: 16.0, color: self.textColor, width: width - left - 16.0)
+            let name = self.nameView(item, size: 16.0, color: item.nameColor, width: width - left - 16.0)
             let date = self.dateLabel(item, color: self.secondaryColor)
             let headerHeight = name.frame.height + (date.flatMap { $0.frame.height + 2.0 } ?? 0.0)
             var height = avatar == nil ? 16.0 : 16.0 + floor((40.0 - headerHeight) / 2.0)
@@ -235,7 +233,7 @@ final class YoruShotRenderer {
                 line.append(NSAttributedString(string: item.date + " ", attributes: [.font: font, .foregroundColor: UIColor(white: 1.0, alpha: 0.4)]))
             }
             let name = self.settings.value(.names) == 2 ? "user" : self.displayName(item)
-            line.append(NSAttributedString(string: name, attributes: [.font: UIFont.monospacedSystemFont(ofSize: 14.0, weight: .semibold), .foregroundColor: item.color]))
+            line.append(NSAttributedString(string: name, attributes: [.font: UIFont.monospacedSystemFont(ofSize: 14.0, weight: .semibold), .foregroundColor: item.nameColor]))
             line.append(NSAttributedString(string: ": ", attributes: [.font: font, .foregroundColor: UIColor(white: 1.0, alpha: 0.6)]))
             var text = item.text
             if let mediaTitle = item.mediaTitle {

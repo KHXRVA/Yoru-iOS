@@ -4,6 +4,7 @@ import Foundation
 
 private let keyText = "yoru-sync:1:777:1234567890:-5:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
 private let packetText = "YORU1:AAAAAAAAAAAA:1:1:AAECAwQFBgcICQoLNoIy8qIBuTAcWF3xziHQvrZF4MyH1_2T9h_yR9wMiO_xJZEx0x80ZHSozR8xK2ejcYFuF07mSF_DnxFe4bkJXSmR-Clbua0m50VBoavMSQLfxuiAVUCIM1dTVyllF5LtHJHO6uIls8zJym4mtiqEOBaZUg6JtDHTr6yOJ1G_SUozN5Vmh0WKrV7dZV788IoYBq_CgPjapk-nkccNv9dHMUfNbiOhKccR_BD0u5l-DehnzCLJqSa1rtRo0lSgscTon7EO2hblA6izTYqYtpMYrcvyIzRA5E6oZtxBJvIFDMhv9Svf"
+private let packetFile = "WU9SVVBLVDFBQUFBQUFBQUFBQUEAAQIDBAUGBwgJCgs2gjLyogG5MBxYXfHOIdC+tkXgzIfX/ZP2H/JH3AyI7/ElkTHTHzRkdKjNHzErZ6NxgW4XTuZIX8OfEV7huQldKZH4KVu5rSbnRUGhq8xJAt/G6IBVQIgzV1NXKWUXku0ckc7q4iWzzMnKbia2KoQ4FplSDom0MdOvrI4nUb9JSjM3lWaHRYqtXt1lXvzwihgGr8KA+NqmT6eRxw2/10cxR81uI6EpxxH8EPS7mX4N6GfMIsmpJrWu1GjSVKCxxOifsQ7aFuUDqLNNipi2kxity/IjNEDkTqhm3EEm8gUMyG/1K98="
 private let mediaText = "YORU1M:AAAAAAAAAAAA:AAECAwQFBgcICQoLNoI14qYBuSdUH0_Vmi_I9_AatPiRyeXBohHqb85UjqWqYIMn0xwibGf5-vxzBzJ8Iz_ymQZ1yWXOLA"
 private let smallFile = "594f52554d4544310909090909090909090909090909090909090909090909090909090909090909ee89075a70ea77289616b74977fca61d2fcebd878810d1245f47"
 private let emptyFile = "594f52554d4544310909090909090909090909090909090909090909090909090909090909090909b6295b7332ea22126252f8b67ae340ac"
@@ -16,6 +17,10 @@ private final class Channel {
     func post(_ text: String) {
         self.posts[self.nextId] = text
         self.nextId += 1
+    }
+
+    func post(file: Data) {
+        self.post("file:" + file.base64EncodedString())
     }
 }
 
@@ -35,7 +40,13 @@ private final class Client {
         self.state.expire(now: now)
         var needs: [(String, String)] = []
         for (id, text) in channel.posts.sorted(by: { $0.key < $1.key }) where id > self.state.cursor && !self.state.isProcessed(id) {
-            switch self.codec.decode(text, postId: id) {
+            let content: YoruSyncPost
+            if text.hasPrefix("file:") {
+                content = self.codec.decodeFile(Data(base64Encoded: String(text.dropFirst(5)))!, postId: id)
+            } else {
+                content = self.codec.decode(text, postId: id)
+            }
+            switch content {
             case let .packet(packet, postIds):
                 for event in self.state.receive(packet, postIds: postIds, now: now) {
                     self.applied.append(event)
@@ -59,9 +70,7 @@ private final class Client {
             self.state.request(key, from: dev, now: now)
         }
         if let packet = self.state.nextPacket(name: self.state.dev, os: "test", now: now) {
-            for text in self.codec.encode(packet) {
-                channel.post(text)
-            }
+            channel.post(file: self.codec.encodeFile(packet)!.data)
             self.state.sent(packet, now: now)
         }
         for key in self.state.readyUploads(now: now) where self.files.contains(key) {
@@ -105,7 +114,7 @@ final class YoruSyncTests: XCTestCase {
     private func hello(_ clients: [Client], _ channel: Channel, now: Double) -> Double {
         for client in clients {
             let packet = YoruSyncPacket(dev: client.state.dev, name: client.state.dev, os: "test", time: Int32(now), cur: 0, ev: [])
-            client.codec.encode(packet).forEach(channel.post)
+            client.codec.encode(packet).forEach { channel.post($0) }
         }
         return self.run(clients, channel, from: now, seconds: 3)
     }
@@ -120,10 +129,18 @@ final class YoruSyncTests: XCTestCase {
         XCTAssertEqual(postIds, [9])
         XCTAssertEqual(packet.ev.first?.text, "\u{43f}\u{440}\u{438}\u{432}\u{435}\u{442} https://x.y/z")
         XCTAssertEqual(codec.encode(packet, id: "AAAAAAAAAAAA", nonce: Data(0 ..< 12)), [packetText])
+        let file = codec.encodeFile(packet, id: "AAAAAAAAAAAA", nonce: Data(0 ..< 12))
+        XCTAssertEqual(file?.name, "AAAAAAAAAAAA.yorusync")
+        XCTAssertEqual(file?.data.base64EncodedString(), packetFile)
+        XCTAssertEqual(codec.decodeFile(Data(base64Encoded: packetFile)!, postId: 9), .packet(packet, postIds: [9]))
+        XCTAssertEqual(codec.decodeFile(Data("YORUPKT1AAAAAAAAAAAAbroken".utf8), postId: 9), .unreadable)
+        XCTAssertEqual(codec.decodeFile(Data("something else, not a packet".utf8), postId: 9), .foreign)
+        XCTAssertTrue(YoruSyncCodec.isPacketFile(name: "AAAAAAAAAAAA.yorusync", size: 300) && !YoruSyncCodec.isPacketFile(name: "AAAAAAAAAAAA.yoru", size: 300) && !YoruSyncCodec.isPacketFile(name: nil, size: 300) && !YoruSyncCodec.isPacketFile(name: "a.yorusync", size: 5_000_000))
         XCTAssertEqual(codec.decode(mediaText, postId: 1), .media(YoruSyncMediaHeader(dev: "devA", k: "u42:7", size: 10)))
         XCTAssertEqual(codec.encode(YoruSyncMediaHeader(dev: "devA", k: "u42:7", size: 10), id: "AAAAAAAAAAAA", nonce: Data(0 ..< 12)), mediaText)
         let other = YoruSyncCodec(key: YoruSyncKey(accountId: 778, channelId: 1, accessHash: 2, secret: self.key.secret))
         XCTAssertEqual(other.decode(packetText, postId: 1), .unreadable)
+        XCTAssertEqual(other.decodeFile(Data(base64Encoded: packetFile)!, postId: 1), .unreadable)
         XCTAssertEqual(codec.decode("hello", postId: 1), .foreign)
         XCTAssertEqual(codec.decode("YORU1:a:1:0:AA", postId: 1), .unreadable)
     }
@@ -240,7 +257,7 @@ final class YoruSyncTests: XCTestCase {
         now = self.run(clients, channel, from: now + 3 * 86400, seconds: 10)
         clients[0].state.enqueue(deleted(2), now: now)
         now = self.run(clients, channel, from: now, seconds: 60)
-        XCTAssertEqual(channel.posts.values.filter { $0.hasPrefix("YORU1:") }.count, 3)
+        XCTAssertEqual(channel.posts.values.filter { $0.hasPrefix("YORU1:") || $0.hasPrefix("file:") }.count, 3)
         XCTAssertTrue(channel.posts.values.contains("my note"))
     }
 
@@ -249,7 +266,7 @@ final class YoruSyncTests: XCTestCase {
         let clients = [Client("a", key: self.key), Client("b", key: self.key)]
         var now = self.hello(clients, channel, now: 1000)
         let bye = YoruSyncPacket(dev: "b", name: "b", os: "test", time: Int32(now), cur: 0, ev: [YoruSyncEvent(kind: .bye)])
-        clients[1].codec.encode(bye).forEach(channel.post)
+        channel.post(file: clients[1].codec.encodeFile(bye)!.data)
         now = self.run([clients[0]], channel, from: now, seconds: 3)
         XCTAssertTrue(clients[0].state.devices.isEmpty)
     }

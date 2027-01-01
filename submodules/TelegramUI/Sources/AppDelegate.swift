@@ -263,6 +263,7 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
     private let chatReadHold = ApplicationChatReadHold()
     let hasActiveAudioSession = Promise<Bool>(false)
     private var yoruBackgroundConnection: YoruBackgroundConnection?
+    private var yoruWebPush: YoruWebPush?
     
     private let sharedContextPromise = Promise<SharedApplicationContext>()
 
@@ -1069,10 +1070,10 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
                 
                 // MARK: Swiftgram
                 icons = [
-                    PresentationAppIcon(name: "YoruDefault", imageName: "YoruDefault", isDefault: true),
-                    PresentationAppIcon(name: "YoruEye", imageName: "YoruEye"),
-                    PresentationAppIcon(name: "YoruBlade", imageName: "YoruBlade"),
-                    PresentationAppIcon(name: "YoruWings", imageName: "YoruWings"),
+                    PresentationAppIcon(name: "Icon1Torii", imageName: "Icon1Torii", isDefault: true),
+                    PresentationAppIcon(name: "Icon2Eye", imageName: "Icon2Eye"),
+                    PresentationAppIcon(name: "Icon3Blade", imageName: "Icon3Blade"),
+                    PresentationAppIcon(name: "Icon4Wings", imageName: "Icon4Wings"),
                 ]
                 
                 return icons
@@ -1386,6 +1387,7 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
             self.yoruBackgroundConnection = YoruBackgroundConnection(sharedContext: sharedContext, inForeground: applicationBindings.applicationInForeground, hasActiveAudioSession: self.hasActiveAudioSession.get(), setKeepsConnection: { [weak wakeupManager] value in
                 wakeupManager?.yoruSetKeepsConnection(value)
             })
+            self.yoruWebPush = YoruWebPush(sharedContext: sharedContext, isActive: self.isActivePromise.get())
             // The dictation's speech models follow the accounts' stored lists (messages.getTranscriptionModels).
             ChatInputDictationModels.bind(sharedContext: sharedContext)
             #if DEBUG
@@ -2816,7 +2818,67 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
         }
     }
     
+    private func yoruOpenLink(_ url: URL) {
+        let _ = (self.sharedContextPromise.get()
+        |> take(1)
+        |> mapToSignal { sharedApplicationContext -> Signal<(SharedAccountContextImpl, [(AccountRecordId, AccountContext, Int32)]), NoError> in
+            let sharedContext = sharedApplicationContext.sharedContext
+            return sharedContext.activeAccountContexts
+            |> filter { !$0.accounts.isEmpty }
+            |> take(1)
+            |> map { (sharedContext, $0.accounts) }
+        }
+        |> deliverOnMainQueue).start(next: { [weak self] sharedContext, accounts in
+            guard let self else {
+                return
+            }
+            if let link = YoruChatLink(link: url) {
+                guard let peer = link.peer else {
+                    return
+                }
+                let peerId: PeerId
+                switch peer {
+                case let .user(id):
+                    peerId = PeerId(namespace: Namespaces.Peer.CloudUser, id: PeerId.Id._internalFromInt64Value(id))
+                case let .group(id):
+                    peerId = PeerId(namespace: Namespaces.Peer.CloudGroup, id: PeerId.Id._internalFromInt64Value(id))
+                case let .channel(id):
+                    peerId = PeerId(namespace: Namespaces.Peer.CloudChannel, id: PeerId.Id._internalFromInt64Value(id))
+                }
+                let accountId = link.accountId.flatMap { id in
+                    return accounts.first(where: { $0.1.account.peerId.id._internalGetInt64Value() == id })?.0
+                }
+                self.openChatWhenReady(accountId: accountId, peerId: peerId, threadId: link.threadId, messageId: link.messageId.map { MessageId(peerId: peerId, namespace: Namespaces.Message.Cloud, id: $0) }, storyId: nil)
+            } else if let subscription = YoruWebPushSubscription(link: url) {
+                let presentationData = sharedContext.currentPresentationData.with { $0 }
+                let lang = presentationData.strings.baseLanguageCode
+                let settings = YoruNotifySettings.shared
+                let actions: [TextAlertAction]
+                let text: String
+                if settings.isPairing() {
+                    text = yoruText("notify.web.confirm", lang)
+                    actions = [
+                        TextAlertAction(type: .genericAction, title: presentationData.strings.Common_Cancel, action: {}),
+                        TextAlertAction(type: .defaultAction, title: yoruText("notify.web.confirm.action", lang), action: {
+                            settings.mode = .web
+                            settings.setSubscription(subscription)
+                            sharedContext.presentGlobalController(UndoOverlayController(presentationData: presentationData, content: .succeed(text: yoruText("notify.web.done", lang), timeout: nil, customUndoText: nil), action: { _ in return false }), nil)
+                        }),
+                    ]
+                } else {
+                    text = yoruText("notify.web.unexpected", lang)
+                    actions = [TextAlertAction(type: .defaultAction, title: presentationData.strings.Common_OK, action: {})]
+                }
+                sharedContext.presentGlobalController(textAlertController(sharedContext: sharedContext, title: nil, text: text, actions: actions), nil)
+            }
+        })
+    }
+
     func handleOpenURL(_ url: URL) {
+        if url.scheme?.lowercased() == "yoru" {
+            self.yoruOpenLink(url)
+            return
+        }
         guard self.openUrlInProgress != url else {
             return
         }

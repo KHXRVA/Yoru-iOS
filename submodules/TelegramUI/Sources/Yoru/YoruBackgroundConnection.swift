@@ -11,6 +11,10 @@ import AppLock
 import LocalizedPeerData
 import YoruSettings
 
+private let yoruReminderId = "yoru_closed"
+private let yoruReminderDelay: Double = 900.0
+private let yoruReminderRefresh: Double = 240.0
+
 final class YoruBackgroundConnection {
     private let sharedContext: SharedAccountContext
     private let setKeepsConnection: (Bool) -> Void
@@ -22,6 +26,8 @@ final class YoruBackgroundConnection {
     private var timer: Foundation.Timer?
     private var backgroundTask: UIBackgroundTaskIdentifier = .invalid
     private var interruptionObserver: NSObjectProtocol?
+    private var settingsObserver: NSObjectProtocol?
+    private var reminderTime: Double?
 
     private let stateDisposable = MetaDisposable()
     private let messagesDisposable = MetaDisposable()
@@ -32,6 +38,9 @@ final class YoruBackgroundConnection {
 
         self.interruptionObserver = NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main, using: { [weak self] _ in
             self?.updatePlayer()
+        })
+        self.settingsObserver = NotificationCenter.default.addObserver(forName: yoruSettingsDidChangeNotification, object: nil, queue: .main, using: { [weak self] _ in
+            self?.update()
         })
         self.stateDisposable.set((combineLatest(queue: .mainQueue(), inForeground, hasActiveAudioSession)).start(next: { [weak self] inForeground, hasActiveAudioSession in
             guard let self else {
@@ -61,7 +70,7 @@ final class YoruBackgroundConnection {
             }
         }
         |> deliverOnMainQueue).start(next: { [weak self] context, accountCount, list in
-            guard let self, !self.inForeground, YoruFlag.backgroundNotifications.isOn else {
+            guard let self, !self.inForeground, YoruNotifySettings.shared.keepsConnection else {
                 return
             }
             for (messages, notify) in list where notify {
@@ -77,17 +86,21 @@ final class YoruBackgroundConnection {
         if let interruptionObserver = self.interruptionObserver {
             NotificationCenter.default.removeObserver(interruptionObserver)
         }
+        if let settingsObserver = self.settingsObserver {
+            NotificationCenter.default.removeObserver(settingsObserver)
+        }
         self.stateDisposable.dispose()
         self.messagesDisposable.dispose()
     }
 
     private func update() {
-        let keepsConnection = !self.inForeground && YoruFlag.backgroundNotifications.isOn
+        let keepsConnection = !self.inForeground && YoruNotifySettings.shared.keepsConnection
         if keepsConnection && !self.isKeepingConnection {
             self.isKeepingConnection = true
             self.setKeepsConnection(true)
             self.timer = Foundation.Timer.scheduledTimer(withTimeInterval: 20.0, repeats: true, block: { [weak self] _ in
                 self?.updatePlayer()
+                self?.updateReminder()
             })
         } else if !keepsConnection && self.isKeepingConnection {
             self.isKeepingConnection = false
@@ -96,6 +109,28 @@ final class YoruBackgroundConnection {
             self.setKeepsConnection(false)
         }
         self.updatePlayer()
+        self.updateReminder()
+    }
+
+    private func updateReminder() {
+        let center = UNUserNotificationCenter.current()
+        guard self.isKeepingConnection && YoruNotifySettings.shared.remindsWhenClosed else {
+            if self.inForeground || self.reminderTime != nil {
+                self.reminderTime = nil
+                center.removePendingNotificationRequests(withIdentifiers: [yoruReminderId])
+                center.removeDeliveredNotifications(withIdentifiers: [yoruReminderId])
+            }
+            return
+        }
+        let now = CFAbsoluteTimeGetCurrent()
+        if let reminderTime = self.reminderTime, now - reminderTime < yoruReminderRefresh {
+            return
+        }
+        self.reminderTime = now
+        let content = UNMutableNotificationContent()
+        content.title = "Yoru"
+        content.body = yoruText("notify.closed", self.sharedContext.currentPresentationData.with { $0 }.strings.baseLanguageCode)
+        center.add(UNNotificationRequest(identifier: yoruReminderId, content: content, trigger: UNTimeIntervalNotificationTrigger(timeInterval: yoruReminderDelay, repeats: false)), withCompletionHandler: nil)
     }
 
     private func updatePlayer() {

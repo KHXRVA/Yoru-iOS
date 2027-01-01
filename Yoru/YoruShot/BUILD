@@ -20,6 +20,7 @@ swift_library(
         "//submodules/TelegramPresentationData:TelegramPresentationData",
         "//submodules/AccountContext:AccountContext",
         "//submodules/AvatarNode:AvatarNode",
+        "//submodules/TelegramUI/Components/Chat/ChatMessageDateAndStatusNode",
     ],
     visibility = [
         "//visibility:public",

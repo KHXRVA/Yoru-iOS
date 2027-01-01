@@ -9,6 +9,9 @@ import PresentationDataUtils
 import AccountContext
 import ContextUI
 import AppBundle
+import UndoUI
+import SGItemListUI
+import SGStrings
 import YoruSettings
 
 private struct YoruRowTag: ItemListItemTag {
@@ -32,6 +35,16 @@ private struct YoruRow: ItemListNodeEntry {
         case button(key: String, title: String, isDestructive: Bool, action: () -> Void)
         case input(text: String, placeholder: String, changed: (String) -> Void)
         case multiline(text: String, placeholder: String, changed: (String) -> Void)
+        case slider(key: String, value: Int32, set: (Int32) -> Void)
+
+        var searchText: String? {
+            switch self {
+            case let .toggle(_, title, _, _, _), let .choice(title, _, _, _, _), let .link(_, _, title, _, _), let .button(_, title, _, _):
+                return title
+            default:
+                return nil
+            }
+        }
 
         var id: String {
             switch self {
@@ -51,6 +64,8 @@ private struct YoruRow: ItemListNodeEntry {
                 return "input:\(placeholder)"
             case let .multiline(_, placeholder, _):
                 return "multiline:\(placeholder)"
+            case let .slider(key, _, _):
+                return "slider:\(key)"
             }
         }
     }
@@ -81,6 +96,8 @@ private struct YoruRow: ItemListNodeEntry {
             return lhsText == rhsText && lhsPlaceholder == rhsPlaceholder
         case let (.multiline(lhsText, lhsPlaceholder, _), .multiline(rhsText, rhsPlaceholder, _)):
             return lhsText == rhsText && lhsPlaceholder == rhsPlaceholder
+        case let (.slider(lhsKey, lhsValue, _), .slider(rhsKey, rhsValue, _)):
+            return lhsKey == rhsKey && lhsValue == rhsValue
         default:
             return false
         }
@@ -122,11 +139,40 @@ private struct YoruRow: ItemListNodeEntry {
                 changed(text)
                 page.refresh()
             })
+        case let .slider(_, value, set):
+            return SliderPercentageItem(theme: presentationData.theme, strings: presentationData.strings, value: value, sectionId: self.section, updated: { value in
+                set(value)
+                page.refresh()
+            })
         }
     }
 }
 
+private let yoruSymbolPrefix = "symbol"
+
+func yoruSymbolIcon(_ symbol: String, _ color: UInt32) -> String {
+    return "\(yoruSymbolPrefix):\(symbol):\(color)"
+}
+
+private func yoruSymbolImage(_ name: String) -> UIImage? {
+    let parts = name.components(separatedBy: ":")
+    guard parts.count == 3, parts[0] == yoruSymbolPrefix, let color = UInt32(parts[2]), let symbol = UIImage(systemName: parts[1], withConfiguration: UIImage.SymbolConfiguration(pointSize: 15.0, weight: .semibold))?.withTintColor(.white, renderingMode: .alwaysOriginal) else {
+        return nil
+    }
+    let size = CGSize(width: 30.0, height: 30.0)
+    return UIGraphicsImageRenderer(size: size).image { _ in
+        UIColor(rgb: color).setFill()
+        UIBezierPath(roundedRect: CGRect(origin: CGPoint(), size: size), cornerRadius: 8.0).fill()
+        let scale = min(1.0, 21.0 / max(symbol.size.width, symbol.size.height))
+        let symbolSize = CGSize(width: symbol.size.width * scale, height: symbol.size.height * scale)
+        symbol.draw(in: CGRect(origin: CGPoint(x: (size.width - symbolSize.width) / 2.0, y: (size.height - symbolSize.height) / 2.0), size: symbolSize))
+    }
+}
+
 private func yoruRowIcon(_ name: String) -> UIImage? {
+    if name.hasPrefix(yoruSymbolPrefix + ":") {
+        return yoruSymbolImage(name)
+    }
     guard let image = UIImage(bundleImageName: name) else {
         return nil
     }
@@ -141,14 +187,14 @@ final class YoruPage {
     fileprivate weak var controller: ItemListController?
     fileprivate let updates = ValuePromise(true, ignoreRepeated: false)
 
-    fileprivate var observer: NSObjectProtocol?
+    fileprivate var observers: [NSObjectProtocol] = []
 
     init(context: AccountContext) {
         self.context = context
     }
 
     deinit {
-        if let observer = self.observer {
+        for observer in self.observers {
             NotificationCenter.default.removeObserver(observer)
         }
     }
@@ -190,6 +236,16 @@ final class YoruPage {
             TextAlertAction(type: .genericAction, title: self.presentationData.strings.Common_Cancel, action: {}),
             TextAlertAction(type: isDestructive ? .destructiveAction : .defaultAction, title: actionTitle, action: action),
         ]), in: .window(.root))
+    }
+
+    func askForRestart() {
+        let lang = self.lang
+        self.controller?.present(UndoOverlayController(presentationData: self.presentationData, content: .info(title: nil, text: i18n("Common.RestartRequired", lang), timeout: nil, customUndoText: i18n("Common.RestartNow", lang)), elevatedLayout: false, action: { action in
+            if action == .undo {
+                exit(0)
+            }
+            return true
+        }), in: .window(.root))
     }
 
     fileprivate func presentChoice(index: Int, titles: [String], selected: Int, select: @escaping (Int) -> Void) {
@@ -238,6 +294,7 @@ final class YoruRows {
     let presentationData: PresentationData
     private var section: ItemListSectionId = 0
     private var idCounts: [String: Int] = [:]
+    private var search: (query: String, page: String, group: String?, isShown: Bool)?
     fileprivate var rows: [YoruRow] = []
 
     fileprivate init(page: YoruPage, presentationData: PresentationData) {
@@ -246,11 +303,34 @@ final class YoruRows {
         self.lang = presentationData.strings.baseLanguageCode
     }
 
+    func search(_ query: String, page: String, _ build: (YoruRows) -> Void) {
+        self.search = (query, page, nil, false)
+        build(self)
+        self.search = nil
+    }
+
     private func add(_ content: YoruRow.Content) {
+        if let search = self.search {
+            guard let text = content.searchText, (text + "\n" + (search.group ?? "")).localizedCaseInsensitiveContains(search.query) else {
+                return
+            }
+            self.search = nil
+            if !search.isShown {
+                self.section += 1
+                self.add(.header([search.page, search.group].compactMap { $0 }.joined(separator: " \u{00B7} ").uppercased()))
+            }
+            self.add(content)
+            self.search = (search.query, search.page, search.group, true)
+            return
+        }
         let id = content.id
         let count = self.idCounts[id] ?? 0
         self.idCounts[id] = count + 1
         self.rows.append(YoruRow(stableId: count == 0 ? id : "\(id)#\(count)", index: self.rows.count, section: self.section, content: content))
+    }
+
+    var count: Int {
+        return self.rows.count
     }
 
     func text(_ key: String) -> String {
@@ -258,6 +338,11 @@ final class YoruRows {
     }
 
     func group(_ key: String? = nil) {
+        if let search = self.search {
+            let title = key.map { self.text($0) }
+            self.search = (search.query, search.page, title, search.isShown && title == search.group)
+            return
+        }
         self.section += 1
         if let key {
             self.add(.header(self.text(key).uppercased()))
@@ -268,8 +353,8 @@ final class YoruRows {
         self.add(.toggle(key: key, title: self.text(key), value: value, enabled: enabled, set: set))
     }
 
-    func toggle(id: String, title: String, _ value: Bool, _ set: @escaping (Bool) -> Void) {
-        self.add(.toggle(key: id, title: title, value: value, enabled: true, set: set))
+    func toggle(id: String, title: String, _ value: Bool, enabled: Bool = true, _ set: @escaping (Bool) -> Void) {
+        self.add(.toggle(key: id, title: title, value: value, enabled: enabled, set: set))
     }
 
     func flag(_ flag: YoruFlag, enabled: Bool = true, changed: @escaping () -> Void = {}) {
@@ -293,8 +378,12 @@ final class YoruRows {
         self.add(.choice(title: self.text(key), titles: titles, selected: selected, enabled: enabled, select: select))
     }
 
-    func link(_ key: String, label: String = "", _ action: @escaping () -> Void) {
-        self.add(.link(key: key, icon: nil, title: self.text(key), label: label, action: action))
+    func slider(_ key: String, _ value: Int32, _ set: @escaping (Int32) -> Void) {
+        self.add(.slider(key: key, value: value, set: set))
+    }
+
+    func link(_ key: String, icon: String? = nil, label: String = "", _ action: @escaping () -> Void) {
+        self.add(.link(key: key, icon: icon, title: self.text(key), label: label, action: action))
     }
 
     func link(id: String, icon: String? = nil, title: String, label: String = "", _ action: @escaping () -> Void) {
@@ -346,7 +435,7 @@ func yoruAlert(context: AccountContext, title: String?, text: String, actionTitl
     return textAlertController(context: context, title: title, text: text, actions: actions)
 }
 
-func yoruPageController(context: AccountContext, title: @escaping (String) -> String, observes: Notification.Name? = nil, done: ((YoruPage) -> Void)? = nil, setup: (YoruPage) -> Void = { _ in }, rows: @escaping (YoruRows) -> Void) -> ViewController {
+func yoruPageController(context: AccountContext, title: @escaping (String) -> String, observes: [Notification.Name] = [], done: ((YoruPage) -> Void)? = nil, setup: (YoruPage) -> Void = { _ in }, rows: @escaping (YoruRows) -> Void) -> ViewController {
     let page = YoruPage(context: context)
     let signal = combineLatest(queue: .mainQueue(), page.updates.get(), context.sharedContext.presentationData)
     |> map { _, presentationData -> (ItemListControllerState, (ItemListNodeState, Any)) in
@@ -364,10 +453,10 @@ func yoruPageController(context: AccountContext, title: @escaping (String) -> St
     }
     let controller = ItemListController(context: context, state: signal)
     page.controller = controller
-    if let observes {
-        page.observer = NotificationCenter.default.addObserver(forName: observes, object: nil, queue: .main, using: { [weak page] _ in
+    for name in observes {
+        page.observers.append(NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main, using: { [weak page] _ in
             page?.refresh()
-        })
+        }))
     }
     setup(page)
     return controller

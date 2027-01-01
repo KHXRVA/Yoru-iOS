@@ -7,9 +7,11 @@ import LocalizedPeerData
 import TelegramPresentationData
 import AccountContext
 import WallpaperBackgroundNode
+import ChatMessageDateAndStatusNode
 import YoruSettings
 
 private let yoruShotAvatarInset: CGFloat = 38.0
+private let yoruShotBlank: Character = "\u{2800}"
 
 private let yoruShotGradients: [(UInt32, UInt32)] = [
     (0x8e2de2, 0xe100ff),
@@ -145,22 +147,61 @@ final class YoruShotView: UIView {
 
         self.addSubview(containerNode.view)
         self.containerNode = containerNode
+        self.finishMessages(in: containerNode.view)
         return size
+    }
+
+    private func finishMessages(in view: UIView) {
+        if let node = view.asyncdisplaykit_node {
+            if node is ChatMessageDateAndStatusNode {
+                node.isHidden = self.settings.value(.hideDate) != 0
+                return
+            }
+            if let node = node as? TextNode, let layout = node.cachedLayout {
+                self.coverNames(in: view, layout: layout)
+                return
+            }
+        }
+        for subview in view.subviews {
+            self.finishMessages(in: subview)
+        }
+    }
+
+    private func coverNames(in view: UIView, layout: TextNodeLayout) {
+        guard let string = layout.attributedString, string.string.contains(yoruShotBlank) else {
+            return
+        }
+        let text = string.string as NSString
+        let blank = CharacterSet(charactersIn: String(yoruShotBlank))
+        var start = 0
+        while start < text.length {
+            var range = text.rangeOfCharacter(from: blank, options: [], range: NSRange(location: start, length: text.length - start))
+            if range.location == NSNotFound {
+                return
+            }
+            let end = text.rangeOfCharacter(from: blank.inverted, options: [], range: NSRange(location: range.location, length: text.length - range.location))
+            range.length = (end.location == NSNotFound ? text.length : end.location) - range.location
+            start = range.location + range.length
+            let color = string.attribute(.foregroundColor, at: range.location, effectiveRange: nil) as? UIColor ?? self.presentationData.theme.list.itemAccentColor
+            for rect in layout.rangeRects(in: range)?.rects ?? [] {
+                view.addSubview(yoruShotCover(frame: rect, color: color))
+            }
+        }
     }
 
     private func messageGroups() -> [[EngineMessage]] {
         let groupId = EnginePeer.Id(namespace: Namespaces.Peer.CloudGroup, id: EnginePeer.Id.Id._internalFromInt64Value(1))
+        let hidesDate = self.settings.value(.hideDate) != 0
+        var names: YoruShotNames?
+        if self.settings.value(.names) != 0 {
+            names = YoruShotNames(peer: { self.shownAuthor($0) }, text: { self.shownName($0) })
+        }
         var result: [[EngineMessage]] = []
         var previousKey: Int64?
         for (index, message) in self.messages.enumerated() {
             let rawMessage = message._asMessage()
-            let author = message.author.map { self.shownAuthor($0) }
-            var peers = rawMessage.peers
-            if let author {
-                peers[author.id] = author
-            }
-            let attributes = rawMessage.attributes.filter { !($0 is ReactionsMessageAttribute) }
-            let shownMessage = EngineMessage(rawMessage.withUpdatedId(id: EngineMessage.Id(peerId: groupId, namespace: Namespaces.Message.Cloud, id: message.id.id)).withUpdatedStableId(stableId: UInt32(index + 1)).withUpdatedFlags([.Incoming]).withUpdatedAuthor(author).withUpdatedPeers(peers).withUpdatedAttributes(attributes))
+            let id = EngineMessage.Id(peerId: groupId, namespace: Namespaces.Message.Cloud, id: message.id.id)
+            let shownMessage = EngineMessage(rawMessage.yoruShotMessage(id: id, stableId: UInt32(index + 1), author: message.author.map { self.shownAuthor($0) }, hidesDate: hidesDate, names: names))
             if let key = rawMessage.groupingKey, key == previousKey, !result.isEmpty {
                 result[result.count - 1].append(shownMessage)
             } else {
@@ -178,12 +219,14 @@ final class YoruShotView: UIView {
             if let username = peer.addressName, !username.isEmpty {
                 name = "@" + username
             }
-        case 2:
-            name = String(repeating: "\u{2588}", count: min(12, max(5, name.count)))
         default:
-            break
+            name = self.shownName(name)
         }
-        return self.user(id: peer.id, name: name, color: peer.nameColor, emojiStatus: nil)
+        return self.user(id: peer.id, name: name, color: peer.nameColor, backgroundEmojiId: peer.backgroundEmojiId)
+    }
+
+    private func shownName(_ name: String) -> String {
+        return self.settings.value(.names) == 2 ? String(repeating: yoruShotBlank, count: min(12, max(6, name.count))) : name
     }
 
     private func avatarPeer(_ author: EnginePeer) -> EnginePeer {
@@ -192,15 +235,23 @@ final class YoruShotView: UIView {
         }
         switch self.settings.value(.avatars) {
         case 1:
-            return .user(self.user(id: peer.id, name: peer.displayTitle(strings: self.presentationData.strings, displayOrder: self.presentationData.nameDisplayOrder), color: peer.nameColor, emojiStatus: nil))
+            return .user(self.user(id: peer.id, name: peer.displayTitle(strings: self.presentationData.strings, displayOrder: self.presentationData.nameDisplayOrder), color: peer.nameColor, backgroundEmojiId: nil))
         case 2:
-            return .user(self.user(id: peer.id, name: " ", color: peer.nameColor, emojiStatus: nil))
+            return .user(self.user(id: peer.id, name: " ", color: peer.nameColor, backgroundEmojiId: nil))
         default:
             return peer
         }
     }
 
-    private func user(id: EnginePeer.Id, name: String, color: PeerColor?, emojiStatus: PeerEmojiStatus?) -> TelegramUser {
-        return TelegramUser(id: id, accessHash: nil, firstName: name, lastName: nil, username: nil, phone: nil, photo: [], botInfo: nil, restrictionInfo: nil, flags: [], emojiStatus: emojiStatus, usernames: [], storiesHidden: nil, nameColor: color, backgroundEmojiId: nil, profileColor: nil, profileBackgroundEmojiId: nil, subscriberCount: nil, verificationIconFileId: nil)
+    private func user(id: EnginePeer.Id, name: String, color: PeerColor?, backgroundEmojiId: Int64?) -> TelegramUser {
+        return TelegramUser(id: id, accessHash: nil, firstName: name, lastName: nil, username: nil, phone: nil, photo: [], botInfo: nil, restrictionInfo: nil, flags: [], emojiStatus: nil, usernames: [], storiesHidden: nil, nameColor: color, backgroundEmojiId: backgroundEmojiId, profileColor: nil, profileBackgroundEmojiId: nil, subscriberCount: nil, verificationIconFileId: nil)
     }
+}
+
+func yoruShotCover(frame: CGRect, color: UIColor) -> UIView {
+    let cover = UIView(frame: frame.insetBy(dx: 0.0, dy: floor(frame.height * 0.12)))
+    cover.backgroundColor = color.withAlphaComponent(0.4)
+    cover.layer.cornerRadius = cover.bounds.height / 2.0
+    cover.layer.cornerCurve = .continuous
+    return cover
 }

@@ -36,16 +36,9 @@ func settingsTabItemSignal(context: AccountContext, accountsAndPeers: Signal<((A
     }
     |> distinctUntilChanged
 
-    let launchAvatarPeer: Signal<(Account, EnginePeer)?, NoError> = context.sharedContext.launchPrimaryAccountContext
-    |> filter { launchPrimary in
-        return launchPrimary?.account.id == context.account.id
-    }
-    |> take(1)
-    |> mapToSignal { _ -> Signal<(Account, EnginePeer)?, NoError> in
-        return context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId))
-        |> map { peer -> (Account, EnginePeer)? in
-            return peer.flatMap { (context.account, $0) }
-        }
+    let launchAvatarPeer: Signal<(Account, EnginePeer)?, NoError> = context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId))
+    |> map { peer -> (Account, EnginePeer)? in
+        return peer.flatMap { (context.account, $0) }
     }
     let avatarPeerAndOthersBadge: Signal<((Account, EnginePeer)?, Int32?), NoError> = Signal { subscriber in
         // The launch value is dropped once `accountsAndPeers` has emitted; both are checked and sent under one lock, so a
@@ -63,7 +56,7 @@ func settingsTabItemSignal(context: AccountContext, accountsAndPeers: Signal<((A
             let (primary, other) = primaryAndOther
             var avatarPeer: (Account, EnginePeer)?
             var othersBadge: Int32 = 0
-            if let primary, !other.isEmpty {
+            if let primary {
                 avatarPeer = (primary.0.account, primary.1)
                 othersBadge = other.reduce(into: 0, { result, next in
                     result += next.2

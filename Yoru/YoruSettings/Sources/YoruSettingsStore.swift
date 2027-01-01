@@ -12,7 +12,7 @@ final class YoruSettingsStore: @unchecked Sendable {
 
     static let didChangeNotification = Notification.Name("YoruSettingsDidChange")
 
-    private static let keptPrefixes = ["yoru.filters", "yoru.shadowBan", "yoru.exclusions", "yoru.notifyFirst", "yoru.hiddenUnread", "yoru.plugin", "yoru.remote", "yoru.ghost.lastSeen", "yoru.ghost.accounts"]
+    private static let keptPrefixes = ["yoru.filters", "yoru.shadowBan", "yoru.exclusions", "yoru.notifyFirst", "yoru.notifyWeb", "yoru.hiddenUnread", "yoru.plugin", "yoru.remote", "yoru.ghost.lastSeen", "yoru.ghost.accounts"]
 
     let userDefaults: UserDefaults
     private let lock = NSRecursiveLock()
