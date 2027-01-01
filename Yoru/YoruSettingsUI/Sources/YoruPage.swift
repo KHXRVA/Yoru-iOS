@@ -294,7 +294,7 @@ final class YoruRows {
     let presentationData: PresentationData
     private var section: ItemListSectionId = 0
     private var idCounts: [String: Int] = [:]
-    private var search: (query: String, page: String, group: String?, isShown: Bool)?
+    private var filter: (query: String, page: String, group: String?, isShown: Bool)?
     fileprivate var rows: [YoruRow] = []
 
     fileprivate init(page: YoruPage, presentationData: PresentationData) {
@@ -304,23 +304,23 @@ final class YoruRows {
     }
 
     func search(_ query: String, page: String, _ build: (YoruRows) -> Void) {
-        self.search = (query, page, nil, false)
+        self.filter = (query, page, nil, false)
         build(self)
-        self.search = nil
+        self.filter = nil
     }
 
     private func add(_ content: YoruRow.Content) {
-        if let search = self.search {
-            guard let text = content.searchText, (text + "\n" + (search.group ?? "")).localizedCaseInsensitiveContains(search.query) else {
+        if let filter = self.filter {
+            guard let text = content.searchText, (text + "\n" + (filter.group ?? "")).localizedCaseInsensitiveContains(filter.query) else {
                 return
             }
-            self.search = nil
-            if !search.isShown {
+            self.filter = nil
+            if !filter.isShown {
                 self.section += 1
-                self.add(.header([search.page, search.group].compactMap { $0 }.joined(separator: " \u{00B7} ").uppercased()))
+                self.add(.header([filter.page, filter.group].compactMap { $0 }.joined(separator: " \u{00B7} ").uppercased()))
             }
             self.add(content)
-            self.search = (search.query, search.page, search.group, true)
+            self.filter = (filter.query, filter.page, filter.group, true)
             return
         }
         let id = content.id
@@ -338,9 +338,9 @@ final class YoruRows {
     }
 
     func group(_ key: String? = nil) {
-        if let search = self.search {
+        if let filter = self.filter {
             let title = key.map { self.text($0) }
-            self.search = (search.query, search.page, title, search.isShown && title == search.group)
+            self.filter = (filter.query, filter.page, title, filter.isShown && title == filter.group)
             return
         }
         self.section += 1

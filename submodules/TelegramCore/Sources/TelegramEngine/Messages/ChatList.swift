@@ -730,7 +730,7 @@ public extension EngineChatList {
             }
         }
 
-        var groupItems = view.groupEntries.map(EngineChatList.GroupItem.init)
+        var groupItems: [EngineChatList.GroupItem] = view.groupEntries.map(EngineChatList.GroupItem.init)
         if let hiddenPeerId = YoruSyncEngine.hiddenChannel(accountPeerId: accountPeerId) {
             items.removeAll(where: { $0.renderedPeer.peerId == hiddenPeerId })
             groupItems = groupItems.compactMap { $0.yoruWithout(hiddenPeerId) }

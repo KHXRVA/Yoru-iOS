@@ -354,7 +354,7 @@ composer_icon_folders = ["Yoru"] # MARK: Swiftgram
 
 filegroup(
     name = "YoruIcon",
-    srcs = ["Telegram-iOS/YoruIcon/Yoru60x60@3x.png"],
+    srcs = glob(["Telegram-iOS/YoruIcon/*.png"]),
 )
 
 filegroup(
