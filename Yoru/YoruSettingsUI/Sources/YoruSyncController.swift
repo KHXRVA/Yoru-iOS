@@ -8,6 +8,9 @@ import TelegramStringFormatting
 import TextFormat
 import AccountContext
 import QrCodeUI
+import PresentationDataUtils
+import UndoUI
+import LocalizedPeerData
 import YoruSettings
 import YoruSync
 
@@ -142,6 +145,60 @@ private func yoruSyncConnectedRows(context: AccountContext, rows: YoruRows, engi
         }
     }
     rows.notice("sync.warning")
+}
+
+public func yoruOpenSyncKey(sharedContext: SharedAccountContext, contexts: [AccountContext], text: String) {
+    let presentationData = sharedContext.currentPresentationData.with { $0 }
+    let lang = presentationData.strings.baseLanguageCode
+    let show: (String, [TextAlertAction]) -> Void = { text, actions in
+        sharedContext.presentGlobalController(textAlertController(sharedContext: sharedContext, title: nil, text: text, actions: actions), nil)
+    }
+    let tell: (String) -> Void = { text in
+        show(text, [TextAlertAction(type: .defaultAction, title: presentationData.strings.Common_OK, action: {})])
+    }
+    let ask: (String, String, Bool, @escaping () -> Void) -> Void = { text, actionTitle, isDestructive, action in
+        show(text, [
+            TextAlertAction(type: .genericAction, title: presentationData.strings.Common_Cancel, action: {}),
+            TextAlertAction(type: isDestructive ? .destructiveAction : .defaultAction, title: actionTitle, action: action),
+        ])
+    }
+    if let text = YoruRemote.shared.offText(.sync, lang: lang) {
+        tell(text)
+        return
+    }
+    guard let key = YoruSyncKey(text: text), let context = contexts.first(where: { $0.account.peerId.id._internalGetInt64Value() == key.accountId }), let engine = YoruSyncEngine.current(accountPeerId: context.account.peerId) else {
+        tell(yoruText("sync.error.key", lang))
+        return
+    }
+    let connect: () -> Void = {
+        if engine.connect(keyText: key.text, megabytes: 0) {
+            sharedContext.presentGlobalController(UndoOverlayController(presentationData: presentationData, content: .succeed(text: yoruText("sync.link.done", lang), timeout: nil, customUndoText: nil), action: { _ in return false }), nil)
+        } else {
+            tell(yoruText("sync.error.key", lang))
+        }
+    }
+    if engine.status.keyText == key.text {
+        tell(yoruText("sync.link.same", lang))
+        return
+    }
+    let _ = (context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId))
+    |> deliverOnMainQueue).start(next: { peer in
+        let question = yoruText("sync.link", lang).replacingOccurrences(of: "{name}", with: peer?.compactDisplayTitle ?? "")
+        ask(question + "\n\n" + yoruText("sync.warning", lang), yoruText("sync.link.action", lang), false, {
+            guard let current = engine.status.keyText else {
+                connect()
+                return
+            }
+            if current == key.text {
+                tell(yoruText("sync.link.same", lang))
+                return
+            }
+            ask(yoruText("sync.link.other", lang), yoruText("sync.link.replace", lang), true, {
+                engine.disconnect()
+                connect()
+            })
+        })
+    })
 }
 
 private func yoruSyncConnect(context: AccountContext, channel: EnginePeer, connect: (String) -> Void) {

@@ -122,6 +122,9 @@ final class YoruSyncTests: XCTestCase {
     func testVectors() {
         XCTAssertEqual(self.key.text, keyText)
         XCTAssertNil(YoruSyncKey(text: "yoru-sync:1:777:5:6:AAEC"))
+        let link = URL(string: keyText)
+        XCTAssertEqual(link?.scheme, "yoru-sync")
+        XCTAssertEqual(link.flatMap { YoruSyncKey(text: $0.absoluteString) }, self.key)
         let codec = YoruSyncCodec(key: self.key)
         guard case let .packet(packet, postIds) = codec.decode(packetText, postId: 9) else {
             return XCTFail("packet")

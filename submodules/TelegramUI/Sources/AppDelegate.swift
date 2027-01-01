@@ -19,6 +19,7 @@ import Display
 import TelegramCore
 import SGAppGroupIdentifier
 import YoruSettings
+import YoruSettingsUI
 import UserNotifications
 import Intents
 import Postbox
@@ -2951,7 +2952,9 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
             guard let self else {
                 return
             }
-            if let link = YoruChatLink(link: url) {
+            if url.scheme?.lowercased() == "yoru-sync" {
+                yoruOpenSyncKey(sharedContext: sharedContext, contexts: accounts.map { $0.1 }, text: url.absoluteString)
+            } else if let link = YoruChatLink(link: url) {
                 guard let peer = link.peer else {
                     return
                 }
@@ -2994,7 +2997,7 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
     }
 
     func handleOpenURL(_ url: URL) {
-        if url.scheme?.lowercased() == "yoru" {
+        if let scheme = url.scheme?.lowercased(), scheme == "yoru" || scheme == "yoru-sync" {
             self.yoruOpenLink(url)
             return
         }

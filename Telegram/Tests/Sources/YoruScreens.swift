@@ -521,6 +521,30 @@ final class YoruScreens: XCTestCase {
         self.capture("yoru-search-cleared")
     }
 
+    private func openSyncLink(accountId: Int64, name: String, button: String) {
+        guard let url = URL(string: "yoru-sync:1:\(accountId):1234567890:-5:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8") else {
+            self.note("MISSING link " + name)
+            return
+        }
+        guard #available(iOS 16.4, *) else {
+            return
+        }
+        XCUIDevice.shared.system.open(url)
+        let question = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
+        if question.waitForExistence(timeout: 3.0) {
+            question.buttons.element(boundBy: question.buttons.count - 1).tap()
+        }
+        let answer = self.app.buttons[button].firstMatch
+        if !answer.waitForExistence(timeout: 8.0) {
+            self.note("MISSING answer to " + name + " in " + self.prefix)
+        }
+        self.capture(name)
+        if answer.exists {
+            answer.tap()
+            sleep(1)
+        }
+    }
+
     private func walkChoice(_ key: String) {
         if self.tap(self.word(key)) {
             self.capture("choice-" + key)
@@ -640,6 +664,8 @@ final class YoruScreens: XCTestCase {
                     sleep(1)
                 }
             }
+            self.openSyncLink(accountId: 1000001, name: "sync-link", button: "Cancel")
+            self.openSyncLink(accountId: 5, name: "sync-link-wrong", button: "OK")
         case "other":
             if self.tap("Tron") {
                 sleep(2)

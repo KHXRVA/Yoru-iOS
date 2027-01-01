@@ -456,6 +456,7 @@ plist_fragment(
             <array>
                 <string>sg</string>
                 <string>yoru</string>
+                <string>yoru-sync</string>
             </array>
         </dict>
     </array>
