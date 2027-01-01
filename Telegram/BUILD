@@ -1967,6 +1967,7 @@ plist_fragment(
         <string>{telegram_bundle_id}.refresh</string>
         <string>{telegram_bundle_id}.cleanup</string>
         <string>{telegram_bundle_id}.upload.*</string>
+        <string>yoru.refresh</string>
     </array>
     <key>CFBundleAllowMixedLocalizations</key>
     <true/>
@@ -2038,6 +2039,8 @@ plist_fragment(
     <string>Yoru stores your contacts heavily encrypted in the Telegram cloud to let you connect with your friends across all your devices.</string>
     <key>NSFaceIDUsageDescription</key>
     <string>You can use Face ID to unlock the app.</string>
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>Yoru uses your location in the background to keep a Live Location you share up to date and, only if you turn it on in Yoru settings, to stay connected for notifications.</string>
     <key>NSLocationAlwaysUsageDescription</key>
     <string>When you send your location to your friends, Yoru needs access to show them a map. You also need this to send locations from an Apple Watch.</string>
     <key>NSLocationWhenInUseUsageDescription</key>

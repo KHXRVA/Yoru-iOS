@@ -1819,6 +1819,10 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
         
         self.maybeCheckForUpdates()
         
+        BGTaskScheduler.shared.register(forTaskWithIdentifier: yoruRefreshTaskId, using: DispatchQueue.main) { task in
+            YoruRefresh(task: task).run()
+        }
+
         if #available(iOS 13.0, *) {
             let cleanupTaskId = "\(baseAppBundleId).cleanup"
             

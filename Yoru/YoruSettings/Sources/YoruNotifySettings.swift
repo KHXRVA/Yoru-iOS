@@ -1,16 +1,51 @@
 import Foundation
+#if canImport(CryptoKit)
+import CryptoKit
+#endif
 
-public struct YoruWebPushSubscription: Codable, Equatable {
-    private struct Keys: Codable {
+private struct YoruPushToken: Codable {
+    struct Keys: Codable {
         let auth: String
         let p256dh: String
     }
 
-    private struct Token: Codable {
-        let endpoint: String
-        let keys: Keys
+    let endpoint: String
+    let keys: Keys
+
+    var text: String? {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        return (try? encoder.encode(self)).flatMap { String(data: $0, encoding: .utf8) }
+    }
+}
+
+public struct YoruBarkAddress: Equatable {
+    public let server: String
+    public let key: String
+
+    public init?(text: String) {
+        guard let url = URL(string: text.trimmingCharacters(in: .whitespacesAndNewlines)), url.scheme == "https", url.user == nil, let host = url.host, let key = url.pathComponents.dropFirst().first(where: { $0 != "/" }), key.count >= 8, key.count <= 64, key.unicodeScalars.allSatisfy({ CharacterSet.alphanumerics.contains($0) && $0.isASCII }) else {
+            return nil
+        }
+        self.server = "https://" + host + (url.port.map { ":\($0)" } ?? "")
+        self.key = key
     }
 
+    public var text: String {
+        return self.server + "/" + self.key
+    }
+
+    public func link(title: String, text: String) -> String {
+        var allowed = CharacterSet.alphanumerics
+        allowed.insert(charactersIn: "-._~")
+        func escaped(_ value: String) -> String {
+            return value.addingPercentEncoding(withAllowedCharacters: allowed) ?? ""
+        }
+        return self.text + "/" + escaped(title) + "/" + escaped(text) + "?group=Yoru&id=yoru&isArchive=0&url=" + escaped("yoru://open")
+    }
+}
+
+public struct YoruWebPushSubscription: Codable, Equatable {
     private static let hostSuffix = ".push.apple.com"
 
     public let endpoint: String
@@ -30,17 +65,14 @@ public struct YoruWebPushSubscription: Codable, Equatable {
     }
 
     public init?(link: URL) {
-        guard let text = yoruLinkValue(link, action: "push", name: "d"), let data = yoruWebPushData(text), let token = try? JSONDecoder().decode(Token.self, from: data) else {
+        guard let text = yoruLinkValue(link, action: "push", name: "d"), let data = yoruWebPushData(text), let token = try? JSONDecoder().decode(YoruPushToken.self, from: data) else {
             return nil
         }
         self.init(endpoint: token.endpoint, p256dh: token.keys.p256dh, auth: token.keys.auth)
     }
 
     public func token(relay: String) -> String? {
-        let encoder = JSONEncoder()
-        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
-        let value = Token(endpoint: relay + "/w/" + yoruWebPushText(Data(self.endpoint.utf8)), keys: Keys(auth: self.auth, p256dh: self.p256dh))
-        return (try? encoder.encode(value)).flatMap { String(data: $0, encoding: .utf8) }
+        return YoruPushToken(endpoint: relay + "/w/" + yoruWebPushText(Data(self.endpoint.utf8)), keys: YoruPushToken.Keys(auth: self.auth, p256dh: self.p256dh)).text
     }
 }
 
@@ -93,17 +125,29 @@ private func yoruWebPushText(_ data: Data) -> String {
     return data.base64EncodedString().replacingOccurrences(of: "+", with: "-").replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
 }
 
+private func yoruUnreadableKey() -> String {
+    #if canImport(CryptoKit)
+    return yoruWebPushText(P256.KeyAgreement.PrivateKey().publicKey.x963Representation)
+    #else
+    return "BEVLrcwNO7z4ieHcFSMrlrR1d_myLZxzo6OYKtn38_cw1VtfYAePVAkezxyhUUxvVw8dCyveSNcMZxmPkL74DZI"
+    #endif
+}
+
 public final class YoruNotifySettings: @unchecked Sendable {
     public static let shared = YoruNotifySettings()
 
     public enum Mode: Int, CaseIterable {
-        case connection
-        case web
-        case system
+        case connection = 0
+        case bark = 3
+        case web = 1
+        case system = 2
     }
 
     private static let modeKey = "yoru.notify.mode"
     private static let reminderKey = "yoru.notify.reminder"
+    private static let locationKey = "yoru.notify.location"
+    private static let barkKey = "yoru.notifyWeb.bark"
+    private static let barkTokenKey = "yoru.notifyWeb.barkToken"
     private static let subscriptionKey = "yoru.notifyWeb.subscription"
     private static let tokenKey = "yoru.notifyWeb.token"
     private static let rejectedKey = "yoru.notifyWeb.rejected"
@@ -111,9 +155,31 @@ public final class YoruNotifySettings: @unchecked Sendable {
     private static let pairingTime = 3600
 
     private let store = YoruSettingsStore.shared
+    private let lock = NSLock()
+    private var isConnectedValue = false
 
     private init() {
         self.store.register(defaults: [YoruNotifySettings.reminderKey: true])
+    }
+
+    public var isConnected: Bool {
+        get {
+            self.lock.lock()
+            defer { self.lock.unlock() }
+            return self.isConnectedValue
+        }
+        set {
+            self.lock.lock()
+            self.isConnectedValue = newValue
+            self.lock.unlock()
+        }
+    }
+
+    public func waitForConnection(seconds: Double) async {
+        let end = Date().addingTimeInterval(seconds)
+        while self.keepsConnection && !self.isConnected && Date() < end {
+            try? await Task.sleep(nanoseconds: 300_000_000)
+        }
     }
 
     public var mode: Mode {
@@ -132,6 +198,28 @@ public final class YoruNotifySettings: @unchecked Sendable {
         set {
             self.store.setBool(newValue, YoruNotifySettings.reminderKey)
         }
+    }
+
+    public var usesLocation: Bool {
+        get {
+            return self.store.bool(YoruNotifySettings.locationKey)
+        }
+        set {
+            self.store.setBool(newValue, YoruNotifySettings.locationKey)
+        }
+    }
+
+    public var bark: YoruBarkAddress? {
+        return YoruBarkAddress(text: self.store.string(YoruNotifySettings.barkKey))
+    }
+
+    public func setBark(_ address: YoruBarkAddress?, lang: String) {
+        let token = address.flatMap { address in
+            return YoruPushToken(endpoint: address.link(title: "Yoru", text: yoruText("notify.message", lang)), keys: YoruPushToken.Keys(auth: yoruWebPushText(Data((0 ..< 16).map { _ in UInt8.random(in: 0 ... 255) })), p256dh: yoruUnreadableKey())).text
+        }
+        self.store.setSilently("", YoruNotifySettings.rejectedKey)
+        self.store.setSilently(token ?? "", YoruNotifySettings.barkTokenKey)
+        self.store.setString(address?.text ?? "", YoruNotifySettings.barkKey)
     }
 
     public var subscription: YoruWebPushSubscription? {
@@ -158,10 +246,15 @@ public final class YoruNotifySettings: @unchecked Sendable {
     }
 
     public var chosenToken: String? {
-        guard self.mode == .web, let relay = YoruRemote.shared.pushRelay else {
+        switch self.mode {
+        case .web:
+            return YoruRemote.shared.pushRelay.flatMap { self.subscription?.token(relay: $0) }
+        case .bark:
+            let token = self.store.string(YoruNotifySettings.barkTokenKey)
+            return self.bark == nil || token.isEmpty ? nil : token
+        case .connection, .system:
             return nil
         }
-        return self.subscription?.token(relay: relay)
     }
 
     public var registeredToken: String {
@@ -191,7 +284,7 @@ public final class YoruNotifySettings: @unchecked Sendable {
         switch self.mode {
         case .connection:
             return true
-        case .web:
+        case .web, .bark:
             return self.chosenToken == nil || self.isRejected
         case .system:
             return false

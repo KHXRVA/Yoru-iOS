@@ -42,3 +42,18 @@ public struct YoruToggleGhostIntent: AppIntent {
         return .result()
     }
 }
+
+@available(iOS 17.0, *)
+public struct YoruConnectIntent: AudioPlaybackIntent {
+    public static let title: LocalizedStringResource = "Keep Yoru Connected"
+    public static let description: IntentDescription? = "Brings Yoru back online so that notifications arrive."
+    public static let openAppWhenRun: Bool = false
+
+    public init() {
+    }
+
+    public func perform() async throws -> some IntentResult {
+        await YoruNotifySettings.shared.waitForConnection(seconds: 20.0)
+        return .result()
+    }
+}

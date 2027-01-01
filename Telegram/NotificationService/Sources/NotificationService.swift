@@ -2864,6 +2864,12 @@ final class NotificationService: UNNotificationServiceExtension {
 
         self.impl = nil
 
+        if !yoruHasAppGroup {
+            self.contentHandler = nil
+            contentHandler(request.content)
+            return
+        }
+
         let content = self.content
 
         self.impl = QueueLocalObject(queue: queue, generate: { [weak self] in

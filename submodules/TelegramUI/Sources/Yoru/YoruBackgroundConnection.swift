@@ -1,6 +1,7 @@
 import Foundation
 import UIKit
 import AVFAudio
+import BackgroundTasks
 import UserNotifications
 import SwiftSignalKit
 import TelegramCore
@@ -15,6 +16,58 @@ private let yoruReminderId = "yoru_closed"
 private let yoruReminderDelay: Double = 900.0
 private let yoruReminderRefresh: Double = 240.0
 
+let yoruRefreshTaskId = "yoru.refresh"
+
+func yoruScheduleRefresh() {
+    guard YoruNotifySettings.shared.keepsConnection else {
+        BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: yoruRefreshTaskId)
+        return
+    }
+    let request = BGAppRefreshTaskRequest(identifier: yoruRefreshTaskId)
+    request.earliestBeginDate = Date(timeIntervalSinceNow: yoruReminderDelay)
+    try? BGTaskScheduler.shared.submit(request)
+}
+
+final class YoruRefresh {
+    private let task: BGTask
+    private var isFinished = false
+
+    init(task: BGTask) {
+        self.task = task
+    }
+
+    func run() {
+        yoruScheduleRefresh()
+        self.task.expirationHandler = {
+            DispatchQueue.main.async {
+                self.finish(false)
+            }
+        }
+        self.check(attempts: 40)
+    }
+
+    private func finish(_ isSuccess: Bool) {
+        if !self.isFinished {
+            self.isFinished = true
+            self.task.setTaskCompleted(success: isSuccess)
+        }
+    }
+
+    private func check(attempts: Int) {
+        let settings = YoruNotifySettings.shared
+        if self.isFinished {
+            return
+        }
+        if attempts == 0 || settings.isConnected || !settings.keepsConnection {
+            self.finish(true)
+            return
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            self.check(attempts: attempts - 1)
+        }
+    }
+}
+
 final class YoruBackgroundConnection {
     private let sharedContext: SharedAccountContext
     private let setKeepsConnection: (Bool) -> Void
@@ -28,6 +81,7 @@ final class YoruBackgroundConnection {
     private var interruptionObserver: NSObjectProtocol?
     private var settingsObserver: NSObjectProtocol?
     private var reminderTime: Double?
+    private let locationKeeper = YoruLocationKeeper()
 
     private let stateDisposable = MetaDisposable()
     private let messagesDisposable = MetaDisposable()
@@ -110,6 +164,7 @@ final class YoruBackgroundConnection {
         }
         self.updatePlayer()
         self.updateReminder()
+        self.locationKeeper.update(isOn: YoruNotifySettings.shared.keepsConnection && YoruNotifySettings.shared.usesLocation, inBackground: !self.inForeground)
     }
 
     private func updateReminder() {
@@ -127,6 +182,7 @@ final class YoruBackgroundConnection {
             return
         }
         self.reminderTime = now
+        yoruScheduleRefresh()
         let content = UNMutableNotificationContent()
         content.title = "Yoru"
         content.body = yoruText("notify.closed", self.sharedContext.currentPresentationData.with { $0 }.strings.baseLanguageCode)
@@ -148,11 +204,13 @@ final class YoruBackgroundConnection {
                 self.player?.volume = 0.0
             }
             let isPlaying = self.player?.play() ?? false
+            YoruNotifySettings.shared.isConnected = isPlaying
             if isPlaying {
                 self.endBackgroundTask()
             }
         } else if let player = self.player {
             self.player = nil
+            YoruNotifySettings.shared.isConnected = self.hasActiveAudioSession
             player.stop()
             self.endBackgroundTask()
             if !self.hasActiveAudioSession {

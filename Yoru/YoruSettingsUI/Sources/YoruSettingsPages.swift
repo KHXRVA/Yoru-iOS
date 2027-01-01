@@ -36,6 +36,39 @@ func yoruNotificationRows(context: AccountContext, state: YoruSettingsState, row
         rows.group()
         rows.toggle("notify.reminder", settings.remindsWhenClosed) { settings.remindsWhenClosed = $0 }
         rows.notice("notify.reminder.note")
+        rows.group("notify.revive")
+        rows.link("notify.revive.automation") { page.push(yoruAutomationController(context: context)) }
+        rows.toggle("notify.location", settings.usesLocation) { value in
+            settings.usesLocation = value
+            if value && !state.isLocationAllowed && !state.askForLocation() {
+                context.sharedContext.applicationBindings.openSettings()
+            }
+        }
+        if settings.usesLocation && !state.isLocationAllowed {
+            rows.button("notify.location.allow") {
+                if !state.askForLocation() {
+                    context.sharedContext.applicationBindings.openSettings()
+                }
+            }
+        }
+        rows.notice("notify.location.note")
+    case .bark:
+        rows.group("notify.bark")
+        if let address = settings.bark {
+            rows.button("notify.bark.test") { yoruTestBark(address, page: page) }
+            rows.button("notify.bark.off", destructive: true) { settings.setBark(nil, lang: page.lang) }
+            rows.notice(settings.isRejected ? "notify.bark.rejected" : "notify.bark.on")
+        } else {
+            rows.button("notify.bark.install") { context.sharedContext.applicationBindings.openUrl("https://apps.apple.com/app/id1403753865") }
+            rows.button("notify.bark.paste") {
+                guard let address = YoruBarkAddress(text: UIPasteboard.general.string ?? "") else {
+                    page.alert(yoruText("notify.bark.wrong", page.lang))
+                    return
+                }
+                settings.setBark(address, lang: page.lang)
+            }
+            rows.notice("notify.bark.note")
+        }
     case .web:
         rows.group("notify.web")
         if let relay = YoruRemote.shared.pushRelay {
@@ -66,15 +99,42 @@ func yoruNotificationRows(context: AccountContext, state: YoruSettingsState, row
 }
 
 private func yoruRequestNotificationAccess(context: AccountContext, page: YoruPage) {
-    UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound], completionHandler: { [weak page] isGranted, _ in
+    UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound], completionHandler: { isGranted, _ in
         DispatchQueue.main.async {
-            guard !isGranted, let page else {
+            if isGranted {
                 return
             }
             page.confirm(yoruText("notify.denied", page.lang), actionTitle: yoruText("notify.denied.open", page.lang), isDestructive: false) {
                 context.sharedContext.applicationBindings.openSettings()
             }
         }
+    })
+}
+
+private func yoruTestBark(_ address: YoruBarkAddress, page: YoruPage) {
+    guard let url = URL(string: address.link(title: "Yoru", text: yoruText("notify.bark.testText", page.lang))) else {
+        return
+    }
+    URLSession.shared.dataTask(with: url, completionHandler: { _, response, _ in
+        let isSent = (response as? HTTPURLResponse)?.statusCode == 200
+        DispatchQueue.main.async {
+            if !isSent {
+                page.alert(yoruText("notify.bark.failed", page.lang))
+            }
+        }
+    }).resume()
+}
+
+private func yoruAutomationController(context: AccountContext) -> ViewController {
+    return yoruPageController(context: context, title: { yoruText("notify.revive.automation", $0) }, rows: { rows in
+        rows.group()
+        rows.notice("notify.automation.about")
+        for step in 1 ... 4 {
+            rows.group()
+            rows.note("\(step). " + rows.text("notify.automation.step\(step)"))
+        }
+        rows.group()
+        rows.button("notify.automation.open") { context.sharedContext.applicationBindings.openUrl("shortcuts://") }
     })
 }
 

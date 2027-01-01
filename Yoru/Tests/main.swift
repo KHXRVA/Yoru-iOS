@@ -268,6 +268,18 @@ notify.setRejected(notify.chosenToken)
 check(notify.isRejected && notify.keepsConnection, "a rejected token brings the connection back")
 notify.setSubscription(subscription)
 check(!notify.isRejected, "a new subscription is not rejected")
+notify.mode = .bark
+check(notify.chosenToken == nil && notify.keepsConnection, "Bark is not connected yet")
+check(YoruBarkAddress(text: "http://api.day.app/abcdefgh") == nil && YoruBarkAddress(text: "https://api.day.app/") == nil && YoruBarkAddress(text: "https://api.day.app/a b") == nil && YoruBarkAddress(text: "hello") == nil && YoruBarkAddress(text: "https://api.day.app/short") == nil, "wrong Bark addresses")
+let bark = YoruBarkAddress(text: " https://api.day.app/AbCdEf1234/Push%20Title/Text\n")
+check(bark?.text == "https://api.day.app/AbCdEf1234" && YoruBarkAddress(text: "https://my.server:8443/AbCdEf1234")?.text == "https://my.server:8443/AbCdEf1234", "Bark addresses")
+check(bark?.link(title: "Yoru", text: "a/b ?") == "https://api.day.app/AbCdEf1234/Yoru/a%2Fb%20%3F?group=Yoru&id=yoru&isArchive=0&url=yoru%3A%2F%2Fopen", "a Bark link")
+notify.setBark(bark, lang: "ru")
+let barkToken = (try? JSONSerialization.jsonObject(with: Data((notify.chosenToken ?? "").utf8))) as? [String: Any]
+check(notify.bark == bark && (barkToken?["endpoint"] as? String)?.hasPrefix("https://api.day.app/AbCdEf1234/Yoru/%D0%9D") == true && ((barkToken?["keys"] as? [String: String])?["p256dh"] ?? "").count == 87 && !notify.keepsConnection, "a Bark token")
+check(notify.chosenToken == notify.chosenToken && notify.subscription == subscription, "the token does not change by itself")
+notify.setBark(nil, lang: "ru")
+check(notify.chosenToken == nil && notify.keepsConnection, "Bark is disconnected")
 notify.mode = .system
 check(!notify.keepsConnection && notify.chosenToken == nil, "regular notifications only")
 let chatLink = YoruChatLink(link: URL(string: "yoru://open?u=5&c=77&m=12&t=3")!)

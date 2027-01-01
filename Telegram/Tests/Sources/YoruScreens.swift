@@ -13,7 +13,7 @@ final class YoruScreens: XCTestCase {
         "ghost": "Ghost Settings", "saving": "Deleted and Edited", "media": "Deleted Media", "filters": "Filters",
         "plugins": "Plugins", "notifications": "Notifications", "chats": "Chats", "sending": "Sending", "mediaSettings": "Photos, Videos and Calls",
         "stickers": "Stickers and Emoji", "lists": "Chat List and Tabs", "look": "Profile and Colors", "bots": "Links, Ads and Bots",
-        "messageMenu": "Message Menu", "notifyMethod": "Method", "notifyPush": "Through Yoru Push", "search": "Search Settings", "searchText": "react",
+        "messageMenu": "Message Menu", "notifyMethod": "Method", "notifyPush": "Through Yoru Push", "notifyBark": "Through the Bark App", "revive": "Bring It Back with Shortcuts", "search": "Search Settings", "searchText": "react",
         "add": "Add Filter", "shadow": "Shadow Ban", "pinned": "Reactions for Chats", "shotButton": "Screenshot",
         "install": "Install", "quality": "Voice Quality", "silent": "Send Without Sound", "mark": "Deleted Mark",
         "details": "Details", "shot": "Message Screenshot", "history": "Edit History",
@@ -24,7 +24,7 @@ final class YoruScreens: XCTestCase {
         "ghost": "Настройки призрака", "saving": "Удалённые и правки", "media": "Медиа удалённых", "filters": "Фильтры",
         "plugins": "Плагины", "notifications": "Уведомления", "chats": "Чаты", "sending": "Отправка", "mediaSettings": "Фото, видео и звонки",
         "stickers": "Стикеры и эмодзи", "lists": "Список чатов и вкладки", "look": "Профиль и цвета", "bots": "Ссылки, реклама и боты",
-        "messageMenu": "Меню сообщения", "notifyMethod": "Способ", "notifyPush": "Через Yoru Push", "search": "Поиск по настройкам", "searchText": "emoji",
+        "messageMenu": "Меню сообщения", "notifyMethod": "Способ", "notifyPush": "Через Yoru Push", "notifyBark": "Через приложение Bark", "revive": "Возвращать через «Команды»", "search": "Поиск по настройкам", "searchText": "emoji",
         "add": "Добавить фильтр", "shadow": "Теневой бан", "pinned": "Реакции для чатов", "shotButton": "Скриншот",
         "install": "Установить", "quality": "Качество голосовых", "silent": "Отправка без звука", "mark": "Пометка удалённых",
         "details": "Подробности", "shot": "Скриншот сообщений", "history": "История правок",
@@ -539,9 +539,18 @@ final class YoruScreens: XCTestCase {
                 self.back()
             }
         case "notifications":
+            if self.tap(self.word("revive")) {
+                self.capture("notifications-revive")
+                self.back()
+            }
+            for _ in 0 ..< 3 {
+                self.app.swipeDown()
+            }
             self.walkChoice("notifyMethod")
-            if self.tap(self.word("notifyMethod")), self.tap(self.word("notifyPush"), scrolls: 0) {
-                self.captureWhole("notifications-push")
+            for (key, name) in [("notifyBark", "bark"), ("notifyPush", "push")] {
+                if self.tap(self.word("notifyMethod")), self.tap(self.word(key), scrolls: 0) {
+                    self.captureWhole("notifications-" + name)
+                }
             }
         case "filters":
             if !self.isSecondPass {

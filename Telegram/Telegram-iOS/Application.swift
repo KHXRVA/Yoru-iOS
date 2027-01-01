@@ -2,6 +2,9 @@ import UIKit
 import YoruFocus
 
 let yoruFocusTypes: [Any.Type] = {
+    if #available(iOS 17.0, *) {
+        return [YoruFocusFilter.self, YoruToggleGhostIntent.self, YoruConnectIntent.self]
+    }
     if #available(iOS 16.0, *) {
         return [YoruFocusFilter.self, YoruToggleGhostIntent.self]
     }

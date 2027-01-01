@@ -1,4 +1,5 @@
 import Foundation
+import CoreLocation
 import UserNotifications
 import SwiftSignalKit
 import TelegramCore
@@ -9,6 +10,33 @@ import SGSimpleSettings
 
 let yoruSettingsStateDidChangeNotification = Notification.Name("YoruSettingsStateDidChange")
 
+private final class YoruLocationAccess: NSObject, CLLocationManagerDelegate {
+    private let manager = CLLocationManager()
+    private let changed: () -> Void
+
+    init(changed: @escaping () -> Void) {
+        self.changed = changed
+        super.init()
+        self.manager.delegate = self
+    }
+
+    var isAllowed: Bool {
+        return self.manager.authorizationStatus == .authorizedAlways
+    }
+
+    var canAsk: Bool {
+        return self.manager.authorizationStatus == .notDetermined
+    }
+
+    func ask() {
+        self.manager.requestAlwaysAuthorization()
+    }
+
+    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        self.changed()
+    }
+}
+
 final class YoruSettingsState {
     private let disposables = DisposableSet()
 
@@ -16,6 +44,9 @@ final class YoruSettingsState {
     private(set) var experimental = ExperimentalUISettings.defaultSettings
     private(set) var isNewsAvailable = false
     private(set) var areNotificationsAllowed = true
+    private lazy var locationAccess = YoruLocationAccess(changed: { [weak self] in
+        self?.notify()
+    })
 
     init(context: AccountContext) {
         self.disposables.add((context.sharedContext.accountManager.sharedData(keys: [ApplicationSpecificSharedDataKeys.callListSettings, ApplicationSpecificSharedDataKeys.experimentalUISettings])
@@ -47,6 +78,18 @@ final class YoruSettingsState {
 
     deinit {
         self.disposables.dispose()
+    }
+
+    var isLocationAllowed: Bool {
+        return self.locationAccess.isAllowed
+    }
+
+    func askForLocation() -> Bool {
+        if !self.locationAccess.canAsk {
+            return false
+        }
+        self.locationAccess.ask()
+        return true
     }
 
     private func notify() {
