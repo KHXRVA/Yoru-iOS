@@ -106,8 +106,9 @@ public func yoruPluginsController(context: AccountContext) -> ViewController {
             install(UIPasteboard.general.string ?? "")
         }
         rows.notice("plugins.note")
+        #if targetEnvironment(simulator)
         let installedIds = Set(plugins.map { $0.info.id })
-        let available = yoruPluginCatalog(rows.lang).compactMap { source -> (YoruPluginInfo, String)? in
+        let available = (yoruDemoEnabled ? yoruDemoPlugins(rows.lang) : []).compactMap { source -> (YoruPluginInfo, String)? in
             guard let info = YoruPluginInfo(source: source), !installedIds.contains(info.id) else {
                 return nil
             }
@@ -121,6 +122,7 @@ public func yoruPluginsController(context: AccountContext) -> ViewController {
                 }
             }
         }
+        #endif
     })
 }
 
