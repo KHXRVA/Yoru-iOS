@@ -298,7 +298,7 @@ func messageMediaEditingOptions(message: EngineRawMessage) -> MessageMediaEditin
                 switch attribute {
                     case .Sticker:
                         return []
-                    case let .Video(_, _, flags, _, _, _):
+                    case let .Video(_, _, flags, _, _, _, _):
                         if flags.contains(.instantRoundVideo) {
                             return []
                         }
@@ -678,7 +678,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
                     } else {
                         var translateToLang: String?
                         if let translationState = chatPresentationInterfaceState.translationState, translationState.isEnabled {
-                            translateToLang = translationState.toLang
+                            translateToLang = translationState.messagesToLang
                         }
                         if controllerInteraction.summarizedMessageIds.contains(message.id), let attribute = message.attributes.first(where: { $0 is SummarizationMessageAttribute }) as? SummarizationMessageAttribute, let summary = attribute.summaryForLang(translateToLang) {
                             storeMessageTextInPasteboard(summary.text, entities: summary.entities)
@@ -1346,7 +1346,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
         var richMessageInstantPage: InstantPage?
         var activeTranslateToLang: String?
         if let translationState = chatPresentationInterfaceState.translationState, translationState.isEnabled {
-            activeTranslateToLang = translationState.toLang
+            activeTranslateToLang = translationState.messagesToLang
         }
         if let richTextAttribute = message.attributes.first(where: { $0 is RichTextMessageAttribute }) as? RichTextMessageAttribute {
             let instantPage: InstantPage
@@ -1415,7 +1415,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
                                     } else {
                                         var translateToLang: String?
                                         if let translationState = chatPresentationInterfaceState.translationState, translationState.isEnabled {
-                                            translateToLang = translationState.toLang
+                                            translateToLang = translationState.messagesToLang
                                         }
                                         if controllerInteraction.summarizedMessageIds.contains(message.id), let attribute = message.attributes.first(where: { $0 is SummarizationMessageAttribute }) as? SummarizationMessageAttribute, let summary = attribute.summaryForLang(translateToLang) {
                                             storeMessageTextInPasteboard(summary.text, entities: summary.entities)
@@ -1528,7 +1528,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
                         
                         var translateToLang: String?
                         if let translationState = chatPresentationInterfaceState.translationState, translationState.isEnabled {
-                            translateToLang = translationState.toLang
+                            translateToLang = translationState.messagesToLang
                         }
                         if controllerInteraction.summarizedMessageIds.contains(message.id), let attribute = message.attributes.first(where: { $0 is SummarizationMessageAttribute }) as? SummarizationMessageAttribute, let summary = attribute.summaryForLang(translateToLang) {
                             text = summary.text
@@ -2543,7 +2543,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
                         } else {
                             var translateToLang: String?
                             if let translationState = chatPresentationInterfaceState.translationState, translationState.isEnabled {
-                                translateToLang = translationState.toLang
+                                translateToLang = translationState.messagesToLang
                             }
                             if controllerInteraction.summarizedMessageIds.contains(message.id), let attribute = message.attributes.first(where: { $0 is SummarizationMessageAttribute }) as? SummarizationMessageAttribute, let summary = attribute.summaryForLang(translateToLang) {
                                 storeMessageTextInPasteboard(summary.text, entities: summary.entities)

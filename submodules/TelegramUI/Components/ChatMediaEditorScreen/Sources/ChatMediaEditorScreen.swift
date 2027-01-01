@@ -266,6 +266,8 @@ public final class ChatMediaEditorScreen: ViewController, ChatMediaGalleryContro
         var isSelectionRevealDelayed = false
         var selectionRevealTimer: SwiftSignalKit.Timer?
         var isGalleryTransitionedIn = false
+        // While the gallery zoom-in's springs run: the editor takes every touch over itself (`chatMediaEditorHitTest`).
+        var isGalleryTransitioningIn = false
         let coveredContent = ChatMediaEditorCoveredContent()
         var cameraButton: ChatMediaEditorCameraButton?
         var itemsAppendDisposable: Disposable?
@@ -318,6 +320,12 @@ public final class ChatMediaEditorScreen: ViewController, ChatMediaGalleryContro
             super.init()
 
             self.backgroundColor = .black
+        }
+
+        override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+            return chatMediaEditorHitTest(view: self.view, point: point, isTransitioningIn: self.isGalleryTransitioningIn, hitTestContent: {
+                return super.hitTest(point, with: event)
+            })
         }
 
         override func didLoad() {

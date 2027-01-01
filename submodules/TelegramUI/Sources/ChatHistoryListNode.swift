@@ -771,6 +771,27 @@ public final class ChatHistoryListNodeImpl: ASDisplayNode, ChatHistoryNode, Chat
             }
         }
     }
+    /// Shown translated for this visit (`ChatControllerImpl.translationVisit`): its languages take the stored state's place
+    /// (`chatTranslationLanguages`), in the visit's chat only. Read from the controller's interaction as the node is made,
+    /// so a chat opened with one shows its first transition translated.
+    var translationVisit: ChatTranslationVisit? {
+        didSet {
+            if self.translationVisit != oldValue {
+                self.translationVisitPromise.set(chatTranslationVisit(self.translationVisit, forPeerId: self.chatLocation.peerId, threadId: self.chatLocation.threadId))
+                self.anyLocationTranslationVisitPromise.set(self.translationVisit)
+            }
+        }
+    }
+    /// The visit for the history's location as it is now.
+    private let translationVisitPromise: ValuePromise<ChatTranslationVisit?>
+    private let anyLocationTranslationVisitPromise: ValuePromise<ChatTranslationVisit?>
+    /// `translationVisit` as it changes, whatever the location, for the translation bar's state: the bar takes it for
+    /// its own location (`chatTranslationVisit(_:forPeerId:threadId:)`). Its content data is made for a location before
+    /// the history switches there (`updateChatLocation`), so a visit the history took for its location would reach a
+    /// thread switched to in place for the bar's first update.
+    var translationVisitSignal: Signal<ChatTranslationVisit?, NoError> {
+        return self.anyLocationTranslationVisitPromise.get()
+    }
     /// The recommendation the chat was opened for from News: its reads carry it
     /// (`EngineFeedRecommendationVisit.attribution`). The app coming back after more than
     /// `EngineFeedRecommendationVisit.backgroundLimit` in the background ends it.
@@ -1096,6 +1117,9 @@ public final class ChatHistoryListNodeImpl: ASDisplayNode, ChatHistoryNode, Chat
         self.subject = subject
         self.tag = tag
         self.controllerInteraction = controllerInteraction
+        self.translationVisit = controllerInteraction.translationVisit
+        self.translationVisitPromise = ValuePromise(chatTranslationVisit(controllerInteraction.translationVisit, forPeerId: chatLocation.peerId, threadId: chatLocation.threadId), ignoreRepeated: true)
+        self.anyLocationTranslationVisitPromise = ValuePromise(controllerInteraction.translationVisit, ignoreRepeated: true)
         self.selectedMessages = selectedMessages
         self.messageTransitionNode = messageTransitionNode
         self.mode = mode
@@ -1345,7 +1369,7 @@ public final class ChatHistoryListNodeImpl: ASDisplayNode, ChatHistoryNode, Chat
         self.beginChatHistoryTransitions(resetScrolling: false, switchedToAnotherSource: false)
         self.beginReadHistoryManagement()
         
-        if let subject = subject, case let .message(messageSubject, highlight, _, setupReply, cachedAnchor) = subject {
+        if let subject = subject, case let .message(messageSubject, highlight, _, setupReply, cachedAnchor, setupEdit) = subject {
             let initialSearchLocation: ChatHistoryInitialSearchLocation
             switch messageSubject {
             case let .id(id):
@@ -1358,7 +1382,7 @@ public final class ChatHistoryListNodeImpl: ASDisplayNode, ChatHistoryNode, Chat
                     initialSearchLocation = .index(MessageIndex.absoluteUpperBound())
                 }
             }
-            self.chatHistoryLocationValue = ChatHistoryLocationInput(content: .InitialSearch(subject: MessageHistoryInitialSearchSubject(location: initialSearchLocation, quote: (highlight?.quote).flatMap { quote in MessageHistoryInitialSearchSubject.Quote(string: quote.string, offset: quote.offset) }, subject: highlight?.subject), count: historyMessageCount, highlight: highlight != nil, setupReply: setupReply, cachedAnchor: cachedAnchor), id: 0)
+            self.chatHistoryLocationValue = ChatHistoryLocationInput(content: .InitialSearch(subject: MessageHistoryInitialSearchSubject(location: initialSearchLocation, quote: (highlight?.quote).flatMap { quote in MessageHistoryInitialSearchSubject.Quote(string: quote.string, offset: quote.offset) }, subject: highlight?.subject, setupEdit: setupEdit), count: historyMessageCount, highlight: highlight != nil, setupReply: setupReply, cachedAnchor: cachedAnchor), id: 0)
         } else if let subject = subject, case let .pinnedMessages(maybeMessageId) = subject, let messageId = maybeMessageId {
             self.chatHistoryLocationValue = ChatHistoryLocationInput(content: .InitialSearch(subject: MessageHistoryInitialSearchSubject(location: .id(messageId)), count: historyMessageCount, highlight: true, setupReply: false), id: 0)
         } else {
@@ -1638,7 +1662,9 @@ public final class ChatHistoryListNodeImpl: ASDisplayNode, ChatHistoryNode, Chat
             return
         }
         self.chatLocation = chatLocation
-        
+        // The visit is its chat's only: a thread switched to in place shows none (the review of 2026-12-17).
+        self.translationVisitPromise.set(chatTranslationVisit(self.translationVisit, forPeerId: chatLocation.peerId, threadId: chatLocation.threadId))
+
         self.interactiveReadActionDisposable?.dispose()
         self.interactiveReadActionDisposable = nil
         
@@ -2130,11 +2156,11 @@ public final class ChatHistoryListNodeImpl: ASDisplayNode, ChatHistoryNode, Chat
             self.justSentTextMessagePromise.get()
         )
         
-        let translationState: Signal<ChatTranslationState?, NoError>
+        let translationState: Signal<(ChatTranslationState?, ChatTranslationVisit?), NoError>
         if let peerId = chatLocation.peerId, peerId.namespace != Namespaces.Peer.SecretChat && peerId != context.account.peerId && subject != .scheduledMessages {
-            translationState = chatTranslationState(context: context, peerId: peerId, threadId: self.chatLocation.threadId)
+            translationState = chatTranslationStateWithVisit(state: chatTranslationState(context: context, peerId: peerId, threadId: self.chatLocation.threadId), visit: self.translationVisitPromise.get())
         } else {
-            translationState = .single(nil)
+            translationState = .single((nil, nil))
         }
         
         if self.yoruFiltersObserver == nil {
@@ -2326,7 +2352,7 @@ public final class ChatHistoryListNodeImpl: ASDisplayNode, ChatHistoryNode, Chat
                                 strongSelf.chatHistoryLocationValue = ChatHistoryLocationInput(content: .Navigation(index: .message(anchorIndex), anchorIndex: .message(anchorIndex), count: historyMessageCount, highlight: false), id: (strongSelf.chatHistoryLocationValue?.id).flatMap({ $0 + 1 }) ?? 0, keptMessageIds: strongSelf.shownMessageIds())
                             }
                         } else {
-                            if let subject = subject, case let .message(messageSubject, highlight, _, setupReply, cachedAnchor) = subject {
+                            if let subject = subject, case let .message(messageSubject, highlight, _, setupReply, cachedAnchor, setupEdit) = subject {
                                 let initialSearchLocation: ChatHistoryInitialSearchLocation
                                 switch messageSubject {
                                 case let .id(id):
@@ -2339,7 +2365,7 @@ public final class ChatHistoryListNodeImpl: ASDisplayNode, ChatHistoryNode, Chat
                                         initialSearchLocation = .index(.absoluteUpperBound())
                                     }
                                 }
-                                strongSelf.chatHistoryLocationValue = ChatHistoryLocationInput(content: .InitialSearch(subject: MessageHistoryInitialSearchSubject(location: initialSearchLocation, quote: (highlight?.quote).flatMap { quote in MessageHistoryInitialSearchSubject.Quote(string: quote.string, offset: quote.offset) }, subject: highlight?.subject), count: historyMessageCount, highlight: highlight != nil, setupReply: setupReply, cachedAnchor: cachedAnchor), id: (strongSelf.chatHistoryLocationValue?.id).flatMap({ $0 + 1 }) ?? 0)
+                                strongSelf.chatHistoryLocationValue = ChatHistoryLocationInput(content: .InitialSearch(subject: MessageHistoryInitialSearchSubject(location: initialSearchLocation, quote: (highlight?.quote).flatMap { quote in MessageHistoryInitialSearchSubject.Quote(string: quote.string, offset: quote.offset) }, subject: highlight?.subject, setupEdit: setupEdit), count: historyMessageCount, highlight: highlight != nil, setupReply: setupReply, cachedAnchor: cachedAnchor), id: (strongSelf.chatHistoryLocationValue?.id).flatMap({ $0 + 1 }) ?? 0)
                             } else if let subject = subject, case let .pinnedMessages(maybeMessageId) = subject, let messageId = maybeMessageId {
                                 strongSelf.chatHistoryLocationValue = ChatHistoryLocationInput(content: .InitialSearch(subject: MessageHistoryInitialSearchSubject(location: .id(messageId)), count: historyMessageCount, highlight: true, setupReply: false), id: (strongSelf.chatHistoryLocationValue?.id).flatMap({ $0 + 1 }) ?? 0)
                             } else if var chatHistoryLocation = strongSelf.chatHistoryLocationValue {
@@ -2512,7 +2538,7 @@ public final class ChatHistoryListNodeImpl: ASDisplayNode, ChatHistoryNode, Chat
                 // MARK: Swiftgram
                 // var translateToLanguage: (fromLang: String, toLang: String)?
                 // if let translationState, (isPremium || autoTranslate)  && translationState.isEnabled {
-                    var languageCode = translationState?.toLang ?? chatPresentationData.strings.baseLanguageCode
+                    var languageCode = translationState.0?.toLang ?? chatPresentationData.strings.baseLanguageCode
                     let rawSuffix = "-raw"
                     if languageCode.hasSuffix(rawSuffix) {
                         languageCode = String(languageCode.dropLast(rawSuffix.count))
@@ -2521,10 +2547,7 @@ public final class ChatHistoryListNodeImpl: ASDisplayNode, ChatHistoryNode, Chat
                     let translateToLanguageSG = languageCode
                 // }
                 // MARK: Swiftgram
-                var translateToLanguage: (fromLang: String, toLang: String)?
-                if let translationState, (isPremium || autoTranslate || SGSimpleSettings.shared.unlocksTranslation) && translationState.isEnabled {
-                    translateToLanguage = (normalizeTranslationLanguage(translationState.fromLang), normalizeTranslationLanguage(languageCode))
-                }
+                let translateToLanguage = chatTranslationLanguages(state: translationState.0, visit: translationState.1, isPremium: isPremium || SGSimpleSettings.shared.unlocksTranslation, autoTranslate: autoTranslate, baseLanguageCode: chatPresentationData.strings.baseLanguageCode)
                 //
                 
                 let isSuspiciousPeer = (data.cachedData as? CachedUserData)?.isSuspiciousPeer ?? false
@@ -4271,8 +4294,8 @@ public final class ChatHistoryListNodeImpl: ASDisplayNode, ChatHistoryNode, Chat
         return chatHistoryEndScrollLandsAtNewestMessageTop(newestMessageRowFrame: rowFrame, newestMessageDateHeaderInset: itemNode?.attachedDateHeaderInset ?? 0.0, newestMessageIsLiveDraft: newestMessage.isLiveDraft, visibleTop: visibleTop, visibleHeight: visibleTop - self.listView.insets.top)
     }
     
-    public func scrollToMessage(from fromIndex: MessageIndex, to toIndex: MessageIndex, animated: Bool, highlight: Bool = true, quote: (string: String, offset: Int?)? = nil, subject: EngineMessageReplyInnerSubject? = nil, scrollPosition: ListViewScrollPosition = .center(.bottom), setupReply: Bool = false) {
-        self.chatHistoryLocationValue = ChatHistoryLocationInput(content: .Scroll(subject: MessageHistoryScrollToSubject(index: .message(toIndex), quote: quote.flatMap { quote in MessageHistoryScrollToSubject.Quote(string: quote.string, offset: quote.offset) }, subject: subject, setupReply: setupReply), anchorIndex: .message(toIndex), sourceIndex: .message(fromIndex), scrollPosition: scrollPosition, animated: animated, highlight: highlight, setupReply: setupReply), id: self.takeNextHistoryLocationId())
+    public func scrollToMessage(from fromIndex: MessageIndex, to toIndex: MessageIndex, animated: Bool, highlight: Bool = true, quote: (string: String, offset: Int?)? = nil, subject: EngineMessageReplyInnerSubject? = nil, scrollPosition: ListViewScrollPosition = .center(.bottom), setupReply: Bool = false, setupEdit: Bool = false) {
+        self.chatHistoryLocationValue = ChatHistoryLocationInput(content: .Scroll(subject: MessageHistoryScrollToSubject(index: .message(toIndex), quote: quote.flatMap { quote in MessageHistoryScrollToSubject.Quote(string: quote.string, offset: quote.offset) }, subject: subject, setupReply: setupReply, setupEdit: setupEdit), anchorIndex: .message(toIndex), sourceIndex: .message(fromIndex), scrollPosition: scrollPosition, animated: animated, highlight: highlight, setupReply: setupReply), id: self.takeNextHistoryLocationId())
     }
     
     public func anchorMessageInCurrentHistoryView() -> EngineMessage? {
@@ -5240,6 +5263,7 @@ public final class ChatHistoryListNodeImpl: ASDisplayNode, ChatHistoryNode, Chat
             }
         }
         
+        let updateItems = self.updateItemsKeepingEdges(transition)
         if let (layoutActionOnViewTransition, layoutCorrelationId) = self.layoutActionOnViewTransition {
             var foundCorrelationMessage = false
             if let layoutCorrelationId = layoutCorrelationId {
@@ -5268,12 +5292,12 @@ public final class ChatHistoryListNodeImpl: ASDisplayNode, ChatHistoryNode, Chat
                     completion(true, result)
                 })
             } else {
-                self.listView.chatHistoryTransaction(deleteIndices: transition.deleteItems, insertIndicesAndItems: transition.insertItems, updateIndicesAndItems: transition.updateItems, options: transition.options.union(.Synchronous), scrollToItem: transition.scrollToItem, stationaryItemRange: transition.stationaryItemRange, updateOpaqueState: ChatHistoryTransactionOpaqueState(historyView: transition.historyView), completion: { result in
+                self.listView.chatHistoryTransaction(deleteIndices: transition.deleteItems, insertIndicesAndItems: transition.insertItems, updateIndicesAndItems: updateItems, options: transition.options.union(.Synchronous), scrollToItem: transition.scrollToItem, stationaryItemRange: transition.stationaryItemRange, updateOpaqueState: ChatHistoryTransactionOpaqueState(historyView: transition.historyView), completion: { result in
                     completion(false, result)
                 })
             }
         } else {
-            self.listView.chatHistoryTransaction(deleteIndices: transition.deleteItems, insertIndicesAndItems: transition.insertItems, updateIndicesAndItems: transition.updateItems, options: transition.options.union(.Synchronous), scrollToItem: transition.scrollToItem, stationaryItemRange: transition.stationaryItemRange, updateOpaqueState: ChatHistoryTransactionOpaqueState(historyView: transition.historyView), completion: { result in
+            self.listView.chatHistoryTransaction(deleteIndices: transition.deleteItems, insertIndicesAndItems: transition.insertItems, updateIndicesAndItems: updateItems, options: transition.options.union(.Synchronous), scrollToItem: transition.scrollToItem, stationaryItemRange: transition.stationaryItemRange, updateOpaqueState: ChatHistoryTransactionOpaqueState(historyView: transition.historyView), completion: { result in
                 completion(false, result)
             })
         }
@@ -5623,6 +5647,36 @@ public final class ChatHistoryListNodeImpl: ASDisplayNode, ChatHistoryNode, Chat
     /// its add-option input when its added option arrives with a newer service message, #275).
     private var listedHistoryView: ChatHistoryView? {
         return (self.listView.opaqueTransactionState as? ChatHistoryTransactionOpaqueState)?.historyView ?? self.historyView
+    }
+
+    /// A history transition's updates, the first whose row keeps an edge through the height change it brings carrying
+    /// that edge (`ChatMessageItemView.resizeAnchor(updatingTo:)`: a voice message's or a round video's transcription
+    /// text arriving keeps the bubble's top, as the tap that opened it did). Only when the transition just updates rows
+    /// (`ChatHistoryListViewUpdateItem.keepingEdges`).
+    private func updateItemsKeepingEdges(_ transition: ChatHistoryListViewTransition) -> [ChatHistoryListViewUpdateItem] {
+        var itemNodes: [MessageId: ChatMessageItemView]?
+        return ChatHistoryListViewUpdateItem.keepingEdges(transition.updateItems, insertsOrDeletes: !transition.insertItems.isEmpty || !transition.deleteItems.isEmpty, scrolls: transition.scrollToItem != nil, anchor: { update in
+            guard let item = update.item as? ChatMessageItem else {
+                return nil
+            }
+            if itemNodes == nil {
+                var nodes: [MessageId: ChatMessageItemView] = [:]
+                self.forEachItemNode { itemNode in
+                    if let itemNode = itemNode as? ChatMessageItemView, let nodeItem = itemNode.item {
+                        for (message, _) in nodeItem.content {
+                            nodes[message.id] = itemNode
+                        }
+                    }
+                }
+                itemNodes = nodes
+            }
+            for (message, _) in item.content {
+                if let itemNode = itemNodes?[message.id] {
+                    return itemNode.resizeAnchor(updatingTo: item)
+                }
+            }
+            return nil
+        })
     }
 
     func requestMessageUpdate(_ id: MessageId, andScrollToItem scroll: Bool = false, customTransition: ControlledTransition? = nil) {

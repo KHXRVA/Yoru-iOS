@@ -12,6 +12,12 @@ extension ReplayContext {
         if let peerId, activity != nil, peerId != accountPeerId, peerId.namespace == Namespaces.Peer.CloudUser, YoruSaveSettings.shared.saveLocalOnline {
             recordPeerActivityTimestamp(peerId: peerId, timestamp: Int32(CFAbsoluteTimeGetCurrent() + NSTimeIntervalSince1970), into: &peerActivityTimestamps)
         }
+        // Nobody types in a broadcast channel: the app sends no typing to one (`requestActivity`), and TDLib drops what
+        // the server addresses to one, such as the channel's own typing while someone writes as the channel in its
+        // discussion group, which the channel's header would show (#385). Speaking in its live stream stays.
+        if chatPeerId.category != .voiceChat, let channel = transaction.getPeer(chatPeerId.peerId) as? TelegramChannel, case .broadcast = channel.info {
+            return
+        }
         if let peerId = peerId {
             if updatedTypingActivities[chatPeerId] == nil {
                 updatedTypingActivities[chatPeerId] = [peerId: activity]

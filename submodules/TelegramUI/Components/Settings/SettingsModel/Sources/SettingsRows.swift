@@ -132,6 +132,8 @@ public enum SettingsRow: Equatable {
     case stars(showsBalance: Bool)
     case ton
     case business
+    /// The Gift Market: the NEW pill after its title until it is opened once.
+    case giftMarket
     case sendGift
     case passport
     case watch
@@ -244,6 +246,7 @@ public func settingsSections(_ f: SettingsFacts) -> [(section: SettingsSection, 
         payment.append(.business)
     }
     if f.starsValue != nil, f.sgCanGrantGifts /* MARK: Swiftgram */, !f.premiumDisabled || f.starsIsPositive {
+        payment.append(.giftMarket)
         payment.append(.sendGift)
     }
     rows[.payment] = payment

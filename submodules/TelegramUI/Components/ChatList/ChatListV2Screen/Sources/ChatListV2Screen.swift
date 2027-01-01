@@ -741,7 +741,7 @@ public final class ChatListV2Screen: ViewControllerComponentContainer, ChatListC
         }
     }
 
-    func clearRowHighlight() {
+    public func clearRowHighlight() {
         self.componentView?.clearRowHighlight()
     }
 

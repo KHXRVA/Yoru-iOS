@@ -8,6 +8,9 @@ import TelegramUIPreferences
 import TelegramCallsUI
 import Display
 import UndoUI
+import TelegramNotices
+import SimBindRules
+import SimBindingCore
 
 public final class GlobalControlPanelsContext {
     public final class MediaPlayback: Equatable {
@@ -83,6 +86,7 @@ public final class GlobalControlPanelsContext {
         case starsSubscriptionLowBalance(amount: StarsAmount, peers: [EnginePeer])
         case setupPhoto(EnginePeer)
         case accountFreeze
+        case simBinding(SimChatListNotice)
         case link(id: String, url: String, title: ServerSuggestionInfo.Item.Text, subtitle: ServerSuggestionInfo.Item.Text)
     }
     
@@ -351,9 +355,10 @@ public final class GlobalControlPanelsContext {
                     ),
                     context.account.stateManager.contactBirthdays,
                     starsSubscriptionsContextPromise.get(),
-                    accountFreezeConfiguration
+                    accountFreezeConfiguration,
+                    simBindingChatListNotice(context: context)
                 )
-                |> mapToSignal { sgSuggestionsData, suggestions, dismissedSuggestions, needsPasswordSetup, newSessionReviews, newBotConnectionReviews, data, birthdays, starsSubscriptionsContext, accountFreezeConfiguration -> Signal<ChatListNotice?, NoError> in // MARK: Swiftgram
+                |> mapToSignal { sgSuggestionsData, suggestions, dismissedSuggestions, needsPasswordSetup, newSessionReviews, newBotConnectionReviews, data, birthdays, starsSubscriptionsContext, accountFreezeConfiguration, simBindingNotice -> Signal<ChatListNotice?, NoError> in // MARK: Swiftgram
                     let (accountPeer, birthday) = data
                     
 
@@ -380,6 +385,9 @@ public final class GlobalControlPanelsContext {
                             )
                         }
                     }
+                    if let simBindingNotice, case .limited = simBindingNotice {
+                        return .single(.simBinding(simBindingNotice))
+                    }
                     if suggestions.contains(.setupPassword), needsPasswordSetup == true {
                         return .single(.setupPassword)
                     }
@@ -402,6 +410,11 @@ public final class GlobalControlPanelsContext {
                     
                     if let _ = accountFreezeConfiguration.freezeUntilDate {
                         return .single(.accountFreeze)
+                    } else if let simBindingNotice, case .prompt = simBindingNotice {
+                        // The notice the chat list shows: the prompt's episode opens with `verify_shown` (the
+                        // diagnostics report records it once per episode, however often this runs).
+                        context.engine.accountData.simBindPromptShown()
+                        return .single(.simBinding(simBindingNotice))
                     } else if suggestions.contains(.starsSubscriptionLowBalance) {
                         if let starsSubscriptionsContext {
                             return starsSubscriptionsContext.state
@@ -673,6 +686,9 @@ public final class GlobalControlPanelsContext {
                 let _ = self.context.engine.notices.dismissServerProvidedSuggestion(suggestion: id).startStandalone()
             case let .sgUrl(id, _, _, _, _, _):
                 dismissSGProvidedSuggestion(suggestionId: id)
+            case .simBinding(.prompt):
+                // Hidden for one prompt interval (spec I); the limited notice has no close button.
+                let _ = ApplicationSpecificNotice.setSimBindingNoticeDismissed(engine: self.context.engine, value: Int32(Date().timeIntervalSince1970)).startStandalone()
             default:
                 break
             }

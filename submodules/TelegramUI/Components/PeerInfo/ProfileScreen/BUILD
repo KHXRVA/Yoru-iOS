@@ -75,6 +75,7 @@ swift_library(
     deps = sgProfileDeps + sgSettingsDeps + [ # MARK: Swiftgram
         "//submodules/AccountContext",
         "//submodules/AccountUtils",
+        "//submodules/TelegramUI/Components/Chat/ChatSecurityAlertOverlay",
         "//submodules/CallListUI",
         "//submodules/ContactListUI",
         "//submodules/PassportUI",

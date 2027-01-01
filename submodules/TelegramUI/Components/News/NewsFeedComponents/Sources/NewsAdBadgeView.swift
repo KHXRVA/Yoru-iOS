@@ -4,6 +4,7 @@ import Display
 import ComponentFlow
 import MultilineTextComponent
 import TelegramPresentationData
+import NewsFeedSupport
 
 /// "Telegram Ad ⋮" after a sponsored post's name in both modes. The badge sizes to its localized title.
 /// A tap is the ad's menu (`NewsFeedPostComponent.adBadgeAction`); it takes its
@@ -46,9 +47,9 @@ final class NewsAdBadgeView: HighlightTrackingButton {
     }
 
     /// Lays the badge out and returns its size; the caller places it.
-    func update(title: String, theme: PresentationTheme) -> CGSize {
+    func update(title: String, theme: PresentationTheme, typography: NewsFeedTypography) -> CGSize {
         // Measured on the mockups at 402 pt: the title's glyphs 5 pt in, the dots' centre 6.5 pt before the end.
-        let height: CGFloat = 14.0
+        let height: CGFloat = typography.lineMeasure(14.0)
         let leftInset: CGFloat = 5.0
         let dotsSpacing: CGFloat = 5.0
         let dotDiameter: CGFloat = 5.0 / 3.0
@@ -58,7 +59,7 @@ final class NewsAdBadgeView: HighlightTrackingButton {
 
         let titleSize = self.title.update(
             transition: .immediate,
-            component: AnyComponent(MultilineTextComponent(text: .plain(NSAttributedString(string: title, font: Font.regular(11.0), textColor: color)))),
+            component: AnyComponent(MultilineTextComponent(text: .plain(NSAttributedString(string: title, font: Font.regular(typography.fontSize(11.0)), textColor: color)))),
             environment: {},
             containerSize: CGSize(width: 100.0, height: height)
         )

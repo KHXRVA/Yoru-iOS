@@ -1,17 +1,10 @@
 # Building Swiftgram for Mac Catalyst on Apple Silicon
 
-The Catalyst tooling uses the `//Telegram:Swiftgram` Bazel graph to build a debug Mac Catalyst app.
-The commands below run from the Swiftgram checkout and leave the app closed.
-
-## Prepare the checkout
+This snapshot includes the Catalyst sources. Initialize the public dependencies from the root of the checkout.
 
 ```sh
 git submodule update --init --recursive
 ```
-
-The build script applies the Catalyst source changes inside the initialized `tgcalls` submodule.
-It is safe to rerun. If you have a `targets.json` from before the app target was renamed,
-regenerate it with `--configuration`.
 
 ## Prepare the Mac
 

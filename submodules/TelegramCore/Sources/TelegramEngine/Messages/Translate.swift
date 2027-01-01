@@ -58,7 +58,7 @@ func _internal_translate(network: Network, text: String, toLang: String, entitie
         apiText = [.textWithEntities(.init(text: text, entities: apiEntitiesFromMessageTextEntities(entities, associatedPeers: SimpleDictionary())))]
     }
 
-    return network.request(Api.functions.messages.translateText(flags: flags, peer: peer, id: messageId.flatMap { [$0] }, text: apiText, toLang: normalizeTranslationLanguage(toLang), tone: tone.rawValue)) // MARK: Swiftgram
+    return network.request(Api.functions.messages.translateText(flags: flags, peer: peer, id: messageId.flatMap { [$0] }, text: apiText, toLang: normalizeTranslationLanguage(toLang), tone: tone.rawValue, ref: nil)) // MARK: Swiftgram
     |> mapError { error -> TranslationError in
         if error.errorDescription.hasPrefix("FLOOD_WAIT") {
             return .limitExceeded
@@ -198,7 +198,7 @@ func _internal_translateTexts(network: Network, texts: [(String, [MessageTextEnt
         apiTexts.append(.textWithEntities(.init(text: text.0, entities: apiEntitiesFromMessageTextEntities(text.1, associatedPeers: SimpleDictionary()))))
     }
 
-    return network.request(Api.functions.messages.translateText(flags: flags, peer: nil, id: nil, text: apiTexts, toLang: toLang, tone: tone.rawValue))
+    return network.request(Api.functions.messages.translateText(flags: flags, peer: nil, id: nil, text: apiTexts, toLang: toLang, tone: tone.rawValue, ref: nil))
     |> mapError { error -> TranslationError in
         if error.errorDescription.hasPrefix("FLOOD_WAIT") {
             return .limitExceeded
@@ -254,7 +254,7 @@ func _internal_translateRichMessages(account: Account, inputPeer: Api.InputPeer,
     if tone != .neutral {
         flags |= (1 << 2)
     }
-    return account.network.request(Api.functions.messages.translateRichMessage(flags: flags, peer: inputPeer, id: messageIds.map { $0.id }, text: nil, toLang: normalizeTranslationLanguage(toLang) /* MARK: Swiftgram */, tone: tone != .neutral ? tone.rawValue : nil))
+    return account.network.request(Api.functions.messages.translateRichMessage(flags: flags, peer: inputPeer, id: messageIds.map { $0.id }, text: nil, toLang: normalizeTranslationLanguage(toLang) /* MARK: Swiftgram */, tone: tone != .neutral ? tone.rawValue : nil, ref: nil))
     |> mapError { error -> TranslationError in
         if error.errorDescription.hasPrefix("FLOOD_WAIT") {
             return .limitExceeded
@@ -399,7 +399,7 @@ private func _internal_translateMessagesByPeerId(account: Account, peerId: Engin
                     }
                 }
             } else {
-                msgs = account.network.request(Api.functions.messages.translateText(flags: flags, peer: inputPeer, id: id, text: nil, toLang: normalizeTranslationLanguage(toLang), tone: tone != .neutral ? tone.rawValue : nil)) // MARK: Swiftgram
+                msgs = account.network.request(Api.functions.messages.translateText(flags: flags, peer: inputPeer, id: id, text: nil, toLang: normalizeTranslationLanguage(toLang), tone: tone != .neutral ? tone.rawValue : nil, ref: nil)) // MARK: Swiftgram
                 |> map(Optional.init)
                 |> mapError { error -> TranslationError in
                     if error.errorDescription.hasPrefix("FLOOD_WAIT") {
