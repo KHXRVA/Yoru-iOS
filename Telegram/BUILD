@@ -329,6 +329,7 @@ alternate_icon_folders = [
     "Icon2Eye",
     "Icon3Blade",
     "Icon4Wings",
+    "Icon9Torii",
 ]
 #
 

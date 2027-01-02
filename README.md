@@ -31,7 +31,7 @@ The app is built by GitHub Actions, see `.github/workflows/yoru.yml`.
 
 1. Fork the repository and enable Actions.
 2. Add the secrets `TELEGRAM_API_ID` and `TELEGRAM_API_HASH` with your own values from [my.telegram.org](https://my.telegram.org).
-3. Push a commit to the `yoru` branch and download `Yoru.ipa` from the run page.
+3. Push a commit to the `yoru` branch and download `Yoru-<version>-<build>.ipa` from the run page.
 4. Sign the file with your certificate and install it.
 
 ## Credits and license
