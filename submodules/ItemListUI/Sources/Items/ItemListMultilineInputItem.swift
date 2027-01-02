@@ -51,9 +51,10 @@ public class ItemListMultilineInputItem: ListViewItem, ItemListItem {
     let minimalHeight: CGFloat?
     let inlineAction: ItemListMultilineInputInlineAction?
     let noInsets: Bool
+    let currentText: (() -> String)?
     public let tag: ItemListItemTag?
     
-    public init(presentationData: ItemListPresentationData, systemStyle: ItemListSystemStyle = .legacy, text: String, placeholder: String, maxLength: ItemListMultilineInputItemTextLimit?, sectionId: ItemListSectionId, style: ItemListStyle, capitalization: Bool = true, autocorrection: Bool = true, returnKeyType: UIReturnKeyType = .default, minimalHeight: CGFloat? = nil, textUpdated: @escaping (String) -> Void, shouldUpdateText: @escaping (String) -> Bool = { _ in return true }, processPaste: ((String) -> Void)? = nil, updatedFocus: ((Bool) -> Void)? = nil, tag: ItemListItemTag? = nil, action: (() -> Void)? = nil, inlineAction: ItemListMultilineInputInlineAction? = nil, noInsets: Bool = false) {
+    public init(presentationData: ItemListPresentationData, systemStyle: ItemListSystemStyle = .legacy, text: String, placeholder: String, maxLength: ItemListMultilineInputItemTextLimit?, sectionId: ItemListSectionId, style: ItemListStyle, capitalization: Bool = true, autocorrection: Bool = true, returnKeyType: UIReturnKeyType = .default, minimalHeight: CGFloat? = nil, textUpdated: @escaping (String) -> Void, shouldUpdateText: @escaping (String) -> Bool = { _ in return true }, processPaste: ((String) -> Void)? = nil, updatedFocus: ((Bool) -> Void)? = nil, tag: ItemListItemTag? = nil, action: (() -> Void)? = nil, inlineAction: ItemListMultilineInputInlineAction? = nil, noInsets: Bool = false, currentText: (() -> String)? = nil) {
         self.presentationData = presentationData
         self.systemStyle = systemStyle
         self.text = text
@@ -73,6 +74,7 @@ public class ItemListMultilineInputItem: ListViewItem, ItemListItem {
         self.action = action
         self.inlineAction = inlineAction
         self.noInsets = noInsets
+        self.currentText = currentText
     }
     
     public func nodeConfiguredForParams(async: @escaping (@escaping () -> Void) -> Void, params: ListViewItemLayoutParams, synchronousLoads: Bool, neighbors: ListViewItemNeighbors, completion: @escaping (ListViewItemNode, @escaping () -> (Signal<Void, NoError>?, (ListViewItemApply) -> Void)) -> Void) {
@@ -301,12 +303,16 @@ public class ItemListMultilineInputItemNode: ListViewItemNode, ASEditableTextNod
                     }
                     
                     let _ = textApply()
+                    var fieldText = attributedText
+                    if let itemText = item.currentText?(), itemText != item.text {
+                        fieldText = NSAttributedString(string: itemText, font: Font.regular(item.presentationData.fontSize.itemListBaseFontSize), textColor: item.presentationData.theme.list.itemPrimaryTextColor)
+                    }
                     if let currentText = strongSelf.textNode.attributedText {
-                        if currentText.string != attributedText.string || updatedTheme != nil {
-                            strongSelf.textNode.attributedText = attributedText
+                        if currentText.string != fieldText.string || updatedTheme != nil {
+                            strongSelf.textNode.attributedText = fieldText
                         }
                     } else {
-                        strongSelf.textNode.attributedText = attributedText
+                        strongSelf.textNode.attributedText = fieldText
                     }
                     
                     if strongSelf.backgroundNode.supernode == nil {

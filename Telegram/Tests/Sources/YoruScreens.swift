@@ -476,9 +476,10 @@ final class YoruScreens: XCTestCase {
         let identifier = self.element("ID")
         if identifier.waitForExistence(timeout: 2.0) {
             identifier.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
-            sleep(9)
+            sleep(8)
             self.capture("profile-date")
-            sleep(5)
+            self.capture("profile-date-later")
+            sleep(4)
             identifier.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5)).tap()
             self.capture("profile-copied")
             sleep(4)
@@ -569,13 +570,24 @@ final class YoruScreens: XCTestCase {
             self.note("MISSING search in " + self.prefix)
             return
         }
+        let text = self.word("searchText")
         field.tap()
-        field.typeText(self.word("searchText"))
-        sleep(1)
+        field.typeText(text)
+        sleep(2)
         self.capture("yoru-search")
-        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: self.word("searchText").count) + "\n")
-        sleep(1)
+        let typed = field.value as? String ?? ""
+        if typed != text {
+            self.note("LOST letters in search: " + typed + " instead of " + text)
+        }
+        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: text.count) + "\n")
+        sleep(2)
         self.capture("yoru-search-cleared")
+        let rest = field.value as? String ?? ""
+        if !rest.isEmpty && rest != field.placeholderValue {
+            self.note("LEFT letters in search: " + rest)
+            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: rest.count))
+            sleep(2)
+        }
     }
 
     private func openSyncLink(accountId: Int64, name: String, button: String) {

@@ -131,14 +131,22 @@ private struct YoruRow: ItemListNodeEntry {
         case let .button(_, title, isDestructive, action):
             return ItemListActionItem(presentationData: presentationData, systemStyle: .glass, title: title, kind: isDestructive ? .destructive : .generic, alignment: .natural, sectionId: self.section, style: .blocks, action: action)
         case let .input(text, placeholder, changed):
+            let id = self.stableId
             return ItemListSingleLineInputItem(presentationData: presentationData, systemStyle: .glass, title: NSAttributedString(string: ""), text: text, placeholder: placeholder, type: .regular(capitalization: false, autocorrection: false), clearType: .always, sectionId: self.section, textUpdated: { text in
+                page.typedTexts[id] = text
                 changed(text)
                 page.refresh()
-            }, action: {})
+            }, action: {}, currentText: { [weak page] in
+                return page?.typedTexts[id] ?? text
+            })
         case let .multiline(text, placeholder, changed):
+            let id = self.stableId
             return ItemListMultilineInputItem(presentationData: presentationData, systemStyle: .glass, text: text, placeholder: placeholder, maxLength: nil, sectionId: self.section, style: .blocks, capitalization: false, autocorrection: false, textUpdated: { text in
+                page.typedTexts[id] = text
                 changed(text)
                 page.refresh()
+            }, currentText: { [weak page] in
+                return page?.typedTexts[id] ?? text
             })
         case let .slider(_, value, set):
             return SliderPercentageItem(theme: presentationData.theme, strings: presentationData.strings, value: value, sectionId: self.section, updated: { value in
@@ -189,6 +197,7 @@ final class YoruPage {
     fileprivate let updates = ValuePromise(true, ignoreRepeated: false)
 
     fileprivate var observers: [NSObjectProtocol] = []
+    fileprivate var typedTexts: [String: String] = [:]
 
     init(context: AccountContext) {
         self.context = context
@@ -343,7 +352,14 @@ final class YoruRows {
         let id = content.id
         let count = self.idCounts[id] ?? 0
         self.idCounts[id] = count + 1
-        self.rows.append(YoruRow(stableId: count == 0 ? id : "\(id)#\(count)", index: self.rows.count, section: self.section, content: content))
+        let stableId = count == 0 ? id : "\(id)#\(count)"
+        switch content {
+        case let .input(text, _, _), let .multiline(text, _, _):
+            self.page.typedTexts[stableId] = text
+        default:
+            break
+        }
+        self.rows.append(YoruRow(stableId: stableId, index: self.rows.count, section: self.section, content: content))
     }
 
     var count: Int {
