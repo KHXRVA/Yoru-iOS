@@ -1,0 +1,133 @@
+ld: warning: ignoring duplicate libraries: '../../tdtl/libtdtl.a'
+Write file td/mtproto/mtproto_api.cpp
+Write file td/mtproto/mtproto_api.h
+Write file td/mtproto/mtproto_api.hpp
+ld: warning: ignoring duplicate libraries: '../../tdtl/libtdtl.a'
+Write file td/telegram/telegram_api.cpp
+
+ld: warning: ignoring duplicate libraries: '../../tdtl/libtdtl.a'
+Write file td/telegram/telegram_api.cpp
+Write file td/telegram/telegram_api.h
+Write file td/telegram/telegram_api.hpp
+Write file td/telegram/secret_api.cpp
+Write file td/telegram/secret_api.h
+
+404 |         var error: NSError?
+405 |         let assistant = TGRichTextInputDecPerformReturningObject({
+    :
+415 |     /// exactly that canvas property). See `IDTextEditorBackend.swift`'s Step-4 doc comment for why
+416 |     /// this container's identity is already stable by the time ANY backend attaches.
+417 |     func interactionContainerView() -> UIView? {
+
+506 |         var error: NSError?
+507 |         _ = TGRichTextInputDecPerform({
+    :
+512 |     }
+513 | 
+514 |     func isNativeContinuousSpellCheckingEnabled() -> Bool {
+
+404 |         var error: NSError?
+405 |         let assistant = TGRichTextInputDecPerformReturningObject({
+    :
+415 |     /// exactly that canvas property). See `IDTextEditorBackend.swift`'s Step-4 doc comment for why
+416 |     /// this container's identity is already stable by the time ANY backend attaches.
+417 |     func interactionContainerView() -> UIView? {
+
+506 |         var error: NSError?
+507 |         _ = TGRichTextInputDecPerform({
+    :
+512 |     }
+513 | 
+514 |     func isNativeContinuousSpellCheckingEnabled() -> Bool {
+
+ERROR: /Users/runner/work/Yoru-iOS/Yoru-iOS/Telegram/NotificationService/BUILD:10:14: Compiling Swift module //Telegram/NotificationService:NotificationServiceExtensionLib failed: (Exit 1): worker failed: error executing SwiftCompile command (from swift_library rule target //Telegram/NotificationService:NotificationServiceExtensionLib) 
+  (cd /Users/runner/Library/Caches/bazel/_bazel_runner/d50ab8db1b820921e582b1f48130760d/execroot/_main && \
+  exec env - \
+    APPLE_SDK_PLATFORM=iPhoneOS \
+    APPLE_SDK_VERSION_OVERRIDE=26.5 \
+    PATH=/bin:/usr/bin:/usr/local/bin \
+
+error: emit-module command failed with exit code 1 (use -v to see invocation)
+Telegram/NotificationService/Sources/NotificationService.swift:1623:63: error: missing argument for parameter 'sgStatus' in call
+ 560 |     var isLockedMessage: String?
+ 561 |     
+ 562 |     init(sgStatus: SGStatus, isLockedMessage: String?, isEmpty: Bool = false, isMentionOrReply: Bool = false, chatId: Int64? = nil) { // MARK: Swiftgram
+     |     `- note: 'init(sgStatus:isLockedMessage:isEmpty:isMentionOrReply:chatId:)' declared here
+
+Telegram/NotificationService/Sources/NotificationService.swift:1623:63: error: missing argument for parameter 'sgStatus' in call
+ 560 |     var isLockedMessage: String?
+ 561 |     
+ 562 |     init(sgStatus: SGStatus, isLockedMessage: String?, isEmpty: Bool = false, isMentionOrReply: Bool = false, chatId: Int64? = nil) { // MARK: Swiftgram
+     |     `- note: 'init(sgStatus:isLockedMessage:isEmpty:isMentionOrReply:chatId:)' declared here
+ 563 |         self.sgStatus = sgStatus // MARK: Swiftgram
+
+     |                                                               `- error: missing argument for parameter 'sgStatus' in call
+1624 |                             updateCurrentContent(content)
+1625 |                             completed()
+Telegram/NotificationService/Sources/NotificationService.swift:1623:63: error: missing argument for parameter 'sgStatus' in call
+ 560 |     var isLockedMessage: String?
+ 561 |     
+
+Telegram/NotificationService/Sources/NotificationService.swift:1623:63: error: missing argument for parameter 'sgStatus' in call
+ 560 |     var isLockedMessage: String?
+ 561 |     
+ 562 |     init(sgStatus: SGStatus, isLockedMessage: String?, isEmpty: Bool = false, isMentionOrReply: Bool = false, chatId: Int64? = nil) { // MARK: Swiftgram
+     |     `- note: 'init(sgStatus:isLockedMessage:isEmpty:isMentionOrReply:chatId:)' declared here
+ 563 |         self.sgStatus = sgStatus // MARK: Swiftgram
+
+     |                                                               `- error: missing argument for parameter 'sgStatus' in call
+1624 |                             updateCurrentContent(content)
+1625 |                             completed()
+[11,753 / 12,805] Compiling Swift module //submodules/TelegramUI/Components/Chat/EditableTokenListNode:EditableTokenListNode; 1s disk-cache, worker ... (3 actions, 2 running)
+[11,842 / 12,805] Compiling Swift module //submodules/TelegramUniversalVideoContent:TelegramUniversalVideoContent; 8s disk-cache, worker ... (3 actions, 2 running)
+[11,904 / 12,805] Compiling Swift module //submodules/TelegramUI/Components/Chat/ChatInputDictation:ChatInputDictation; 24s disk-cache, worker ... (3 actions, 2 running)
+
+ERROR: /Users/runner/work/Yoru-iOS/Yoru-iOS/submodules/TranslateUI/BUILD:10:14: Compiling Swift module //submodules/TranslateUI:TranslateUI failed: (Exit 1): worker failed: error executing SwiftCompile command (from swift_library rule target //submodules/TranslateUI:TranslateUI) 
+  (cd /Users/runner/Library/Caches/bazel/_bazel_runner/d50ab8db1b820921e582b1f48130760d/execroot/_main && \
+  exec env - \
+    APPLE_SDK_PLATFORM=iPhoneOS \
+    APPLE_SDK_VERSION_OVERRIDE=26.5 \
+    PATH=/bin:/usr/bin:/usr/local/bin \
+
+submodules/TranslateUI/Sources/TranslationLanguageDetection.swift:217:20: error: cannot find 'normalizeTranslationLanguage' in scope
+215 |     var probabilities: [String: Double] = [:]
+216 |     for (language, probability) in raw {
+217 |         let code = normalizeTranslationLanguage(language.rawValue)
+    |                    `- error: cannot find 'normalizeTranslationLanguage' in scope
+218 |         if ruledOut.contains(code) {
+
+    |                    `- error: cannot find 'normalizeTranslationLanguage' in scope
+218 |         if ruledOut.contains(code) {
+219 |             continue
+[12,312 / 12,805] Compiling Swift module //submodules/PremiumUI:PremiumUI; 12s disk-cache, worker ... (3 actions, 2 running)
+ERROR: /Users/runner/work/Yoru-iOS/Yoru-iOS/submodules/TelegramUI/Components/DualVideoMessage/DualVideoMessageCamera/BUILD:17:14: Compiling Swift module //submodules/TelegramUI/Components/DualVideoMessage/DualVideoMessageCamera:DualVideoMessageCamera failed: (Exit 1): worker failed: error executing SwiftCompile command (from swift_library rule target //submodules/TelegramUI/Components/DualVideoMessage/DualVideoMessageCamera:DualVideoMessageCamera) 
+  (cd /Users/runner/Library/Caches/bazel/_bazel_runner/d50ab8db1b820921e582b1f48130760d/execroot/_main && \
+
+ERROR: /Users/runner/work/Yoru-iOS/Yoru-iOS/submodules/TelegramUI/Components/DualVideoMessage/DualVideoMessageCamera/BUILD:17:14: Compiling Swift module //submodules/TelegramUI/Components/DualVideoMessage/DualVideoMessageCamera:DualVideoMessageCamera failed: (Exit 1): worker failed: error executing SwiftCompile command (from swift_library rule target //submodules/TelegramUI/Components/DualVideoMessage/DualVideoMessageCamera:DualVideoMessageCamera) 
+  (cd /Users/runner/Library/Caches/bazel/_bazel_runner/d50ab8db1b820921e582b1f48130760d/execroot/_main && \
+  exec env - \
+    APPLE_SDK_PLATFORM=iPhoneOS \
+    APPLE_SDK_VERSION_OVERRIDE=26.5 \
+    PATH=/bin:/usr/bin:/usr/local/bin \
+
+submodules/TelegramUI/Components/DualVideoMessage/DualVideoMessageCamera/Sources/Capture/AVDualCameraSource.swift:118:9: error: switch must be exhaustive
+116 |             return "reason \(rawValue)"
+117 |         }
+118 |         switch reason {
+    |         |- error: switch must be exhaustive
+    |         `- note: add missing case: '.sensitiveContentMitigationActivated'
+
+    |         |- error: switch must be exhaustive
+    |         `- note: add missing case: '.sensitiveContentMitigationActivated'
+119 |         case .videoDeviceNotAvailableInBackground:
+120 |             return "video device not available in background"
+[12,357 / 12,805] Compiling Swift module //submodules/TelegramUI/Components/Chat/ChatMessageUnlockMediaNode:ChatMessageUnlockMediaNode; 4s disk-cache, worker ... (3 actions, 2 running)
+[12,405 / 12,805] Compiling Swift module //submodules/ImportStickerPackUI:ImportStickerPackUI; 7s disk-cache, worker ... (3 actions, 2 running)
+
+ERROR: Build did NOT complete successfully
+Traceback (most recent call last):
+  File "/Users/runner/work/Yoru-iOS/Yoru-iOS/build-system/Make/Make.py", line 1520, in <module>
+    build(bazel=bazel_path, arguments=args)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/Yoru-iOS/Yoru-iOS/build-system/Make/Make.py", line 700, in build
+
