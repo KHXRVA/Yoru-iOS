@@ -13,6 +13,7 @@ import TranslateUI
 import TextProcessingScreen
 import ChatRichTextEditorComposer
 import ProfileModel
+import YoruPeerMenu
 import LocationUI
 
 /// Sharing and copying the user (report I §3 item 3, §4): Share Contact, the phone's collectible and `tel:`, the
@@ -77,8 +78,10 @@ final class ProfileSharingHandler: ProfileActionHandler {
         case let .sgCopyProfileLink(text):
             UIPasteboard.general.string = text
             self.environment.toast(.linkCopied(title: nil, text: self.environment.presentationData.strings.Conversation_LinkCopied))
-        case .sgOpenDatacenterInfo:
-            self.environment.controller?.messageHandler.openUrl(url: "https://core.telegram.org/api/datacenter", concealed: false, external: false)
+        case .yoruShowPeerDate:
+            if let data = self.environment.data, let peer = data.peer {
+                yoruShowPeerDate(context: self.environment.context, peer: peer, estimate: data.regDate.flatMap { ($0.from + $0.to) / 2 })
+            }
         //
         case .showQrCode:
             self.openQrCode()

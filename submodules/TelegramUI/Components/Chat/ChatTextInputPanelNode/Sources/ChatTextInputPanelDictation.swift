@@ -1476,7 +1476,7 @@ func chatInputDictationFadeOutText(of textView: UIView, duration: Double = 0.22)
 
 /// The color the send button draws its glyph in (`PresentationResourcesChat.chatInputPanelSendIconImage`).
 func chatInputDictationSendGlyphColor(theme: PresentationTheme) -> UIColor {
-    if [.day, .night].contains(theme.referenceTheme.baseTheme) && !theme.chat.message.outgoing.bubble.withWallpaper.hasSingleFillColor {
+    if [.day, .night].contains(theme.referenceTheme.baseTheme) && !theme.chat.message.outgoing.bubble.withWallpaper.hasSingleFillColor && theme.chat.inputPanel.panelControlAccentColor.lightness < 0.9 {
         return .white
     }
     return theme.chat.inputPanel.actionControlForegroundColor

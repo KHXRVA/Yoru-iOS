@@ -123,7 +123,8 @@ extension ProfilePageCore {
             input.musicIslandWidth = ProfileMusicIslandView.measure(content)
         }
 
-        let nameLines = ProfileHeaderView.nameLines(snapshot: snapshot, maxWidth: profileHeaderLayout(input).nameMaxWidth)
+        let yoruBadgePeer = ProfileHeaderView.yoruBadgePeer(context: context, peer: page.headerPeer, snapshot: snapshot)
+        let nameLines = ProfileHeaderView.nameLines(snapshot: snapshot, maxWidth: profileHeaderLayout(input).nameMaxWidth, hasYoruBadge: yoruBadgePeer != nil)
         input.nameLineCount = nameLines.lines.count
         let layout = profileHeaderLayout(input)
 
@@ -181,7 +182,7 @@ extension ProfilePageCore {
             }
         }
         // A Saved sub-chat's header shows the saved peer (today's `savedMessagesPeer ?? peer`, slice 7a).
-        self.headerView.update(context: context, peer: page.headerPeer, snapshot: snapshot, nameLines: nameLines, layout: layout, bandMinX: bandMinX, bandWidth: bandWidth, titleMaxWidth: titleMaxWidth, colors: colors, pills: pills, theme: theme, strings: strings, motionIsBaked: self.pageMotion.isBaked, transition: transition)
+        self.headerView.update(context: context, peer: page.headerPeer, yoruBadgePeer: yoruBadgePeer, snapshot: snapshot, nameLines: nameLines, layout: layout, bandMinX: bandMinX, bandWidth: bandWidth, titleMaxWidth: titleMaxWidth, colors: colors, pills: pills, theme: theme, strings: strings, motionIsBaked: self.pageMotion.isBaked, transition: transition)
         self.applyAvatarUpload()
         self.headerView.updateStoryRing(self.isEditing ? nil : self.storyRing, colors: profileStoryRingColors(context: context, theme: theme, peer: self.peer), isLoading: self.isLoadingStories, transition: transition)
         // The rest geometry the per-scroll pass reads (`applyHeaderMotion`). The island: the screen's cutout, else a

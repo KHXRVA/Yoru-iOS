@@ -108,7 +108,7 @@ public enum ProfileAction: Equatable {
     // MARK: Swiftgram
     case sgCopyProfileValue(text: String, copiedTitle: String)
     case sgCopyProfileLink(String)
-    case sgOpenDatacenterInfo
+    case yoruShowPeerDate
     case sgShowHiddenPinnedMessages
     //
 

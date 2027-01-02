@@ -97,7 +97,6 @@ public enum ProfileMenuItemKind: Equatable {
     case copyGroupLink
     // MARK: Swiftgram
     case sgCopyProfileValue(title: String)
-    case sgOpenDatacenterInfo(title: String)
     case sgRecentActions
     case sgAdministrators
     case sgShowHiddenPinnedMessages

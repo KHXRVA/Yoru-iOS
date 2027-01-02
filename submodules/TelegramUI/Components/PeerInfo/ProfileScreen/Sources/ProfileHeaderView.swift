@@ -8,6 +8,7 @@ import AccountContext
 import AvatarComponent
 import AvatarNode
 import EmojiStatusComponent
+import YoruPeerMenu
 import PeerInfoRatingComponent
 import AvatarStoryIndicatorComponent
 import ContextUI
@@ -43,6 +44,7 @@ final class ProfileHeaderView: UIView {
     static let badgeGap: CGFloat = 6.0
     static let largeBadgeSize: CGFloat = 30.0
     static let emojiStatusBadgeSize: CGFloat = 24.0
+    static let yoruBadgeSize: CGFloat = 26.0
 
     private let avatar = ComponentView<Empty>()
     /// The avatar as the chat's expansion lends it: framed to the circle on screen, the 120 pt avatar inside scaled to
@@ -181,6 +183,8 @@ final class ProfileHeaderView: UIView {
     /// three slots.
     private let statusMark = ComponentView<Empty>()
     private let verificationMark = ComponentView<Empty>()
+    private let yoruBadgeView = UIImageView()
+    private var yoruBadgeAction: (() -> Void)?
     let statusLabel = ProfileTintText()
     private let level = ComponentView<Empty>()
     /// The colours last applied: a change under an animated transition is a theme update (a coloured profile's look
@@ -240,7 +244,7 @@ final class ProfileHeaderView: UIView {
 
     /// The views beside the name and the status that move with them (the badge, the level).
     var nameFollowers: [UIView] {
-        return [self.verificationMark.view, self.statusMark.view, self.badge.view].compactMap { view in
+        return [self.verificationMark.view, self.statusMark.view, self.badge.view, self.yoruBadgeView as UIView?].compactMap { view in
             guard let view, !view.isHidden else {
                 return nil
             }
@@ -251,7 +255,7 @@ final class ProfileHeaderView: UIView {
     /// The room the marks take before and after the name, each with its gap: the verifier's icon and 4 pt on the left;
     /// on the right the emoji status (6 pt after the name) and the credibility mark (4 pt after the status, or 6 after
     /// the name).
-    static func markRooms(_ snapshot: ProfileSnapshot) -> (left: CGFloat, right: CGFloat) {
+    static func markRooms(_ snapshot: ProfileSnapshot, hasYoruBadge: Bool) -> (left: CGFloat, right: CGFloat) {
         let left: CGFloat = snapshot.verificationIconFileId != nil ? ProfileHeaderView.emojiStatusBadgeSize + 4.0 : 0.0
         var right: CGFloat = 0.0
         if snapshot.emojiStatusFileId != nil {
@@ -260,6 +264,9 @@ final class ProfileHeaderView: UIView {
         let credibilitySize = ProfileHeaderView.badgeSize(snapshot.badge)
         if credibilitySize > 0.0 {
             right += (right > 0.0 ? 4.0 : ProfileHeaderView.badgeGap) + credibilitySize
+        }
+        if hasYoruBadge {
+            right += (right > 0.0 ? 4.0 : ProfileHeaderView.badgeGap) + ProfileHeaderView.yoruBadgeSize
         }
         return (left, right)
     }
@@ -292,6 +299,13 @@ final class ProfileHeaderView: UIView {
 
     override init(frame: CGRect) {
         super.init(frame: frame)
+        self.yoruBadgeView.contentMode = .center
+        self.yoruBadgeView.isHidden = true
+        self.yoruBadgeView.isUserInteractionEnabled = true
+        self.yoruBadgeView.isAccessibilityElement = true
+        self.yoruBadgeView.accessibilityLabel = "Yoru"
+        self.yoruBadgeView.accessibilityTraits = .button
+        self.yoruBadgeView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(self.yoruBadgeTapped)))
         self.addSubview(self.avatarContainer)
         let avatarTapRecognizer = UITapGestureRecognizer(target: self, action: #selector(self.avatarTapGesture(_:)))
         self.avatarContainer.addGestureRecognizer(avatarTapRecognizer)
@@ -355,6 +369,10 @@ final class ProfileHeaderView: UIView {
 
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
+    }
+
+    @objc private func yoruBadgeTapped() {
+        self.yoruBadgeAction?()
     }
 
     @objc private func statusPillTapped() {
@@ -433,15 +451,22 @@ final class ProfileHeaderView: UIView {
         }
     }
 
+    static func yoruBadgePeer(context: AccountContext, peer: EnginePeer?, snapshot: ProfileSnapshot) -> EnginePeer? {
+        guard let peer, peer.id != context.account.peerId || snapshot.isMyProfile, snapshot.group?.topic == nil, yoruHasBadge(peer) else {
+            return nil
+        }
+        return peer
+    }
+
     /// The name's lines for `maxWidth`, for the layout's line count.
-    static func nameLines(snapshot: ProfileSnapshot, maxWidth: CGFloat) -> ProfileNameLines {
+    static func nameLines(snapshot: ProfileSnapshot, maxWidth: CGFloat, hasYoruBadge: Bool) -> ProfileNameLines {
         let attributes = ProfileHeaderView.nameAttributes(color: .white)
-        let rooms = ProfileHeaderView.markRooms(snapshot)
+        let rooms = ProfileHeaderView.markRooms(snapshot, hasYoruBadge: hasYoruBadge)
         let badgeRoom = rooms.left + rooms.right
         return ProfileNameLines.make(title: snapshot.title, maxWidth: maxWidth, badgeRoom: badgeRoom, measure: { ProfileHeaderView.measure($0, attributes: attributes) })
     }
 
-    func update(context: AccountContext, peer: EnginePeer?, snapshot: ProfileSnapshot, nameLines: ProfileNameLines, layout: ProfileHeaderLayout, bandMinX: CGFloat, bandWidth: CGFloat, titleMaxWidth: CGFloat, colors: Colors, pills: Pills, theme: PresentationTheme, strings: PresentationStrings, motionIsBaked: Bool, transition: ComponentTransition) {
+    func update(context: AccountContext, peer: EnginePeer?, yoruBadgePeer: EnginePeer?, snapshot: ProfileSnapshot, nameLines: ProfileNameLines, layout: ProfileHeaderLayout, bandMinX: CGFloat, bandWidth: CGFloat, titleMaxWidth: CGFloat, colors: Colors, pills: Pills, theme: PresentationTheme, strings: PresentationStrings, motionIsBaked: Bool, transition: ComponentTransition) {
         // The views the scroll moves are laid out at rest here, through bounds and centre with identity transforms; the
         // page's per-scroll pass (`applyCollapse`) runs right after. A layout animates them only while they stand at
         // rest, so an animation never runs from a scrolled, stretched or shifted pose to the rest one. Content (the
@@ -577,7 +602,7 @@ final class ProfileHeaderView: UIView {
         }
 
         let badgeSize = ProfileHeaderView.badgeSize(snapshot.badge)
-        let rooms = ProfileHeaderView.markRooms(snapshot)
+        let rooms = ProfileHeaderView.markRooms(snapshot, hasYoruBadge: yoruBadgePeer != nil)
         var firstLineMinX: CGFloat = 0.0
         var firstLineCenterY: CGFloat = layout.nameCenterY
         let windowMinX = bandMinX + (bandWidth - layout.nameMaxWidth) / 2.0
@@ -713,6 +738,7 @@ final class ProfileHeaderView: UIView {
             }
         }
 
+        var yoruBadgeMinX = credibilityMinX
         // The credibility mark, after the emoji status (or 6 pt after the last line).
         if let badge = snapshot.badge {
             let content: EmojiStatusComponent.Content
@@ -766,9 +792,29 @@ final class ProfileHeaderView: UIView {
                 let badgeFrame = CGRect(x: credibilityMinX, y: lastLineCenterY - size.height / 2.0, width: size.width, height: size.height)
                 transition.setFrame(view: badgeView, frame: badgeFrame)
                 self.rest.markCenters[ObjectIdentifier(badgeView)] = CGPoint(x: badgeFrame.midX, y: badgeFrame.midY)
+                yoruBadgeMinX = badgeFrame.maxX + 4.0
             }
         } else {
             self.badge.view?.isHidden = true
+        }
+
+        if let yoruBadgePeer {
+            self.yoruBadgeAction = {
+                yoruShowBadge(context: context, peer: yoruBadgePeer)
+            }
+            if self.yoruBadgeView.superview == nil {
+                self.addSubview(self.yoruBadgeView)
+            }
+            self.yoruBadgeView.image = yoruBadgeImage(yoruBadgePeer)
+            self.yoruBadgeView.isHidden = false
+            self.yoruBadgeView.transform = .identity
+            self.yoruBadgeView.alpha = 1.0
+            let badgeFrame = CGRect(x: yoruBadgeMinX, y: lastLineCenterY - ProfileHeaderView.yoruBadgeSize / 2.0, width: ProfileHeaderView.yoruBadgeSize, height: ProfileHeaderView.yoruBadgeSize)
+            transition.setFrame(view: self.yoruBadgeView, frame: badgeFrame)
+            self.rest.markCenters[ObjectIdentifier(self.yoruBadgeView)] = CGPoint(x: badgeFrame.midX, y: badgeFrame.midY)
+        } else {
+            self.yoruBadgeAction = nil
+            self.yoruBadgeView.isHidden = true
         }
 
         // Status, shifted right of the band centre when a level badge sits left of it (and left when "when?" follows it).
@@ -1047,7 +1093,7 @@ final class ProfileHeaderView: UIView {
         writer.center(self.titleLineLabel, CGPoint(x: rest.bandMidX + titles.titleShift - titles.nameCenter.x + nameSize.width / 2.0, y: nameSize.height / 2.0))
         writer.transform(self.titleLineLabel, CGAffineTransform(scaleX: titles.titleLineScale, y: titles.titleLineScale))
         writer.alpha(self.titleLineLabel, titles.titleLineAlpha)
-        for view in [self.verificationMark.view, self.statusMark.view, self.badge.view] {
+        for view in [self.verificationMark.view, self.statusMark.view, self.badge.view, self.yoruBadgeView as UIView?] {
             guard let view, let markRest = rest.markCenters[ObjectIdentifier(view)] else {
                 continue
             }

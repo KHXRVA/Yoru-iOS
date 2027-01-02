@@ -139,8 +139,16 @@ final class YoruScreens: XCTestCase {
             self.note("MISSING " + label + " in " + self.prefix)
             return
         }
-        target.coordinate(withNormalizedOffset: CGVector(dx: 0.87, dy: 0.5)).tap()
-        sleep(1)
+        let before = target.value as? String
+        for _ in 0 ..< 2 {
+            target.coordinate(withNormalizedOffset: CGVector(dx: 0.87, dy: 0.5)).tap()
+            sleep(1)
+            let after = self.element(label).value as? String
+            if before == nil || after != before {
+                return
+            }
+            self.note("SAME " + label + " in " + self.prefix)
+        }
     }
 
     private func captureWhole(_ name: String) {
@@ -461,6 +469,22 @@ final class YoruScreens: XCTestCase {
         self.point(0.5, 0.095).tap()
         sleep(3)
         self.captureWhole("profile")
+        if self.tap("Yoru", scrolls: 0) {
+            self.capture("profile-badge")
+            sleep(4)
+        }
+        let identifier = self.element("ID")
+        if identifier.waitForExistence(timeout: 2.0) {
+            identifier.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
+            sleep(9)
+            self.capture("profile-date")
+            sleep(5)
+            identifier.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5)).tap()
+            self.capture("profile-copied")
+            sleep(4)
+        } else {
+            self.note("MISSING ID in " + self.prefix)
+        }
         if self.tap("More", scrolls: 0) {
             self.capture("profile-menu")
             if self.tap("Yoru", scrolls: 0) {

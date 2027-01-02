@@ -243,8 +243,6 @@ func profileMenuItemAppearance(_ item: ProfileMenuItem, strings: PresentationStr
     // MARK: Swiftgram
     case let .sgCopyProfileValue(title):
         return ProfileMenuItemAppearance(text: title, icon: contextIcon("Copy"), actsAfterDismissal: true)
-    case let .sgOpenDatacenterInfo(title):
-        return ProfileMenuItemAppearance(text: title, icon: contextIcon("Browser"), actsAfterDismissal: true)
     case .sgRecentActions:
         return ProfileMenuItemAppearance(text: strings.Group_Info_AdminLog, icon: bundleIcon("Peer Info/RefProgram/IntroListEye"))
     case .sgAdministrators:

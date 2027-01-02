@@ -108,10 +108,6 @@ public final class ProfileScreen: ViewControllerComponentContainer, PeerInfoScre
     private let storyListContext: PeerExpiringStoryListContext?
     private let firstStoryState: PeerExpiringStoryListContext.State?
     private var dataDisposable: Disposable?
-    // MARK: Swiftgram
-    private var sgMembershipDisposable: Disposable?
-    private(set) var sgMembership: SGProfileMembership?
-    //
     private var settingsDisposable: Disposable?
     /// Opened from a reaction: the reaction's message, for `canDeleteReaction`.
     private var reactionDisposable: Disposable?
@@ -788,7 +784,6 @@ public final class ProfileScreen: ViewControllerComponentContainer, PeerInfoScre
         self.orbitGiftsDisposable?.dispose()
         self.forumTopicExceptionsDisposable?.dispose()
         self.personalChannelsDisposable?.dispose()
-        self.sgMembershipDisposable?.dispose() // MARK: Swiftgram
         self.dataDisposable?.dispose()
         self.settingsDisposable?.dispose()
         self.reactionDisposable?.dispose()
@@ -1114,38 +1109,8 @@ public final class ProfileScreen: ViewControllerComponentContainer, PeerInfoScre
         })
     }
 
-    // MARK: Swiftgram
-    private func sgLoadMembershipIfNeeded() {
-        guard self.peerId.namespace == Namespaces.Peer.CloudUser, self.sgMembershipDisposable == nil else {
-            return
-        }
-        // Match the legacy lookup: walk back to a group/channel chat. A forum thread's ChatLocation has the parent peer id.
-        let nearestChatPeerId = (self.navigationController as? NavigationController)?.viewControllers.reversed().compactMap { controller -> EnginePeer.Id? in
-            guard let peerId = (controller as? ChatController)?.chatLocation.peerId,
-                  [Namespaces.Peer.CloudGroup, Namespaces.Peer.CloudChannel].contains(peerId.namespace) else {
-                return nil
-            }
-            return peerId
-        }.first
-        let sourcePeerId = self.actionEnvironment.sourceMessageId?.peerId
-        guard let chatPeerId = nearestChatPeerId ?? sourcePeerId, chatPeerId.namespace == Namespaces.Peer.CloudChannel else {
-            return
-        }
-        // This is a network lookup: never include it in the first data awaited for a profile open.
-        self.sgMembershipDisposable = (SGProfileMembership.fetch(context: self.context, chatPeerId: chatPeerId, participantId: self.peerId)
-        |> deliverOnMainQueue).startStrict(next: { [weak self] membership in
-            guard let self, let membership else {
-                return
-            }
-            self.sgMembership = membership
-            self.relayoutPage()
-        })
-    }
-    //
-
     override public func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        self.sgLoadMembershipIfNeeded() // MARK: Swiftgram
         self.refreshPersonalChannelsIfNeeded()
         // The chat-title expansion's intro waits for the page's return (`ProfileOrbitIntro.landsOnReturn`).
         if !(self.orbitIntro.landsOnReturn && self.pageView?.isLentToExpansion == true) {

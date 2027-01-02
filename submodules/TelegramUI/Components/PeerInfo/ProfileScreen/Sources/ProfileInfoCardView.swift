@@ -21,6 +21,7 @@ final class ProfileInfoCardView: UIView {
     struct Row: Equatable {
         enum Icon: Equatable {
             case qrCode
+            case calendar
             case gift
             /// A concealed value's eye (My Profile's phone number under the dust): the tap shows the value.
             case reveal
@@ -373,6 +374,7 @@ final class ProfileInfoRowView: ContextControllerSourceView {
 
     /// The QR code's and the gift's icons, white, tinted with the card's icon colour.
     static let qrImage: UIImage? = generateTintedImage(image: UIImage(bundleImageName: "Settings/QrIcon"), color: .white)
+    static let calendarImage: UIImage? = generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Calendar"), color: .white)
     static let giftImage: UIImage? = generateTintedImage(image: UIImage(bundleImageName: "Premium/Gift"), color: .white)
     /// The eye and the crossed eye (a concealed value's show and hide), white, tinted as the QR code.
     static let revealImage: UIImage? = generateTintedImage(image: UIImage(bundleImageName: "Peer Info/ShowIcon"), color: .white)
@@ -1034,7 +1036,12 @@ final class ProfileInfoRowView: ContextControllerSourceView {
         if let icon = row.icon {
             self.iconView.isHidden = false
             self.iconView.isUserInteractionEnabled = true
+            self.iconView.centersImage = icon == .calendar
             switch icon {
+            case .calendar:
+                if let image = ProfileInfoRowView.calendarImage {
+                    self.iconView.update(image: image, color: colors.icon, overlay: nil, transition: transition)
+                }
             case .qrCode:
                 if let image = ProfileInfoRowView.qrImage {
                     self.iconView.update(image: image, color: colors.icon, overlay: nil, transition: transition)

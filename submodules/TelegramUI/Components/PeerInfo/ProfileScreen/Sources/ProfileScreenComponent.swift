@@ -227,8 +227,10 @@ final class ProfileScreenComponent: Component {
         }
     }
 
-    /// The note's entities, the viewer's Premium (the note's generated links), and the rows expanded on this page. // MARK: Swiftgram
+    /// What the value texts need beyond the rows (I §4): the owner's Premium (the bio's link kinds), the note's entities
+    /// and the viewer's Premium (the note's generated links), and the rows expanded on this page.
     struct RowTextContext {
+        var ownerIsPremium: Bool
         var noteEntities: [MessageTextEntity]
         var viewerIsPremium: Bool
         var expandedRowIds: Set<String>
@@ -301,7 +303,8 @@ final class ProfileScreenComponent: Component {
                     label = strings.Profile_About
                 }
                 value = text
-                let enabled: EnabledEntityTypes = [.allUrl, .mention, .hashtag] // MARK: Swiftgram
+                // The owner's Premium allows every link; otherwise only Telegram's own (today's bio entity sets).
+                let enabled: EnabledEntityTypes = textContext.ownerIsPremium ? [.allUrl, .mention, .hashtag] : [.internalUrl, .mention, .hashtag]
                 valueText = ProfileScreenComponent.entityText(text, entities: generateTextEntities(text, enabledTypes: enabled), color: colors.value, linkColor: colors.accentAction, fontSize: 17.0)
                 let trimmed = trimToLineCount(text, lineCount: 3)
                 collapse = ProfileInfoCardView.Collapse(collapsedValue: ProfileScreenComponent.entityText(trimmed, entities: generateTextEntities(trimmed, enabledTypes: enabled), color: colors.value, linkColor: colors.accentAction, fontSize: 17.0), isExpanded: textContext.expandedRowIds.contains(rowId), moreTitle: strings.PeerInfo_BioExpand)
@@ -332,10 +335,11 @@ final class ProfileScreenComponent: Component {
                 value = link
                 valueText = NSAttributedString(string: value, attributes: ProfileInfoCardView.valueAttributes(color: colors.accentAction))
             case let .groupDescription(text):
-                // A group's description collapses to three lines with More, as the bio does. // MARK: Swiftgram
+                // Today's description (`PeerInfoProfileItems.swift:724-754`): a group's private entity set, collapsed to
+                // three lines with More as the bio (`PeerInfoScreenLabeledValueItem`'s `.multiLine` trims too).
                 label = strings.Channel_Info_Description
                 value = text
-                let enabled: EnabledEntityTypes = [.allUrl, .mention, .hashtag] // MARK: Swiftgram
+                let enabled: EnabledEntityTypes = [.internalUrl, .mention, .hashtag]
                 valueText = ProfileScreenComponent.entityText(text, entities: generateTextEntities(text, enabledTypes: enabled), color: colors.value, linkColor: colors.accentAction, fontSize: 17.0)
                 let trimmed = trimToLineCount(text, lineCount: 3)
                 collapse = ProfileInfoCardView.Collapse(collapsedValue: ProfileScreenComponent.entityText(trimmed, entities: generateTextEntities(trimmed, enabledTypes: enabled), color: colors.value, linkColor: colors.accentAction, fontSize: 17.0), isExpanded: textContext.expandedRowIds.contains(rowId), moreTitle: strings.PeerInfo_BioExpand)
@@ -1354,7 +1358,12 @@ final class ProfileScreenComponent: Component {
                     })
                 }
 
-                var textContext = RowTextContext( // MARK: Swiftgram
+                var ownerIsPremium = false
+                if case let .user(user) = component.data?.peer {
+                    ownerIsPremium = user.isPremium
+                }
+                var textContext = RowTextContext(
+                    ownerIsPremium: ownerIsPremium,
                     noteEntities: (component.data?.cachedData as? CachedUserData)?.note?.entities ?? [],
                     viewerIsPremium: component.context.isPremium,
                     expandedRowIds: self.expandedRowIds,
@@ -1404,7 +1413,7 @@ final class ProfileScreenComponent: Component {
                 // MARK: Swiftgram
                 var infoRows = ProfileScreenComponent.infoRows(content.infoRows, rowContext: snapshot.rowContext, textContext: textContext, strings: environment.strings, colors: .textSentinels)
                 if !snapshot.isMediaOnly, let data = component.data {
-                    infoRows.insert(contentsOf: ProfileScreenComponent.sgProfileRows(data: data, context: component.context, strings: environment.strings, membership: self.controller?.sgMembership, isMyProfile: snapshot.isMyProfile), at: infoRows.count)
+                    infoRows.append(contentsOf: ProfileScreenComponent.yoruPeerIdRows(data: data, strings: environment.strings))
                 }
                 //
                 var infoInteractions = Dictionary(infoRows.map { ($0.row.id, $0.interaction) }, uniquingKeysWith: { first, _ in first })
