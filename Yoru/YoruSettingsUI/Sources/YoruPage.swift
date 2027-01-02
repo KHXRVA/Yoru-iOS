@@ -13,6 +13,7 @@ import UndoUI
 import SGItemListUI
 import SGStrings
 import YoruSettings
+import YoruPeerMenu
 
 private struct YoruRowTag: ItemListItemTag {
     let id: Int
@@ -469,11 +470,12 @@ func yoruPageController(context: AccountContext, title: @escaping (String) -> St
     }
     let controller = ItemListController(context: context, state: signal)
     page.controller = controller
-    for name in observes {
+    for name in observes.filter({ $0 != YoruRemote.didChangeNotification }) + [YoruRemote.didChangeNotification] {
         page.observers.append(NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main, using: { [weak page] _ in
             page?.refresh()
         }))
     }
     setup(page)
+    YoruRemoteLoader.shared.askSoon()
     return controller
 }

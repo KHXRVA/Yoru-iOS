@@ -8,6 +8,7 @@ import YoruSync
 
 private let yoruRemoteInterval: Double = 60.0 * 60.0
 private let yoruRemoteRetryInterval: Double = 5.0 * 60.0
+private let yoruRemoteSoonInterval: Double = 60.0
 
 public final class YoruRemoteLoader {
     public static let shared = YoruRemoteLoader()
@@ -16,6 +17,7 @@ public final class YoruRemoteLoader {
     private let disposable = MetaDisposable()
     private var timer: SwiftSignalKit.Timer?
     private var nextRequest: Double = 0.0
+    private var lastRequest: Double = 0.0
 
     private init() {
     }
@@ -33,11 +35,19 @@ public final class YoruRemoteLoader {
         timer.start()
     }
 
+    public func askSoon() {
+        if CFAbsoluteTimeGetCurrent() >= self.lastRequest + yoruRemoteSoonInterval {
+            self.nextRequest = 0.0
+            self.check()
+        }
+    }
+
     private func check() {
         let now = CFAbsoluteTimeGetCurrent()
         guard let context = self.context, now >= self.nextRequest, UIApplication.shared.applicationState == .active else {
             return
         }
+        self.lastRequest = now
         self.nextRequest = now + yoruRemoteRetryInterval
         self.request(engine: context.engine, bots: YoruRemote.shared.bots)
     }
