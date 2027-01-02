@@ -1,0 +1,91 @@
+Optional(Attributes: Application, 0x108c810d0, pid: 17929, label: 'Yoru'
+Element subtree:
+ →Application, 0x108c810d0, pid: 17929, label: 'Yoru'
+    Window (Main), 0x108c62fd0, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x108c30a00, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x1051c73b0, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x1051594b0, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x1051a7d10, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x1051fcdb0, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x1051c4730, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x1051675a0, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x1051ec250, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x10514c1d0, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x1051d7c80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x105176fe0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10514f410, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1051e0760, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x10517a550, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x1051b7550, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x1051d6880, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x1051d84c0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x10515a4a0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x1051946b0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x10514bbb0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x105196df0, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x1051e32a0, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x1051923b0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10415f800>'
+                Other, 0x1051f14d0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1051fe6b0, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x105167fe0, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x1044c7a00>'
+                    Button, 0x1051d3b20, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Button, 0x1051ac550, {{342.2, 64.1}, {43.6, 43.9}}, label: 'Search'
+                  Other, 0x1051b4980, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x105166920, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x105159e80, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1051ee350, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x1051eba10, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x1089d7a00, {{0.0, -543.0}, {402.0, 657.0}}
+                            StaticText, 0x1089e1e70, {{136.5, 68.7}, {88.0, 21.1}}, label: 'Alice Moon, Premium'
+                            Other, 0x108985e20, {{228.3, 70.2}, {18.0, 18.0}}
+                            Button, 0x10899d600, {{248.7, 71.1}, {16.1, 16.1}}, label: 'Yoru'
+                            Other, 0x103668eb0, {{185.0, 88.2}, {32.0, 15.3}}
+                              StaticText, 0x10365fec0, {{188.8, 88.2}, {24.3, 15.3}}, label: '1 file'
+                          Other, 0x10366f4b0, {{0.0, -543.0}, {402.0, 1417.0}}
+                            Other, 0x10366a5e0, {{0.0, -543.0}, {402.0, 1417.0}}, label: '<ProfileScreen.ProfilePaneHostNode: 0x1042f7c00>'
+                              Other, 0x103674a30, {{0.0, 114.0}, {402.0, 760.0}}, label: '<PeerInfoPanes.PeerInfoPaneContainerNode: 0x10366a400>'
+                                Other, 0x10366c4a0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<PeerInfoVisualMediaPaneNode.PeerInfoVisualMediaPaneNode: 0x104670400>'
+                                  Other, 0x10366c830, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x103655620, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.ContextControllerSourceNode: 0x103db5800>'
+                                    Other, 0x103673920, {{0.0, 0.0}, {402.0, 874.0}}, label: '<SparseItemGrid.SparseItemGrid: 0x103dc9400>'
+                                      Other, 0x10365a810, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtCC14SparseItemGrid14SparseItemGridP33_FA12CCFA84CB8A447CB2D0B16953B69A8Viewport: 0x103d99c00>'
+                                        Button, 0x103676890, {{0.0, 180.0}, {402.0, 57.0}}, label: 'Route map with a very long file name for the night walk.pdf', value: 2.2 MB • Jan 2, 20...
+                                      Other, 0x10365fb40, {{0.0, 0.0}, {402.0, 874.0}}, label: '<SparseItemGrid.SparseItemGridScrollingArea: 0x103dc9a00>'
+                                        Other, 0x103667d60, {{0.0, 188.7}, {402.0, 32.0}}
+                                  Other, 0x10365d860, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x10365df60, {{0.0, 0.0}, {402.0, 182.0}}
+                              Other, 0x103675790, {{0.0, 0.0}, {402.0, 168.0}}
+                              Other, 0x103673260, {{0.0, 0.0}, {402.0, 182.0}}
+                            Other, 0x10367bb40, {{0.0, 114.0}, {402.0, 760.0}}
+                              Other, 0x10366f810, {{95.3, 124.0}, {211.0, 40.0}}
+                                Other, 0x1051eca90, {{95.3, 124.0}, {211.0, 40.0}}
+                                  Other, 0x1051ab810, {{95.3, 124.0}, {211.0, 40.0}}
+                                    Other, 0x1051b0350, {{95.3, 124.0}, {211.0, 40.0}}
+                                      Other, 0x1051e67d0, {{95.3, 124.0}, {211.0, 40.0}}
+                                        Other, 0x10507af20, {{95.3, 124.0}, {211.0, 40.0}}
+                                          Other, 0x1145ffcc0, {{95.3, 124.0}, {211.0, 40.0}}
+                                            Button, 0x114522400, {{98.3, 127.0}, {65.0, 34.0}}, label: 'Files', Selected
+                                            Button, 0x10506f240, {{163.3, 127.0}, {71.0, 34.0}}, label: 'Voice'
+                                            Button, 0x105091750, {{234.3, 127.0}, {69.0, 34.0}}, label: 'Links'
+                                      Other, 0x1050c65f0, {{95.3, 124.0}, {211.0, 40.0}}
+                          Other, 0x1050614e0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10367cc60, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10503d500, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x103165200>'
+                      Other, 0x105043940, {{0.0, 64.0}, {402.0, 60.0}}, label: '<Display.SparseNode: 0x103049400>'
+              Other, 0x105046960, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040ada00>'
+              Other, 0x10503c720, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040d2200>'
+            Other, 0x10503d1a0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x105044a50, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x105074820, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x105077de0, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x1050e4960, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1050906d0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x105079ac0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x108c810d0, pid: 17929, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x10899a5e0, pid: 17929, label: 'Yoru'
+  }
+)

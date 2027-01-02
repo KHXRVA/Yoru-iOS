@@ -1,0 +1,149 @@
+Optional(Attributes: Application, 0x10506e220, pid: 17929, label: 'Yoru'
+Element subtree:
+ →Application, 0x10506e220, pid: 17929, label: 'Yoru'
+    Window (Main), 0x11451d420, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x1050df6a0, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x1050af320, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x105099800, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x105065b20, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x1050d4920, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x10509b880, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x10508c180, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x1050fa2a0, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x10506d980, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x1050f6780, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1050f7800, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1050f6fc0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1050ed9c0, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x1050be1d0, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x1050a61a0, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x105094850, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x1050b6260, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x1050bc970, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x1050f2160, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x1050f29a0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x105098ba0, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x1050c8270, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x1050bfa90, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10415f800>'
+                Other, 0x1050e0720, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10508edf0, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x105053fd0, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x1043bba00>'
+                    Button, 0x1050d38a0, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x10506b1a0, {{182.0, 76.0}, {37.0, 20.0}}, label: 'Yoru'
+                  Other, 0x1050d3060, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x103092600>'
+                    Other, 0x1050f4ec0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1050824c0, {{0.0, 114.0}, {402.0, 76.3}}, label: '<ItemListUI.ItemListSingleLineInputItemNode: 0x1032f9200>'
+                        Other, 0x10509a460, {{16.0, 138.0}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x103057800>'
+                        TextField, 0x1050526d0, {{32.0, 138.3}, {306.0, 50.0}}, label: 'Search Settings', placeholderValue: 'Search Settings'
+                        Other, 0x105089050, {{32.0, 164.3}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1033c7800>'
+                        Other, 0x1145daf80, {{338.0, 164.3}, {0.0, 0.0}}, label: '<Display.TextNode: 0x10442b800>'
+                      Other, 0x1145bae60, {{0.0, 190.3}, {402.0, 87.3}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103204200>'
+                        Other, 0x114558560, {{16.0, 225.3}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x10358d400>'
+                        Button, 0x11451f0a0, {{16.0, 225.7}, {370.0, 52.0}}, label: 'Ghost Mode', value: Off
+                        Other, 0x1145211a0, {{32.0, 241.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x10341bc00>'
+                      Other, 0x1145b5de0, {{0.0, 277.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103c0b200>'
+                        Other, 0x1145da740, {{16.0, 277.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103dfb400>'
+                        Button, 0x11451e020, {{16.0, 277.7}, {370.0, 52.0}}, label: 'Streamer Mode', value: Off
+                        Other, 0x1145b32a0, {{32.0, 293.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x10381d600>'
+                      Other, 0x1145e36e0, {{0.0, 329.7}, {402.0, 46.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x1031d7800>'
+                        StaticText, 0x1145178e0, {{16.0, 329.7}, {370.0, 46.0}}, label: 'Yoru is hidden from screenshots, screen recording and sharing.'
+                        Other, 0x11457d8a0, {{31.0, 336.7}, {331.0, 32.0}}, label: '<Display.TextNode: 0x1032de400>'
+                      Other, 0x1145d96c0, {{0.0, 375.7}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x1032daa00>'
+                        StaticText, 0x1145b95a0, {{16.0, 403.7}, {370.0, 29.0}}, label: 'PRIVACY AND MESSAGES'
+                        Other, 0x11450b640, {{31.0, 410.7}, {158.0, 16.0}}, label: '<Display.TextNode: 0x103491c00>'
+                        Other, 0x1145b8d60, {{371.0, 410.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103492200>'
+                      Other, 0x1145574e0, {{0.0, 432.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x1032c1200>'
+                        Other, 0x114556460, {{16.0, 432.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103339000>'
+                        Button, 0x1145553e0, {{16.0, 432.7}, {370.0, 52.0}}, label: 'Ghost Settings'
+                        Other, 0x114552ea0, {{75.0, 448.7}, {113.0, 22.0}}, label: '<Display.TextNode: 0x103402000>'
+                        Other, 0x11457a300, {{352.0, 459.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1035c9a00>'
+                      Other, 0x114560440, {{0.0, 484.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x103319200>'
+                        Other, 0x1145db7c0, {{16.0, 484.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103028400>'
+                        Button, 0x11454bd40, {{16.0, 484.7}, {370.0, 52.0}}, label: 'Deleted and Edited'
+                        Other, 0x114557d20, {{75.0, 500.7}, {145.0, 22.0}}, label: '<Display.TextNode: 0x103421800>'
+                        Other, 0x114556ca0, {{352.0, 511.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1034ca400>'
+                      Other, 0x1145515e0, {{0.0, 536.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x1035f4400>'
+                        Other, 0x114550560, {{16.0, 536.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103590a00>'
+                        Button, 0x114550da0, {{16.0, 536.7}, {370.0, 52.0}}, label: 'Sync', value: Off
+                        Other, 0x114551e20, {{75.0, 552.7}, {38.0, 22.0}}, label: '<Display.TextNode: 0x10353f800>'
+                        Other, 0x11454fd20, {{327.0, 552.7}, {25.0, 22.0}}, label: '<Display.TextNode: 0x1033ee200>'
+                      Other, 0x114552660, {{0.0, 588.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x103046400>'
+                        Other, 0x11454de40, {{16.0, 588.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1032bac00>'
+                        Button, 0x11454e680, {{16.0, 588.7}, {370.0, 52.0}}, label: 'Filters'
+                        Other, 0x114558da0, {{75.0, 604.7}, {47.0, 22.0}}, label: '<Display.TextNode: 0x1033b9400>'
+                        Other, 0x11454b500, {{352.0, 615.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103370600>'
+                      Other, 0x1145b9de0, {{0.0, 640.7}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x10360c600>'
+                        StaticText, 0x114555c20, {{16.0, 668.7}, {370.0, 29.0}}, label: 'APP'
+                        Other, 0x1145238a0, {{31.0, 675.7}, {26.0, 16.0}}, label: '<Display.TextNode: 0x10356b600>'
+                        Other, 0x114578220, {{371.0, 675.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103674200>'
+                      Other, 0x1145739c0, {{0.0, 697.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x10305b200>'
+                        Other, 0x1050d2810, {{16.0, 697.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x10373e600>'
+                        Button, 0x114521f10, {{16.0, 697.7}, {370.0, 52.0}}, label: 'Notifications', value: Connected
+                        Other, 0x114521af0, {{75.0, 713.7}, {96.0, 22.0}}, label: '<Display.TextNode: 0x103356c00>'
+                        Other, 0x1050dfaa0, {{268.0, 713.7}, {84.0, 22.0}}, label: '<Display.TextNode: 0x1035c1c00>'
+                      Other, 0x105055aa0, {{0.0, 749.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x103192000>'
+                        Other, 0x10505fa40, {{16.0, 749.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103049400>'
+                        Button, 0x10508d510, {{16.0, 749.7}, {370.0, 52.0}}, label: 'Chats'
+                        Other, 0x10509bc80, {{75.0, 765.7}, {45.0, 22.0}}, label: '<Display.TextNode: 0x103300800>'
+                        Other, 0x1050b2680, {{352.0, 776.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103301400>'
+                      Other, 0x1050cc090, {{0.0, 801.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x10327d000>'
+                        Other, 0x105081e80, {{16.0, 801.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x10340ea00>'
+                        Button, 0x105056f80, {{16.0, 801.7}, {370.0, 52.0}}, label: 'Sending'
+                        Other, 0x1050a3840, {{75.0, 817.7}, {63.0, 22.0}}, label: '<Display.TextNode: 0x1032f1c00>'
+                        Other, 0x1050cdb70, {{352.0, 828.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1032f2800>'
+                      Other, 0x1050a9960, {{0.0, 853.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x10326aa00>'
+                        Other, 0x10506e9e0, {{16.0, 853.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103672e00>'
+                        Button, 0x1050fe8a0, {{16.0, 853.7}, {370.0, 52.0}}, label: 'Photos, Videos and Calls'
+                        Other, 0x1050aa9e0, {{75.0, 869.7}, {189.0, 22.0}}, label: '<Display.TextNode: 0x1036ef000>'
+                        Other, 0x105064620, {{352.0, 880.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1036efc00>'
+                      Other, 0x105059b20, {{0.0, 905.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x103447400>'
+                        Other, 0x1050bcd70, {{16.0, 905.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x10372be00>'
+                        Other, 0x1050d79f0, {{75.0, 921.7}, {140.0, 22.0}}, label: '<Display.TextNode: 0x103334200>'
+                        Other, 0x1050c2370, {{352.0, 932.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103345e00>'
+                      Other, 0x1050c5fb0, {{0.0, 905.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x103447400>'
+                        Other, 0x1050e2840, {{16.0, 905.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x10372be00>'
+                        Other, 0x1050afb40, {{75.0, 921.7}, {140.0, 22.0}}, label: '<Display.TextNode: 0x103334200>'
+                        Other, 0x1050807e0, {{352.0, 932.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103345e00>'
+                      Other, 0x10507a8e0, {{0.0, 957.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x1036ea400>'
+                        Other, 0x1050fe060, {{16.0, 957.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1036dea00>'
+                        Other, 0x1050b5c20, {{75.0, 973.7}, {141.0, 22.0}}, label: '<Display.TextNode: 0x1033bb000>'
+                        Other, 0x1050fe480, {{352.0, 984.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1033bbc00>'
+                      Other, 0x1050bf450, {{0.0, 1009.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x10372d800>'
+                        Other, 0x1050e9fc0, {{16.0, 1009.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x10372ec00>'
+                        Other, 0x1050dab50, {{75.0, 1025.7}, {135.0, 22.0}}, label: '<Display.TextNode: 0x103523000>'
+                        Other, 0x105058cc0, {{352.0, 1036.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103568200>'
+                      Other, 0x1050a1fa0, {{0.0, 1061.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x10366c600>'
+                        Other, 0x1050cdf90, {{16.0, 1061.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1035c2e00>'
+                        Other, 0x1050c5770, {{75.0, 1077.7}, {149.0, 22.0}}, label: '<Display.TextNode: 0x1035c4600>'
+                        Other, 0x1050cbc70, {{352.0, 1088.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1035e3400>'
+                      Other, 0x1050a3420, {{0.0, 1113.7}, {402.0, 87.3}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x103706a00>'
+                        Other, 0x1050ada40, {{16.0, 1148.7}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x103707800>'
+                        Other, 0x1050a2be0, {{75.0, 1165.0}, {56.0, 22.0}}, label: '<Display.TextNode: 0x103709000>'
+                        Other, 0x1050a3c60, {{352.0, 1176.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x10301ba00>'
+                      Other, 0x105068620, {{0.0, 1201.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x10301de00>'
+                        Other, 0x1050ab220, {{16.0, 1201.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x10364aa00>'
+                        Other, 0x1050635a0, {{75.0, 1217.0}, {44.0, 22.0}}, label: '<Display.TextNode: 0x10364c200>'
+                        Other, 0x10507d020, {{352.0, 1228.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x10364ce00>'
+                      Other, 0x1050cd330, {{0.0, 1253.0}, {402.0, 122.7}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x10371c600>'
+                        Other, 0x1050cb430, {{16.0, 1288.0}, {370.0, 52.7}}, label: '<Display.ASImageNode: 0x10371da00>'
+                        Other, 0x1050ba040, {{75.0, 1304.3}, {102.0, 22.0}}, label: '<Display.TextNode: 0x1036a7600>'
+                        Other, 0x1050aa5c0, {{261.0, 1304.3}, {91.0, 22.0}}, label: '<Display.TextNode: 0x1036a8200>'
+                    Other, 0x10505b680, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x10365f800>'
+                    Other, 0x1050cb850, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x103633000>'
+              Other, 0x10509c7d0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040ada00>'
+              Other, 0x105062d60, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040d2200>'
+            Other, 0x1050c2fd0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1050ae2a0, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x1050a4f00, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1050bf030, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x1050f3a00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1050daf70, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1050ce3b0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x10506e220, pid: 17929, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x108c35490, pid: 17929, label: 'Yoru'
+  }
+)

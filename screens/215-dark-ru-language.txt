@@ -1,0 +1,192 @@
+Optional(Attributes: Application, 0x17df92fe0, pid: 90675, label: 'Yoru'
+Element subtree:
+ →Application, 0x17df92fe0, pid: 90675, label: 'Yoru'
+    Window (Main), 0x160d91a50, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x17df86860, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x17df9f160, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x17df890c0, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x17df3efd0, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x17df8d3e0, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x17df8ecc0, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x17dfa6380, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x17df41c10, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x17df3f3f0, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x17df86020, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x17df8fee0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x17df90b40, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x17df43150, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x17df90f60, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x17dfa6f00, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x17df3d930, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x17df39620, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x17df88040, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x17df3dd50, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x17df8bbb0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x17dfa67a0, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x17df8af50, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x17df89d00, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10419cc00>'
+                Other, 0x17df3e170, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x17df413d0, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x17df88a80, {{0.0, 0.0}, {402.0, 174.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x104393e00>'
+                    Button, 0x17df8cfc0, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x17df40470, {{161.0, 76.0}, {79.0, 20.0}}, label: 'Language'
+                    Button, 0x17df3d0f0, {{16.0, 122.0}, {370.0, 44.0}}, label: 'Search'
+                  Other, 0x17df3fc30, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x17df8c430, {{0.0, 174.0}, {402.0, 87.3}}, label: '<TranslateUI.LocalizationListItemNode: 0x15f069200>'
+                      Other, 0x17df870a0, {{16.0, 198.0}, {370.0, 63.3}}, label: '<Display.ASImageNode: 0x15f196600>'
+                      Other, 0x17df898e0, {{0.0, 198.3}, {402.0, 63.0}}, label: '<ShimmerEffect.ShimmerEffectNode: 0x104752a00>'
+                        Other, 0x17df8f500, {{0.0, 198.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x104521000>'
+                        Other, 0x17dfa9f60, {{0.0, 198.3}, {402.0, 63.0}}, label: '<Display.ASImageNode: 0x1047a4600>'
+                      Other, 0x17df8cba0, {{0.0, 198.3}, {402.0, 63.3}}, label: '<ASDisplayNode: 0x10400ce00>'
+                        Other, 0x17df3ac70, {{32.0, 210.3}, {0.0, 22.0}}, label: '<Display.TextNode: 0x103bc9600>'
+                        Other, 0x17dfaa380, {{32.0, 233.3}, {0.0, 16.0}}, label: '<Display.TextNode: 0x1039a2000>'
+                      Button, 0x17df91fe0, {{16.0, 198.3}, {370.0, 63.0}}, label: ' ', value:  
+                    Other, 0x17de9be00, {{0.0, 261.3}, {402.0, 63.0}}, label: '<TranslateUI.LocalizationListItemNode: 0x104d1c400>'
+                      Other, 0x17de9e910, {{0.0, 261.3}, {402.0, 63.0}}, label: '<ShimmerEffect.ShimmerEffectNode: 0x15f01b200>'
+                        Other, 0x17de9b1a0, {{0.0, 261.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x104650000>'
+                        Other, 0x17de9a540, {{0.0, 261.3}, {402.0, 63.0}}, label: '<Display.ASImageNode: 0x104245000>'
+                      Other, 0x17de9a120, {{0.0, 261.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x104b37200>'
+                        Other, 0x17de9e4f0, {{32.0, 273.3}, {0.0, 22.0}}, label: '<Display.TextNode: 0x104b0f400>'
+                        Other, 0x17de9f2e0, {{32.0, 296.3}, {0.0, 16.0}}, label: '<Display.TextNode: 0x1048e8a00>'
+                      Button, 0x17de9b5c0, {{16.0, 261.3}, {370.0, 63.0}}, label: ' ', value:  
+                      Other, 0x17de9e0d0, {{16.0, 261.3}, {370.0, 63.0}}, label: '<Display.ASImageNode: 0x104a67a00>'
+                    Other, 0x17de9d6c0, {{0.0, 324.3}, {402.0, 63.0}}, label: '<TranslateUI.LocalizationListItemNode: 0x104823600>'
+                      Other, 0x17de9d2a0, {{0.0, 324.3}, {402.0, 63.0}}, label: '<ShimmerEffect.ShimmerEffectNode: 0x104338000>'
+                        Other, 0x17de9ce80, {{0.0, 324.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x104266000>'
+                        Other, 0x17de9ca60, {{0.0, 324.3}, {402.0, 63.0}}, label: '<Display.ASImageNode: 0x104363400>'
+                      Other, 0x17de9c640, {{0.0, 324.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x104ee7000>'
+                        Other, 0x17de9c220, {{32.0, 336.3}, {0.0, 22.0}}, label: '<Display.TextNode: 0x104da9600>'
+                        Other, 0x17de9a960, {{32.0, 359.3}, {0.0, 16.0}}, label: '<Display.TextNode: 0x104c25800>'
+                      Button, 0x17de9ad80, {{16.0, 324.3}, {370.0, 63.0}}, label: ' ', value:  
+                      Other, 0x17de9b9e0, {{16.0, 324.3}, {370.0, 63.0}}, label: '<Display.ASImageNode: 0x104e6ae00>'
+                    Other, 0x17de9f700, {{0.0, 387.3}, {402.0, 63.0}}, label: '<TranslateUI.LocalizationListItemNode: 0x104e72e00>'
+                      Other, 0x17de9fb20, {{0.0, 387.3}, {402.0, 63.0}}, label: '<ShimmerEffect.ShimmerEffectNode: 0x10409f800>'
+                        Other, 0x17de9ff40, {{0.0, 387.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x104629800>'
+                        Other, 0x17dea0360, {{0.0, 387.3}, {402.0, 63.0}}, label: '<Display.ASImageNode: 0x104023a00>'
+                      Other, 0x17dea0780, {{0.0, 387.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x1049f9400>'
+                        Other, 0x17dea0ba0, {{32.0, 399.3}, {0.0, 22.0}}, label: '<Display.TextNode: 0x10493f800>'
+                        Other, 0x17dea0fc0, {{32.0, 422.3}, {0.0, 16.0}}, label: '<Display.TextNode: 0x104d1d400>'
+                      Button, 0x17dea13e0, {{16.0, 387.3}, {370.0, 63.0}}, label: ' ', value:  
+                      Other, 0x17dea1800, {{16.0, 387.3}, {370.0, 63.0}}, label: '<Display.ASImageNode: 0x104da7e00>'
+                    Other, 0x17dea24e0, {{0.0, 450.3}, {402.0, 63.0}}, label: '<TranslateUI.LocalizationListItemNode: 0x104be2600>'
+                      Other, 0x17dea2900, {{0.0, 450.3}, {402.0, 63.0}}, label: '<ShimmerEffect.ShimmerEffectNode: 0x10400f600>'
+                        Other, 0x17dea2d20, {{0.0, 450.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x10472d600>'
+                        Other, 0x17dea3140, {{0.0, 450.3}, {402.0, 63.0}}, label: '<Display.ASImageNode: 0x104751400>'
+                      Other, 0x17dea3560, {{0.0, 450.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x104e1aa00>'
+                        Other, 0x17dea3980, {{32.0, 462.3}, {0.0, 22.0}}, label: '<Display.TextNode: 0x104946a00>'
+                        Other, 0x164d5fab0, {{32.0, 485.3}, {0.0, 16.0}}, label: '<Display.TextNode: 0x104e16c00>'
+                      Button, 0x164da4c90, {{16.0, 450.3}, {370.0, 63.0}}, label: ' ', value:  
+                      Other, 0x164da50b0, {{16.0, 450.3}, {370.0, 63.0}}, label: '<Display.ASImageNode: 0x104e1a400>'
+                    Other, 0x164dc47d0, {{0.0, 513.3}, {402.0, 63.0}}, label: '<TranslateUI.LocalizationListItemNode: 0x104d8c000>'
+                      Other, 0x164df6c90, {{0.0, 513.3}, {402.0, 63.0}}, label: '<ShimmerEffect.ShimmerEffectNode: 0x1047ace00>'
+                        Other, 0x164d55cb0, {{0.0, 513.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x104677600>'
+                        Other, 0x164deb6d0, {{0.0, 513.3}, {402.0, 63.0}}, label: '<Display.ASImageNode: 0x1047b5c00>'
+                      Other, 0x164dbfd60, {{0.0, 513.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x10496a200>'
+                        Other, 0x164da54d0, {{32.0, 525.3}, {0.0, 22.0}}, label: '<Display.TextNode: 0x104b1a000>'
+                        Other, 0x164dea650, {{32.0, 548.3}, {0.0, 16.0}}, label: '<Display.TextNode: 0x104f2c200>'
+                      Button, 0x164df0050, {{16.0, 513.3}, {370.0, 63.0}}, label: ' ', value:  
+                      Other, 0x164deb2b0, {{16.0, 513.3}, {370.0, 63.0}}, label: '<Display.ASImageNode: 0x104969c00>'
+                    Other, 0x164dc2f10, {{0.0, 576.3}, {402.0, 63.0}}, label: '<TranslateUI.LocalizationListItemNode: 0x104eba400>'
+                      Other, 0x164d51f50, {{0.0, 576.3}, {402.0, 63.0}}, label: '<ShimmerEffect.ShimmerEffectNode: 0x104557400>'
+                        Other, 0x164d52370, {{0.0, 576.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x1040a4a00>'
+                        Other, 0x164d57dd0, {{0.0, 576.3}, {402.0, 63.0}}, label: '<Display.ASImageNode: 0x104634200>'
+                      Other, 0x164df3640, {{0.0, 576.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x104aa8200>'
+                        Other, 0x164de6310, {{32.0, 588.3}, {0.0, 22.0}}, label: '<Display.TextNode: 0x104e6f800>'
+                        Other, 0x164de5290, {{32.0, 611.3}, {0.0, 16.0}}, label: '<Display.TextNode: 0x104eb2200>'
+                      Button, 0x164df4e70, {{16.0, 576.3}, {370.0, 63.0}}, label: ' ', value:  
+                      Other, 0x164dc14f0, {{16.0, 576.3}, {370.0, 63.0}}, label: '<Display.ASImageNode: 0x104aa7c00>'
+                    Other, 0x164dbed70, {{0.0, 639.3}, {402.0, 63.0}}, label: '<TranslateUI.LocalizationListItemNode: 0x104f31a00>'
+                      Other, 0x164da4870, {{0.0, 639.3}, {402.0, 63.0}}, label: '<ShimmerEffect.ShimmerEffectNode: 0x15f078800>'
+                        Other, 0x164df53d0, {{0.0, 639.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x104264400>'
+                        Other, 0x1785312d0, {{0.0, 639.3}, {402.0, 63.0}}, label: '<Display.ASImageNode: 0x15f117400>'
+                      Other, 0x17fe0d900, {{0.0, 639.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x104fa0600>'
+                        Other, 0x17fe0eda0, {{32.0, 651.3}, {0.0, 22.0}}, label: '<Display.TextNode: 0x104f06e00>'
+                        Other, 0x17fe0d0c0, {{32.0, 674.3}, {0.0, 16.0}}, label: '<Display.TextNode: 0x104f07400>'
+                      Button, 0x17fe0e980, {{16.0, 639.3}, {370.0, 63.0}}, label: ' ', value:  
+                      Other, 0x17fe0fa00, {{16.0, 639.3}, {370.0, 63.0}}, label: '<Display.ASImageNode: 0x104fa0000>'
+                    Other, 0x17fe0f5e0, {{0.0, 702.3}, {402.0, 63.0}}, label: '<TranslateUI.LocalizationListItemNode: 0x104f2e200>'
+                      Other, 0x17fe0cca0, {{0.0, 702.3}, {402.0, 63.0}}, label: '<ShimmerEffect.ShimmerEffectNode: 0x15f117a00>'
+                        Other, 0x17fe0f1c0, {{0.0, 702.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x15f100000>'
+                        Other, 0x17854d3c0, {{0.0, 702.3}, {402.0, 63.0}}, label: '<Display.ASImageNode: 0x10437a200>'
+                      Other, 0x178548050, {{0.0, 702.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x104f9cc00>'
+                        Other, 0x178531690, {{32.0, 714.3}, {0.0, 22.0}}, label: '<Display.TextNode: 0x104f9e400>'
+                        Other, 0x178576880, {{32.0, 737.3}, {0.0, 16.0}}, label: '<Display.TextNode: 0x104f9ea00>'
+                      Button, 0x17857f0f0, {{16.0, 702.3}, {370.0, 63.0}}, label: ' ', value:  
+                      Other, 0x178575c20, {{16.0, 702.3}, {370.0, 63.0}}, label: '<Display.ASImageNode: 0x104f9c600>'
+                    Other, 0x178577d20, {{0.0, 765.3}, {402.0, 63.0}}, label: '<TranslateUI.LocalizationListItemNode: 0x104ea8800>'
+                      Other, 0x178578980, {{0.0, 765.3}, {402.0, 63.0}}, label: '<ShimmerEffect.ShimmerEffectNode: 0x10419d400>'
+                        Other, 0x17854e730, {{0.0, 765.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x10419da00>'
+                        Other, 0x178535030, {{0.0, 765.3}, {402.0, 63.0}}, label: '<Display.ASImageNode: 0x15f09fe00>'
+                      Other, 0x178551c10, {{0.0, 765.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x104f56a00>'
+                        Other, 0x178547c30, {{32.0, 777.3}, {0.0, 22.0}}, label: '<Display.TextNode: 0x104f58200>'
+                        Other, 0x17854e310, {{32.0, 800.3}, {0.0, 16.0}}, label: '<Display.TextNode: 0x104ee0800>'
+                      Button, 0x17857dc50, {{16.0, 765.3}, {370.0, 63.0}}, label: ' ', value:  
+                      Other, 0x164deaa70, {{16.0, 765.3}, {370.0, 63.0}}, label: '<Display.ASImageNode: 0x104f56400>'
+                    Other, 0x164de91b0, {{0.0, 828.3}, {402.0, 63.0}}, label: '<TranslateUI.LocalizationListItemNode: 0x104ee1a00>'
+                      Other, 0x164df57f0, {{0.0, 828.3}, {402.0, 63.0}}, label: '<ShimmerEffect.ShimmerEffectNode: 0x104366000>'
+                        Other, 0x164d8cc70, {{0.0, 828.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x104366600>'
+                        Other, 0x164d5d7e0, {{0.0, 828.3}, {402.0, 63.0}}, label: '<Display.ASImageNode: 0x104299200>'
+                      Other, 0x164decf90, {{0.0, 828.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x104fa3800>'
+                        Other, 0x164d80be0, {{32.0, 840.3}, {0.0, 22.0}}, label: '<Display.TextNode: 0x104fa5000>'
+                        Other, 0x164df30f0, {{32.0, 863.3}, {0.0, 16.0}}, label: '<Display.TextNode: 0x104fa5600>'
+                      Button, 0x164dec330, {{16.0, 828.3}, {370.0, 63.0}}, label: ' ', value:  
+                      Other, 0x164dad790, {{16.0, 828.3}, {370.0, 63.0}}, label: '<Display.ASImageNode: 0x104fa3200>'
+                    Other, 0x164dee010, {{0.0, 891.3}, {402.0, 63.0}}, label: '<TranslateUI.LocalizationListItemNode: 0x104f75600>'
+                      Other, 0x164dbe950, {{0.0, 891.3}, {402.0, 63.0}}, label: '<ShimmerEffect.ShimmerEffectNode: 0x15f0da000>'
+                        Other, 0x164de5ad0, {{0.0, 891.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x15f0d8600>'
+                        Other, 0x164dec750, {{0.0, 891.3}, {402.0, 63.0}}, label: '<Display.ASImageNode: 0x104497200>'
+                      Other, 0x164df3a60, {{0.0, 891.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x104f77800>'
+                        Other, 0x164de6b50, {{32.0, 903.3}, {0.0, 22.0}}, label: '<Display.TextNode: 0x104f7dc00>'
+                        Other, 0x164de8970, {{32.0, 926.3}, {0.0, 16.0}}, label: '<Display.TextNode: 0x104f7e200>'
+                      Other, 0x164de8d90, {{16.0, 891.3}, {370.0, 63.0}}, label: '<Display.ASImageNode: 0x104f77200>'
+                    Other, 0x164d7f740, {{0.0, 891.3}, {402.0, 63.0}}, label: '<TranslateUI.LocalizationListItemNode: 0x104f75600>'
+                      Other, 0x164d42860, {{0.0, 891.3}, {402.0, 63.0}}, label: '<ShimmerEffect.ShimmerEffectNode: 0x15f0da000>'
+                        Other, 0x164de4a50, {{0.0, 891.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x15f0d8600>'
+                        Other, 0x164dfe500, {{0.0, 891.3}, {402.0, 63.0}}, label: '<Display.ASImageNode: 0x104497200>'
+                      Other, 0x164d8d8d0, {{0.0, 891.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x104f77800>'
+                        Other, 0x164de4e70, {{32.0, 903.3}, {0.0, 22.0}}, label: '<Display.TextNode: 0x104f7dc00>'
+                        Other, 0x164dee430, {{32.0, 926.3}, {0.0, 16.0}}, label: '<Display.TextNode: 0x104f7e200>'
+                      Other, 0x164d5dc00, {{16.0, 891.3}, {370.0, 63.0}}, label: '<Display.ASImageNode: 0x104f77200>'
+                    Other, 0x164ded3b0, {{0.0, 954.3}, {402.0, 63.0}}, label: '<TranslateUI.LocalizationListItemNode: 0x104f7f400>'
+                      Other, 0x164da7b20, {{0.0, 954.3}, {402.0, 63.0}}, label: '<ShimmerEffect.ShimmerEffectNode: 0x104497800>'
+                        Other, 0x164da6970, {{0.0, 954.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x1043ce000>'
+                        Other, 0x164de56b0, {{0.0, 954.3}, {402.0, 63.0}}, label: '<Display.ASImageNode: 0x104412600>'
+                      Other, 0x164dc10d0, {{0.0, 954.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x104f81600>'
+                        Other, 0x164d49e40, {{32.0, 966.3}, {0.0, 22.0}}, label: '<Display.TextNode: 0x104f87a00>'
+                        Other, 0x164dc3f90, {{32.0, 989.3}, {0.0, 16.0}}, label: '<Display.TextNode: 0x104f88000>'
+                      Other, 0x164da9040, {{16.0, 954.3}, {370.0, 63.0}}, label: '<Display.ASImageNode: 0x104f81000>'
+                    Other, 0x164de95d0, {{0.0, 1017.3}, {402.0, 63.0}}, label: '<TranslateUI.LocalizationListItemNode: 0x104f89200>'
+                      Other, 0x164de4210, {{0.0, 1017.3}, {402.0, 63.0}}, label: '<ShimmerEffect.ShimmerEffectNode: 0x104412c00>'
+                        Other, 0x164dc2150, {{0.0, 1017.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x1047ff400>'
+                        Other, 0x164d58c50, {{0.0, 1017.3}, {402.0, 63.0}}, label: '<Display.ASImageNode: 0x10478f400>'
+                      Other, 0x164ded7d0, {{0.0, 1017.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x104f8b400>'
+                        Other, 0x164d807c0, {{32.0, 1029.3}, {0.0, 22.0}}, label: '<Display.TextNode: 0x104f91800>'
+                        Other, 0x164dbf190, {{32.0, 1052.3}, {0.0, 16.0}}, label: '<Display.TextNode: 0x104f91e00>'
+                      Other, 0x164d581f0, {{16.0, 1017.3}, {370.0, 63.0}}, label: '<Display.ASImageNode: 0x104f8ae00>'
+                    Other, 0x17dea3fd0, {{0.0, 1080.3}, {402.0, 98.3}}, label: '<TranslateUI.LocalizationListItemNode: 0x104faa000>'
+                      Other, 0x17dea40f0, {{0.0, 1080.3}, {402.0, 63.0}}, label: '<ShimmerEffect.ShimmerEffectNode: 0x10478fa00>'
+                        Other, 0x17dea4210, {{0.0, 1080.3}, {402.0, 63.0}}, label: '<ASDisplayNode: 0x15f0fe200>'
+                        Other, 0x17dea4330, {{0.0, 1080.3}, {402.0, 63.0}}, label: '<Display.ASImageNode: 0x104727000>'
+                      Other, 0x17dea4450, {{0.0, 1080.3}, {402.0, 63.3}}, label: '<ASDisplayNode: 0x104fac200>'
+                        Other, 0x17dea4570, {{32.0, 1092.3}, {0.0, 22.0}}, label: '<Display.TextNode: 0x104fb2600>'
+                        Other, 0x17dea4690, {{32.0, 1115.3}, {0.0, 16.0}}, label: '<Display.TextNode: 0x104fb2c00>'
+                      Other, 0x17dea47b0, {{16.0, 1080.3}, {370.0, 63.3}}, label: '<Display.ASImageNode: 0x104fabc00>'
+                  Other, 0x17dea48d0, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x10481a400>'
+                  Other, 0x17dea49f0, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x104bc6000>'
+              Other, 0x17dea4b10, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0200>'
+              Other, 0x17dea4c30, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0800>'
+            Other, 0x17dea4d50, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x17dea4e70, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x17dea4f90, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x17dea50b0, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x17dea51d0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x17dea52f0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x17dea5410, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x17df92fe0, pid: 90675, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x178573640, pid: 90675, label: 'Yoru'
+  }
+)

@@ -1,0 +1,92 @@
+Optional(Attributes: Application, 0x114dc8160, pid: 17929, label: 'Yoru'
+Element subtree:
+ →Application, 0x114dc8160, pid: 17929, label: 'Yoru'
+    Window (Main), 0x114d97da0, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x114d9a0c0, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x114dce260, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x114d99040, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x114dcaec0, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x114d05120, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x114d93ba0, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x114dcc160, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x114dc8dc0, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x114d964e0, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x114d943e0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x114dcc9a0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x114dcf2e0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x114d99ca0, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x114dbba20, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x114d95880, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x114dc6cc0, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x114dcff40, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x114dbb1e0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x114dca260, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x114dba160, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x114d94c20, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x114d048e0, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x114d04d00, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10415f800>'
+                Other, 0x114dc89a0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x114dca680, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x114dc9600, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x104468e00>'
+                    Button, 0x114d92b20, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x114dc7920, {{150.0, 76.0}, {102.0, 20.0}}, label: 'Notifications'
+                  Other, 0x114dbbe40, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x1045ed400>'
+                    Other, 0x114d99460, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x114d93780, {{0.0, 114.0}, {402.0, 53.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x103689c00>'
+                        StaticText, 0x114dc8580, {{16.0, 138.0}, {370.0, 29.0}}, label: 'HOW NOTIFICATIONS ARRIVE'
+                        Other, 0x114d94800, {{31.0, 145.0}, {182.0, 16.0}}, label: '<Display.TextNode: 0x10363ee00>'
+                        Other, 0x114d93fc0, {{371.0, 145.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1037be800>'
+                      Other, 0x114d9a4e0, {{0.0, 167.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x10307fa00>'
+                        Other, 0x114dcaaa0, {{16.0, 167.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103523600>'
+                        Button, 0x114dbb600, {{16.0, 167.0}, {370.0, 52.0}}, label: 'Method', value: Through the Bark App
+                        Other, 0x114d07350, {{32.0, 183.0}, {59.0, 22.0}}, label: '<Display.TextNode: 0x103438800>'
+                        Other, 0x114d960c0, {{184.0, 183.0}, {168.0, 22.0}}, label: '<Display.TextNode: 0x1036aac00>'
+                      Other, 0x114dcda20, {{0.0, 219.0}, {402.0, 62.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x10456f400>'
+                        StaticText, 0x114dcbd40, {{16.0, 219.0}, {370.0, 62.0}}, label: 'They arrive even when Yoru is closed. Instead of the text and name you see just New Message, a tap opens Yoru. The free Bark app from the App Store is needed.'
+                        Other, 0x114d93360, {{31.0, 226.0}, {329.0, 48.0}}, label: '<Display.TextNode: 0x104410600>'
+                      Other, 0x114dcf700, {{0.0, 281.0}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x103c85000>'
+                        StaticText, 0x114d98800, {{16.0, 309.0}, {370.0, 29.0}}, label: 'BARK'
+                        Other, 0x114dbadc0, {{31.0, 316.0}, {35.0, 16.0}}, label: '<Display.TextNode: 0x103994e00>'
+                        Other, 0x114d95040, {{371.0, 316.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103c85800>'
+                      Other, 0x114d95ca0, {{0.0, 338.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListActionItemNode: 0x1032e9000>'
+                        Other, 0x114dcc580, {{16.0, 338.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103270a00>'
+                        Button, 0x114dccdc0, {{16.0, 338.0}, {370.0, 52.0}}, label: 'Install Bark'
+                        Other, 0x114dc68a0, {{32.0, 354.0}, {84.0, 22.0}}, label: '<Display.TextNode: 0x103046400>'
+                      Other, 0x114dd0360, {{0.0, 390.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListActionItemNode: 0x1035c6200>'
+                        Other, 0x114d98c20, {{16.0, 390.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1032de000>'
+                        Button, 0x114d95460, {{16.0, 390.0}, {370.0, 52.0}}, label: 'Paste the Address from Bark'
+                        Other, 0x114dffdf0, {{32.0, 406.0}, {217.0, 22.0}}, label: '<Display.TextNode: 0x10373e600>'
+                      Other, 0x114d1dac0, {{0.0, 442.0}, {402.0, 78.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x103a2f800>'
+                        StaticText, 0x114d1dbe0, {{16.0, 442.0}, {370.0, 78.0}}, label: 'Install Bark, open it, allow notifications and copy the address from the first screen. Then come back and paste it. The Bark service only sees when messages arrive, not their text or sender.'
+                        Other, 0x114d1dd00, {{31.0, 449.0}, {315.0, 64.0}}, label: '<Display.TextNode: 0x10389fe00>'
+                      Other, 0x114d1de20, {{0.0, 520.0}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x1035c0400>'
+                        StaticText, 0x114d1df40, {{16.0, 548.0}, {370.0, 29.0}}, label: 'LOOK'
+                        Other, 0x114d1e060, {{31.0, 555.0}, {36.0, 16.0}}, label: '<Display.TextNode: 0x1034ca400>'
+                        Other, 0x114d1e180, {{371.0, 555.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103549800>'
+                      Other, 0x114d1e2a0, {{0.0, 577.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x10339f000>'
+                        Other, 0x114d1e3c0, {{16.0, 577.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103483400>'
+                        Button, 0x114d1e4e0, {{16.0, 577.0}, {370.0, 52.0}}, label: 'Leave Out the Account Name', value: Off
+                        Other, 0x114d1e600, {{32.0, 593.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x10318cc00>'
+                      Other, 0x114d1e720, {{0.0, 629.0}, {402.0, 87.3}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1031b3200>'
+                        Other, 0x114d1e840, {{16.0, 629.0}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x10353fe00>'
+                        Button, 0x114d1e960, {{16.0, 629.0}, {370.0, 52.0}}, label: 'Hide App Icon Badge', value: Off
+                        Other, 0x114d1ea80, {{32.0, 645.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x10343a400>'
+                    Other, 0x114d1eba0, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x10400fa00>'
+                    Other, 0x114d1ecc0, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x1043f6600>'
+              Other, 0x114d1ede0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040ada00>'
+              Other, 0x114d1ef00, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040d2200>'
+            Other, 0x114d1f020, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x114d1f140, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x114d1f260, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x114d1f380, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x114d1f4a0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x114d1f5c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x114d1f6e0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x114dc8160, pid: 17929, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x1051fc9f0, pid: 17929, label: 'Yoru'
+  }
+)

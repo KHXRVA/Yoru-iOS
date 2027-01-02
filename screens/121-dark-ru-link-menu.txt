@@ -1,0 +1,107 @@
+Optional(Attributes: Application, 0x13d74b230, pid: 90675, label: 'Yoru'
+Element subtree:
+ →Application, 0x13d74b230, pid: 90675, label: 'Yoru'
+    Window (Main), 0x13d74c670, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x1449fef50, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x1449fd390, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x1449da2f0, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x13d74db90, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x13d74dcb0, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x1449da710, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x1449dc290, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x1449dc3b0, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x1449dc4d0, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x1449dc5f0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1449dc710, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1449dc830, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x147d2d7c0, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x147d64af0, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x1449dc950, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x1449dca70, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x1449dcb90, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x1449dccb0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x1449dcdd0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x1449dcef0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x1449dd010, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x1449dd130, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x1449dd250, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10419cc00>'
+              Other, 0x1449dd370, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0200>'
+              Other, 0x1449dd490, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0800>'
+                Other, 0x1449dd5b0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationOverlayContainer: 0x1045a8000>'
+                  Other, 0x1449dd6d0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1449dd7f0, {{0.0, 0.0}, {402.0, 40.0}}
+                    Other, 0x1449dd910, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ContextControllerImpl.ContextSourceContainer: 0x103a8e200>'
+                      Other, 0x1449dda30, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationBackgroundNode: 0x103bde000>'
+                        Other, 0x13d74ddd0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x13d7fcbc0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x103899200>'
+                      Other, 0x147d7f970, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ContextControllerImpl.ContextControllerExtractedPresentationNode: 0x103aeee00>'
+                        Other, 0x13d7fcce0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x103b3f000>'
+                          Other, 0x13d7fce00, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x103bc9c00>'
+                            Other, 0x13d7fcf20, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x103b49600>'
+                            Button, 0x1449ddb50, {{0.0, 0.0}, {402.0, 874.0}}, label: 'Dismiss Context Menu'
+                            Other, 0x1449ddc70, {{0.0, 320.7}, {402.0, 60.3}}, label: '<_TtCC21ContextControllerImpl42ContextControllerExtractedPresentationNodeP33_5BCA2A2AD5895B3B600D6C7EE6E18C5A15ItemContentNode: 0x1045a6600>'
+                              Other, 0x1449ddd90, {{0.0, 320.7}, {0.0, 0.0}}, label: '<ASDisplayNode: 0x1045a8600>'
+                                Other, 0x1449ddeb0, {{0.0, 320.7}, {402.0, 60.3}}
+                                  Other, 0x1449ddfd0, {{3.0, 323.0}, {315.0, 58.0}}, label: '<ChatMessageBackground.ChatMessageBubbleBackdrop: 0x104c19c00>'
+                                    Other, 0x1449de0f0, {{3.0, 323.0}, {315.0, 58.0}}, label: '<_TtCC23WallpaperBackgroundNode27WallpaperBackgroundNodeImpl30BubbleBackgroundPortalNodeImpl: 0x1043fb800>'
+                                      Other, 0x1449de210, {{3.0, 323.0}, {0.0, 0.0}}
+                                  Other, 0x13d7fd040, {{3.0, 323.0}, {315.0, 58.0}}, label: '<ChatMessageBackground.ChatMessageBackground: 0x104c1a800>'
+                                    Other, 0x13d7fd160, {{2.0, 322.0}, {317.0, 60.0}}, label: '<Display.ASImageNode: 0x104c1ae00>'
+                                    Image, 0x13d7fd280, {{2.0, 322.0}, {317.0, 60.0}}
+                                  Other, 0x13d7fd3a0, {{3.0, 323.0}, {315.0, 58.0}}, label: '<_TtC25ChatMessageBubbleItemNodeP33_FAFB8D7938F07E43CCAA475F9BDB99A029ChatMessageBubbleClippingNode: 0x104c1c000>'
+                                    Other, 0x13d7fd4c0, {{0.0, 320.7}, {402.0, 60.3}}, label: '<ASDisplayNode: 0x104c1a200>'
+                                    Other, 0x13d7fd5e0, {{9.0, 323.0}, {309.0, 58.0}}, label: '<ChatMessageTextBubbleContentNode.ChatMessageTextBubbleContentNode: 0x104c1d200>'
+                                      Other, 0x13d7fd700, {{9.0, 323.0}, {309.0, 58.0}}, label: '<_TtCC32ChatMessageTextBubbleContentNode32ChatMessageTextBubbleContentNode13ContainerNode: 0x104b21200>'
+                                        Other, 0x13d7fd820, {{18.0, 327.3}, {291.0, 53.0}}, label: '<ASDisplayNode: 0x104c7be00>'
+                                        Other, 0x13d7fd940, {{18.0, 327.3}, {291.0, 53.0}}, label: '<InteractiveTextComponent.InteractiveTextNode: 0x104b21800>'
+                                        Other, 0x13d7fda60, {{18.0, 327.3}, {291.0, 53.0}}
+                                      Other, 0x13d7fdb80, {{18.0, 327.3}, {291.0, 53.0}}
+                                      Other, 0x13d7fdca0, {{20.0, 375.3}, {287.0, 0.0}}, label: '<ChatMessageDateAndStatusNode.ChatMessageDateAndStatusNode: 0x104220e00>'
+                                        Other, 0x13d7fddc0, {{261.0, 362.0}, {46.0, 14.0}}, label: '<Display.TextNode: 0x104328600>'
+                            Other, 0x13d7fdee0, {{12.0, 388.0}, {220.0, 456.0}}, label: '<ASDisplayNode: 0x103ce6400>'
+                              Other, 0x1449de330, {{12.0, 388.0}, {220.0, 456.0}}, label: '<ContextControllerImpl.ContextControllerActionsStackNodeImpl: 0x103a87600>'
+                                Other, 0x1449de450, {{12.0, 388.0}, {220.0, 456.0}}, label: '<_TtCC21ContextControllerImpl37ContextControllerActionsStackNodeImpl19NavigationContainer: 0x103a86600>'
+                                  Other, 0x1449de570, {{12.0, 388.0}, {220.0, 456.0}}
+                                    Other, 0x1449de690, {{12.0, 388.0}, {220.0, 456.0}}
+                                      Other, 0x1449de7b0, {{12.0, 388.0}, {220.0, 456.0}}
+                                        Other, 0x1449de8d0, {{12.0, 388.0}, {220.0, 456.0}}
+                                          Other, 0x1449de9f0, {{12.0, 388.0}, {220.0, 456.0}}
+                                            Other, 0x1449deb10, {{12.0, 388.0}, {220.0, 456.0}}
+                                              Other, 0x1449dec30, {{12.0, 388.0}, {220.0, 456.0}}
+                                                Other, 0x1449ded50, {{12.0, 388.0}, {220.0, 456.0}}, label: '<_TtCC21ContextControllerImpl37ContextControllerActionsStackNodeImpl13ItemContainer: 0x10447d600>'
+                                                  ScrollView, 0x1449dee70, {{12.0, 388.0}, {220.0, 456.0}}
+                                                    Other, 0x1449def90, {{12.0, 388.0}, {220.0, 456.0}}, label: '<_TtCC21ContextControllerImpl37ContextControllerActionsListStackItem4Node: 0x104557400>'
+                                                      Button, 0x1449df0b0, {{12.0, 398.0}, {220.0, 42.0}}, label: 'Reply'
+                                                      Button, 0x1449df1d0, {{12.0, 440.0}, {220.0, 42.0}}, label: 'Copy'
+                                                      Button, 0x147d700f0, {{12.0, 482.0}, {220.0, 42.0}}, label: 'Forward'
+                                                      Button, 0x147d1d990, {{12.0, 524.0}, {220.0, 42.0}}, label: 'Report'
+                                                      Button, 0x147d83db0, {{12.0, 566.0}, {220.0, 42.0}}, label: 'Delete'
+                                                      Other, 0x147d2e5d0, {{12.0, 608.0}, {220.0, 20.0}}, label: '<_TtC21ContextControllerImplP33_0F3557A72401F2D3216C491A5145FE3C45ContextControllerActionsListSeparatorItemNode: 0x104598200>'
+                                                      Button, 0x147d42250, {{12.0, 628.0}, {220.0, 42.0}}, label: 'Yoru'
+                                                      Other, 0x147d704f0, {{12.0, 670.0}, {220.0, 20.0}}, label: '<_TtC21ContextControllerImplP33_0F3557A72401F2D3216C491A5145FE3C45ContextControllerActionsListSeparatorItemNode: 0x10459e400>'
+                                                      Button, 0x147d6a980, {{12.0, 690.0}, {220.0, 42.0}}, label: 'Select'
+                                                      Other, 0x147d417d0, {{12.0, 732.0}, {220.0, 20.0}}, label: '<_TtC21ContextControllerImplP33_0F3557A72401F2D3216C491A5145FE3C45ContextControllerActionsListSeparatorItemNode: 0x1045abc00>'
+                                                      Other, 0x147d81890, {{12.0, 752.0}, {220.0, 82.0}}, label: '<ContextControllerImpl.InnerTextSelectionTipContainerNode: 0x1045a8c00>'
+                                                        Other, 0x147d41e30, {{72.0, 761.0}, {131.0, 64.0}}, label: '<Display.TextNode: 0x1045a9200>'
+                                                        Other, 0x147dff540, {{72.0, 761.0}, {131.0, 64.0}}
+                                                          Other, 0x147d6ddd0, {{66.0, 753.5}, {12.0, 23.0}}, label: '<Display.ASImageNode: 0x1045aaa00>'
+                                                          Other, 0x147d80df0, {{96.0, 793.5}, {12.0, 23.0}}, label: '<Display.ASImageNode: 0x1045ab000>'
+                                                        Other, 0x147d6ada0, {{72.0, 761.0}, {131.0, 64.0}}, label: '<ASDisplayNode: 0x1045ab600>'
+                                                          Other, 0x147d58d30, {{72.0, 761.0}, {131.0, 64.0}}, label: '<Display.LinkHighlightingNode: 0x104828e00>'
+                                                            Other, 0x147d87130, {{71.0, 760.5}, {134.0, 50.0}}, label: '<Display.ASImageNode: 0x104a68000>'
+                                                        Other, 0x147d5d770, {{36.0, 781.0}, {24.0, 24.0}}, label: '<Display.ASImageNode: 0x1045a9800>'
+                                                    Other, 0x147de0ba0, {{199.0, 408.0}, {30.0, 412.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                      Other, 0x147d42670, {{226.0, 411.0}, {3.0, 406.0}}
+                                                    Other, 0x13d7fe000, {{199.0, 408.0}, {30.0, 412.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                      Other, 0x13d7fe120, {{226.0, 411.0}, {3.0, 406.0}}
+                                            Other, 0x13d7fe240, {{12.0, 388.0}, {220.0, 456.0}}
+            Other, 0x13d7fe360, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x13d7fe480, {{0.0, 0.0}, {402.0, 40.0}}
+Path to element:
+ →Application, 0x13d74b230, pid: 90675, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x147d5a5f0, pid: 90675, label: 'Yoru'
+  }
+)

@@ -1,0 +1,87 @@
+Optional(Attributes: Application, 0x14af4ef00, pid: 90675, label: 'Yoru'
+Element subtree:
+ →Application, 0x14af4ef00, pid: 90675, label: 'Yoru'
+    Window (Main), 0x14af4f320, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x160d41cb0, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x160d71060, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x14af90a80, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x160d62f80, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x160d62740, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x160d41470, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x160d420d0, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x160d424f0, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x160d612a0, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x160d533b0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x160d5b380, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x160d7a200, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x160d31720, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x160d70c40, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x160d78960, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x160d63be0, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x160d76310, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x160d797e0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x160d736c0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x160d78010, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x160d5c640, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x160d41050, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x160d633a0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10419cc00>'
+                Other, 0x160d61ae0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x160d2ffb0, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x160d616c0, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x104d1d400>'
+                    Button, 0x160d303d0, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x160d167c0, {{98.0, 76.0}, {206.0, 20.0}}, label: 'Ссылки, реклама и боты'
+                  Other, 0x160d7cb20, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x1045e6800>'
+                    Other, 0x160d7cc40, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x160d7cd60, {{0.0, 114.0}, {402.0, 53.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x15f089a00>'
+                        StaticText, 0x160d7ce80, {{16.0, 138.0}, {370.0, 29.0}}, label: 'РЕКЛАМА И ССЫЛКИ'
+                        Other, 0x160d7cfa0, {{31.0, 145.0}, {138.0, 16.0}}, label: '<Display.TextNode: 0x10472e600>'
+                        Other, 0x160d7d0c0, {{371.0, 145.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x10472d600>'
+                      Other, 0x160d7d1e0, {{0.0, 167.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104340000>'
+                        Other, 0x160d7d300, {{16.0, 167.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104349a00>'
+                        Button, 0x160d7d420, {{16.0, 167.0}, {370.0, 52.0}}, label: 'Убрать рекламу в каналах', value: On
+                        Other, 0x160d7d540, {{32.0, 183.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x104794400>'
+                      Other, 0x160d7faa0, {{0.0, 219.0}, {402.0, 74.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1047ace00>'
+                        Other, 0x160d7fbc0, {{16.0, 219.0}, {370.0, 74.0}}, label: '<Display.ASImageNode: 0x104503e00>'
+                        Button, 0x160d7fce0, {{16.0, 219.0}, {370.0, 74.0}}, label: 'Не спрашивать при открытии ссылок', value: Off
+                        Other, 0x160d7fe00, {{32.0, 235.0}, {270.0, 44.0}}, label: '<Display.TextNode: 0x104428800>'
+                      Other, 0x164db5b70, {{0.0, 293.0}, {402.0, 46.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x1043a2400>'
+                        StaticText, 0x164dcaeb0, {{16.0, 293.0}, {370.0, 46.0}}, label: 'Предупреждение останется для ссылок, которые скрывают настоящий адрес.'
+                        Other, 0x164da9de0, {{31.0, 300.0}, {314.0, 32.0}}, label: '<Display.TextNode: 0x15f05f000>'
+                      Other, 0x164dcb6f0, {{0.0, 339.0}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x104634200>'
+                        StaticText, 0x164d51f50, {{16.0, 367.0}, {370.0, 29.0}}, label: 'МИНИ-ПРИЛОЖЕНИЯ И ВИДЖЕТЫ'
+                        Other, 0x164d67600, {{31.0, 374.0}, {228.0, 16.0}}, label: '<Display.TextNode: 0x10476b400>'
+                        Other, 0x164d50cb0, {{371.0, 374.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x15f069200>'
+                      Other, 0x164d44e20, {{0.0, 396.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104497200>'
+                        Other, 0x164d55cb0, {{16.0, 396.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x10436ac00>'
+                        Button, 0x164d42860, {{16.0, 396.0}, {370.0, 52.0}}, label: 'Отключить виджеты ботов', value: Off
+                        Other, 0x164d39570, {{32.0, 412.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x104366000>'
+                      Other, 0x164d6eb20, {{0.0, 448.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1047ce000>'
+                        Other, 0x164d703a0, {{16.0, 448.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104263800>'
+                        Button, 0x164d6e700, {{16.0, 448.0}, {370.0, 52.0}}, label: 'Запускать виджеты по нажатию', value: On
+                        Other, 0x164dad790, {{32.0, 464.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x10446ae00>'
+                      Other, 0x164d49e40, {{0.0, 500.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104448800>'
+                        Other, 0x164d67a20, {{16.0, 500.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x15f06a800>'
+                        Button, 0x164d5fab0, {{16.0, 500.0}, {370.0, 52.0}}, label: 'Мини-приложения как на Android', value: Off
+                        Other, 0x164d671e0, {{32.0, 516.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x104509600>'
+                      Other, 0x164d5b550, {{0.0, 552.0}, {402.0, 65.3}}, label: '<ItemListUI.ItemListTextItemNode: 0x104414400>'
+                        StaticText, 0x164d58c50, {{16.0, 552.0}, {370.0, 30.0}}, label: 'Для ботов, которые не открываются на айфоне.'
+                        Other, 0x164d5c5d0, {{31.0, 559.0}, {302.0, 16.0}}, label: '<Display.TextNode: 0x15f095e00>'
+                    Other, 0x164d57dd0, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x15f0a3400>'
+                    Other, 0x164d5c1b0, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x1042a8e00>'
+              Other, 0x164dca650, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0200>'
+              Other, 0x164d52370, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0800>'
+            Other, 0x164d3eb60, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x164d6dec0, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x164d5f690, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x164d3b530, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x164dad370, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x164d5d7e0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x164d512f0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x14af4ef00, pid: 90675, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x164d6e2e0, pid: 90675, label: 'Yoru'
+  }
+)

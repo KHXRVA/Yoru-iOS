@@ -1,0 +1,89 @@
+Optional(Attributes: Application, 0x1145951a0, pid: 17929, label: 'Yoru'
+Element subtree:
+ →Application, 0x1145951a0, pid: 17929, label: 'Yoru'
+    Window (Main), 0x114561d50, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x11450ae00, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x11459a220, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x1145b1fe0, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x11455fc00, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x114596c80, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x114593b00, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x114518960, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x1145614c0, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x114524b40, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x114508d00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1145ba620, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1145084c0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1145779e0, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x114552660, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x114550da0, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x114576100, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x11454fd20, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x1145b55a0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x114555c20, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x11454e680, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x11450bc60, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x1145d9f00, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x1050cb850, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10415f800>'
+                Other, 0x1050a4f00, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1050c2bb0, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x10505d9a0, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x103e13a00>'
+                    Button, 0x1050d9290, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x1050cb430, {{181.0, 76.0}, {40.0, 20.0}}, label: 'Sync'
+                  Other, 0x1050bcd70, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x103ba1200>'
+                    Other, 0x1050a9960, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x105093390, {{0.0, 114.0}, {402.0, 118.3}}, label: '<ItemListUI.ItemListTextItemNode: 0x103204200>'
+                        StaticText, 0x1050c2fd0, {{16.0, 138.3}, {370.0, 94.0}}, label: 'Deleted messages, edits and media move between your computers and phones through your own private Telegram channel. Everything is encrypted and only your devices have the key. Once every device has the data, it is removed from the channel.'
+                        Other, 0x1050a05c0, {{31.0, 145.3}, {337.0, 80.0}}, label: '<Display.TextNode: 0x10360aa00>'
+                      Other, 0x10507d020, {{0.0, 232.3}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x103284a00>'
+                        StaticText, 0x1050b11e0, {{16.0, 260.3}, {370.0, 29.0}}, label: 'FIRST DEVICE'
+                        Other, 0x1050d8e70, {{31.0, 267.3}, {86.0, 16.0}}, label: '<Display.TextNode: 0x1033b9600>'
+                        Other, 0x1050cdb70, {{371.0, 267.3}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1032bea00>'
+                      Other, 0x10509c7d0, {{0.0, 289.3}, {402.0, 52.0}}, label: '<ItemListUI.ItemListActionItemNode: 0x1044f8800>'
+                        Other, 0x1050e2c60, {{16.0, 289.3}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104428200>'
+                        Button, 0x1050b2680, {{16.0, 289.3}, {370.0, 52.0}}, label: 'Create a Channel'
+                        Other, 0x1050c1f50, {{32.0, 305.3}, {131.0, 22.0}}, label: '<Display.TextNode: 0x10400fa00>'
+                      Other, 0x1050b1e40, {{0.0, 341.3}, {402.0, 52.0}}, label: '<ItemListUI.ItemListActionItemNode: 0x104430c00>'
+                        Other, 0x1050cc090, {{16.0, 341.3}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104222000>'
+                        Button, 0x1050c8670, {{16.0, 341.3}, {370.0, 52.0}}, label: 'Choose My Channel'
+                        Other, 0x1050b53e0, {{32.0, 357.3}, {153.0, 22.0}}, label: '<Display.TextNode: 0x104443600>'
+                      Other, 0x1050a3000, {{0.0, 393.3}, {402.0, 78.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x1046a2000>'
+                        StaticText, 0x10507a8e0, {{16.0, 393.3}, {370.0, 78.0}}, label: 'Yoru creates a private channel itself and hides it from your chat list. You can also choose your own channel: it must be private, created by you and have no subscribers.'
+                        Other, 0x1050b2260, {{31.0, 400.3}, {335.0, 64.0}}, label: '<Display.TextNode: 0x104188200>'
+                      Other, 0x1050bf030, {{0.0, 471.3}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x104389400>'
+                        StaticText, 0x1050722a0, {{16.0, 499.3}, {370.0, 29.0}}, label: 'SECOND DEVICE'
+                        Other, 0x10509ef20, {{31.0, 506.3}, {104.0, 16.0}}, label: '<Display.TextNode: 0x104008a00>'
+                        Other, 0x1050af720, {{371.0, 506.3}, {0.0, 0.0}}, label: '<Display.TextNode: 0x10418f800>'
+                      Other, 0x105059b20, {{0.0, 528.3}, {402.0, 52.0}}, label: '<ItemListUI.ItemListActionItemNode: 0x104448200>'
+                        Other, 0x10506e5c0, {{16.0, 528.3}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x10423ee00>'
+                        Button, 0x1050f90a0, {{16.0, 528.3}, {370.0, 52.0}}, label: 'Scan the Code'
+                        Other, 0x1050c1710, {{32.0, 544.3}, {112.0, 22.0}}, label: '<Display.TextNode: 0x10423e000>'
+                      Other, 0x1050fe480, {{0.0, 580.3}, {402.0, 52.0}}, label: '<ItemListUI.ItemListActionItemNode: 0x104223c00>'
+                        Other, 0x1050a4080, {{16.0, 580.3}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104572000>'
+                        Button, 0x1050639c0, {{16.0, 580.3}, {370.0, 52.0}}, label: 'Paste the Key'
+                        Other, 0x10507dc80, {{32.0, 596.3}, {104.0, 22.0}}, label: '<Display.TextNode: 0x10459c800>'
+                      Other, 0x1050635a0, {{0.0, 632.3}, {402.0, 62.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x104269e00>'
+                        StaticText, 0x1050daf70, {{16.0, 632.3}, {370.0, 62.0}}, label: 'On the first device open Yoru, Sync, Show Key. Scan the code here or paste the copied key. Never send the key to anyone: it opens everything in the channel.'
+                        Other, 0x10507a0a0, {{31.0, 639.3}, {340.0, 48.0}}, label: '<Display.TextNode: 0x1043f7000>'
+                      Other, 0x10509dbe0, {{0.0, 694.3}, {402.0, 113.7}}, label: '<ItemListUI.ItemListTextItemNode: 0x10453c600>'
+                        StaticText, 0x10509f340, {{16.0, 710.7}, {370.0, 62.0}}, label: 'This is an experimental feature. Telegram may limit the channel or the account, and some messages may not arrive. Yoru is not responsible: use it at your own risk.'
+                        Other, 0x10508b450, {{31.0, 717.7}, {330.0, 48.0}}, label: '<Display.TextNode: 0x1044c2800>'
+                    Other, 0x1050dfaa0, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x10398c800>'
+                    Other, 0x1050e76a0, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x103a1a800>'
+              Other, 0x1050db9d0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040ada00>'
+              Other, 0x1050fe8a0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040d2200>'
+            Other, 0x105056f80, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1050e63e0, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x1050dab50, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x105083960, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x1050aeac0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1050ad100, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1050b5c20, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x1145951a0, pid: 17929, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x1036b5a10, pid: 17929, label: 'Yoru'
+  }
+)

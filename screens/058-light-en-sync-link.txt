@@ -1,0 +1,62 @@
+Optional(Attributes: Application, 0x108c6ddf0, pid: 17929, label: 'Yoru'
+Element subtree:
+ →Application, 0x108c6ddf0, pid: 17929, label: 'Yoru'
+    Window (Main), 0x108c10200, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x108ca4650, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x108cd8820, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x108c1f9c0, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x1145e4740, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x11456db90, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x1145ceec0, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x1145f2a60, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x114518d60, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x108cc7170, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x108c35440, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x108c216a0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x108ce09b0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x108c1f180, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x108c18620, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x108c7ebd0, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x108cfab10, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x108c65930, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x108ce11f0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x108cdecb0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x108c32500, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x108cfd450, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x108cfb350, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x108c404c0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10415f800>'
+              Other, 0x108c70eb0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationOverlayContainer: 0x103847a00>'
+                Other, 0x108c716f0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x108c62bd0, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x108cac310, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x108c0d4a0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x108cb9e30, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x108c1d280, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x108cbaeb0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x108c1af80, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x108ce3130, {{51.0, 300.3}, {300.0, 327.0}}
+                              Other, 0x108c7db50, {{51.0, 300.3}, {300.0, 327.0}}
+                                Other, 0x1051bb8c0, {{51.0, 300.3}, {300.0, 327.0}}
+                                  StaticText, 0x1051cd490, {{81.0, 322.3}, {240.0, 220.0}}, label: 'Connect the account “Yoru” to sync? Agree only if the code was shown by another device of yours: deleted messages of this account will go to the channel from the key.
+
+This is an experimental feature. Telegram may limit the channel or the account, and some messages may not arrive. Yoru is not responsible: use it at your own risk.'
+                                  Button, 0x1051f9d50, {{67.0, 563.3}, {130.0, 48.0}}, label: 'Cancel'
+                                  Button, 0x105180830, {{205.0, 563.3}, {130.0, 48.0}}, label: 'Connect'
+                              Other, 0x105189190, {{51.0, 300.3}, {300.0, 327.0}}
+              Other, 0x105186010, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040ada00>'
+              Other, 0x10519b210, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040d2200>'
+            Other, 0x10519a190, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1051fa9b0, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x1051f9930, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1051fb1f0, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x1051ff2d0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x105182310, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x105152130, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x108c6ddf0, pid: 17929, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x108cd5ac0, pid: 17929, label: 'Yoru'
+  }
+)

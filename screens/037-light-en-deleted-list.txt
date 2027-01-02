@@ -1,0 +1,145 @@
+Optional(Attributes: Application, 0x10519b690, pid: 17929, label: 'Yoru'
+Element subtree:
+ →Application, 0x10519b690, pid: 17929, label: 'Yoru'
+    Window (Main), 0x108ce8a10, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x103663fe0, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x10367b430, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x108ce7990, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x108cc7170, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x105163590, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x10518a210, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x105180830, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x1145da790, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x114520560, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x1036b5230, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x103667000, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1051bad50, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10515c8f0, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x105180c50, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x105150eb0, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x10519a190, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x10517e6b0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x1051e5c40, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x10518b290, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x10515cd10, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x1051a75b0, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x1051fadd0, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x1051d0b40, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10415f800>'
+                Other, 0x105165440, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10519be70, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x1051bdaf0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<SpaceWarpView.SpaceWarpNodeImpl: 0x104099a00>'
+                    Other, 0x10514ebb0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x103441c00>'
+                      Other, 0x1051c0b10, {{0.0, 0.0}, {402.0, 874.0}}, label: '<TelegramUI.ChatNodeContainer: 0x103442200>'
+                        Other, 0x1036646b0, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x104529c00>'
+                          Other, 0x1145750c0, {{0.0, 0.0}, {402.0, 114.0}}
+                            Other, 0x1145fe640, {{0.0, 0.0}, {402.0, 114.0}}
+                            Other, 0x10506b1a0, {{0.0, 0.0}, {402.0, 114.0}}, label: '<Display.SparseNode: 0x1044f7a00>'
+                            Other, 0x1050cf870, {{0.0, 0.0}, {402.0, 114.0}}, label: '<Display.SparseNode: 0x104571800>'
+                              Other, 0x105096330, {{0.0, 114.0}, {402.0, 200.0}}, label: '<TelegramUI.ChatControllerTitlePanelNodeContainer: 0x1033c9000>'
+                            Other, 0x105089050, {{0.0, 0.0}, {402.0, 114.0}}, label: '<Display.SparseNode: 0x104571e00>'
+                            Other, 0x1050d3060, {{0.0, 0.0}, {402.0, 158.0}}
+                              Other, 0x10506e1c0, {{0.0, 0.0}, {402.0, 158.0}}
+                                Other, 0x105099800, {{0.0, 0.0}, {402.0, 158.0}}
+                                  Other, 0x1050824c0, {{0.0, 0.0}, {0.0, 0.0}}
+                                  Other, 0x10519cad0, {{0.0, 0.0}, {402.0, 158.0}}
+                                    Other, 0x1051c1b90, {{0.0, 64.0}, {402.0, 44.0}}
+                                      Other, 0x1036724a0, {{0.0, 64.0}, {402.0, 44.0}}
+                                        Other, 0x103672b70, {{0.0, 64.0}, {402.0, 44.0}}
+                                          Other, 0x103679930, {{0.0, 64.0}, {402.0, 44.0}}
+                                      Other, 0x103679270, {{0.0, 64.0}, {402.0, 44.0}}
+                                      Other, 0x10518e5e0, {{16.0, 64.0}, {44.0, 44.0}}
+                                        Other, 0x105195010, {{16.0, 64.0}, {44.0, 44.0}}
+                                          Other, 0x10519c290, {{16.0, 64.0}, {44.0, 44.0}}
+                                            Other, 0x1051bdf10, {{16.0, 64.0}, {44.0, 44.0}}
+                                              Other, 0x1051d2480, {{16.0, 64.0}, {44.0, 44.0}}
+                                                Other, 0x103676500, {{16.0, 64.0}, {44.0, 44.0}}
+                                                  Other, 0x10367ada0, {{16.0, 64.0}, {44.0, 44.0}}
+                                                    Other, 0x103673fd0, {{16.0, 64.0}, {44.0, 44.0}}
+                                                      Button, 0x10365a480, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                                            Other, 0x10366a290, {{16.0, 64.0}, {44.0, 44.0}}
+                                  Other, 0x105195430, {{0.0, 0.0}, {402.0, 158.0}}
+                                    Other, 0x10518bad0, {{112.0, 56.0}, {178.0, 60.0}}
+                                      Other, 0x1051c8580, {{112.0, 56.0}, {178.0, 60.0}}, label: 'Deleted Messages'
+                                        Other, 0x1051f8270, {{112.0, 64.0}, {178.0, 44.0}}
+                                          Other, 0x10517d930, {{112.0, 64.0}, {178.0, 44.0}}
+                                            Other, 0x105159090, {{112.0, 64.0}, {178.0, 44.0}}
+                                              Other, 0x10519f210, {{112.0, 64.0}, {178.0, 44.0}}
+                                                Other, 0x1051c3870, {{127.0, 69.0}, {146.7, 20.0}}
+                                                  Other, 0x105186850, {{127.0, 69.0}, {147.0, 20.0}}
+                                                    Other, 0x1051a5e50, {{127.0, 69.0}, {147.0, 20.0}}
+                                                    Other, 0x1051c06f0, {{127.0, 69.0}, {147.0, 20.0}}
+                                          Other, 0x105181070, {{112.0, 64.0}, {178.0, 44.0}}
+                        Other, 0x1050e36c0, {{0.0, 0.0}, {402.0, 148.0}}, label: '<WallpaperBackgroundNode.WallpaperEdgeEffectNodeImpl: 0x130065e00>'
+                          Other, 0x1050c8270, {{0.0, 0.0}, {402.0, 124.0}}
+                          Other, 0x1050a61a0, {{0.0, 0.0}, {402.0, 148.0}}, label: '<ASDisplayNode: 0x1046c0800>'
+                            Other, 0x10508edf0, {{0.0, 0.0}, {402.0, 148.0}}, label: '<ASDisplayNode: 0x1046bc800>'
+                              Other, 0x1050d38a0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtCC18GradientBackground22GradientBackgroundNode9CloneNode: 0x103d72200>'
+                              Other, 0x1050526d0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x1046a9600>'
+                              Other, 0x1050e6c40, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x10372b400>'
+                        Other, 0x105065b20, {{0.0, 0.0}, {402.0, 874.0}}, label: '<WallpaperBackgroundNode.WallpaperBackgroundNodeImpl: 0x103aafc00>'
+                          Other, 0x1050f2160, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x1042ab200>'
+                          Other, 0x1050f1920, {{0.0, 0.0}, {402.0, 874.0}}, label: '<GradientBackground.GradientBackgroundNode: 0x1042bd000>'
+                            Image, 0x1050f4ec0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x105066d80, {{0.0, 0.0}, {402.0, 874.0}}, label: '<TelegramUI.HistoryNodeContainer: 0x104585400>'
+                          Other, 0x10509a460, {{0.0, 0.0}, {402.0, 874.0}}, label: '<TelegramUI.ChatHistoryListNodeImpl: 0x1046c9000>'
+                            Other, 0x1050d4920, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ChatHistoryListViewBackend.CoreListChatHistoryBackend: 0x1033ca800>'
+                              Other, 0x1145b9de0, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x11451e020, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x1145211a0, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x11451f0a0, {{0.0, -39.0}, {402.0, 874.0}}
+                                  Other, 0x1145db7c0, {{0.0, -39.0}, {402.0, 874.0}}
+                                  Other, 0x114560440, {{0.0, 772.3}, {402.0, 62.7}}
+                                    Other, 0x11457a300, {{0.0, 772.3}, {402.0, 62.7}}
+                                      Other, 0x1145b5de0, {{0.0, 772.3}, {402.0, 62.7}}, label: '<ChatMessageBubbleItemNode.ChatMessageBubbleItemNode: 0x103696800>'
+                                        Other, 0x1050d2810, {{0.0, 772.3}, {402.0, 62.7}}, label: '<Display.ContextControllerSourceNode: 0x1045b0000>'
+                                          Other, 0x114521af0, {{0.0, 772.3}, {402.0, 62.7}}, label: '<Display.ContextExtractedContentContainingNode: 0x1044f8000>'
+                                            Other, 0x114521f10, {{0.0, 772.3}, {402.0, 62.7}}
+                                              Other, 0x10507a0a0, {{41.0, 774.7}, {296.0, 58.0}}, label: '<ChatMessageBackground.ChatMessageBubbleBackdrop: 0x103d2ae00>'
+                                              Other, 0x1050639c0, {{41.0, 774.7}, {296.0, 58.0}}, label: '<ChatMessageBackground.ChatMessageBackground: 0x103d37600>'
+                                                Other, 0x105081e80, {{40.0, 773.7}, {298.0, 60.0}}, label: '<Display.ASImageNode: 0x103d37c00>'
+                                                Image, 0x1050807e0, {{40.0, 773.7}, {298.0, 60.0}}
+                                              Other, 0x10507a8e0, {{41.0, 774.7}, {296.0, 58.0}}, label: '<_TtC25ChatMessageBubbleItemNodeP33_FAFB8D7938F07E43CCAA475F9BDB99A029ChatMessageBubbleClippingNode: 0x130069400>'
+                                                Other, 0x10366d970, {{0.0, 772.3}, {402.0, 62.7}}, label: '<ASDisplayNode: 0x1045b0600>'
+                                                Other, 0x10366d5f0, {{47.0, 774.7}, {290.0, 58.0}}, label: '<ChatMessageTextBubbleContentNode.ChatMessageTextBubbleContentNode: 0x1035e3800>'
+                                                  Other, 0x103679cd0, {{47.0, 774.7}, {290.0, 58.0}}, label: '<_TtCC32ChatMessageTextBubbleContentNode32ChatMessageTextBubbleContentNode13ContainerNode: 0x13006a000>'
+                                                    Other, 0x1036574d0, {{56.0, 779.0}, {272.0, 53.0}}, label: '<InteractiveTextComponent.InteractiveTextNode: 0x103713e00>'
+                                        Other, 0x10366e710, {{41.0, 774.7}, {296.0, 58.0}}, label: 'Alice Moon', value: This one was delet...
+                                        Other, 0x103669be0, {{345.0, 801.7}, {30.0, 30.0}}, label: '<ChatMessageShareButton.ChatMessageShareButton: 0x1045b0c00>'
+                                          Other, 0x10365ab80, {{345.0, 801.7}, {30.0, 30.0}}
+                                          Button, 0x103671720, {{345.0, 801.7}, {30.0, 30.0}}, label: 'View in Chat'
+                                          Other, 0x1036593a0, {{352.3, 809.7}, {14.7, 14.3}}, label: '<Display.ASImageNode: 0x1046a4e00>'
+                                  Other, 0x10366f140, {{0.0, 772.3}, {402.0, 62.7}}
+                        Other, 0x10365ce20, {{0.0, 0.0}, {402.0, 874.0}}, label: '<TelegramUI.ChatMessageTransitionNodeImpl: 0x103ba4000>'
+                        Other, 0x103671a90, {{336.0, 746.0}, {40.0, 88.0}}, label: '<TelegramUI.ChatHistoryNavigationButtons: 0x10343ca00>'
+                        Other, 0x103673c80, {{0.0, 826.0}, {402.0, 100.0}}, label: '<WallpaperBackgroundNode.WallpaperEdgeEffectNodeImpl: 0x103729a00>'
+                          Other, 0x10365b5c0, {{0.0, 826.0}, {402.0, 100.0}}, label: '<ASDisplayNode: 0x103441400>'
+                            Other, 0x1036750d0, {{0.0, 826.0}, {402.0, 100.0}}, label: '<ASDisplayNode: 0x130065800>'
+                              Other, 0x103661320, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtCC18GradientBackground22GradientBackgroundNode9CloneNode: 0x104099200>'
+                              Other, 0x103675e20, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x130065200>'
+                              Other, 0x103660220, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x10372bc00>'
+                      Other, 0x10367a020, {{0.0, 0.0}, {402.0, 874.0}}, label: '<TelegramUI.ChatControllerTitlePanelNodeContainer: 0x1033c9c00>'
+                      Other, 0x103664d90, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ChatInputPanelContainer.ChatInputPanelContainer: 0x10359ec00>'
+                        Other, 0x103663c70, {{0.0, 846.0}, {402.0, 874.0}}, label: '<Display.SparseNode: 0x10359f800>'
+                          Other, 0x103671e10, {{0.0, 846.0}, {402.0, 0.0}}, label: '<Display.NavigationBackgroundNode: 0x10343be00>'
+                            Other, 0x103675ad0, {{0.0, 846.0}, {0.0, 0.0}}, label: '<ASDisplayNode: 0x10343c400>'
+                        Other, 0x103666930, {{0.0, 846.0}, {402.0, 874.0}}, label: '<Display.SparseNode: 0x10359f200>'
+                      Other, 0x10365f110, {{0.0, 0.0}, {402.0, 874.0}}, label: '<TelegramUI.ChatControllerTitlePanelNodeContainer: 0x1033ca200>'
+                      Other, 0x10366f810, {{0.0, 0.0}, {0.0, 0.0}}, label: '<ASDisplayNode: 0x103ba4600>'
+                      Other, 0x10367bb40, {{0.0, 0.0}, {0.0, 0.0}}, label: '<ASDisplayNode: 0x103b0e800>'
+              Other, 0x103662780, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040ada00>'
+              Other, 0x103655620, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040d2200>'
+            Other, 0x10367cc60, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10365fb40, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x10366a5e0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x103673920, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x10366b6e0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1036aecf0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1036afd70, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x10519b690, pid: 17929, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x1051594b0, pid: 17929, label: 'Yoru'
+  }
+)

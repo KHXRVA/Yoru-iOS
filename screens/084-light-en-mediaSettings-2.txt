@@ -1,0 +1,152 @@
+Optional(Attributes: Application, 0x105187090, pid: 17929, label: 'Yoru'
+Element subtree:
+ →Application, 0x105187090, pid: 17929, label: 'Yoru'
+    Window (Main), 0x1051b13b0, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x10517eef0, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x105180c50, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x1051d34e0, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x10519c6b0, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x1051c1b90, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x1051857d0, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x105191d70, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x1051d2480, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x1051c8580, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x10518c900, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1051874b0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1051a7190, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10515c0b0, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x1051a8550, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x1051ca700, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x105182310, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x10514ebb0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x10517aa70, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x10518bad0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x1051e5c40, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x1051abf10, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x105188950, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x105191950, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10415f800>'
+                Other, 0x105151d10, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1051692c0, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x1051bad50, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x1033d5000>'
+                    Button, 0x1051f4630, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x1051eb1b0, {{102.0, 76.0}, {197.0, 20.0}}, label: 'Photos, Videos and Calls'
+                  Other, 0x1051dc020, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x10360aa00>'
+                    Other, 0x108c21aa0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x108cdbc30, {{0.0, -599.7}, {402.0, 53.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x10307fa00>'
+                        Other, 0x108c094a0, {{31.0, -568.7}, {186.0, 16.0}}, label: '<Display.TextNode: 0x10369d400>'
+                        Other, 0x108c43e30, {{371.0, -568.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103676a00>'
+                      Other, 0x108c8ec50, {{0.0, -546.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x10330da00>'
+                        Other, 0x108c0ad60, {{16.0, -546.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1031d7800>'
+                        Other, 0x108c277a0, {{32.0, -530.7}, {100.0, 22.0}}, label: '<Display.TextNode: 0x103689c00>'
+                        Other, 0x108c36080, {{282.0, -530.7}, {70.0, 22.0}}, label: '<Display.TextNode: 0x1036aac00>'
+                      Other, 0x108c1e920, {{0.0, -494.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x103728200>'
+                        Other, 0x108c6ed90, {{16.0, -494.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x10359f800>'
+                        Other, 0x108c74f30, {{32.0, -478.7}, {153.0, 22.0}}, label: '<Display.TextNode: 0x103412600>'
+                        Other, 0x108c3c180, {{308.0, -478.7}, {44.0, 22.0}}, label: '<Display.TextNode: 0x10332f200>'
+                      Other, 0x108c7b370, {{0.0, -442.7}, {402.0, 74.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103307e00>'
+                        Other, 0x108cc1470, {{16.0, -442.7}, {370.0, 74.0}}, label: '<Display.ASImageNode: 0x103338a00>'
+                        Other, 0x108c3b100, {{32.0, -426.7}, {270.0, 44.0}}, label: '<Display.TextNode: 0x10366a400>'
+                      Other, 0x108c0e300, {{0.0, -368.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1032daa00>'
+                        Other, 0x108c13dc0, {{16.0, -368.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1037cea00>'
+                        Other, 0x108cf8df0, {{32.0, -352.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103226e00>'
+                      Other, 0x108c81410, {{0.0, -316.7}, {402.0, 46.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x1034c9e00>'
+                        Other, 0x108c098c0, {{31.0, -309.7}, {328.0, 32.0}}, label: '<Display.TextNode: 0x1034ca600>'
+                      Other, 0x108c44250, {{0.0, -270.7}, {402.0, 68.3}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x103482e00>'
+                        Other, 0x108c7f810, {{16.0, -254.7}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x10318c600>'
+                        Other, 0x108c11260, {{32.0, -238.3}, {98.0, 22.0}}, label: '<Display.TextNode: 0x10302b800>'
+                        Other, 0x108cf6750, {{352.0, -227.3}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1031b3200>'
+                      Other, 0x108c435f0, {{0.0, -202.3}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x103ddbc00>'
+                        Other, 0x108cfd850, {{31.0, -167.3}, {171.0, 16.0}}, label: '<Display.TextNode: 0x103daca00>'
+                        Other, 0x108c7bbb0, {{371.0, -167.3}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103972400>'
+                      Other, 0x108c90530, {{0.0, -145.3}, {402.0, 88.0}}, label: '<SGItemListUI.SliderPercentageItemNode: 0x103ba1200>'
+                        Other, 0x108ccb350, {{16.0, -145.3}, {370.0, 88.0}}, label: '<Display.ASImageNode: 0x103b42a00>'
+                        Other, 0x108c27380, {{183.0, -134.3}, {35.0, 19.0}}, label: '<Display.ImmediateTextNode: 0x103b0e800>'
+                        Other, 0x108c3bd60, {{34.0, -109.3}, {334.0, 44.0}}
+                          Image, 0x108c38be0, {{213.0, -107.3}, {40.0, 40.0}}
+                      Other, 0x108c3da40, {{0.0, -57.3}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103e13a00>'
+                        Other, 0x108c3a4a0, {{16.0, -57.3}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103df4000>'
+                        Other, 0x108cf7f70, {{32.0, -41.3}, {270.0, 22.0}}, label: '<Display.TextNode: 0x1039a5a00>'
+                      Other, 0x108c4ca30, {{0.0, -57.3}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103e13a00>'
+                        Other, 0x108c2e4e0, {{16.0, -57.3}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103df4000>'
+                        Other, 0x108c48c50, {{32.0, -41.3}, {270.0, 22.0}}, label: '<Display.TextNode: 0x1039a5a00>'
+                      Other, 0x108cf9210, {{0.0, -5.3}, {402.0, 30.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x103b99000>'
+                        StaticText, 0x108cf89d0, {{16.0, -5.3}, {370.0, 30.0}}, label: 'The longer side is up to 2560 pixels instead of 1280.'
+                        Other, 0x108c0a520, {{31.0, 1.7}, {317.0, 16.0}}, label: '<Display.TextNode: 0x103a0c000>'
+                      Other, 0x108c49070, {{0.0, 24.7}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x103f11000>'
+                        StaticText, 0x108ca8930, {{16.0, 52.7}, {370.0, 29.0}}, label: 'VIEWER'
+                        Other, 0x108c90d70, {{31.0, 59.7}, {49.0, 16.0}}, label: '<Display.TextNode: 0x103d68600>'
+                        Other, 0x108c39840, {{371.0, 59.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103c6ae00>'
+                      Other, 0x108c452d0, {{0.0, 81.7}, {402.0, 74.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103c0b200>'
+                        Other, 0x108c44eb0, {{16.0, 81.7}, {370.0, 74.0}}, label: '<Display.ASImageNode: 0x103ccac00>'
+                        Button, 0x108c45f30, {{16.0, 81.7}, {370.0, 74.0}}, label: 'Browse Photos, Videos and GIFs Together', value: Off
+                        Other, 0x108c74b10, {{32.0, 97.7}, {270.0, 44.0}}, label: '<Display.TextNode: 0x103e3a000>'
+                      Other, 0x108c4b390, {{0.0, 155.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103bad400>'
+                        Other, 0x108c98430, {{16.0, 155.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103e1e800>'
+                        Button, 0x108c68890, {{16.0, 155.7}, {370.0, 52.0}}, label: 'Video Buttons at the Bottom', value: Off
+                        Other, 0x108c3b520, {{32.0, 171.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103994e00>'
+                      Other, 0x108ccbfb0, {{0.0, 207.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103b1ee00>'
+                        Other, 0x108c14400, {{16.0, 207.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103ed9200>'
+                        Button, 0x108cf7b50, {{16.0, 207.7}, {370.0, 52.0}}, label: 'Swipe Up for Picture in Picture', value: On
+                        Other, 0x108c364a0, {{32.0, 223.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103dfe800>'
+                      Other, 0x108c998d0, {{0.0, 259.7}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x130021000>'
+                        StaticText, 0x108c159c0, {{16.0, 287.7}, {370.0, 29.0}}, label: 'CAMERA IN THE GALLERY'
+                        Other, 0x108c7fc30, {{31.0, 294.7}, {160.0, 16.0}}, label: '<Display.TextNode: 0x103abfe00>'
+                        Other, 0x108cf9e70, {{371.0, 294.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103ac0400>'
+                      Other, 0x108c1a720, {{0.0, 316.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103d4dc00>'
+                        Other, 0x108c47dd0, {{16.0, 316.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103d0fa00>'
+                        Button, 0x108c68050, {{16.0, 316.7}, {370.0, 52.0}}, label: 'Show the Camera', value: On
+                        Other, 0x108c8fcf0, {{32.0, 332.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103f28000>'
+                      Other, 0x108c80050, {{0.0, 368.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103bcc400>'
+                        Other, 0x108cf56d0, {{16.0, 368.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103c78400>'
+                        Button, 0x108c5e890, {{16.0, 368.7}, {370.0, 52.0}}, label: 'Live Camera Preview', value: On
+                        Other, 0x108cf5f10, {{32.0, 384.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103f2c000>'
+                      Other, 0x108c46350, {{0.0, 420.7}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x103cbfe00>'
+                        StaticText, 0x108cf9630, {{16.0, 448.7}, {370.0, 29.0}}, label: 'SPEED'
+                        Other, 0x108c81c50, {{31.0, 455.7}, {42.0, 16.0}}, label: '<Display.TextNode: 0x103cc0600>'
+                        Other, 0x108c746f0, {{371.0, 455.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103818c00>'
+                      Other, 0x108cd8c20, {{0.0, 477.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103819800>'
+                        Other, 0x108c4bbd0, {{16.0, 477.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103810c00>'
+                        Button, 0x108c3c5a0, {{16.0, 477.7}, {370.0, 52.0}}, label: 'Faster Uploads', value: Off
+                        Other, 0x108c155a0, {{32.0, 493.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103e49200>'
+                      Other, 0x108c1d8a0, {{0.0, 529.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x103aae600>'
+                        Other, 0x108c39c60, {{16.0, 529.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103eb0200>'
+                        Button, 0x108c4b7b0, {{16.0, 529.7}, {370.0, 52.0}}, label: 'Faster Downloads', value: Off
+                        Other, 0x108c81830, {{32.0, 545.7}, {136.0, 22.0}}, label: '<Display.TextNode: 0x103a73800>'
+                        Other, 0x108c742d0, {{327.0, 545.7}, {25.0, 22.0}}, label: '<Display.TextNode: 0x103a74400>'
+                      Other, 0x108c0a940, {{0.0, 581.7}, {402.0, 46.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x103ba5c00>'
+                        StaticText, 0x108cd9460, {{16.0, 581.7}, {370.0, 46.0}}, label: 'More connections at once. On a weak network it may get slower.'
+                        Other, 0x108cd9880, {{31.0, 588.7}, {320.0, 32.0}}, label: '<Display.TextNode: 0x103e8ea00>'
+                      Other, 0x108c6fe10, {{0.0, 627.7}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x103439e00>'
+                        StaticText, 0x108c72750, {{16.0, 655.7}, {370.0, 29.0}}, label: 'CALLS'
+                        Other, 0x108c70650, {{31.0, 662.7}, {41.0, 16.0}}, label: '<Display.TextNode: 0x103370000>'
+                        Other, 0x108c975b0, {{371.0, 662.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103370600>'
+                      Other, 0x108c919d0, {{0.0, 684.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103c22e00>'
+                        Other, 0x108c90950, {{16.0, 684.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103b94c00>'
+                        Button, 0x108c4a0f0, {{16.0, 684.7}, {370.0, 52.0}}, label: 'Ask Before Calling', value: Off
+                        Other, 0x108ca3170, {{32.0, 700.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103e09200>'
+                      Other, 0x108ce7130, {{0.0, 736.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103e6fc00>'
+                        Other, 0x108c8dff0, {{16.0, 736.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103e70a00>'
+                        Button, 0x108c0dcc0, {{16.0, 736.7}, {370.0, 52.0}}, label: 'Calls over TCP', value: Off
+                        Other, 0x108cd7ba0, {{32.0, 752.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103a83e00>'
+                      Other, 0x108cd9040, {{0.0, 788.7}, {402.0, 65.3}}, label: '<ItemListUI.ItemListTextItemNode: 0x103356e00>'
+                        StaticText, 0x108cb8bb0, {{16.0, 788.7}, {370.0, 30.0}}, label: 'Helps when calls do not connect. Otherwise leave it off.'
+                        Other, 0x108c0d8a0, {{31.0, 795.7}, {336.0, 16.0}}, label: '<Display.TextNode: 0x1032bae00>'
+                    Other, 0x108c8c710, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x104188200>'
+                    Other, 0x108cb8350, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x10431a800>'
+              Other, 0x108c0a100, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040ada00>'
+              Other, 0x108c3d200, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040d2200>'
+            Other, 0x108c498b0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x108c10e40, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x108c3ace0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x108c36ce0, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x108c8e410, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x108c37f80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x108c828b0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x105187090, pid: 17929, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x114d93800, pid: 17929, label: 'Yoru'
+  }
+)

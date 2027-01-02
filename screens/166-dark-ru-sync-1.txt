@@ -1,0 +1,89 @@
+Optional(Attributes: Application, 0x1449475f0, pid: 90675, label: 'Yoru'
+Element subtree:
+ →Application, 0x1449475f0, pid: 90675, label: 'Yoru'
+    Window (Main), 0x14d42d680, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x144957c10, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x1449970e0, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x1449d6370, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x1449b9130, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x1449b2e00, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x144947de0, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x14494d770, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x1449a9a60, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x1449c67a0, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x14499ac90, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1449b6c10, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x14492b6f0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x144950970, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x144907a90, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x1449a4990, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x1449a9640, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x1449b88f0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x144951d30, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x1449c0300, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x1449b63d0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x1449d5b30, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x144958c90, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x1449c6bc0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10419cc00>'
+                Other, 0x147d6b6c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x14cb35c40, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x150213980, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x104634200>'
+                    Button, 0x150213140, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x150240a60, {{135.0, 76.0}, {132.0, 20.0}}, label: 'Синхронизация'
+                  Other, 0x150212900, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x10472e600>'
+                    Other, 0x147d55f90, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x147dd5fe0, {{0.0, 112.0}, {402.0, 118.3}}, label: '<ItemListUI.ItemListTextItemNode: 0x104340000>'
+                        StaticText, 0x147d72460, {{16.0, 136.3}, {370.0, 94.0}}, label: 'Удалёнки, правки и медиа переходят между вашими компьютерами и телефонами через ваш закрытый канал в Telegram. Всё зашифровано, ключ есть только на ваших устройствах. Когда все устройства забрали данные, они удаляются из канала.'
+                        Other, 0x147d7ef10, {{31.0, 143.3}, {336.0, 80.0}}, label: '<Display.TextNode: 0x104629800>'
+                      Other, 0x147d7b7d0, {{0.0, 230.3}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x1043a2400>'
+                        StaticText, 0x147d78e90, {{16.0, 258.3}, {370.0, 29.0}}, label: 'ПЕРВОЕ УСТРОЙСТВО'
+                        Other, 0x147d5e3d0, {{31.0, 265.3}, {145.0, 16.0}}, label: '<Display.TextNode: 0x1043d3c00>'
+                        Other, 0x14492e030, {{371.0, 265.3}, {0.0, 0.0}}, label: '<Display.TextNode: 0x15f0a3400>'
+                      Other, 0x1449afd10, {{0.0, 287.3}, {402.0, 52.0}}, label: '<ItemListUI.ItemListActionItemNode: 0x1047b5c00>'
+                        Other, 0x1449610b0, {{16.0, 287.3}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104349a00>'
+                        Button, 0x144993280, {{16.0, 287.3}, {370.0, 52.0}}, label: 'Создать канал'
+                        Other, 0x14499e590, {{32.0, 303.3}, {116.0, 22.0}}, label: '<Display.TextNode: 0x10472d600>'
+                      Other, 0x144925b70, {{0.0, 339.3}, {402.0, 52.0}}, label: '<ItemListUI.ItemListActionItemNode: 0x10404f000>'
+                        Other, 0x1449d6790, {{16.0, 339.3}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1047ce600>'
+                        Button, 0x1449b9550, {{16.0, 339.3}, {370.0, 52.0}}, label: 'Выбрать свой канал'
+                        Other, 0x144930d90, {{32.0, 355.3}, {161.0, 22.0}}, label: '<Display.TextNode: 0x1045b3000>'
+                      Other, 0x1449a18f0, {{0.0, 391.3}, {402.0, 78.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x104448800>'
+                        StaticText, 0x14495fe10, {{16.0, 391.3}, {370.0, 78.0}}, label: 'Yoru само создаст закрытый канал и спрячет его из списка чатов. Можно выбрать и свой канал: он должен быть закрытым, созданным вами и без подписчиков.'
+                        Other, 0x1449c2560, {{31.0, 398.3}, {331.0, 64.0}}, label: '<Display.TextNode: 0x104299200>'
+                      Other, 0x1449a8e00, {{0.0, 469.3}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x1043ce000>'
+                        StaticText, 0x1449bae10, {{16.0, 497.3}, {370.0, 29.0}}, label: 'ВТОРОЕ УСТРОЙСТВО'
+                        Other, 0x1449cbdd0, {{31.0, 504.3}, {146.0, 16.0}}, label: '<Display.TextNode: 0x104760400>'
+                        Other, 0x1449456f0, {{371.0, 504.3}, {0.0, 0.0}}, label: '<Display.TextNode: 0x104760a00>'
+                      Other, 0x1449c6fe0, {{0.0, 526.3}, {402.0, 52.0}}, label: '<ItemListUI.ItemListActionItemNode: 0x1044df400>'
+                        Other, 0x144953e30, {{16.0, 526.3}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x10437a200>'
+                        Button, 0x144997920, {{16.0, 526.3}, {370.0, 52.0}}, label: 'Сканировать код'
+                        Other, 0x1449fda30, {{32.0, 542.3}, {136.0, 22.0}}, label: '<Display.TextNode: 0x1045e0e00>'
+                      Other, 0x1449f0e90, {{0.0, 578.3}, {402.0, 52.0}}, label: '<ItemListUI.ItemListActionItemNode: 0x10457f600>'
+                        Other, 0x1449b0550, {{16.0, 578.3}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1045c7000>'
+                        Button, 0x14d4eee00, {{16.0, 578.3}, {370.0, 52.0}}, label: 'Вставить ключ'
+                        Other, 0x14d4da560, {{32.0, 594.3}, {117.0, 22.0}}, label: '<Display.TextNode: 0x104463400>'
+                      Other, 0x14d4dada0, {{0.0, 630.3}, {402.0, 94.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x104724400>'
+                        StaticText, 0x14d4ef220, {{16.0, 630.3}, {370.0, 94.0}}, label: 'На первом устройстве откройте Yoru, Синхронизация, Показать ключ. Здесь отсканируйте код или вставьте скопированный ключ. Никому не отправляйте ключ: с ним можно прочитать всё, что есть в канале.'
+                        Other, 0x14d4db1c0, {{31.0, 637.3}, {336.0, 80.0}}, label: '<Display.TextNode: 0x104724c00>'
+                      Other, 0x14d4da140, {{0.0, 724.3}, {402.0, 129.7}}, label: '<ItemListUI.ItemListTextItemNode: 0x15f092600>'
+                        StaticText, 0x14d4db5e0, {{16.0, 740.7}, {370.0, 78.0}}, label: 'Это экспериментальная функция. Telegram может ограничить канал или аккаунт, а часть сообщений может не дойти. Yoru за это не отвечает: используйте на свой страх и риск.'
+                        Other, 0x14af8a070, {{31.0, 747.7}, {321.0, 64.0}}, label: '<Display.TextNode: 0x1047ea000>'
+                    Other, 0x14af81080, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x10478fa00>'
+                    Other, 0x14afcd800, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x104014200>'
+              Other, 0x14af0b890, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0200>'
+              Other, 0x14af8e980, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0800>'
+            Other, 0x14afd5140, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x14afce040, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x14afce880, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x14af4e2a0, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x14afd5980, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x14af14110, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x14af69560, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x1449475f0, pid: 90675, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x14af503a0, pid: 90675, label: 'Yoru'
+  }
+)

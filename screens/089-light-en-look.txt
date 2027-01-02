@@ -1,0 +1,98 @@
+Optional(Attributes: Application, 0x114dbb220, pid: 17929, label: 'Yoru'
+Element subtree:
+ →Application, 0x114dbb220, pid: 17929, label: 'Yoru'
+    Window (Main), 0x114d3c2e0, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x114d05120, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x114d5aa60, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x114d3cf40, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x114d1fa20, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x114d94c20, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x114d93780, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x108c39050, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x108c4ca30, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x108c0a520, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x108c3b100, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x108ce7130, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x108c70230, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x108c90110, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x108c7b370, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x108c1cc40, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x108cf5f10, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x108c1a720, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x108c8c710, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x108c39840, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x108c452d0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x108c36080, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x114d92b20, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x114d5f5e0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10415f800>'
+                Other, 0x114d95460, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x114dcf2e0, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x114d9a4e0, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x10356de00>'
+                    Button, 0x1089ef780, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x108982840, {{130.0, 76.0}, {141.0, 20.0}}, label: 'Profile and Colors'
+                  Other, 0x10894fa80, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x10363ee00>'
+                    Other, 0x10895a520, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10894ee20, {{0.0, 114.0}, {402.0, 53.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x103041200>'
+                        StaticText, 0x1089811a0, {{16.0, 138.0}, {370.0, 29.0}}, label: 'PROFILE AND SETTINGS'
+                        Other, 0x1089b2240, {{31.0, 145.0}, {151.0, 16.0}}, label: '<Display.TextNode: 0x103523600>'
+                        Other, 0x1089c73f0, {{371.0, 145.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103332c00>'
+                      Other, 0x10895a940, {{0.0, 167.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1035c0400>'
+                        Other, 0x1089388c0, {{16.0, 167.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1032bae00>'
+                        Button, 0x1089a3fd0, {{16.0, 167.0}, {370.0, 52.0}}, label: 'ID and Registration Date in Profiles', value: On
+                        Other, 0x10893d6e0, {{32.0, 183.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x10307fa00>'
+                      Other, 0x1089529c0, {{0.0, 219.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103754e00>'
+                        Other, 0x1089887f0, {{16.0, 219.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103284a00>'
+                        Button, 0x1089109b0, {{16.0, 219.0}, {370.0, 52.0}}, label: 'Hide Premium Statuses', value: Off
+                        Other, 0x10895ad60, {{32.0, 235.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x10330da00>'
+                      Other, 0x108986f30, {{0.0, 271.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x10375d600>'
+                        Other, 0x108953840, {{16.0, 271.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103798600>'
+                        Button, 0x1089847a0, {{16.0, 271.0}, {370.0, 52.0}}, label: 'Hide Money in Settings', value: Off
+                        Other, 0x1089a04e0, {{32.0, 287.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103402000>'
+                      Other, 0x108c4b390, {{0.0, 323.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103319200>'
+                        Other, 0x108c45b10, {{16.0, 323.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103027e00>'
+                        Button, 0x108cc1470, {{16.0, 323.0}, {370.0, 52.0}}, label: 'Hide My Number in Settings', value: Off
+                        Other, 0x108c43e30, {{32.0, 339.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x1032e9000>'
+                      Other, 0x108c74f30, {{0.0, 375.0}, {402.0, 46.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x1035ef200>'
+                        StaticText, 0x108c3a4a0, {{16.0, 375.0}, {370.0, 46.0}}, label: 'The number only disappears from this screen. Who can see it is set in Telegram privacy settings.'
+                        Other, 0x108c1e920, {{31.0, 382.0}, {335.0, 32.0}}, label: '<Display.TextNode: 0x103226e00>'
+                      Other, 0x108c3c9c0, {{0.0, 421.0}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x103549800>'
+                        StaticText, 0x108c8e830, {{16.0, 449.0}, {370.0, 29.0}}, label: 'BRIGHTNESS OF COLORED NAMES'
+                        Other, 0x108cd8c20, {{31.0, 456.0}, {217.0, 16.0}}, label: '<Display.TextNode: 0x10332f800>'
+                        Other, 0x108c8dff0, {{371.0, 456.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1031b3200>'
+                      Other, 0x108c6ed90, {{0.0, 478.0}, {402.0, 88.0}}, label: '<SGItemListUI.SliderPercentageItemNode: 0x10353f800>'
+                        Other, 0x108c45f30, {{16.0, 478.0}, {370.0, 88.0}}, label: '<Display.ASImageNode: 0x1032b8e00>'
+                        Other, 0x108c11260, {{16.0, 478.0}, {370.0, 88.0}}, label: 'Slider', value: 100%
+                        Other, 0x108cf6750, {{180.0, 489.0}, {42.0, 19.0}}, label: '<Display.ImmediateTextNode: 0x1034ca400>'
+                        Other, 0x108c0ad60, {{34.0, 493.0}, {21.0, 15.0}}, label: 'Minimum: 0%'
+                        Other, 0x108c277a0, {{333.0, 493.0}, {35.0, 15.0}}, label: 'Maximum: 100%'
+                        Other, 0x108c3da40, {{34.0, 514.0}, {334.0, 44.0}}
+                          Image, 0x108ccbfb0, {{341.0, 516.0}, {40.0, 40.0}}
+                      Other, 0x108c746f0, {{0.0, 566.0}, {402.0, 30.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x103439e00>'
+                        StaticText, 0x108c364a0, {{16.0, 566.0}, {370.0, 30.0}}, label: 'Zero makes all names the same color.'
+                        Other, 0x108c4ce50, {{31.0, 573.0}, {228.0, 16.0}}, label: '<Display.TextNode: 0x10343a600>'
+                      Other, 0x108c3ace0, {{0.0, 596.0}, {402.0, 68.3}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x10305a400>'
+                        Other, 0x108c39c60, {{16.0, 612.0}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x103046400>'
+                        Button, 0x108c4a0f0, {{16.0, 612.3}, {370.0, 52.0}}, label: 'Local Premium', value: Off
+                        Other, 0x108c0a100, {{32.0, 628.3}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103765e00>'
+                      Other, 0x108c8e410, {{0.0, 664.3}, {402.0, 81.3}}, label: '<ItemListUI.ItemListTextItemNode: 0x10354ae00>'
+                        StaticText, 0x108c7f810, {{16.0, 664.3}, {370.0, 46.0}}, label: 'Unlocks what is only checked on the device. It does not replace a real subscription. Restart needed.'
+                        Other, 0x108c72750, {{31.0, 671.3}, {336.0, 32.0}}, label: '<Display.TextNode: 0x10301e600>'
+                    Other, 0x108cf7b50, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x1032ee200>'
+                    Other, 0x108cd9460, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x1032bea00>'
+              Other, 0x108c7fc30, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040ada00>'
+              Other, 0x108c75350, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040d2200>'
+            Other, 0x108c3b520, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x108c3b940, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x108c4b7b0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x108c742d0, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x108c0d8a0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x108c975b0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x108c498b0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x114dbb220, pid: 17929, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x131644bb0, pid: 17929, label: 'Yoru'
+  }
+)

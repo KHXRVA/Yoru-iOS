@@ -1,0 +1,199 @@
+Optional(Attributes: Application, 0x14ae0c330, pid: 90675, label: 'Yoru'
+Element subtree:
+ →Application, 0x14ae0c330, pid: 90675, label: 'Yoru'
+    Window (Main), 0x14aeb1ac0, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x14aed3cd0, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x14ae29110, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x14ae855e0, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x14ae0b2a0, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x14aef66b0, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x14aeb22e0, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x14ae8e150, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x14ae73580, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x14aeef950, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x14aeee070, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x13d741ca0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x13d7dd140, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x13d74a2d0, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x13d72cee0, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x13d71d560, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x13d72cac0, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x13d74f390, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x13d723d60, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x13d7b2d20, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x13d774f30, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x13d7ff1e0, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x13d797220, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x13d744980, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10419cc00>'
+                Other, 0x13d78f840, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x13d769940, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x13d763b00, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x13d773670, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x103999a00>'
+                      Button, 0x13d7763d0, {{16.0, 64.0}, {44.0, 44.0}}, label: 'QR Code'
+                      Button, 0x13d775b90, {{275.0, 64.0}, {44.0, 44.0}}, label: 'Search'
+                      Button, 0x13d751ad0, {{331.0, 64.0}, {55.0, 44.0}}, label: 'Edit'
+                    Other, 0x13d796e00, {{0.0, 0.0}, {402.0, 874.0}}, label: '<PeerInfoScreen.PeerInfoHeaderNode: 0x104258000>'
+                      Other, 0x13d7fedc0, {{201.0, -531.0}, {0.0, 0.0}}, label: '<PeerInfoScreen.PeerInfoEditingAvatarOverlayNode: 0x103b55c00>'
+                        Other, 0x13d764b80, {{173.5, -558.5}, {55.0, 55.0}}, label: '<Display.ImageNode: 0x103a47c00>'
+                        Other, 0x13d78c4f0, {{187.2, -544.8}, {27.5, 27.5}}, label: '<RadialStatusNode.RadialStatusNode: 0x104248800>'
+                      Other, 0x13d74a6f0, {{0.0, 0.0}, {402.0, 249.0}}, label: '<PeerInfoScreen.PeerInfoHeaderRegularContentNode: 0x1049aee00>'
+                        Other, 0x14ae2bd60, {{201.0, -531.0}, {0.0, 0.0}}, label: '<ASDisplayNode: 0x10426aa00>'
+                        Other, 0x14aee9710, {{0.0, 47.0}, {402.0, 1000.0}}, label: '<Display.SparseNode: 0x104911400>'
+                          Other, 0x14ae79010, {{201.0, -531.0}, {0.0, 0.0}}, label: '<PeerInfoScreen.PeerInfoAvatarListNode: 0x103af0800>'
+                            Other, 0x14ae94c60, {{201.0, -531.0}, {0.0, 0.0}}, label: '<ASDisplayNode: 0x103930e00>'
+                              Other, 0x14ae34cc0, {{201.0, -531.0}, {0.0, 0.0}}, label: '<ContextUI.PinchSourceContainerNode: 0x103b19400>'
+                                Other, 0x14ae94840, {{201.0, -531.0}, {0.0, 0.0}}, label: '<ASDisplayNode: 0x103b19a00>'
+                                  Other, 0x14ae26df0, {{201.0, -531.0}, {0.0, 0.0}}, label: '<PeerInfoScreen.PeerInfoAvatarTransformContainerNode: 0x103b1a000>'
+                                  Other, 0x14ae60700, {{201.0, -531.0}, {0.0, 0.0}}, label: '<ASDisplayNode: 0x103b3f800>'
+                              Other, 0x14ae6c4f0, {{115.5, 47.5}, {171.0, 171.0}}, label: '<ASDisplayNode: 0x103b18800>'
+                              Other, 0x14ae71680, {{115.5, 47.5}, {171.0, 171.0}}, label: '<PeerInfoScreen.DynamicIslandBlurNode: 0x1041ebe00>'
+                                Other, 0x14ae09ac0, {{115.5, 47.5}, {171.0, 171.0}}
+                                Other, 0x14ae1a980, {{115.5, 47.5}, {171.0, 171.0}}, label: '<ASDisplayNode: 0x104212200>'
+                                Other, 0x14ae0af90, {{151.0, 47.5}, {100.0, 100.0}}, label: '<Display.ASImageNode: 0x104248200>'
+                        Other, 0x14ae0a610, {{191.8, 85.0}, {0.0, 0.0}}, label: '<ASDisplayNode: 0x104969600>'
+                          Other, 0x14aed9a40, {{191.8, 85.0}, {0.0, 0.0}}, label: '<MultiScaleTextNode.MultiScaleTextNode: 0x104997800>'
+                            Other, 0x14ae39de0, {{191.8, 85.0}, {0.0, 0.0}}, label: '<_TtC18MultiScaleTextNodeP33_0F179818E783CF5AABCEF9579B6FED7F23MultiScaleTextStateNode: 0x1049d0e00>'
+                              Other, 0x14ae99230, {{150.7, 75.1}, {82.2, 19.8}}, label: 'Yoru Demo'
+                              Other, 0x14aed8bc0, {{150.7, 75.1}, {82.2, 19.8}}, label: '<Display.ImmediateTextNode: 0x104941200>'
+                        Other, 0x14ae94000, {{199.2, 104.5}, {0.0, 0.0}}, label: '<ASDisplayNode: 0x104959e00>'
+                          Other, 0x14ae859c0, {{199.2, 103.7}, {0.0, 0.0}}, label: '<MultiScaleTextNode.MultiScaleTextNode: 0x1049a1200>'
+                          Other, 0x14aeee470, {{199.2, 103.7}, {0.0, 0.0}}, label: '<MultiScaleTextNode.MultiScaleTextNode: 0x10492dc00>'
+                        Other, 0x14ae65d60, {{199.2, 116.5}, {0.0, 0.0}}, label: '<ASDisplayNode: 0x104994000>'
+                          Other, 0x14aef1c70, {{199.2, 116.5}, {0.0, 0.0}}, label: '<MultiScaleTextNode.MultiScaleTextNode: 0x104916a00>'
+                        Other, 0x14aeebb30, {{92.0, 219.0}, {218.0, 20.0}}, label: '<ASDisplayNode: 0x1049a0c00>'
+                        Other, 0x14ae7dde0, {{201.0, 240.0}, {0.0, 0.0}}, label: '<ASDisplayNode: 0x104916400>'
+                      Other, 0x14ae602e0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x104945600>'
+                      Other, 0x14af68e00, {{0.0, 64.0}, {402.0, 60.0}}, label: '<Display.SparseNode: 0x104945000>'
+                    ScrollView, 0x14af34600, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x14af902c0, {{16.0, -389.0}, {370.0, 52.0}}, label: '<PeerInfoScreen.PeerInfoScreenItemSectionContainerNode: 0x103b01e00>'
+                      Other, 0x14afe4650, {{16.0, -313.0}, {370.0, 52.0}}, label: '<PeerInfoScreen.PeerInfoScreenItemSectionContainerNode: 0x10403d000>'
+                      Other, 0x144991660, {{16.0, -237.0}, {370.0, 52.0}}, label: '<PeerInfoScreen.PeerInfoScreenItemSectionContainerNode: 0x1042ba000>'
+                      Other, 0x14af96e20, {{16.0, -161.0}, {370.0, 52.0}}, label: '<PeerInfoScreen.PeerInfoScreenItemSectionContainerNode: 0x1042c2e00>'
+                      Other, 0x1449510d0, {{16.0, -85.0}, {370.0, 208.0}}, label: '<PeerInfoScreen.PeerInfoScreenItemSectionContainerNode: 0x1042c8800>'
+                        Other, 0x1449475a0, {{16.0, -85.0}, {370.0, 208.0}}, label: '<ASDisplayNode: 0x1042cb400>'
+                          Other, 0x1449b2e00, {{16.0, -85.0}, {370.0, 52.0}}, label: '<_TtC14PeerInfoScreenP33_BC2323CA1EBC95A01E74BAB2D9A162FA32PeerInfoScreenDisclosureItemNode: 0x1042cba00>'
+                            Other, 0x1449456f0, {{16.0, -85.0}, {370.0, 52.0}}, label: '<PeerInfoScreen.PeerInfoScreenSelectableBackgroundNode: 0x1042cc000>'
+                            Other, 0x1449b63d0, {{16.0, -85.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1042ccc00>'
+                            Other, 0x14494d770, {{77.0, -69.0}, {129.0, 20.0}}, label: '<Display.ImmediateTextNode: 0x1042ce400>'
+                            Other, 0x1449bba70, {{352.0, -59.0}, {0.0, 0.0}}, label: '<TextNodeWithEntities.ImmediateTextNodeWithEntities: 0x1042cde00>'
+                          Other, 0x1449fda30, {{16.0, -33.0}, {370.0, 52.0}}, label: '<_TtC14PeerInfoScreenP33_BC2323CA1EBC95A01E74BAB2D9A162FA32PeerInfoScreenDisclosureItemNode: 0x1042ca000>'
+                            Other, 0x1449d5b30, {{16.0, -33.3}, {370.0, 52.3}}, label: '<PeerInfoScreen.PeerInfoScreenSelectableBackgroundNode: 0x1042cfc00>'
+                            Other, 0x1449c5f60, {{16.0, -33.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1042d0800>'
+                            Button, 0x144997920, {{16.0, -33.0}, {370.0, 52.0}}, label: 'Recent Calls'
+                            Other, 0x1449d9870, {{77.0, -17.0}, {95.0, 20.0}}, label: '<Display.ImmediateTextNode: 0x1042d2000>'
+                            Other, 0x144949ac0, {{352.0, -7.0}, {0.0, 0.0}}, label: '<TextNodeWithEntities.ImmediateTextNodeWithEntities: 0x1042d1a00>'
+                          Other, 0x1449bae10, {{16.0, 19.0}, {370.0, 52.0}}, label: '<_TtC14PeerInfoScreenP33_BC2323CA1EBC95A01E74BAB2D9A162FA32PeerInfoScreenDisclosureItemNode: 0x1042d3800>'
+                            Other, 0x14499e9b0, {{16.0, 18.7}, {370.0, 52.3}}, label: '<PeerInfoScreen.PeerInfoScreenSelectableBackgroundNode: 0x1042d3e00>'
+                            Other, 0x144953e30, {{16.0, 19.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1042dbe00>'
+                            Button, 0x1449b88f0, {{16.0, 19.0}, {370.0, 52.0}}, label: 'Devices'
+                            Other, 0x144950970, {{77.0, 35.0}, {61.0, 20.0}}, label: '<Display.ImmediateTextNode: 0x1042dd600>'
+                            Other, 0x1449da2f0, {{352.0, 45.0}, {0.0, 0.0}}, label: '<TextNodeWithEntities.ImmediateTextNodeWithEntities: 0x1042dd000>'
+                          Other, 0x144948620, {{16.0, 71.0}, {370.0, 52.0}}, label: '<_TtC14PeerInfoScreenP33_BC2323CA1EBC95A01E74BAB2D9A162FA32PeerInfoScreenDisclosureItemNode: 0x10400d400>'
+                            Other, 0x144947de0, {{16.0, 70.7}, {370.0, 52.3}}, label: '<PeerInfoScreen.PeerInfoScreenSelectableBackgroundNode: 0x1042d5200>'
+                            Other, 0x144924b10, {{16.0, 71.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1042d5e00>'
+                            Button, 0x1449afd10, {{16.0, 71.0}, {370.0, 52.0}}, label: 'Chat Folders'
+                            Other, 0x144907a90, {{77.0, 87.0}, {97.0, 20.0}}, label: '<Display.ImmediateTextNode: 0x1042d7600>'
+                            Other, 0x144925b70, {{352.0, 97.0}, {0.0, 0.0}}, label: '<TextNodeWithEntities.ImmediateTextNodeWithEntities: 0x1042d7000>'
+                      Other, 0x144997500, {{0.0, 0.0}, {0.0, 0.0}}
+                        Other, 0x1449a89e0, {{0.0, -50.0}, {402.0, 182.0}}
+                          Other, 0x144930d90, {{0.0, -50.0}, {402.0, 168.0}}
+                          Other, 0x144957c10, {{0.0, -50.0}, {402.0, 182.0}}
+                      Other, 0x1449c67a0, {{16.0, 147.0}, {370.0, 312.0}}, label: '<PeerInfoScreen.PeerInfoScreenItemSectionContainerNode: 0x1042d4a00>'
+                        Other, 0x1449c6fe0, {{16.0, 147.0}, {370.0, 312.0}}, label: '<ASDisplayNode: 0x1042dae00>'
+                          Other, 0x1449f0e90, {{16.0, 147.0}, {370.0, 52.0}}, label: '<_TtC14PeerInfoScreenP33_BC2323CA1EBC95A01E74BAB2D9A162FA32PeerInfoScreenDisclosureItemNode: 0x1042db400>'
+                            Other, 0x14492cfb0, {{16.0, 147.0}, {370.0, 52.0}}, label: '<PeerInfoScreen.PeerInfoScreenSelectableBackgroundNode: 0x1042e0200>'
+                            Other, 0x1449c6380, {{16.0, 147.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1042e0e00>'
+                            Button, 0x14495f5d0, {{16.0, 147.0}, {370.0, 52.0}}, label: 'Notifications and Sounds'
+                            Other, 0x1449970e0, {{77.0, 163.0}, {191.0, 20.0}}, label: '<Display.ImmediateTextNode: 0x1042e2600>'
+                            Other, 0x1449610b0, {{352.0, 173.0}, {0.0, 0.0}}, label: '<TextNodeWithEntities.ImmediateTextNodeWithEntities: 0x1042e2000>'
+                          Other, 0x1449a18f0, {{16.0, 199.0}, {370.0, 52.0}}, label: '<_TtC14PeerInfoScreenP33_BC2323CA1EBC95A01E74BAB2D9A162FA32PeerInfoScreenDisclosureItemNode: 0x1042e4600>'
+                            Other, 0x1449b67f0, {{16.0, 198.7}, {370.0, 52.3}}, label: '<PeerInfoScreen.PeerInfoScreenSelectableBackgroundNode: 0x1042e4c00>'
+                            Other, 0x14499d930, {{16.0, 199.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1042e5800>'
+                            Button, 0x144958c90, {{16.0, 199.0}, {370.0, 52.0}}, label: 'Privacy and Security'
+                            Other, 0x1449a7d60, {{77.0, 215.0}, {156.0, 20.0}}, label: '<Display.ImmediateTextNode: 0x1042e7000>'
+                            Other, 0x1449b9550, {{352.0, 225.0}, {0.0, 0.0}}, label: '<TextNodeWithEntities.ImmediateTextNodeWithEntities: 0x1042e6a00>'
+                          Other, 0x1449b0550, {{16.0, 251.0}, {370.0, 52.0}}, label: '<_TtC14PeerInfoScreenP33_BC2323CA1EBC95A01E74BAB2D9A162FA32PeerInfoScreenDisclosureItemNode: 0x1042e8800>'
+                            Other, 0x1449cbdd0, {{16.0, 250.7}, {370.0, 52.3}}, label: '<PeerInfoScreen.PeerInfoScreenSelectableBackgroundNode: 0x1042e8e00>'
+                            Other, 0x1449a0c90, {{16.0, 251.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1042e9a00>'
+                            Button, 0x1449c14e0, {{16.0, 251.0}, {370.0, 52.0}}, label: 'Data and Storage'
+                            Other, 0x144993280, {{77.0, 267.0}, {133.0, 20.0}}, label: '<Display.ImmediateTextNode: 0x1042eb200>'
+                            Other, 0x1449a4990, {{352.0, 277.0}, {0.0, 0.0}}, label: '<TextNodeWithEntities.ImmediateTextNodeWithEntities: 0x1042eac00>'
+                          Other, 0x1449fd390, {{16.0, 303.0}, {370.0, 52.0}}, label: '<_TtC14PeerInfoScreenP33_BC2323CA1EBC95A01E74BAB2D9A162FA32PeerInfoScreenDisclosureItemNode: 0x1042f0800>'
+                            Other, 0x14495b490, {{16.0, 302.7}, {370.0, 52.3}}, label: '<PeerInfoScreen.PeerInfoScreenSelectableBackgroundNode: 0x1042f0e00>'
+                            Other, 0x1449a31b0, {{16.0, 303.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1042f1a00>'
+                            Button, 0x1449a8e00, {{16.0, 303.0}, {370.0, 52.0}}, label: 'Appearance'
+                            Other, 0x14499e590, {{77.0, 319.0}, {92.0, 20.0}}, label: '<Display.ImmediateTextNode: 0x1042f3200>'
+                            Other, 0x1449c2560, {{352.0, 329.0}, {0.0, 0.0}}, label: '<TextNodeWithEntities.ImmediateTextNodeWithEntities: 0x1042f2c00>'
+                          Other, 0x1449b9130, {{16.0, 355.0}, {370.0, 52.0}}, label: '<_TtC14PeerInfoScreenP33_BC2323CA1EBC95A01E74BAB2D9A162FA32PeerInfoScreenDisclosureItemNode: 0x10403da00>'
+                            Other, 0x1449c0300, {{16.0, 354.7}, {370.0, 52.3}}, label: '<PeerInfoScreen.PeerInfoScreenSelectableBackgroundNode: 0x1042f5e00>'
+                            Other, 0x14499ac90, {{16.0, 355.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1042f7e00>'
+                            Button, 0x1449b6c10, {{16.0, 355.0}, {370.0, 52.0}}, label: 'Power Saving', value: Off
+                            Other, 0x14499e170, {{77.0, 371.0}, {103.0, 20.0}}, label: '<Display.ImmediateTextNode: 0x1042f9600>'
+                            Other, 0x14495fe10, {{327.0, 371.0}, {25.0, 20.0}}, label: '<TextNodeWithEntities.ImmediateTextNodeWithEntities: 0x1042f9000>'
+                          Other, 0x1449a9640, {{16.0, 407.0}, {370.0, 52.0}}, label: '<_TtC14PeerInfoScreenP33_BC2323CA1EBC95A01E74BAB2D9A162FA32PeerInfoScreenDisclosureItemNode: 0x104026200>'
+                            Other, 0x144927cd0, {{16.0, 406.7}, {370.0, 52.3}}, label: '<PeerInfoScreen.PeerInfoScreenSelectableBackgroundNode: 0x1042fb600>'
+                            Other, 0x1449d6790, {{16.0, 407.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1042fc200>'
+                            Button, 0x144951d30, {{16.0, 407.0}, {370.0, 52.0}}, label: 'Language', value: Русский
+                            Other, 0x14492b6f0, {{77.0, 423.0}, {76.0, 20.0}}, label: '<Display.ImmediateTextNode: 0x1042fda00>'
+                            Other, 0x1449d6370, {{285.0, 423.0}, {67.0, 20.0}}, label: '<TextNodeWithEntities.ImmediateTextNodeWithEntities: 0x1042fd400>'
+                      Other, 0x1449c10c0, {{16.0, 483.0}, {370.0, 104.0}}, label: '<PeerInfoScreen.PeerInfoScreenItemSectionContainerNode: 0x1042fae00>'
+                        Other, 0x1449ae260, {{16.0, 483.0}, {370.0, 104.0}}, label: '<ASDisplayNode: 0x104302800>'
+                          Other, 0x1449a9a60, {{16.0, 483.0}, {370.0, 52.0}}, label: '<_TtC14PeerInfoScreenP33_BC2323CA1EBC95A01E74BAB2D9A162FA32PeerInfoScreenDisclosureItemNode: 0x104302e00>'
+                            Other, 0x14492e030, {{16.0, 483.0}, {370.0, 52.0}}, label: '<PeerInfoScreen.PeerInfoScreenSelectableBackgroundNode: 0x104303400>'
+                            Other, 0x1449c6bc0, {{16.0, 483.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104304000>'
+                            Button, 0x144948e60, {{16.0, 483.0}, {370.0, 52.0}}, label: 'Telegram Premium'
+                            Other, 0x1449c8fa0, {{77.0, 499.0}, {143.0, 20.0}}, label: '<Display.ImmediateTextNode: 0x104305800>'
+                            Other, 0x1449c81b0, {{352.0, 509.0}, {0.0, 0.0}}, label: '<TextNodeWithEntities.ImmediateTextNodeWithEntities: 0x104305200>'
+                          Other, 0x1449278b0, {{16.0, 535.0}, {370.0, 52.0}}, label: '<_TtC14PeerInfoScreenP33_BC2323CA1EBC95A01E74BAB2D9A162FA32PeerInfoScreenDisclosureItemNode: 0x104307800>'
+                            Other, 0x14afe7230, {{16.0, 534.7}, {370.0, 52.3}}, label: '<PeerInfoScreen.PeerInfoScreenSelectableBackgroundNode: 0x104307e00>'
+                            Other, 0x14af08800, {{16.0, 535.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104308a00>'
+                            Button, 0x14af4f320, {{16.0, 535.0}, {370.0, 52.0}}, label: 'Telegram Business'
+                            Other, 0x14afea3b0, {{77.0, 551.0}, {143.0, 20.0}}, label: '<Display.ImmediateTextNode: 0x10430a200>'
+                            Other, 0x14af10fe0, {{352.0, 561.0}, {0.0, 0.0}}, label: '<TextNodeWithEntities.ImmediateTextNodeWithEntities: 0x104309c00>'
+                      Other, 0x14afca100, {{16.0, 611.0}, {370.0, 156.0}}, label: '<PeerInfoScreen.PeerInfoScreenItemSectionContainerNode: 0x10430ba00>'
+                        Other, 0x14afcb2e0, {{16.0, 611.0}, {370.0, 156.0}}, label: '<ASDisplayNode: 0x10430d200>'
+                          Other, 0x14afccba0, {{16.0, 611.0}, {370.0, 52.0}}, label: '<_TtC14PeerInfoScreenP33_BC2323CA1EBC95A01E74BAB2D9A162FA32PeerInfoScreenDisclosureItemNode: 0x10430d800>'
+                            Other, 0x14af4ef00, {{16.0, 611.0}, {370.0, 52.0}}, label: '<PeerInfoScreen.PeerInfoScreenSelectableBackgroundNode: 0x10430de00>'
+                            Other, 0x14af29760, {{16.0, 611.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104311200>'
+                            Button, 0x14afc9620, {{16.0, 611.0}, {370.0, 52.0}}, label: 'Ask a Question'
+                            Other, 0x14af4be80, {{77.0, 627.0}, {115.0, 20.0}}, label: '<Display.ImmediateTextNode: 0x104312a00>'
+                            Other, 0x14afc8de0, {{352.0, 637.0}, {0.0, 0.0}}, label: '<TextNodeWithEntities.ImmediateTextNodeWithEntities: 0x104312400>'
+                          Other, 0x14af0fb40, {{16.0, 663.0}, {370.0, 52.0}}, label: '<_TtC14PeerInfoScreenP33_BC2323CA1EBC95A01E74BAB2D9A162FA32PeerInfoScreenDisclosureItemNode: 0x104314200>'
+                            Other, 0x14af965c0, {{16.0, 662.7}, {370.0, 52.3}}, label: '<PeerInfoScreen.PeerInfoScreenSelectableBackgroundNode: 0x104314800>'
+                            Other, 0x14af31300, {{16.0, 663.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104315400>'
+                            Button, 0x14af4cae0, {{16.0, 663.0}, {370.0, 52.0}}, label: 'Telegram FAQ'
+                            Other, 0x14af49480, {{77.0, 679.0}, {107.0, 20.0}}, label: '<Display.ImmediateTextNode: 0x104316c00>'
+                            Other, 0x14af8c190, {{352.0, 689.0}, {0.0, 0.0}}, label: '<TextNodeWithEntities.ImmediateTextNodeWithEntities: 0x104316600>'
+                          Other, 0x14afcf0c0, {{16.0, 715.0}, {370.0, 52.0}}, label: '<_TtC14PeerInfoScreenP33_BC2323CA1EBC95A01E74BAB2D9A162FA32PeerInfoScreenDisclosureItemNode: 0x104307000>'
+                            Other, 0x14afd0140, {{16.0, 714.7}, {370.0, 52.3}}, label: '<PeerInfoScreen.PeerInfoScreenSelectableBackgroundNode: 0x104319800>'
+                            Other, 0x14afe2d10, {{16.0, 715.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x10431a400>'
+                            Button, 0x14af8b950, {{16.0, 715.0}, {370.0, 52.0}}, label: 'Telegram Features'
+                            Other, 0x14af53c40, {{77.0, 731.0}, {142.0, 20.0}}, label: '<Display.ImmediateTextNode: 0x10431bc00>'
+                            Other, 0x14afe41b0, {{352.0, 741.0}, {0.0, 0.0}}, label: '<TextNodeWithEntities.ImmediateTextNodeWithEntities: 0x10431b600>'
+                      Other, 0x14af4e6c0, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                        Other, 0x14af53600, {{65.0, 868.0}, {272.0, 3.0}}
+                    Other, 0x14afb7160, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x14af82100, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x14afd22a0, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x14afbbb60, {{21.0, 791.0}, {360.0, 62.0}}
+                    Button, 0x14aff77b0, {{25.0, 795.0}, {95.0, 54.0}}, label: 'Contacts'
+                    Button, 0x14afca940, {{110.7, 795.0}, {95.0, 54.0}}, label: 'Calls'
+                    Button, 0x14afccfc0, {{196.3, 795.0}, {95.0, 54.0}}, label: 'Chats', value: 1 unread message
+                    Button, 0x14af31720, {{282.0, 795.0}, {95.0, 54.0}}, label: 'Settings', Selected
+              Other, 0x14cb1c3a0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0200>'
+              Other, 0x14cb1d380, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0800>'
+            Other, 0x14cbb8970, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x14cb7ab00, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x14cbe98b0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x14cbfcff0, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x14cb785a0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x14cbf8370, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x147df8f40, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x14ae0c330, pid: 90675, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x14af474c0, pid: 90675, label: 'Yoru'
+  }
+)

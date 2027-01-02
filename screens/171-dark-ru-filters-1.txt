@@ -1,0 +1,109 @@
+Optional(Attributes: Application, 0x1502613d0, pid: 90675, label: 'Yoru'
+Element subtree:
+ →Application, 0x1502613d0, pid: 90675, label: 'Yoru'
+    Window (Main), 0x150253540, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x150250a00, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x150237330, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x150210020, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x14cb35c40, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x150240a60, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x150252f20, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x1502501c0, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x150254c20, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x150251240, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x150212900, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x150213980, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x147d54db0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x147ddff40, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x147d84e70, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x147d505d0, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x147de0780, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x147d85290, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x147d78a70, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x147d55f90, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x147dd6400, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x147dd3f80, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x147d44df0, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x147d779f0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10419cc00>'
+                Other, 0x147d563b0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x147d6a980, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x147de7fb0, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x103f5a400>'
+                    Button, 0x147d5e3d0, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x147d6ddd0, {{163.0, 76.0}, {76.0, 20.0}}, label: 'Фильтры'
+                  Other, 0x147d7af90, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x103811000>'
+                    Other, 0x147de83d0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x147d6d2c0, {{0.0, 24.0}, {402.0, 76.3}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104a59800>'
+                        Other, 0x147dd3740, {{16.0, 48.0}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x104833200>'
+                        Button, 0x147d2e5d0, {{16.0, 48.3}, {370.0, 52.0}}, label: 'Включить фильтры', value: On
+                        Other, 0x147df3a10, {{32.0, 64.3}, {270.0, 22.0}}, label: '<Display.TextNode: 0x104c4ee00>'
+                      Other, 0x147dd5fe0, {{0.0, 100.3}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104d2b600>'
+                        Other, 0x147d7bbf0, {{16.0, 100.3}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104ce1c00>'
+                        Button, 0x147d72460, {{16.0, 100.3}, {370.0, 52.0}}, label: 'Фильтровать в чатах и группах', value: On
+                        Other, 0x147d6cea0, {{32.0, 116.3}, {270.0, 22.0}}, label: '<Display.TextNode: 0x10480be00>'
+                      Other, 0x147d7c850, {{0.0, 152.3}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104c9ee00>'
+                        Other, 0x147d403f0, {{16.0, 152.3}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104b7e000>'
+                        Button, 0x147d73360, {{16.0, 152.3}, {370.0, 52.0}}, label: 'Скрывать заблокированных', value: Off
+                        Other, 0x147d6b5e0, {{32.0, 168.3}, {270.0, 22.0}}, label: '<Display.TextNode: 0x104d67800>'
+                      Other, 0x147d7c010, {{0.0, 204.3}, {402.0, 74.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104b21200>'
+                        Other, 0x147dd9bc0, {{16.0, 204.3}, {370.0, 74.0}}, label: '<Display.ASImageNode: 0x104853800>'
+                        Button, 0x147d532f0, {{16.0, 204.3}, {370.0, 74.0}}, label: 'Не считать скрытые непрочитанными', value: Off
+                        Other, 0x147d87130, {{32.0, 220.3}, {270.0, 44.0}}, label: '<Display.TextNode: 0x104d1c400>'
+                      Other, 0x147ddfb20, {{0.0, 278.3}, {402.0, 46.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x104c68a00>'
+                        StaticText, 0x147d30620, {{16.0, 278.3}, {370.0, 46.0}}, label: 'В каналах фильтры работают всегда, когда включены.'
+                        Other, 0x147d5ba90, {{31.0, 285.3}, {274.0, 32.0}}, label: '<Display.TextNode: 0x104b87e00>'
+                      Other, 0x147d78e90, {{0.0, 324.3}, {402.0, 90.3}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104b2ec00>'
+                        Other, 0x147d7ef10, {{16.0, 340.3}, {370.0, 74.3}}, label: '<Display.ASImageNode: 0x104c7fc00>'
+                        Button, 0x147dce2c0, {{16.0, 340.7}, {370.0, 74.0}}, label: 'Скрывать сообщения о вступлении', value: Off
+                        Other, 0x147ddb8c0, {{32.0, 356.7}, {270.0, 44.0}}, label: '<Display.TextNode: 0x1049a3a00>'
+                      Other, 0x147da0c10, {{0.0, 414.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x104b19a00>'
+                        Other, 0x147d580d0, {{16.0, 414.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104ef4000>'
+                        Button, 0x147d83db0, {{16.0, 414.7}, {370.0, 52.0}}, label: 'Теневой бан', value: 0
+                        Other, 0x14cb4fc70, {{32.0, 430.7}, {100.0, 22.0}}, label: '<Display.TextNode: 0x104cec200>'
+                        Other, 0x14cbc0eb0, {{341.0, 430.7}, {11.0, 22.0}}, label: '<Display.TextNode: 0x104c81200>'
+                      Other, 0x14cbfb6f0, {{0.0, 466.7}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x104969c00>'
+                        StaticText, 0x14cbbeb90, {{16.0, 494.7}, {370.0, 29.0}}, label: 'ОБЩИЕ ФИЛЬТРЫ'
+                        Other, 0x14cb0b680, {{31.0, 501.7}, {117.0, 16.0}}, label: '<Display.TextNode: 0x10481ae00>'
+                        Other, 0x14cb0b260, {{371.0, 501.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x10481b400>'
+                      Other, 0x14cbbf7f0, {{0.0, 523.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x104a4a800>'
+                        Other, 0x14cb2fe60, {{16.0, 523.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104e0a000>'
+                        Button, 0x14cbf3b80, {{16.0, 523.7}, {370.0, 52.0}}, label: 'torches'
+                        Other, 0x150290480, {{32.0, 539.7}, {58.0, 22.0}}, label: '<Display.TextNode: 0x104c6d000>'
+                        Other, 0x150237730, {{352.0, 550.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x104b0e400>'
+                      Other, 0x1502522a0, {{0.0, 575.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListActionItemNode: 0x104c37e00>'
+                        Other, 0x15024f960, {{16.0, 575.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104e19200>'
+                        Button, 0x1502541c0, {{16.0, 575.7}, {370.0, 52.0}}, label: 'Добавить фильтр'
+                        Other, 0x15024f540, {{32.0, 591.7}, {138.0, 22.0}}, label: '<Display.TextNode: 0x104d01600>'
+                      Other, 0x1502526c0, {{0.0, 627.7}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x104ddc600>'
+                        StaticText, 0x150251e80, {{16.0, 655.7}, {370.0, 29.0}}, label: 'ПЕРЕНОС'
+                        Other, 0x150237b50, {{31.0, 662.7}, {63.0, 16.0}}, label: '<Display.TextNode: 0x104b7f400>'
+                        Other, 0x1502545e0, {{371.0, 662.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x104b7fa00>'
+                      Other, 0x150242c00, {{0.0, 684.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListActionItemNode: 0x104bf4800>'
+                        Other, 0x1502427e0, {{16.0, 684.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104c51000>'
+                        Button, 0x15023f0c0, {{16.0, 684.7}, {370.0, 52.0}}, label: 'Вставить из буфера'
+                        Other, 0x15023eca0, {{32.0, 700.7}, {159.0, 22.0}}, label: '<Display.TextNode: 0x104954600>'
+                      Other, 0x15023e880, {{0.0, 736.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListActionItemNode: 0x104b11200>'
+                        Other, 0x15023e460, {{16.0, 736.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104b98600>'
+                        Button, 0x15023e040, {{16.0, 736.7}, {370.0, 52.0}}, label: 'Скопировать все'
+                        Other, 0x15023dc20, {{32.0, 752.7}, {136.0, 22.0}}, label: '<Display.TextNode: 0x104c51c00>'
+                      Other, 0x15023d800, {{0.0, 788.7}, {402.0, 65.3}}, label: '<ItemListUI.ItemListTextItemNode: 0x104dbda00>'
+                        StaticText, 0x15023d3e0, {{16.0, 788.7}, {370.0, 30.0}}, label: 'Тот же формат, что в Yoru для ПК.'
+                        Other, 0x15023cfc0, {{31.0, 795.7}, {216.0, 16.0}}, label: '<Display.TextNode: 0x104dbe200>'
+                    Other, 0x15023cba0, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x104a01400>'
+                    Other, 0x15023c780, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x104e3f000>'
+              Other, 0x15023c360, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0200>'
+              Other, 0x15023bf40, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0800>'
+            Other, 0x15023bb20, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x15023b700, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x15023b2e0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x15028f370, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x15028f490, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x15028f5b0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x15028f6d0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x1502613d0, pid: 90675, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x150238c30, pid: 90675, label: 'Yoru'
+  }
+)

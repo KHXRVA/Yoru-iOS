@@ -1,0 +1,94 @@
+Optional(Attributes: Application, 0x164d5e070, pid: 90675, label: 'Yoru'
+Element subtree:
+ →Application, 0x164d5e070, pid: 90675, label: 'Yoru'
+    Window (Main), 0x164dc8f10, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x164da3c10, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x164d5dc00, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x164da4c90, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x164dc2150, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x164dbfd60, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x164d671e0, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x164da2fb0, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x164da4870, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x164da50b0, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x164d52370, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x164dc3f90, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x164d7ff80, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x164d49e40, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x164da37f0, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x164dbe950, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x164d57dd0, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x164dc10d0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x164d3b530, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x164d8d4b0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x164da6d90, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x164da6970, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x164da7b20, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x164dc3750, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10419cc00>'
+                Other, 0x164d8abc0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x164dca650, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x164d8b400, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x1039d0200>'
+                    Button, 0x164dc6480, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x164d81c60, {{171.0, 76.0}, {60.0, 20.0}}, label: 'Другое'
+                  Other, 0x164db8340, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x103e96800>'
+                    Other, 0x164dad790, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x164d80be0, {{0.0, 114.0}, {402.0, 53.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x104d2b600>'
+                        StaticText, 0x164dd8650, {{16.0, 138.0}, {370.0, 29.0}}, label: 'ПОДДЕРЖАТЬ РАЗРАБОТКУ'
+                        Other, 0x164d8dcf0, {{31.0, 145.0}, {179.0, 16.0}}, label: '<Display.TextNode: 0x104d71a00>'
+                        Other, 0x164dc9330, {{371.0, 145.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x104b80c00>'
+                      Other, 0x164d7fb60, {{0.0, 167.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x104c8fe00>'
+                        Other, 0x164d5d7e0, {{16.0, 167.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104bc6000>'
+                        Button, 0x164d51f50, {{16.0, 167.0}, {370.0, 52.0}}, label: 'Tron', value: TAMai…Tjduu
+                        Other, 0x164dc6060, {{75.0, 183.0}, {34.0, 22.0}}, label: '<Display.TextNode: 0x104b37200>'
+                        Other, 0x164d581f0, {{250.0, 183.0}, {102.0, 22.0}}, label: '<Display.TextNode: 0x104e3f000>'
+                      Other, 0x164d81840, {{0.0, 219.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x103b84400>'
+                        Other, 0x164dc1910, {{16.0, 219.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103ebba00>'
+                        Button, 0x164da9040, {{16.0, 219.0}, {370.0, 52.0}}, label: 'Bitcoin', value: 1G7tk…KvJEZ
+                        Other, 0x164d5b550, {{75.0, 235.0}, {53.0, 22.0}}, label: '<Display.TextNode: 0x103fc8000>'
+                        Other, 0x164dc3330, {{248.0, 235.0}, {104.0, 22.0}}, label: '<Display.TextNode: 0x103811000>'
+                      Other, 0x164d50cb0, {{0.0, 271.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x103cd4600>'
+                        Other, 0x164d8d8d0, {{16.0, 271.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103fa5e00>'
+                        Button, 0x164d67a20, {{16.0, 271.0}, {370.0, 52.0}}, label: 'Litecoin', value: LXHGt…Tr2k5
+                        Other, 0x164d42860, {{75.0, 287.0}, {60.0, 22.0}}, label: '<Display.TextNode: 0x103bc0e00>'
+                        Other, 0x164dbf190, {{245.0, 287.0}, {107.0, 22.0}}, label: '<Display.TextNode: 0x103f7d800>'
+                      Other, 0x164dc14f0, {{0.0, 323.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListActionItemNode: 0x103cc8600>'
+                        Other, 0x164dbf940, {{16.0, 323.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103b92400>'
+                        Button, 0x164d81000, {{16.0, 323.0}, {370.0, 52.0}}, label: 'Получить значок'
+                        Other, 0x164d803a0, {{32.0, 339.0}, {136.0, 22.0}}, label: '<Display.TextNode: 0x1038f6000>'
+                      Other, 0x164d5fab0, {{0.0, 375.0}, {402.0, 62.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x103c35200>'
+                        StaticText, 0x164dc5c40, {{16.0, 375.0}, {370.0, 62.0}}, label: 'Поддержавшие получают значок Yoru рядом с именем в профиле. Его видят все, у кого стоит Yoru. После перевода пришлите боту скриншот.'
+                        Other, 0x164da54d0, {{31.0, 382.0}, {333.0, 48.0}}, label: '<Display.TextNode: 0x103c35a00>'
+                      Other, 0x164da6550, {{0.0, 437.0}, {402.0, 68.3}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x103e4d000>'
+                        Other, 0x164da6130, {{16.0, 453.0}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x103ba6e00>'
+                        Button, 0x164da5d10, {{16.0, 453.3}, {370.0, 52.0}}, label: 'Связаться', value: @YoruHelp_bot
+                        Other, 0x164da58f0, {{32.0, 469.3}, {82.0, 22.0}}, label: '<Display.TextNode: 0x103f61000>'
+                        Other, 0x164d8cc70, {{233.0, 469.3}, {119.0, 22.0}}, label: '<Display.TextNode: 0x103ec3000>'
+                      Other, 0x164d5f690, {{0.0, 505.3}, {402.0, 87.3}}, label: '<ItemListUI.ItemListActionItemNode: 0x103b86200>'
+                        Other, 0x164d512f0, {{16.0, 540.3}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x103a52600>'
+                        Button, 0x164dc47d0, {{16.0, 540.7}, {370.0, 52.0}}, label: 'Сбросить настройки Yoru'
+                        Other, 0x164d55cb0, {{32.0, 556.7}, {205.0, 22.0}}, label: '<Display.TextNode: 0x103fb1400>'
+                      Other, 0x164dc2f10, {{0.0, 592.7}, {402.0, 46.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x103eb7600>'
+                        StaticText, 0x164d58c50, {{16.0, 592.7}, {370.0, 46.0}}, label: 'Фильтры, исключённые чаты, плагины и сохранённые сообщения останутся.'
+                        Other, 0x164d807c0, {{31.0, 599.7}, {256.0, 32.0}}, label: '<Display.TextNode: 0x103edd000>'
+                      Other, 0x164d39570, {{0.0, 638.7}, {402.0, 81.7}}, label: '<ItemListUI.ItemListTextItemNode: 0x103cdce00>'
+                        StaticText, 0x164d7f740, {{16.0, 655.0}, {370.0, 30.0}}, label: 'Версия 13.5.2 (10000)'
+                        Other, 0x164d81420, {{31.0, 662.0}, {138.0, 16.0}}, label: '<Display.TextNode: 0x103cdd600>'
+                    Other, 0x164d8d090, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x103bc7a00>'
+                    Other, 0x164dbe530, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x103dd6a00>'
+              Other, 0x164dbed70, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0200>'
+              Other, 0x164ddab10, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0800>'
+            Other, 0x164ddac30, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x164ddad50, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x164ddae70, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x164ddaf90, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x164ddb0b0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x164ddb1d0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x164ddb2f0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x164d5e070, pid: 90675, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x160ddde50, pid: 90675, label: 'Yoru'
+  }
+)

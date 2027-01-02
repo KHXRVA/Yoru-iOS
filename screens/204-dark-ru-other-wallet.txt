@@ -1,0 +1,64 @@
+Optional(Attributes: Application, 0x160dbc090, pid: 90675, label: 'Yoru'
+Element subtree:
+ →Application, 0x160dbc090, pid: 90675, label: 'Yoru'
+    Window (Main), 0x160dd4550, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x160da1b50, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x160dd34d0, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x160da3410, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x160dd6230, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x160da2390, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x160ddfaf0, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x160dd6a70, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x160d797e0, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x160d303d0, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x160d92430, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x160db4320, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x160d61ae0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x160d899e0, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x160d633a0, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x160d533b0, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x160d915e0, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x160d78960, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x160db2e80, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x160d616c0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x160db1e00, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x160db8f60, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x160d2ffb0, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x160d9e470, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10419cc00>'
+              Other, 0x160d9da30, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationOverlayContainer: 0x103f92200>'
+                Other, 0x160d420d0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x160db2a60, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x160d8fd70, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x160daff70, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x160db36c0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x160d905b0, {{0.0, 0.0}, {402.0, 874.0}}
+                        ScrollView, 0x160d62f80, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x160dc1a20, {{6.0, 398.0}, {390.0, 470.0}}
+                            Other, 0x160d93da0, {{6.0, 398.0}, {390.0, 470.0}}
+                              Other, 0x160d9b110, {{6.0, 398.0}, {390.0, 470.0}}
+                          Other, 0x160d9e890, {{6.0, 398.0}, {390.0, 470.0}}
+                            Other, 0x160d90190, {{6.0, 398.0}, {390.0, 470.0}}
+                              Other, 0x160dbbc10, {{6.0, 398.0}, {390.0, 470.0}}
+                                Other, 0x160d41cb0, {{6.0, 398.0}, {390.0, 470.0}}
+                                  Button, 0x160db0390, {{22.0, 414.0}, {44.0, 44.0}}, label: 'Close'
+                                  Other, 0x160dbc870, {{183.0, 425.5}, {36.0, 21.0}}
+                                    StaticText, 0x160d891a0, {{183.0, 425.5}, {36.0, 21.0}}, label: 'Tron'
+                                  StaticText, 0x160d88d80, {{59.0, 743.0}, {284.0, 20.0}}, label: 'TAMaimjaJ2zCqCwhcCjxF6vqQ71PrTjduu'
+                                  Button, 0x160d88960, {{36.0, 786.0}, {330.0, 52.0}}, label: 'Скопировать адрес'
+              Other, 0x160d92850, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0200>'
+              Other, 0x160d867e0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0800>'
+            Other, 0x160db0ff0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x160db07b0, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x15e5ccba0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x15e5c6370, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x15e5c7c10, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x15e5e5520, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x160d91a00, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x160dbc090, pid: 90675, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x160dd0e40, pid: 90675, label: 'Yoru'
+  }
+)

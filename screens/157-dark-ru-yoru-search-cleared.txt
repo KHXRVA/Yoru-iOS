@@ -1,0 +1,217 @@
+Optional(Attributes: Application, 0x14af52a80, pid: 90675, label: 'Yoru'
+Element subtree:
+ →Application, 0x14af52a80, pid: 90675, label: 'Yoru'
+    Window (Main), 0x14af27d30, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x14af54ac0, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x14af07a80, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x14af2b9c0, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x14af41e20, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x14af54280, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x14af55b40, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x14af56380, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x14aeddc40, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x14ae65940, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x14ae2b610, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x14ae348a0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x14ae32fe0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x14aec94e0, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x14aea43a0, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x14ae31f60, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x14aeb6850, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x14ae983b0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x14ae2dce0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x14ae29930, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x14ae6c0d0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x14ae7e200, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x14ae33400, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x14ae79430, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10419cc00>'
+                Other, 0x14aede060, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x14ae306a0, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x14ae65520, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x103b75800>'
+                    Button, 0x14ae644a0, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x14aeeeab0, {{182.0, 76.0}, {37.0, 20.0}}, label: 'Yoru'
+                  Other, 0x14ae33820, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x10478a800>'
+                    Other, 0x14ae2d8c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x14ae6c910, {{0.0, 114.0}, {402.0, 76.3}}, label: '<ItemListUI.ItemListSingleLineInputItemNode: 0x10440ba00>'
+                        Other, 0x14ae2d080, {{16.0, 138.0}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x104751400>'
+                        TextField, 0x14ae1c070, {{32.0, 138.3}, {306.0, 50.0}}, label: 'Поиск по настройкам', placeholderValue: 'Поиск по настройкам', Keyboard Focused
+                        Other, 0x14aed1990, {{32.0, 164.3}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1045d3600>'
+                        Other, 0x14aedf500, {{338.0, 164.3}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103afd800>'
+                      Other, 0x14ae65100, {{0.0, 190.3}, {402.0, 87.3}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x10440b000>'
+                        Other, 0x14aec7870, {{16.0, 225.3}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x104340800>'
+                        Button, 0x14ae33c40, {{16.0, 225.7}, {370.0, 52.0}}, label: 'Режим призрака', value: Off
+                        Other, 0x14aef1010, {{32.0, 241.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x1046ee600>'
+                      Other, 0x14ae64ce0, {{0.0, 277.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103d8a000>'
+                        Other, 0x14ae925a0, {{16.0, 277.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103ccee00>'
+                        Button, 0x14ae770e0, {{16.0, 277.7}, {370.0, 52.0}}, label: 'Режим стримера', value: Off
+                        Other, 0x14aef28c0, {{32.0, 293.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103a11400>'
+                      Other, 0x14aeb3b80, {{0.0, 329.7}, {402.0, 46.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x104c30e00>'
+                        StaticText, 0x14ae51cb0, {{16.0, 329.7}, {370.0, 46.0}}, label: 'Yoru не видно на скриншотах, записи и трансляции экрана.'
+                        Other, 0x14ae51dd0, {{31.0, 336.7}, {328.0, 32.0}}, label: '<Display.TextNode: 0x104c31600>'
+                      Other, 0x14ae51ef0, {{0.0, 375.7}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x103dc4a00>'
+                        StaticText, 0x14ae52010, {{16.0, 403.7}, {370.0, 29.0}}, label: 'ПРИВАТНОСТЬ И СООБЩЕНИЯ'
+                        Other, 0x14ae52130, {{31.0, 410.7}, {201.0, 16.0}}, label: '<Display.TextNode: 0x103eb5e00>'
+                        Other, 0x14ae52250, {{371.0, 410.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103d74600>'
+                      Other, 0x14ae52370, {{0.0, 432.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x103cc5c00>'
+                        Other, 0x14ae52490, {{16.0, 432.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103d09000>'
+                        Button, 0x14ae525b0, {{16.0, 432.7}, {370.0, 52.0}}, label: 'Настройки призрака'
+                        Other, 0x14ae526d0, {{75.0, 448.7}, {167.0, 22.0}}, label: '<Display.TextNode: 0x103954600>'
+                        Other, 0x14ae527f0, {{352.0, 459.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103bcbc00>'
+                      Other, 0x14ae52910, {{0.0, 484.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x103c2de00>'
+                        Other, 0x14ae52a30, {{16.0, 484.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1039b6e00>'
+                        Button, 0x14ae52b50, {{16.0, 484.7}, {370.0, 52.0}}, label: 'Удалённые и правки'
+                        Other, 0x14ae52c70, {{75.0, 500.7}, {164.0, 22.0}}, label: '<Display.TextNode: 0x103cd6400>'
+                        Other, 0x14ae52d90, {{352.0, 511.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103931400>'
+                      Other, 0x14ae52eb0, {{0.0, 536.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x104ef2c00>'
+                        Other, 0x14ae52fd0, {{16.0, 536.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104a8d600>'
+                        Button, 0x14ae530f0, {{16.0, 536.7}, {370.0, 52.0}}, label: 'Синхронизация', value: Выкл.
+                        Other, 0x14ae53210, {{75.0, 552.7}, {126.0, 22.0}}, label: '<Display.TextNode: 0x104a8ee00>'
+                        Other, 0x14ae53330, {{306.0, 552.7}, {46.0, 22.0}}, label: '<Display.TextNode: 0x104ef4c00>'
+                      Other, 0x14ae53450, {{0.0, 588.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x104949400>'
+                        Other, 0x14ae53570, {{16.0, 588.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104ddd800>'
+                        Button, 0x14ae53690, {{16.0, 588.7}, {370.0, 52.0}}, label: 'Фильтры'
+                        Other, 0x14ae537b0, {{75.0, 604.7}, {71.0, 22.0}}, label: '<Display.TextNode: 0x1049f9400>'
+                        Other, 0x14ae538d0, {{352.0, 615.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x104dd9e00>'
+                      Other, 0x14ae539f0, {{0.0, 640.7}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x15f028000>'
+                        StaticText, 0x14ae53b10, {{16.0, 668.7}, {370.0, 29.0}}, label: 'ПРИЛОЖЕНИЕ'
+                        Other, 0x14ae53c30, {{31.0, 675.7}, {95.0, 16.0}}, label: '<Display.TextNode: 0x15f028800>'
+                        Other, 0x14ae53d50, {{371.0, 675.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1046fb600>'
+                      Other, 0x14ae53e70, {{0.0, 697.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x1046fc200>'
+                        Other, 0x14ae53f90, {{16.0, 697.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x15f02e600>'
+                        Button, 0x14ae540b0, {{16.0, 697.7}, {370.0, 52.0}}, label: 'Уведомления', value: Yoru Push
+                        Other, 0x14ae541d0, {{75.0, 713.7}, {108.0, 22.0}}, label: '<Display.TextNode: 0x104263e00>'
+                        Other, 0x14ae542f0, {{275.0, 713.7}, {77.0, 22.0}}, label: '<Display.TextNode: 0x104264a00>'
+                      Other, 0x14ae54410, {{0.0, 749.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x15f01fc00>'
+                        Other, 0x14ae54530, {{16.0, 749.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x15f021000>'
+                        Button, 0x14ae54650, {{16.0, 749.7}, {370.0, 52.0}}, label: 'Чаты'
+                        Other, 0x14ae54770, {{75.0, 765.7}, {41.0, 22.0}}, label: '<Display.TextNode: 0x15f022800>'
+                        Other, 0x14ae54890, {{352.0, 776.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x15f0a4000>'
+                      Other, 0x14ae549b0, {{0.0, 801.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x10478ae00>'
+                        Other, 0x14ae54ad0, {{16.0, 801.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1046a6200>'
+                        Button, 0x14ae54bf0, {{16.0, 801.7}, {370.0, 52.0}}, label: 'Отправка'
+                        Other, 0x14ae54d10, {{75.0, 817.7}, {77.0, 22.0}}, label: '<Display.TextNode: 0x1042b0000>'
+                        Other, 0x14ae54e30, {{352.0, 828.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1042bd600>'
+                      Other, 0x14ae54f50, {{0.0, 853.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x1041f0600>'
+                        Other, 0x14ae55070, {{16.0, 853.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104752a00>'
+                        Button, 0x14ae55190, {{16.0, 853.7}, {370.0, 52.0}}, label: 'Фото, видео и звонки'
+                        Other, 0x14ae552b0, {{75.0, 869.7}, {172.0, 22.0}}, label: '<Display.TextNode: 0x10420f800>'
+                        Other, 0x14ae553d0, {{352.0, 880.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x104266a00>'
+                      Other, 0x14ae554f0, {{0.0, 905.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x104400800>'
+                        Other, 0x14ae55610, {{16.0, 905.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1046f4600>'
+                        Other, 0x14ae55730, {{75.0, 921.7}, {148.0, 22.0}}, label: '<Display.TextNode: 0x1046f5e00>'
+                        Other, 0x14ae55850, {{352.0, 932.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1046f6a00>'
+                      Other, 0x14ae55970, {{0.0, 905.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x104400800>'
+                        Other, 0x14ae55a90, {{16.0, 905.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1046f4600>'
+                        Other, 0x14ae55bb0, {{75.0, 921.7}, {148.0, 22.0}}, label: '<Display.TextNode: 0x1046f5e00>'
+                        Other, 0x14ae55cd0, {{352.0, 932.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1046f6a00>'
+                      Other, 0x14ae55df0, {{0.0, 957.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x104ef7000>'
+                        Other, 0x14ae55f10, {{16.0, 957.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104f08e00>'
+                        Other, 0x14ae56030, {{75.0, 973.7}, {192.0, 22.0}}, label: '<Display.TextNode: 0x104f0a600>'
+                        Other, 0x14af42660, {{352.0, 984.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x104f0b200>'
+                      Other, 0x14af2d680, {{0.0, 1009.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x103a8da00>'
+                        Other, 0x1449fd390, {{16.0, 1009.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103b60400>'
+                        Other, 0x1449b63d0, {{75.0, 1025.7}, {136.0, 22.0}}, label: '<Display.TextNode: 0x10384a800>'
+                        Other, 0x1449bba70, {{352.0, 1036.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103d38e00>'
+                      Other, 0x1449f0e90, {{0.0, 1061.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x103ef2a00>'
+                        Other, 0x1449d5b30, {{16.0, 1061.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103d73600>'
+                        Other, 0x1449da2f0, {{75.0, 1077.7}, {197.0, 22.0}}, label: '<Display.TextNode: 0x103ee6c00>'
+                        Other, 0x14495f5d0, {{352.0, 1088.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103ee7800>'
+                      Other, 0x1449b9130, {{0.0, 1113.7}, {402.0, 87.3}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x15f0a6400>'
+                        Other, 0x144925b70, {{16.0, 1148.7}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x15f0a7800>'
+                        Other, 0x1449b6c10, {{75.0, 1165.0}, {70.0, 22.0}}, label: '<Display.TextNode: 0x15f035c00>'
+                        Other, 0x14cb121c0, {{352.0, 1176.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x15f036800>'
+                      Other, 0x14cbe06c0, {{0.0, 1201.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x1043f6e00>'
+                        Other, 0x14cbdfa60, {{16.0, 1201.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104232200>'
+                        Other, 0x14cbfbb10, {{75.0, 1217.0}, {58.0, 22.0}}, label: '<Display.TextNode: 0x1040d1e00>'
+                        Other, 0x14cb0c2e0, {{352.0, 1228.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x104749e00>'
+                      Other, 0x14cbd5330, {{0.0, 1253.0}, {402.0, 122.7}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x104f15600>'
+                        Other, 0x14cbe9c90, {{16.0, 1288.0}, {370.0, 52.7}}, label: '<Display.ASImageNode: 0x104f16a00>'
+                        Other, 0x14cbe85d0, {{75.0, 1304.3}, {87.0, 22.0}}, label: '<Display.TextNode: 0x104f18200>'
+                        Other, 0x14cbdf640, {{261.0, 1304.3}, {91.0, 22.0}}, label: '<Display.TextNode: 0x104f18e00>'
+                    Other, 0x14cb2fe60, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x1047a4600>'
+                    Other, 0x14cb13a60, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x10478f400>'
+              Other, 0x14cbf3340, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0200>'
+            Other, 0x14cbf5c30, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x14cb09580, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x14cbdfe80, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x14cb08d40, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x14cb0c700, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x14cb0bec0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x14cb9f5d0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x14cbba610, {{0.0, 539.0}, {402.0, 335.0}}
+          Other, 0x14cbf4cb0, {{0.0, 539.0}, {402.0, 335.0}}, identifier: 'inputView'
+    Window, 0x14cb4fc70, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x14cbea0b0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x14cbea8f0, {{0.0, 539.0}, {402.0, 335.0}}
+          Other, 0x14cbf5810, {{0.0, 539.0}, {402.0, 44.0}}, identifier: 'SystemInputAssistantView'
+            Other, 0x14cb30ee0, {{0.0, 539.0}, {402.0, 44.0}}
+              Other, 0x14cbf0800, {{0.0, 539.0}, {402.0, 44.0}}, identifier: 'CenterPageView'
+                Other, 0x14cb62980, {{0.0, -61.0}, {402.0, 1244.0}}
+                  ScrollView, 0x14cbba1f0, {{0.0, 539.0}, {402.0, 44.0}}
+                Other, 0x14cbf2f20, {{0.0, 539.0}, {402.0, 44.0}}
+                  Other, 0x14cb0b260, {{0.0, 539.0}, {402.0, 44.0}}, label: 'Typing Predictions'
+                    Other, 0x14cb09160, {{0.0, 539.0}, {402.0, 44.0}}
+                      Other, 0x14cb2fa40, {{0.0, 539.0}, {402.0, 44.0}}
+                        Other, 0x14cb39a00, {{0.0, 539.0}, {134.0, 44.0}}
+                        Other, 0x14cb0b680, {{134.0, 539.0}, {134.0, 44.0}}
+                        Other, 0x14cbbdb10, {{268.0, 539.0}, {134.0, 44.0}}
+          Other, 0x14cb7db10, {{0.0, 539.0}, {402.0, 335.0}}
+            Other, 0x14cb13220, {{0.0, 539.0}, {402.0, 335.0}}
+              Other, 0x14cbf6890, {{0.0, 539.0}, {402.0, 335.0}}
+          Other, 0x14cbf6cb0, {{0.0, 583.0}, {402.0, 233.0}}
+            Keyboard, 0x14cb15140, {{0.0, 583.0}, {402.0, 233.0}}
+              Other, 0x14cbf3760, {{0.0, 583.0}, {402.0, 233.0}}
+                Other, 0x14cb2f620, {{0.0, 583.0}, {402.0, 233.0}}, identifier: 'UIKeyboardLayoutStar Preview'
+                  Key, 0x14cbbe770, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x14cb15980, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x14cb2ede0, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x14cbf74f0, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x14cbbefb0, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x14cb0baa0, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x14cbc28d0, {{4.7, 590.0}, {39.3, 54.0}}, label: 'q'
+                  Key, 0x14cbc3950, {{44.0, 590.0}, {39.7, 54.0}}, label: 'w'
+                  Key, 0x14cb44460, {{83.7, 590.0}, {39.3, 54.0}}, label: 'e'
+                  Key, 0x14cbc12d0, {{123.0, 590.0}, {39.7, 54.0}}, label: 'r'
+                  Key, 0x14cb353e0, {{162.7, 590.0}, {39.3, 54.0}}, label: 't'
+                  Key, 0x14cbbd6f0, {{202.0, 590.0}, {39.7, 54.0}}, label: 'y'
+                  Key, 0x14cba06b0, {{241.7, 590.0}, {39.3, 54.0}}, label: 'u'
+                  Key, 0x14cba07d0, {{281.0, 590.0}, {39.7, 54.0}}, label: 'i'
+                  Key, 0x14cba08f0, {{320.7, 590.0}, {39.3, 54.0}}, label: 'o'
+                  Key, 0x14cba0a10, {{360.0, 590.0}, {39.7, 54.0}}, label: 'p'
+                  Key, 0x14cba0b30, {{24.3, 644.0}, {39.3, 54.0}}, label: 'a'
+                  Key, 0x14cba0c50, {{63.7, 644.0}, {39.7, 54.0}}, label: 's'
+                  Key, 0x14cba0d70, {{103.3, 644.0}, {39.3, 54.0}}, label: 'd'
+                  Key, 0x14cba0e90, {{142.7, 644.0}, {39.7, 54.0}}, label: 'f'
+                  Key, 0x14cba0fb0, {{182.3, 644.0}, {39.3, 54.0}}, label: 'g'
+                  Key, 0x14cba10d0, {{221.7, 644.0}, {39.7, 54.0}}, label: 'h'
+                  Key, 0x14cba11f0, {{261.3, 644.0}, {39.3, 54.0}}, label: 'j'
+                  Key, 0x14cba1310, {{300.7, 644.0}, {39.7, 54.0}}, label: 'k'
+                  Key, 0x14cba1430, {{340.3, 644.0}, {39.3, 54.0}}, label: 'l'
+                  Button, 0x14cba1550, {{4.7, 698.0}, {51.3, 54.0}}, identifier: 'shift', label: 'shift'
+                  Key, 0x14cba1670, {{63.7, 698.0}, {39.7, 54.0}}, label: 'z'
+                  Key, 0x14cba18e0, {{103.3, 698.0}, {39.3, 54.0}}, label: 'x'
+                  Key, 0x14cba1a00, {{142.7, 698.0}, {39.7, 54.0}}, label: 'c'
+                  Key, 0x14cba1b20, {{182.3, 698.0}, {39.3, 54.0}}, label: 'v'
+                  Key, 0x14cba1c40, {{221.7, 698.0}, {39.7, 54.0}}, label: 'b'
+                  Key, 0x14cba1d60, {{261.3, 698.0}, {39.3, 54.0}}, label: 'n'
+                  Key, 0x14cba1e80, {{300.7, 698.0}, {39.7, 54.0}}, label: 'm'
+                  Key, 0x14cba1fa0, {{348.0, 698.0}, {51.7, 54.0}}, identifier: 'delete', label: 'delete'
+                  Key, 0x14cba20c0, {{4.7, 752.0}, {98.7, 54.0}}, identifier: 'more', label: 'numbers'
+                  Key, 0x14cba21e0, {{103.3, 752.0}, {197.3, 54.0}}, identifier: 'space', label: ' '
+                  Button, 0x14cba2300, {{300.7, 752.0}, {99.0, 54.0}}, identifier: 'Return', label: 'return'
+          Other, 0x14cba2620, {{0.0, 583.0}, {402.0, 291.0}}
+            Button, 0x14cba2740, {{8.5, 805.7}, {68.1, 68.7}}, label: 'Emoji'
+              StaticText, 0x14cba2860, {{8.5, 805.7}, {0.0, 0.0}}
+            Button, 0x14cba2980, {{325.4, 805.4}, {68.1, 68.7}}, identifier: 'dictation', label: 'Dictate'
+              StaticText, 0x14cba2aa0, {{325.4, 805.4}, {0.0, 0.0}}
+            Button, 0x14cba2bc0, {{325.4, 805.4}, {68.1, 68.7}}, identifier: 'dictation', label: 'Dictate'
+              StaticText, 0x14cba2ce0, {{325.4, 805.4}, {0.0, 0.0}}
+      Other, 0x14cba2e00, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0800>'
+Path to element:
+ →Application, 0x14af52a80, pid: 90675, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x14ae197b0, pid: 90675, label: 'Yoru'
+  }
+)

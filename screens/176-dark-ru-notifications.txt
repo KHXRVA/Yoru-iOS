@@ -1,0 +1,88 @@
+Optional(Attributes: Application, 0x14ae9bcd0, pid: 90675, label: 'Yoru'
+Element subtree:
+ →Application, 0x14ae9bcd0, pid: 90675, label: 'Yoru'
+    Window (Main), 0x14ae31b40, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x14ae2a9b0, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x14ae32fe0, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x14ae09ac0, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x14af4f380, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x14af0f720, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x14af2e600, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x14afcbb20, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x14af814a0, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x14afeb010, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x14af8a070, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x14afe5650, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x14afb76b0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x14afe41b0, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x14ae5c700, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x15029b3f0, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x14ae88d40, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x14aea5c60, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x14aea73a0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x14ae2add0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x14ae66180, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x14ae31300, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x14ae34480, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x14ae2c840, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10419cc00>'
+                Other, 0x14ae2a590, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x14ae65940, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x14ae60700, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x103e7d000>'
+                    Button, 0x14ae2e100, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x14ae2a170, {{144.0, 76.0}, {113.0, 20.0}}, label: 'Уведомления'
+                  Other, 0x14ae7dde0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x103dea000>'
+                    Other, 0x14ae0a610, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x14ae28ad0, {{0.0, 114.0}, {402.0, 53.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x1044df400>'
+                        StaticText, 0x14ae33400, {{16.0, 138.0}, {370.0, 29.0}}, label: 'КАК ПРИХОДЯТ УВЕДОМЛЕНИЯ'
+                        Other, 0x14ae36ad0, {{31.0, 145.0}, {207.0, 16.0}}, label: '<Display.TextNode: 0x10400f600>'
+                        Other, 0x14ae5d360, {{371.0, 145.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x10424ae00>'
+                      Other, 0x14ae29930, {{0.0, 167.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x104428800>'
+                        Other, 0x14aede480, {{16.0, 167.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x10472d600>'
+                        Button, 0x14ae64ce0, {{16.0, 167.0}, {370.0, 52.0}}, label: 'Способ', value: Через Yoru Push
+                        Other, 0x14aeee470, {{32.0, 183.0}, {61.0, 22.0}}, label: '<Display.TextNode: 0x1045e6800>'
+                        Other, 0x14ae27630, {{222.0, 183.0}, {130.0, 22.0}}, label: '<Display.TextNode: 0x104657000>'
+                      Other, 0x15029e9a0, {{0.0, 219.0}, {402.0, 62.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x1041bf200>'
+                        StaticText, 0x15029f5e0, {{16.0, 219.0}, {370.0, 62.0}}, label: 'Уведомления приходят, даже когда Yoru закрыто. Их показывает маленькая страница-помощник Yoru Push на экране «Домой». Нужна iOS 16.4 или новее.'
+                        Other, 0x1502a3030, {{31.0, 226.0}, {336.0, 48.0}}, label: '<Display.TextNode: 0x104521000>'
+                      Other, 0x1502a20a0, {{0.0, 281.0}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x1047ace00>'
+                        StaticText, 0x15029df00, {{16.0, 309.0}, {370.0, 29.0}}, label: 'YORU PUSH'
+                        Other, 0x15029e320, {{31.0, 316.0}, {75.0, 16.0}}, label: '<Display.TextNode: 0x10448f800>'
+                        Other, 0x1502a2c10, {{371.0, 316.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1043a2400>'
+                      Other, 0x150295c40, {{0.0, 338.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListActionItemNode: 0x1047d4800>'
+                        Other, 0x1502a24c0, {{16.0, 338.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104539000>'
+                        Button, 0x150297030, {{16.0, 338.0}, {370.0, 52.0}}, label: 'Подключить'
+                        Other, 0x15029f9c0, {{32.0, 354.0}, {99.0, 22.0}}, label: '<Display.TextNode: 0x104634200>'
+                      Other, 0x1502a37a0, {{0.0, 390.0}, {402.0, 78.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x10446a800>'
+                        StaticText, 0x1502a38c0, {{16.0, 390.0}, {370.0, 78.0}}, label: 'Откроется Safari. Добавьте страницу на экран «Домой», откройте её оттуда и разрешите уведомления. Она вернёт вас сюда. Пока помощник не подключён, Yoru держит связь само.'
+                        Other, 0x1502a3b50, {{31.0, 397.0}, {334.0, 64.0}}, label: '<Display.TextNode: 0x104366000>'
+                      Other, 0x1502a3c70, {{0.0, 468.0}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x1042a5000>'
+                        StaticText, 0x1502a3d90, {{16.0, 496.0}, {370.0, 29.0}}, label: 'ВИД'
+                        Other, 0x1502a3eb0, {{31.0, 503.0}, {28.0, 16.0}}, label: '<Display.TextNode: 0x1042a3800>'
+                        Other, 0x1502a3fd0, {{371.0, 503.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x10404f000>'
+                      Other, 0x1502a40f0, {{0.0, 525.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1045b3000>'
+                        Other, 0x1502a4210, {{16.0, 525.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x10436ac00>'
+                        Button, 0x1502a4330, {{16.0, 525.0}, {370.0, 52.0}}, label: 'Не писать имя аккаунта', value: Off
+                        Other, 0x1502a4450, {{32.0, 541.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x104497200>'
+                      Other, 0x1502a4570, {{0.0, 577.0}, {402.0, 87.3}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104760400>'
+                        Other, 0x1502a4690, {{16.0, 577.0}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x10437a200>'
+                        Button, 0x1502a47b0, {{16.0, 577.0}, {370.0, 52.0}}, label: 'Скрыть счётчик на иконке', value: Off
+                        Other, 0x1502a48d0, {{32.0, 593.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x104263800>'
+                    Other, 0x1502a49f0, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x103ebba00>'
+                    Other, 0x1502a4b10, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x103d3c200>'
+              Other, 0x1502a4c30, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0200>'
+              Other, 0x1502a4d50, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0800>'
+            Other, 0x1502a4e70, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1502a4f90, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x1502a50b0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1502a51d0, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x1502a52f0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1502a5410, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1502a5530, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x14ae9bcd0, pid: 90675, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x1449b2e00, pid: 90675, label: 'Yoru'
+  }
+)

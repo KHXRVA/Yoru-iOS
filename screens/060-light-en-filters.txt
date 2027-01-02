@@ -1,0 +1,110 @@
+Optional(Attributes: Application, 0x1051bb920, pid: 17929, label: 'Yoru'
+Element subtree:
+ →Application, 0x1051bb920, pid: 17929, label: 'Yoru'
+    Window (Main), 0x108c18e60, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x108c12720, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x108cda0e0, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x108c9c230, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x108c404c0, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x108c37760, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x108cc79b0, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x108c18620, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x108caac70, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x108c9b7d0, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x108cdecb0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x108c216a0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x108cfd450, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x108cc1cd0, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x108ccaf50, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x108c8cf70, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x108c10200, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x108c6dd30, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x108c35440, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x108ce09b0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x108c1f180, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x108c70eb0, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x108c716f0, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x108cac310, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10415f800>'
+                Other, 0x108c1af80, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x108c0d4a0, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x108c7db50, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x103b99000>'
+                    Button, 0x108ce3130, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x108c62bd0, {{176.0, 76.0}, {50.0, 20.0}}, label: 'Filters'
+                  Other, 0x108cbaeb0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x1039e1a00>'
+                    Other, 0x108cb9e30, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x108c1d280, {{0.0, 114.0}, {402.0, 76.3}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1044f8800>'
+                        Other, 0x108c65930, {{16.0, 138.0}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x1043b8a00>'
+                        Button, 0x108ce11f0, {{16.0, 138.3}, {370.0, 52.0}}, label: 'Enable Filters', value: Off
+                        Other, 0x108c7ebd0, {{32.0, 154.3}, {270.0, 22.0}}, label: '<Display.TextNode: 0x104666e00>'
+                      Other, 0x108cfab10, {{0.0, 190.3}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104430c00>'
+                        Other, 0x108ca4650, {{0.0, 190.3}, {402.0, 51.7}}, label: '<ASDisplayNode: 0x1040d1600>'
+                        Other, 0x108cc7170, {{16.0, 190.3}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1042f2200>'
+                        Button, 0x108cd8820, {{16.0, 190.3}, {370.0, 52.0}}, label: 'Filter in Chats and Groups', value: Off, Disabled
+                        Other, 0x108c1f9c0, {{308.0, 202.3}, {63.0, 28.0}}, label: '<ASDisplayNode: 0x10418f800>'
+                        Other, 0x108cd5ac0, {{32.0, 206.3}, {270.0, 22.0}}, label: '<Display.TextNode: 0x10401b400>'
+                      Other, 0x108c24640, {{0.0, 242.3}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1046a2000>'
+                        Other, 0x108c994d0, {{0.0, 242.3}, {402.0, 51.7}}, label: '<ASDisplayNode: 0x104448200>'
+                        Other, 0x108c1a100, {{16.0, 242.3}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x10423ee00>'
+                        Button, 0x108cc4610, {{16.0, 242.3}, {370.0, 52.0}}, label: 'Hide Blocked Users', value: Off, Disabled
+                        Other, 0x108c648b0, {{308.0, 254.3}, {63.0, 28.0}}, label: '<ASDisplayNode: 0x1046ae600>'
+                        Other, 0x108cc3590, {{32.0, 258.3}, {270.0, 22.0}}, label: '<Display.TextNode: 0x1045bd000>'
+                      Other, 0x108c67c50, {{0.0, 294.3}, {402.0, 74.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104389400>'
+                        Other, 0x108cd6300, {{0.0, 294.3}, {402.0, 73.7}}, label: '<ASDisplayNode: 0x104575600>'
+                        Other, 0x108c0cc60, {{16.0, 294.3}, {370.0, 74.0}}, label: '<Display.ASImageNode: 0x10459c800>'
+                        Button, 0x108cacb50, {{16.0, 294.3}, {370.0, 74.0}}, label: 'Leave Hidden Messages Out of Unread', value: Off, Disabled
+                        Other, 0x108c1bbe0, {{32.0, 310.3}, {270.0, 44.0}}, label: '<Display.TextNode: 0x10456f400>'
+                        Other, 0x108cc8e50, {{308.0, 317.3}, {63.0, 28.0}}, label: '<ASDisplayNode: 0x1043f7000>'
+                      Other, 0x108c3fc80, {{0.0, 368.3}, {402.0, 30.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x104468e00>'
+                        StaticText, 0x108ce81d0, {{16.0, 368.3}, {370.0, 30.0}}, label: 'In channels filters always work while enabled.'
+                        Other, 0x108c47050, {{31.0, 375.3}, {274.0, 16.0}}, label: '<Display.TextNode: 0x1044c2800>'
+                      Other, 0x108cc2d50, {{0.0, 398.3}, {402.0, 68.3}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1044c9c00>'
+                        Other, 0x108cd39c0, {{16.0, 414.3}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x1042fe400>'
+                        Button, 0x108cdf4f0, {{16.0, 414.7}, {370.0, 52.0}}, label: 'Hide Join Messages', value: Off
+                        Other, 0x108c41f80, {{32.0, 430.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x1045ad800>'
+                      Other, 0x108cdff50, {{0.0, 466.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x1044fb000>'
+                        Other, 0x108ca72b0, {{16.0, 466.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x10453a200>'
+                        Button, 0x108cdab40, {{16.0, 466.7}, {370.0, 52.0}}, label: 'Shadow Ban', value: 0
+                        Other, 0x108c61b50, {{32.0, 482.7}, {95.0, 22.0}}, label: '<Display.TextNode: 0x10441de00>'
+                        Other, 0x108cd4a40, {{341.0, 482.7}, {11.0, 22.0}}, label: '<Display.TextNode: 0x1043bee00>'
+                      Other, 0x108c28c60, {{0.0, 518.7}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x104411400>'
+                        StaticText, 0x108cd6b40, {{16.0, 546.7}, {370.0, 29.0}}, label: 'SHARED FILTERS'
+                        Other, 0x108c32d40, {{31.0, 553.7}, {105.0, 16.0}}, label: '<Display.TextNode: 0x10442f600>'
+                        Other, 0x108c17de0, {{371.0, 553.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x10442fc00>'
+                      Other, 0x108cbf6f0, {{0.0, 575.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListActionItemNode: 0x104236a00>'
+                        Other, 0x108c9a970, {{16.0, 575.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104217000>'
+                        Button, 0x108cc3dd0, {{16.0, 575.7}, {370.0, 52.0}}, label: 'Add Filter'
+                        Other, 0x108ce28f0, {{32.0, 591.7}, {73.0, 22.0}}, label: '<Display.TextNode: 0x10421da00>'
+                      Other, 0x108cfc7f0, {{0.0, 627.7}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x104265e00>'
+                        StaticText, 0x108ce8a10, {{16.0, 655.7}, {370.0, 29.0}}, label: 'TRANSFER'
+                        Other, 0x108cddc30, {{31.0, 662.7}, {67.0, 16.0}}, label: '<Display.TextNode: 0x104529c00>'
+                        Other, 0x108c139c0, {{371.0, 662.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x10452a200>'
+                      Other, 0x108c30600, {{0.0, 684.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListActionItemNode: 0x104594e00>'
+                        Other, 0x108c62390, {{16.0, 684.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1043bda00>'
+                        Button, 0x108cde470, {{16.0, 684.7}, {370.0, 52.0}}, label: 'Paste from Clipboard'
+                        Other, 0x108c294a0, {{32.0, 700.7}, {161.0, 22.0}}, label: '<Display.TextNode: 0x104552400>'
+                      Other, 0x108cd5280, {{0.0, 736.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListActionItemNode: 0x1045df600>'
+                        Other, 0x108cc9ed0, {{16.0, 736.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1042d1c00>'
+                        Button, 0x108ccbbb0, {{16.0, 736.7}, {370.0, 52.0}}, label: 'Copy All'
+                        Other, 0x108c10a40, {{32.0, 752.7}, {63.0, 22.0}}, label: '<Display.TextNode: 0x10403c600>'
+                      Other, 0x108cd7380, {{0.0, 788.7}, {402.0, 65.3}}, label: '<ItemListUI.ItemListTextItemNode: 0x1042eb000>'
+                        StaticText, 0x108c0e940, {{16.0, 788.7}, {370.0, 30.0}}, label: 'The same format as in Yoru for desktop.'
+                        Other, 0x108c9af90, {{31.0, 795.7}, {242.0, 16.0}}, label: '<Display.TextNode: 0x104375200>'
+                    Other, 0x108ca6010, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x103ba1200>'
+                    Other, 0x108c64070, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x103847a00>'
+              Other, 0x1051cd490, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040ada00>'
+              Other, 0x1051ff2d0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040d2200>'
+            Other, 0x10519b210, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x105189190, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x1051f9d50, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x105152130, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x1051f9930, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10519a190, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x105186010, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x1051bb920, pid: 17929, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x108c20200, pid: 17929, label: 'Yoru'
+  }
+)

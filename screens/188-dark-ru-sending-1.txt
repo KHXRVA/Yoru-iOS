@@ -1,0 +1,130 @@
+Optional(Attributes: Application, 0x1502bad70, pid: 90675, label: 'Yoru'
+Element subtree:
+ →Application, 0x1502bad70, pid: 90675, label: 'Yoru'
+    Window (Main), 0x1502bb190, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x150219220, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x1502522a0, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x150288ad0, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x15029df00, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x150280270, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x1502814b0, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x1502d9a10, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x1502d7ed0, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x1502da250, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x1502da670, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1502dbb10, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1502d9e30, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1502daa90, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x1502d91d0, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x1502e0dd0, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x1502e0ef0, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x1502e1010, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x1502e1130, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x1502e1250, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x1502e1370, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x1502e1490, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x1502e15b0, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x1502e16d0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10419cc00>'
+                Other, 0x1502e17f0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1502e1910, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x1502e1a30, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x104ad7200>'
+                    Button, 0x1502e1b50, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x1502e1c70, {{161.0, 76.0}, {80.0, 20.0}}, label: 'Отправка'
+                  Other, 0x1502e1d90, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x104d90a00>'
+                    Other, 0x1502e1eb0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1502e1fd0, {{0.0, -247.3}, {402.0, 53.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x103de9e00>'
+                        Other, 0x1502e20f0, {{31.0, -216.3}, {221.0, 16.0}}, label: '<Display.TextNode: 0x1039cd800>'
+                        Other, 0x1502e2210, {{371.0, -216.3}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1038f3a00>'
+                      Other, 0x1502e2330, {{0.0, -194.3}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103b00000>'
+                        Other, 0x1502e2450, {{16.0, -194.3}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103ac9200>'
+                        Other, 0x1502e2570, {{32.0, -178.3}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103bcf800>'
+                      Other, 0x1502e2690, {{0.0, -142.3}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1039bea00>'
+                        Other, 0x1502e27b0, {{16.0, -142.3}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103fc8000>'
+                        Other, 0x1502e28d0, {{32.0, -126.3}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103b05e00>'
+                      Other, 0x1502e29f0, {{0.0, -90.3}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103e1c800>'
+                        Other, 0x1502e2b10, {{16.0, -90.3}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103e2a600>'
+                        Other, 0x1502e2c30, {{32.0, -74.3}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103fa5e00>'
+                      Other, 0x1502e2d50, {{0.0, -90.3}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103e1c800>'
+                        Other, 0x1502e2e70, {{16.0, -90.3}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103e2a600>'
+                        Other, 0x1502e2f90, {{32.0, -74.3}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103fa5e00>'
+                      Other, 0x1502e30b0, {{0.0, -38.3}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103f1b600>'
+                        Other, 0x1502e31d0, {{16.0, -38.3}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103b74e00>'
+                        Button, 0x1502e32f0, {{16.0, -38.3}, {370.0, 52.0}}, label: 'Кружки', value: Off
+                        Other, 0x1502e3410, {{32.0, -22.3}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103f5a400>'
+                      Other, 0x1502e3530, {{0.0, 13.7}, {402.0, 46.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x103e4ca00>'
+                        StaticText, 0x1502e3650, {{16.0, 13.7}, {370.0, 46.0}}, label: 'Голосовые и кружки сначала откроются для прослушивания.'
+                        Other, 0x1502e3770, {{31.0, 20.7}, {281.0, 32.0}}, label: '<Display.TextNode: 0x103e4d200>'
+                      Other, 0x1502e3890, {{0.0, 59.7}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x103c35200>'
+                        StaticText, 0x1502e39b0, {{16.0, 87.7}, {370.0, 29.0}}, label: 'ПЕРЕСЫЛКА'
+                        Other, 0x1502e3ad0, {{31.0, 94.7}, {81.0, 16.0}}, label: '<Display.TextNode: 0x103f67800>'
+                        Other, 0x1502e3bf0, {{371.0, 94.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103f67e00>'
+                      Other, 0x1502e3d10, {{0.0, 116.7}, {402.0, 74.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103f61600>'
+                        Other, 0x1502e3e30, {{16.0, 116.7}, {370.0, 74.0}}, label: '<Display.ASImageNode: 0x103ec3000>'
+                        Button, 0x1502e3f50, {{16.0, 116.7}, {370.0, 74.0}}, label: 'Пересылать и сохранять из защищённых чатов', value: On
+                        Other, 0x1502e4070, {{32.0, 132.7}, {270.0, 44.0}}, label: '<Display.TextNode: 0x103d06000>'
+                      Other, 0x1502e4190, {{0.0, 190.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103ba7400>'
+                        Other, 0x1502e42b0, {{16.0, 190.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103b86200>'
+                        Button, 0x1502e43d0, {{16.0, 190.7}, {370.0, 52.0}}, label: 'Скрывать ответы при пересылке', value: Off
+                        Other, 0x1502e44f0, {{32.0, 206.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103fcf600>'
+                      Other, 0x1502e4610, {{0.0, 242.7}, {402.0, 46.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x103f30000>'
+                        StaticText, 0x1502e4730, {{16.0, 242.7}, {370.0, 46.0}}, label: 'Из защищённых чатов сообщения уходят копией. Фото и файлы для этого должны быть загружены.'
+                        Other, 0x1502e4850, {{31.0, 249.7}, {317.0, 32.0}}, label: '<Display.TextNode: 0x103edd000>'
+                      Other, 0x1502e4970, {{0.0, 288.7}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x103f5e400>'
+                        StaticText, 0x1502e4a90, {{16.0, 316.7}, {370.0, 29.0}}, label: 'ПОЛЕ ВВОДА'
+                        Other, 0x1502e4bb0, {{31.0, 323.7}, {86.0, 16.0}}, label: '<Display.TextNode: 0x103cdce00>'
+                        Other, 0x1502e4cd0, {{371.0, 323.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103cdd400>'
+                      Other, 0x1502e4df0, {{0.0, 345.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103f8f000>'
+                        Other, 0x1502e4f10, {{16.0, 345.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103fa6e00>'
+                        Button, 0x1502e5030, {{16.0, 345.7}, {370.0, 52.0}}, label: 'Отправлять кнопкой «Ввод»', value: Off
+                        Other, 0x1502e5150, {{32.0, 361.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103fbb400>'
+                      Other, 0x1502e5270, {{0.0, 397.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103ee3600>'
+                        Other, 0x1502e5390, {{16.0, 397.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103ee4a00>'
+                        Button, 0x1502e54b0, {{16.0, 397.7}, {370.0, 52.0}}, label: 'Кнопка записи голосового', value: On
+                        Other, 0x1502e55d0, {{32.0, 413.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103fa9400>'
+                      Other, 0x1502e56f0, {{0.0, 449.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103fab200>'
+                        Other, 0x1502e5810, {{16.0, 449.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103f79400>'
+                        Button, 0x1502e5930, {{16.0, 449.7}, {370.0, 52.0}}, label: 'Выбор, от чьего имени писать', value: On
+                        Other, 0x1502e5a50, {{32.0, 465.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103f7ac00>'
+                      Other, 0x1502e5b70, {{0.0, 501.7}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x103f98200>'
+                        StaticText, 0x1502e5c90, {{16.0, 529.7}, {370.0, 29.0}}, label: 'СКРЫТЬ КНОПКИ У ПОЛЯ ВВОДА'
+                        Other, 0x1502e5db0, {{31.0, 536.7}, {216.0, 16.0}}, label: '<Display.TextNode: 0x103f99000>'
+                        Other, 0x1502e5ed0, {{371.0, 536.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103f99600>'
+                      Other, 0x1502e5ff0, {{0.0, 558.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103f9a200>'
+                        Other, 0x1502e6110, {{16.0, 558.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103f9bc00>'
+                        Button, 0x1502e6230, {{16.0, 558.7}, {370.0, 52.0}}, label: 'Диктовку', value: Off
+                        Other, 0x1502e6350, {{32.0, 574.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103f9d400>'
+                      Other, 0x1502e6470, {{0.0, 610.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103f9f200>'
+                        Other, 0x1502e6590, {{16.0, 610.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103fa0600>'
+                        Button, 0x1502e66b0, {{16.0, 610.7}, {370.0, 52.0}}, label: 'Подарок', value: Off
+                        Other, 0x1502e67d0, {{32.0, 626.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103fc2400>'
+                      Other, 0x1502e68f0, {{0.0, 662.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103fc4200>'
+                        Other, 0x1502e6a10, {{16.0, 662.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103fc5600>'
+                        Button, 0x1502e6b30, {{16.0, 662.7}, {370.0, 52.0}}, label: 'Команды бота', value: Off
+                        Other, 0x1502e6c50, {{32.0, 678.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103fdee00>'
+                      Other, 0x1502e6d70, {{0.0, 714.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103fe0c00>'
+                        Other, 0x164d1eb20, {{16.0, 714.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103fe2000>'
+                        Button, 0x164d1ec40, {{16.0, 714.7}, {370.0, 52.0}}, label: 'Автоудаление', value: Off
+                        Other, 0x164d1ed60, {{32.0, 730.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103fe3800>'
+                      Other, 0x164d1ee80, {{0.0, 766.7}, {402.0, 87.3}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103fe5600>'
+                        Other, 0x164d1efa0, {{16.0, 766.7}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x103fe6a00>'
+                        Button, 0x164d1f0c0, {{16.0, 766.7}, {370.0, 52.0}}, label: 'ИИ-редактор', value: Off
+                        Other, 0x164d1f1e0, {{32.0, 782.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103fe8200>'
+                    Other, 0x164d1f300, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x104c4ee00>'
+                    Other, 0x164d1f420, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x10481c000>'
+              Other, 0x164d1f540, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0200>'
+              Other, 0x164d1f660, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0800>'
+            Other, 0x164d1f780, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x164d1f8a0, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x164d1f9c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x164d1fae0, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x164d1fc00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x164d1fd20, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x164d1fe40, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x1502bad70, pid: 90675, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x1502dfab0, pid: 90675, label: 'Yoru'
+  }
+)

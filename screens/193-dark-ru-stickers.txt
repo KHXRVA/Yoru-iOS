@@ -1,0 +1,92 @@
+Optional(Attributes: Application, 0x15e52c1b0, pid: 90675, label: 'Yoru'
+Element subtree:
+ →Application, 0x15e52c1b0, pid: 90675, label: 'Yoru'
+    Window (Main), 0x14ae64ce0, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x14ae88d40, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x14aea73a0, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x14ae36ad0, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x14aed1990, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x14aeb7850, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x14ae3b280, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x14ae6bcb0, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x14ae1a980, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x15e574470, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x15e574050, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x15e573c30, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x15e551240, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x15e555510, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x15e5548b0, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x15e564d80, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x15e551a80, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x15e51e9f0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x15e554cd0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x15e5257e0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x15e5522c0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x15e555930, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x15e5280d0, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x15e568360, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10419cc00>'
+                Other, 0x15e542b30, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x15e552f20, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x15e550e20, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x104d1d400>'
+                    Button, 0x15e525c00, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x15e567f40, {{123.0, 76.0}, {155.0, 20.0}}, label: 'Стикеры и эмодзи'
+                  Other, 0x15e566a60, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x104a13e00>'
+                    Other, 0x15e5526e0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x15e566e80, {{0.0, 114.0}, {402.0, 53.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x1039bea00>'
+                        StaticText, 0x15e554490, {{16.0, 138.0}, {370.0, 29.0}}, label: 'РАЗМЕР СТИКЕРОВ'
+                        Other, 0x15e531010, {{31.0, 145.0}, {126.0, 16.0}}, label: '<Display.TextNode: 0x1038f3a00>'
+                        Other, 0x15e574890, {{371.0, 145.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103e96800>'
+                      Other, 0x15e5676c0, {{0.0, 167.0}, {402.0, 88.0}}, label: '<SGItemListUI.SliderPercentageItemNode: 0x103b04600>'
+                        Other, 0x15e5750d0, {{16.0, 167.0}, {370.0, 88.0}}, label: '<Display.ASImageNode: 0x103b49600>'
+                        Other, 0x15e574cb0, {{16.0, 167.0}, {370.0, 88.0}}, label: 'Slider', value: 100%
+                        Other, 0x15e524460, {{180.0, 178.0}, {42.0, 19.0}}, label: '<Display.ImmediateTextNode: 0x103bcf800>'
+                        Other, 0x15e522650, {{34.0, 182.0}, {21.0, 15.0}}, label: 'Minimum: 0%'
+                        Other, 0x15e555d50, {{333.0, 182.0}, {35.0, 15.0}}, label: 'Maximum: 100%'
+                        Other, 0x15e551660, {{34.0, 203.0}, {334.0, 44.0}}
+                          Image, 0x15e568780, {{341.0, 205.0}, {40.0, 40.0}}
+                      Other, 0x15e5550f0, {{0.0, 255.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103b05e00>'
+                        Other, 0x15e5672a0, {{16.0, 255.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103cd4600>'
+                        Button, 0x15e5284f0, {{16.0, 255.0}, {370.0, 52.0}}, label: 'Время на стикерах', value: On
+                        Other, 0x15e551ea0, {{32.0, 271.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103e1c800>'
+                      Other, 0x15e575af0, {{0.0, 307.0}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x103b74000>'
+                        StaticText, 0x15e575c10, {{16.0, 335.0}, {370.0, 29.0}}, label: 'ПАНЕЛЬ СТИКЕРОВ'
+                        Other, 0x15e575d30, {{31.0, 342.0}, {127.0, 16.0}}, label: '<Display.TextNode: 0x103bc0e00>'
+                        Other, 0x15e575e50, {{371.0, 342.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1039d0200>'
+                      Other, 0x15e575f70, {{0.0, 364.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103da8600>'
+                        Other, 0x15e576090, {{16.0, 364.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103f5a400>'
+                        Button, 0x15e5761b0, {{16.0, 364.0}, {370.0, 52.0}}, label: 'Только свои стикеры и эмодзи', value: Off
+                        Other, 0x15e5762d0, {{32.0, 380.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103cc8600>'
+                      Other, 0x15e5763f0, {{0.0, 416.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103c13200>'
+                        Other, 0x15e576510, {{16.0, 416.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103e4ca00>'
+                        Button, 0x15e576630, {{16.0, 416.0}, {370.0, 52.0}}, label: 'Больше недавних стикеров', value: Off
+                        Other, 0x15e576750, {{32.0, 432.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103f67800>'
+                      Other, 0x15e576870, {{0.0, 468.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103f7a000>'
+                        Other, 0x15e576990, {{16.0, 468.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103ec3000>'
+                        Button, 0x15e576ab0, {{16.0, 468.0}, {370.0, 52.0}}, label: 'Открывать сразу эмодзи', value: Off
+                        Other, 0x15e576bd0, {{32.0, 484.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103c1e600>'
+                      Other, 0x15e576cf0, {{0.0, 520.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103f7f600>'
+                        Other, 0x15e576e10, {{16.0, 520.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103b86200>'
+                        Button, 0x15e576f30, {{16.0, 520.0}, {370.0, 52.0}}, label: 'Обычные эмодзи перед премиум', value: Off
+                        Other, 0x15e577050, {{32.0, 536.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103fcf600>'
+                      Other, 0x15e577170, {{0.0, 572.0}, {402.0, 81.3}}, label: '<ItemListUI.ItemListTextItemNode: 0x103f7ae00>'
+                        StaticText, 0x15e577290, {{16.0, 572.0}, {370.0, 46.0}}, label: 'Популярные наборы, которые вы не добавляли, не показываются.'
+                        Other, 0x15e5773b0, {{31.0, 579.0}, {323.0, 32.0}}, label: '<Display.TextNode: 0x103ee4e00>'
+                    Other, 0x15e5774d0, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x103811000>'
+                    Other, 0x15e5775f0, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x103ac9200>'
+              Other, 0x15e577710, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0200>'
+              Other, 0x15e577830, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0800>'
+            Other, 0x15e577950, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x15e577a70, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x15e577b90, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x15e577cb0, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x15e577dd0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x15e577ef0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x15e556810, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x15e52c1b0, pid: 90675, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x160d3aba0, pid: 90675, label: 'Yoru'
+  }
+)

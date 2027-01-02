@@ -1,0 +1,59 @@
+Optional(Attributes: Application, 0x150210060, pid: 90675, label: 'Yoru'
+Element subtree:
+ →Application, 0x150210060, pid: 90675, label: 'Yoru'
+    Window (Main), 0x14cb35c40, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x150240a60, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x147d72460, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x150213980, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x150212900, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x147d7c850, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x147d403f0, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x147d6cea0, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x147d6b5e0, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x147d73360, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x147dd6400, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x147dd3f80, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x147de0780, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x147d563b0, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x147d7ef10, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x147dd9bc0, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x147d7c010, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x147d87130, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x147d532f0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x147d5ba90, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x147ddfb20, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x147d78e90, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x147d30620, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x147d505d0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10419cc00>'
+              Other, 0x147de7fb0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationOverlayContainer: 0x1041bf200>'
+                Other, 0x147d5e3d0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x147ddb8c0, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x147d6ddd0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x147d7af90, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x147dce2c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x147de83d0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x147d6d2c0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x147dd3740, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x147d2e5d0, {{51.0, 390.3}, {300.0, 147.0}}
+                              Other, 0x147df3a10, {{51.0, 390.3}, {300.0, 147.0}}
+                                Other, 0x147d580d0, {{51.0, 390.3}, {300.0, 147.0}}
+                                  StaticText, 0x147d84e70, {{81.0, 412.3}, {240.0, 40.0}}, label: 'Это не ключ синхронизации Yoru или он от другого аккаунта.'
+                                  Button, 0x147da0c10, {{67.0, 473.3}, {268.0, 48.0}}, label: 'OK'
+                              Other, 0x147d83db0, {{51.0, 390.3}, {300.0, 147.0}}
+              Other, 0x147d6a980, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0200>'
+              Other, 0x147d55f90, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0800>'
+            Other, 0x147d54db0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x147d779f0, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x147dd5fe0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x147ddff40, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x147d85290, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x147d44df0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x147d78a70, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x150210060, pid: 90675, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x14d445490, pid: 90675, label: 'Yoru'
+  }
+)

@@ -1,0 +1,141 @@
+Optional(Attributes: Application, 0x13d722320, pid: 17929, label: 'Yoru'
+Element subtree:
+ →Application, 0x13d722320, pid: 17929, label: 'Yoru'
+    Window (Main), 0x12ef3c9c0, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x12efb0330, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x12efb2a20, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x12effa170, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x12efa60c0, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x12efc4a60, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x12efadb20, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x12efd69f0, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x12ef26e30, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x10899ddf0, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x108987350, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x108957220, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1089f5f20, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10891c180, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x10894cb00, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x1089162e0, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x108996c20, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x108999140, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x108910170, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x108915ec0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x108939d60, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x108933e80, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x1089ad360, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x108965aa0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10415f800>'
+                Other, 0x10893c240, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1089b4560, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x1089388c0, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x103284800>'
+                    Button, 0x1089bf220, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x11486a410, {{152.0, 76.0}, {97.0, 20.0}}, label: 'Appearance'
+                  Other, 0x114869bd0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x1032fba00>'
+                    Other, 0x114868f70, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x114869ff0, {{0.0, 114.0}, {402.0, 53.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x104430c00>'
+                        StaticText, 0x11486b8b0, {{16.0, 138.0}, {370.0, 29.0}}, label: 'COLOR THEME'
+                        Other, 0x11486a830, {{31.0, 145.0}, {93.0, 16.0}}, label: '<Display.TextNode: 0x1042ebe00>'
+                        Other, 0x11486b070, {{371.0, 145.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1041cdc00>'
+                      Other, 0x114867070, {{0.0, 361.3}, {402.0, 133.0}}, label: '<ThemeCarouselItem.ThemeCarouselThemeItemNode: 0x1034c7400>'
+                        Other, 0x114868310, {{0.0, 359.3}, {402.0, 133.0}}
+                          Other, 0x11486c0f0, {{28.0, 372.3}, {90.0, 120.0}}, label: '<_TtC17ThemeCarouselItemP33_BE8BE72A9CAF14E0130DF7FCF4C45D5730ThemeCarouselThemeItemIconNode: 0x10443b000>'
+                            Other, 0x1148697b0, {{28.0, 372.3}, {90.0, 120.0}}, label: '<ASDisplayNode: 0x10462c400>'
+                            Other, 0x114868730, {{28.0, 372.3}, {90.0, 120.0}}, label: '<ASDisplayNode: 0x1046e4000>'
+                              Other, 0x11486cd50, {{28.0, 372.3}, {0.0, 0.0}}, label: '<Display.TransformImageNode: 0x1045b5600>'
+                              Other, 0x114869390, {{28.0, 372.3}, {0.0, 0.0}}, label: '<ShimmerEffect.StickerShimmerEffectNode: 0x104771c00>'
+                                Other, 0x11486ac50, {{28.0, 372.3}, {0.0, 0.0}}, label: '<ASDisplayNode: 0x104781c00>'
+                                Other, 0x114866c50, {{28.0, 372.3}, {0.0, 0.0}}, label: '<Display.ASImageNode: 0x1046d8e00>'
+                              Other, 0x1148678b0, {{28.0, 450.3}, {90.0, 30.0}}, label: '<Display.TextNode: 0x1046f9600>'
+                            Button, 0x12d46c7a0, {{28.0, 372.3}, {90.0, 120.0}}, label: '<Display.AccessibilityAreaNode: 0x104727000>', Selected
+                          Other, 0x12d452560, {{118.0, 372.3}, {90.0, 120.0}}, label: '<_TtC17ThemeCarouselItemP33_BE8BE72A9CAF14E0130DF7FCF4C45D5730ThemeCarouselThemeItemIconNode: 0x103628e00>'
+                            Other, 0x12d45dbd0, {{118.0, 372.3}, {90.0, 120.0}}, label: '<ASDisplayNode: 0x103370800>'
+                            Other, 0x12d452980, {{118.0, 372.3}, {90.0, 120.0}}, label: '<ASDisplayNode: 0x103780c00>'
+                              Other, 0x12d45f920, {{118.0, 372.3}, {0.0, 0.0}}, label: '<Display.TransformImageNode: 0x1034ca600>'
+                              Other, 0x12d45e830, {{118.0, 372.3}, {0.0, 0.0}}, label: '<ShimmerEffect.StickerShimmerEffectNode: 0x1032ee200>'
+                                Other, 0x12d458550, {{118.0, 372.3}, {0.0, 0.0}}, label: '<ASDisplayNode: 0x10360aa00>'
+                                Other, 0x12d450da0, {{118.0, 372.3}, {0.0, 0.0}}, label: '<Display.ASImageNode: 0x161255200>'
+                            Button, 0x12d456410, {{118.0, 372.3}, {90.0, 120.0}}, label: '🏠 Theme'
+                        Other, 0x12d45d390, {{0.0, 361.3}, {402.0, 133.0}}, label: '<ASDisplayNode: 0x1037be800>'
+                          Other, 0x12d454240, {{16.0, 361.3}, {370.0, 133.0}}, label: '<Display.ASImageNode: 0x103728200>'
+                      Other, 0x12d450560, {{0.0, 494.3}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x1044a2000>'
+                        Other, 0x12d44f900, {{16.0, 494.3}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104708800>'
+                        Button, 0x12d44f0c0, {{16.0, 494.3}, {370.0, 52.0}}, label: 'Your Color'
+                        Other, 0x12d44eca0, {{332.0, 508.3}, {24.0, 24.0}}, label: '<Display.ASImageNode: 0x1044c9c00>'
+                        Other, 0x12d45d7b0, {{32.0, 510.3}, {80.0, 22.0}}, label: '<Display.TextNode: 0x10423c600>'
+                        Other, 0x12d450980, {{352.0, 521.3}, {0.0, 0.0}}, label: '<Display.TextNode: 0x10438f000>'
+                      Other, 0x12d453a00, {{0.0, 546.3}, {402.0, 87.3}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x10453c600>'
+                        Other, 0x12d453e20, {{16.0, 581.3}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x1046b9a00>'
+                        Button, 0x12d458bf0, {{16.0, 581.7}, {370.0, 52.0}}, label: 'Message Bubbles', value: Off
+                        Other, 0x12d455820, {{32.0, 597.7}, {290.0, 22.0}}, label: '<Display.TextNode: 0x1045eda00>'
+                      Other, 0x147d37df0, {{0.0, 633.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1045ad800>'
+                        Other, 0x114625b10, {{16.0, 633.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1044fb000>'
+                        Button, 0x1146290e0, {{16.0, 633.7}, {370.0, 52.0}}, label: 'Night Mode', value: Off
+                        Other, 0x11465d220, {{32.0, 649.7}, {290.0, 22.0}}, label: '<Display.TextNode: 0x10418f200>'
+                      Other, 0x1146215d0, {{0.0, 685.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x1046f2a00>'
+                        Other, 0x114629920, {{16.0, 685.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x10442f600>'
+                        Button, 0x11464cb00, {{16.0, 685.7}, {370.0, 52.0}}, label: 'Auto-Night Theme', value: System
+                        Other, 0x11464eee0, {{32.0, 701.7}, {142.0, 22.0}}, label: '<Display.TextNode: 0x104247c00>'
+                        Other, 0x1146ac650, {{295.0, 701.7}, {57.0, 22.0}}, label: '<Display.TextNode: 0x1046d4000>'
+                      Other, 0x11465de80, {{0.0, 737.7}, {402.0, 87.3}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x10435c000>'
+                        Other, 0x1146ab1b0, {{16.0, 772.7}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x104448800>'
+                        Button, 0x114620550, {{16.0, 773.0}, {370.0, 52.0}}, label: 'Text Size', value: System
+                        Other, 0x11464fb40, {{32.0, 789.0}, {69.0, 22.0}}, label: '<Display.TextNode: 0x104217600>'
+                        Other, 0x114650fe0, {{295.0, 789.0}, {57.0, 22.0}}, label: '<Display.TextNode: 0x10401e600>'
+                      Other, 0x1146aad90, {{0.0, 825.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x1045f5600>'
+                        Other, 0x114627920, {{16.0, 825.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104318000>'
+                        Button, 0x114628cc0, {{16.0, 825.0}, {370.0, 52.0}}, label: 'Message Corners'
+                        Other, 0x11464d400, {{32.0, 841.0}, {134.0, 22.0}}, label: '<Display.TextNode: 0x104265e00>'
+                        Other, 0x131643d30, {{352.0, 852.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1046abc00>'
+                      Other, 0x1316f1d00, {{0.0, 877.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x104427600>'
+                        Other, 0x13163cec0, {{16.0, 877.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x10452a200>'
+                        Other, 0x1316dca30, {{32.0, 893.0}, {85.0, 22.0}}, label: '<Display.TextNode: 0x104552a00>'
+                        Other, 0x1316ae520, {{352.0, 904.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1042d1600>'
+                      Other, 0x131644570, {{0.0, 877.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x104427600>'
+                        Other, 0x13163ba90, {{16.0, 877.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x10452a200>'
+                        Other, 0x1316d8c60, {{32.0, 893.0}, {85.0, 22.0}}, label: '<Display.TextNode: 0x104552a00>'
+                        Other, 0x1316d9080, {{352.0, 904.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1042d1600>'
+                      Other, 0x1316db590, {{0.0, 929.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x104700400>'
+                        Other, 0x1316af5a0, {{16.0, 929.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1043ee400>'
+                        Other, 0x1316c7680, {{32.0, 945.0}, {140.0, 22.0}}, label: '<Display.TextNode: 0x10421d400>'
+                        Other, 0x1316dc1f0, {{352.0, 956.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x10421e000>'
+                      Other, 0x1316ddab0, {{0.0, 981.0}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x10403c600>'
+                        Other, 0x13163b670, {{31.0, 1016.0}, {61.0, 16.0}}, label: '<Display.TextNode: 0x10448d200>'
+                        Other, 0x1316d3f00, {{371.0, 1016.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x10448d800>'
+                      Other, 0x1316d61c0, {{0.0, 1038.0}, {402.0, 114.0}}, label: '<SettingsUI.ThemeSettingsAppIconItemNode: 0x1043f4600>'
+                        Other, 0x1316430d0, {{16.0, 1038.0}, {370.0, 114.0}}, label: '<Display.ASImageNode: 0x1046f8a00>'
+                        Other, 0x1316af180, {{16.0, 1040.0}, {370.0, 114.0}}, label: '<ASDisplayNode: 0x1046f9000>'
+                          Other, 0x1316da3b0, {{24.0, 1040.0}, {74.0, 102.0}}, label: '<_TtC10SettingsUIP33_5F93AE0C6B00898257FB43B00D4008CB24ThemeSettingsAppIconNode: 0x104471800>'
+                            Other, 0x1316dd690, {{40.0, 1121.0}, {42.0, 14.0}}, label: '<Display.ImmediateTextNode: 0x10462b800>'
+                          Other, 0x1316db9b0, {{117.3, 1040.0}, {74.0, 102.0}}, label: '<_TtC10SettingsUIP33_5F93AE0C6B00898257FB43B00D4008CB24ThemeSettingsAppIconNode: 0x1039d3600>'
+                            Other, 0x1316434f0, {{143.7, 1121.0}, {21.0, 14.0}}, label: '<Display.ImmediateTextNode: 0x103dbc600>'
+                          Other, 0x1316bde60, {{210.7, 1040.0}, {74.0, 102.0}}, label: '<_TtC10SettingsUIP33_5F93AE0C6B00898257FB43B00D4008CB24ThemeSettingsAppIconNode: 0x103027e00>'
+                            Other, 0x131643910, {{231.7, 1121.0}, {32.0, 14.0}}, label: '<Display.ImmediateTextNode: 0x1032e9000>'
+                          Other, 0x13163beb0, {{304.0, 1040.0}, {74.0, 102.0}}, label: '<_TtC10SettingsUIP33_5F93AE0C6B00898257FB43B00D4008CB24ThemeSettingsAppIconNode: 0x1032daa00>'
+                            Other, 0x131644150, {{323.0, 1121.0}, {36.0, 14.0}}, label: '<Display.ImmediateTextNode: 0x10332f200>'
+                      Other, 0x1316db170, {{0.0, 1152.0}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x103756000>'
+                        Other, 0x1316d9f90, {{31.0, 1187.0}, {44.0, 16.0}}, label: '<Display.TextNode: 0x10317c000>'
+                        Other, 0x1316b90b0, {{371.0, 1187.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103689c00>'
+                      Other, 0x1316aed60, {{0.0, 1209.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1035c0400>'
+                        Other, 0x1316dbdd0, {{16.0, 1209.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1032d5200>'
+                        Other, 0x1316dabf0, {{32.0, 1225.0}, {290.0, 22.0}}, label: '<Display.TextNode: 0x103434800>'
+                      Other, 0x1316d4320, {{0.0, 1261.0}, {402.0, 81.3}}, label: '<ItemListUI.ItemListTextItemNode: 0x103550c00>'
+                        Other, 0x1316da7d0, {{31.0, 1268.0}, {334.0, 32.0}}, label: '<Display.TextNode: 0x103338a00>'
+                    Other, 0x1316d94a0, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x103599200>'
+                    Other, 0x1316ae940, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x10328a600>'
+              Other, 0x1316dd270, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040ada00>'
+              Other, 0x1316dded0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040d2200>'
+            Other, 0x147d0a350, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x147d32950, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x147d385c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x147d381a0, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x147d32110, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x147d32530, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x147d31cf0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x13d722320, pid: 17929, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x14495c740, pid: 17929, label: 'Yoru'
+  }
+)

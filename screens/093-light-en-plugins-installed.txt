@@ -1,0 +1,85 @@
+Optional(Attributes: Application, 0x12efa5d80, pid: 17929, label: 'Yoru'
+Element subtree:
+ →Application, 0x12efa5d80, pid: 17929, label: 'Yoru'
+    Window (Main), 0x12efa6570, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x12efb0b70, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x12efa6d20, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x12efabe90, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x12efaf5b0, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x12efa6900, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x12efa60c0, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x12efac260, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x12efacaa0, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x12efacec0, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x12efad700, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x12efac680, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x12efadb20, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x12efadf40, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x12efaf190, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x12efad2e0, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x12efaff10, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x12efb2600, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x12efb21e0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x12efaed70, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x12efb17d0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x12efb13b0, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x12efb0750, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x12efb2a20, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10415f800>'
+                Other, 0x12efae360, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x12efafaf0, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x12efb0330, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x10341bc00>'
+                    Button, 0x12efb0f90, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x12efaba20, {{171.0, 76.0}, {59.0, 20.0}}, label: 'Plugins'
+                  Other, 0x12efa9860, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x1037be800>'
+                    Other, 0x12efa9440, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x12efa9020, {{0.0, 114.0}, {402.0, 53.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x103829e00>'
+                        StaticText, 0x12efab600, {{16.0, 138.0}, {370.0, 29.0}}, label: 'INSTALLED'
+                        Other, 0x12efa7360, {{31.0, 145.0}, {69.0, 16.0}}, label: '<Display.TextNode: 0x10388c000>'
+                        Other, 0x12efa7480, {{371.0, 145.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x10399de00>'
+                      Other, 0x12efa75a0, {{0.0, 167.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x104389400>'
+                        Other, 0x12efa76c0, {{16.0, 167.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x10400fa00>'
+                        Button, 0x12efa77e0, {{16.0, 167.0}, {370.0, 52.0}}, label: 'Calculator', value: 1.0
+                        Other, 0x12efa7900, {{32.0, 183.0}, {78.0, 22.0}}, label: '<Display.TextNode: 0x1043b8a00>'
+                        Other, 0x12efa7a20, {{330.0, 183.0}, {22.0, 22.0}}, label: '<Display.TextNode: 0x1046fb800>'
+                      Other, 0x12efa7b40, {{0.0, 219.0}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x103e09200>'
+                        StaticText, 0x12efa7c60, {{16.0, 247.0}, {370.0, 29.0}}, label: 'ADD'
+                        Other, 0x12efa7d80, {{31.0, 254.0}, {28.0, 16.0}}, label: '<Display.TextNode: 0x103b00e00>'
+                        Other, 0x12efa7ea0, {{371.0, 254.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103bc9c00>'
+                      Other, 0x12efa7fc0, {{0.0, 276.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListActionItemNode: 0x103e13a00>'
+                        Other, 0x12efb2f50, {{16.0, 276.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103e7da00>'
+                        Button, 0x12efb3070, {{16.0, 276.0}, {370.0, 52.0}}, label: 'From File'
+                        Other, 0x12efb3190, {{32.0, 292.0}, {70.0, 22.0}}, label: '<Display.TextNode: 0x103b42a00>'
+                      Other, 0x12efb32b0, {{0.0, 328.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListActionItemNode: 0x103b99000>'
+                        Other, 0x12efb33d0, {{16.0, 328.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103a7f400>'
+                        Button, 0x12efb34f0, {{16.0, 328.0}, {370.0, 52.0}}, label: 'From Clipboard'
+                        Other, 0x12efb3610, {{32.0, 344.0}, {118.0, 22.0}}, label: '<Display.TextNode: 0x10398c800>'
+                      Other, 0x12efb3730, {{0.0, 380.0}, {402.0, 46.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x103c0b200>'
+                        StaticText, 0x12efb3850, {{16.0, 380.0}, {370.0, 46.0}}, label: 'Yoru plugins are written in JavaScript. A .js file sent to a chat can be installed from its menu.'
+                        Other, 0x12efb3970, {{31.0, 387.0}, {336.0, 32.0}}, label: '<Display.TextNode: 0x1039d3600>'
+                      Other, 0x12efb3a90, {{0.0, 426.0}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x104269e00>'
+                        StaticText, 0x12efb3bb0, {{16.0, 454.0}, {370.0, 29.0}}, label: 'READY-MADE PLUGINS'
+                        Other, 0x12efb3cd0, {{31.0, 461.0}, {144.0, 16.0}}, label: '<Display.TextNode: 0x104410600>'
+                        Other, 0x12efb3df0, {{371.0, 461.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1045d0c00>'
+                      Other, 0x12efb3f10, {{0.0, 483.0}, {402.0, 87.3}}, label: '<ItemListUI.ItemListActionItemNode: 0x10456f400>'
+                        Other, 0x12efb4030, {{16.0, 483.0}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x10423e000>'
+                        Button, 0x12efb4150, {{16.0, 483.0}, {370.0, 52.0}}, label: 'Word Counter'
+                        Other, 0x12efb4270, {{32.0, 499.0}, {107.0, 22.0}}, label: '<Display.TextNode: 0x104188200>'
+                    Other, 0x12efb4390, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x1039e5e00>'
+                    Other, 0x12efb44b0, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x103d07600>'
+              Other, 0x12efb45d0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040ada00>'
+              Other, 0x12efb46f0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040d2200>'
+            Other, 0x12efb4810, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x12efb4930, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x12efb4a50, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x12efb4b70, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x12efb4c90, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x12efb4db0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x12efb4ed0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x12efa5d80, pid: 17929, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x10891ce40, pid: 17929, label: 'Yoru'
+  }
+)

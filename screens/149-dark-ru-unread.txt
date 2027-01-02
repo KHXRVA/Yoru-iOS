@@ -1,0 +1,222 @@
+Optional(Attributes: Application, 0x13d72cf20, pid: 90675, label: 'Yoru'
+Element subtree:
+ →Application, 0x13d72cf20, pid: 90675, label: 'Yoru'
+    Window (Main), 0x13d744560, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x13d741ca0, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x13d763b00, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x13d732380, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x13d775b90, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x13d796e00, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x13d76d080, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x13d775770, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x13d797220, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x13d74a6f0, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x13d774f30, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x13d744980, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x13d74f390, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x13d71d560, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x13d7a6a80, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x13d751ad0, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x13d789ef0, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x14aed9620, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x14ae25c90, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x14ae880e0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x14ae90e60, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x14aea5c60, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x14ae30ee0, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x14aee9710, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10419cc00>'
+                Other, 0x14ae6c4f0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x14aee8ab0, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x14ae7dde0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<SpaceWarpView.SpaceWarpNodeImpl: 0x1041ea600>'
+                    Other, 0x14ae79010, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x1044f4000>'
+                      Other, 0x14ae94840, {{0.0, 0.0}, {402.0, 874.0}}, label: '<TelegramUI.ChatNodeContainer: 0x104732200>'
+                        Other, 0x14aeb6850, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x1048ae200>'
+                          Other, 0x14ae1b830, {{0.0, 0.0}, {402.0, 114.0}}
+                            Other, 0x14ae1c490, {{0.0, 0.0}, {402.0, 114.0}}
+                            Other, 0x14ae1aff0, {{0.0, 0.0}, {402.0, 114.0}}, label: '<Display.SparseNode: 0x104e0b800>'
+                            Other, 0x14ae37b50, {{0.0, 0.0}, {402.0, 114.0}}, label: '<Display.SparseNode: 0x104cc3800>'
+                              Other, 0x14ae6cd30, {{0.0, 114.0}, {402.0, 200.0}}, label: '<TelegramUI.ChatControllerTitlePanelNodeContainer: 0x10478a800>'
+                            Other, 0x14aef5a30, {{0.0, 0.0}, {402.0, 114.0}}, label: '<Display.SparseNode: 0x10478f400>'
+                            Other, 0x14aef1430, {{0.0, 0.0}, {402.0, 158.0}}
+                              Other, 0x14aeef0f0, {{0.0, 0.0}, {402.0, 158.0}}
+                                Other, 0x14ae1c070, {{0.0, 0.0}, {402.0, 158.0}}
+                                  Other, 0x14aed6480, {{0.0, 0.0}, {0.0, 0.0}}
+                                  Other, 0x14ae269d0, {{0.0, 0.0}, {402.0, 158.0}}
+                                    Other, 0x14aea47c0, {{0.0, 64.0}, {402.0, 44.0}}
+                                      Other, 0x14ae26df0, {{0.0, 64.0}, {402.0, 44.0}}
+                                        Other, 0x14aed9a40, {{0.0, 64.0}, {402.0, 44.0}}
+                                          Other, 0x14ae1a560, {{0.0, 64.0}, {402.0, 44.0}}
+                                      Other, 0x14ae1a980, {{0.0, 64.0}, {402.0, 44.0}}
+                                      Other, 0x14ae71680, {{16.0, 64.0}, {59.0, 44.0}}
+                                        Other, 0x14aede8a0, {{16.0, 64.0}, {59.0, 44.0}}
+                                          Other, 0x14ae27630, {{16.0, 64.0}, {59.0, 44.0}}
+                                            Other, 0x14aea5840, {{16.0, 64.0}, {59.0, 44.0}}
+                                              Other, 0x14aef1c70, {{16.0, 64.0}, {59.0, 44.0}}
+                                                Other, 0x14aef07d0, {{16.0, 64.0}, {59.0, 44.0}}
+                                                  Other, 0x14ae94c60, {{16.0, 64.0}, {59.0, 44.0}}
+                                                    Other, 0x14aeebb30, {{16.0, 64.0}, {59.0, 44.0}}
+                                                      Button, 0x14ae99230, {{16.0, 64.0}, {59.0, 44.0}}, label: 'Back'
+                                            Other, 0x14ae34060, {{16.0, 64.0}, {59.0, 44.0}}
+                                      Other, 0x14aede480, {{342.0, 64.0}, {44.0, 44.0}}
+                                        Other, 0x14ae94420, {{342.0, 64.0}, {44.0, 44.0}}
+                                          Other, 0x14aea5000, {{342.0, 64.0}, {44.0, 44.0}}
+                                            Other, 0x14ae34cc0, {{342.0, 64.0}, {44.0, 44.0}}
+                                              Other, 0x14aed8bc0, {{342.0, 64.0}, {44.0, 44.0}}
+                                                Other, 0x14aeee470, {{342.0, 64.0}, {44.0, 44.0}}
+                                                  Other, 0x14ae8d0b0, {{342.0, 64.0}, {44.0, 44.0}}
+                                                    Other, 0x14ae859c0, {{342.0, 64.0}, {44.0, 44.0}}
+                                                      Button, 0x14ae94000, {{342.0, 64.0}, {44.0, 44.0}}, label: 'Open Profile'
+                                            Other, 0x14ae65d60, {{342.0, 64.0}, {44.0, 44.0}}
+                                  Other, 0x14ae31f60, {{0.0, 0.0}, {402.0, 158.0}}
+                                    Other, 0x14ae36ad0, {{88.7, 56.0}, {239.7, 60.0}}
+                                      Other, 0x14aea43a0, {{88.7, 56.0}, {239.7, 60.0}}, label: 'Maximilian Longsurname-Withdash'
+                                        Other, 0x14aeeeab0, {{88.7, 64.0}, {239.7, 44.0}}
+                                          Other, 0x14ae33820, {{88.7, 64.0}, {239.7, 44.0}}
+                                            Other, 0x14aee92f0, {{88.7, 64.0}, {239.7, 44.0}}
+                                              Other, 0x14ae983b0, {{88.7, 64.0}, {239.7, 44.0}}
+                                                Other, 0x14ae64ce0, {{102.7, 69.0}, {187.7, 20.0}}
+                                                  Other, 0x14aef0bf0, {{102.7, 69.0}, {188.0, 20.0}}
+                                                    Other, 0x14ae79850, {{102.7, 69.0}, {188.0, 20.0}}
+                                                    Other, 0x14ae6bcb0, {{102.7, 69.0}, {188.0, 20.0}}
+                                                Other, 0x14ae6c0d0, {{294.3, 69.0}, {20.0, 20.0}}
+                                          Other, 0x14ae33c40, {{88.7, 64.0}, {239.7, 44.0}}
+                        Other, 0x14aea73a0, {{0.0, 0.0}, {402.0, 148.0}}, label: '<WallpaperBackgroundNode.WallpaperEdgeEffectNodeImpl: 0x104a71400>'
+                          Other, 0x14ae306a0, {{0.0, 0.0}, {402.0, 124.0}}
+                          Other, 0x14aef24b0, {{0.0, 0.0}, {402.0, 148.0}}, label: '<ASDisplayNode: 0x104bfb000>'
+                            Other, 0x14ae8f1b0, {{0.0, 0.0}, {402.0, 148.0}}, label: '<ASDisplayNode: 0x104946a00>'
+                              Other, 0x14aed9200, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtCC18GradientBackground22GradientBackgroundNode9CloneNode: 0x104819600>'
+                              Other, 0x14ae0b690, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x104946400>'
+                              Other, 0x14aee8ed0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x104bfb600>'
+                        Other, 0x14ae6c910, {{0.0, 0.0}, {402.0, 874.0}}, label: '<WallpaperBackgroundNode.WallpaperBackgroundNodeImpl: 0x10419d400>'
+                          Other, 0x14aef1010, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x104478600>'
+                          Other, 0x14ae32fe0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<GradientBackground.GradientBackgroundNode: 0x104819000>'
+                            Image, 0x14ae38bd0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x14ae09ac0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<TelegramUI.HistoryNodeContainer: 0x1043a7c00>'
+                          Other, 0x14ae39de0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<TelegramUI.ChatHistoryListNodeImpl: 0x103c1b000>'
+                            Other, 0x14ae96840, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ChatHistoryListViewBackend.CoreListChatHistoryBackend: 0x103d11c00>'
+                              Other, 0x14ae387b0, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x14ae33400, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x14ae79430, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x14ae644a0, {{0.0, -79.0}, {402.0, 874.0}}
+                                  Other, 0x14ae65100, {{0.0, -79.0}, {402.0, 874.0}}
+                                  Other, 0x14aede060, {{0.0, 587.7}, {402.0, 207.3}}
+                                    Other, 0x14ae27210, {{0.0, 587.7}, {402.0, 73.7}}
+                                      Other, 0x14ae8ed90, {{0.0, 587.7}, {402.0, 73.7}}, label: '<ChatMessageBubbleItemNode.ChatMessageBubbleItemNode: 0x104431000>'
+                                        Other, 0x14ae66180, {{0.0, 587.7}, {402.0, 73.7}}, label: '<Display.ContextControllerSourceNode: 0x1042ec400>'
+                                          Other, 0x14ae65520, {{0.0, 587.7}, {402.0, 73.7}}, label: '<Display.ContextExtractedContentContainingNode: 0x10446ae00>'
+                                            Other, 0x14ae88500, {{0.0, 587.7}, {402.0, 73.7}}
+                                              Other, 0x14ae7e200, {{124.2, 624.0}, {274.8, 35.0}}, label: '<ChatMessageBackground.ChatMessageBubbleBackdrop: 0x10404f000>'
+                                                Other, 0x14aef4ff0, {{124.2, 624.0}, {274.8, 35.0}}, label: '<_TtCC23WallpaperBackgroundNode27WallpaperBackgroundNodeImpl30BubbleBackgroundPortalNodeImpl: 0x103d02600>'
+                                              Other, 0x14ae88920, {{124.2, 624.0}, {274.8, 35.0}}, label: '<ChatMessageBackground.ChatMessageBackground: 0x104448800>'
+                                                Other, 0x14aeddc40, {{123.2, 623.0}, {276.8, 37.0}}, label: '<Display.ASImageNode: 0x104448e00>'
+                                                Image, 0x14ae36ef0, {{123.2, 623.0}, {276.8, 37.0}}
+                                              Other, 0x14aedf500, {{124.2, 624.0}, {274.8, 35.0}}, label: '<_TtC25ChatMessageBubbleItemNodeP33_FAFB8D7938F07E43CCAA475F9BDB99A029ChatMessageBubbleClippingNode: 0x10460c200>'
+                                                Other, 0x14ae30ac0, {{0.0, 587.7}, {402.0, 73.7}}, label: '<ASDisplayNode: 0x10404f600>'
+                                                Other, 0x14ae88d40, {{124.2, 624.0}, {201.0, 35.0}}, label: '<ChatMessageTextBubbleContentNode.ChatMessageTextBubbleContentNode: 0x10431f400>'
+                                                  Other, 0x14ae31300, {{124.2, 624.0}, {201.0, 35.0}}, label: '<_TtCC32ChatMessageTextBubbleContentNode32ChatMessageTextBubbleContentNode13ContainerNode: 0x1043f7400>'
+                                                    Other, 0x14ae65940, {{133.2, 628.3}, {183.0, 30.0}}, label: '<InteractiveTextComponent.InteractiveTextNode: 0x104497200>'
+                                        Other, 0x14aeda280, {{124.2, 624.0}, {274.8, 35.0}}, label: 'Your message', value: Did you get the ti...
+                                    Other, 0x14aef03b0, {{0.0, 661.3}, {402.0, 36.0}}
+                                      Other, 0x14ae34480, {{0.0, 661.3}, {402.0, 36.0}}, label: '<ChatMessageItemImpl.ChatUnreadItemNode: 0x103c30600>'
+                                        Other, 0x14aedecc0, {{0.0, 667.3}, {402.0, 25.0}}, label: '<_TtCC23WallpaperBackgroundNode27WallpaperBackgroundNodeImpl30BubbleBackgroundPortalNodeImpl: 0x1039f3a00>'
+                                        StaticText, 0x14aea5420, {{0.0, 667.3}, {402.0, 25.0}}, label: 'Unread Messages'
+                                        Other, 0x14ae6dab0, {{146.3, 671.7}, {109.0, 16.0}}, label: '<Display.TextNode: 0x103c35200>'
+                                    Other, 0x14ae77510, {{0.0, 697.3}, {402.0, 37.3}}
+                                      Other, 0x14ae348a0, {{0.0, 697.3}, {402.0, 37.3}}, label: '<ChatMessageBubbleItemNode.ChatMessageBubbleItemNode: 0x103e93e00>'
+                                        Other, 0x14ae31b40, {{0.0, 697.3}, {402.0, 37.3}}, label: '<Display.ContextControllerSourceNode: 0x103c9c800>'
+                                          Other, 0x14ae37730, {{0.0, 697.3}, {402.0, 37.3}}, label: '<Display.ContextExtractedContentContainingNode: 0x103d27000>'
+                                            Other, 0x14aef28c0, {{0.0, 697.3}, {402.0, 37.3}}
+                                              Other, 0x14ae770e0, {{3.0, 699.7}, {138.4, 35.0}}, label: '<ChatMessageBackground.ChatMessageBubbleBackdrop: 0x103c9ce00>'
+                                                Other, 0x14aeb3b80, {{3.0, 699.7}, {138.4, 35.0}}, label: '<_TtCC23WallpaperBackgroundNode27WallpaperBackgroundNodeImpl30BubbleBackgroundPortalNodeImpl: 0x103edd000>'
+                                              Other, 0x14ae925a0, {{3.0, 699.7}, {138.4, 35.0}}, label: '<ChatMessageBackground.ChatMessageBackground: 0x103d77400>'
+                                                Other, 0x14aebf9f0, {{2.0, 698.7}, {140.4, 37.0}}, label: '<Display.ASImageNode: 0x103dc4600>'
+                                                Image, 0x14aebfb10, {{2.0, 698.7}, {140.4, 37.0}}
+                                              Other, 0x14aebfc30, {{3.0, 699.7}, {138.4, 35.0}}, label: '<_TtC25ChatMessageBubbleItemNodeP33_FAFB8D7938F07E43CCAA475F9BDB99A029ChatMessageBubbleClippingNode: 0x103acd400>'
+                                                Other, 0x14aebfd50, {{0.0, 697.3}, {402.0, 37.3}}, label: '<ASDisplayNode: 0x103d76e00>'
+                                                Other, 0x14aebfe70, {{9.0, 699.7}, {78.0, 35.0}}, label: '<ChatMessageTextBubbleContentNode.ChatMessageTextBubbleContentNode: 0x103edd600>'
+                                                  Other, 0x14aebff90, {{9.0, 699.7}, {78.0, 35.0}}, label: '<_TtCC32ChatMessageTextBubbleContentNode32ChatMessageTextBubbleContentNode13ContainerNode: 0x103bdc200>'
+                                                    Other, 0x14aec00b0, {{18.0, 704.0}, {60.0, 30.0}}, label: '<InteractiveTextComponent.InteractiveTextNode: 0x103bdc800>'
+                                        Other, 0x14aec01d0, {{3.0, 699.7}, {138.4, 35.0}}, label: 'Maximilian Longsurname-Withdash', value: Not yet
+Jan 2, 202...
+                                    Other, 0x14aec02f0, {{0.0, 734.7}, {402.0, 60.3}}
+                                      Other, 0x14aec0410, {{0.0, 734.7}, {402.0, 60.3}}, label: '<ChatMessageBubbleItemNode.ChatMessageBubbleItemNode: 0x104c37e00>'
+                                        Other, 0x14aec0530, {{0.0, 734.7}, {402.0, 60.3}}, label: '<Display.ContextControllerSourceNode: 0x104c7fc00>'
+                                          Other, 0x14aec0650, {{0.0, 734.7}, {402.0, 60.3}}, label: '<Display.ContextExtractedContentContainingNode: 0x104a49200>'
+                                            Other, 0x14aec0770, {{0.0, 734.7}, {402.0, 60.3}}
+                                              Other, 0x14aec0890, {{3.0, 734.7}, {353.0, 58.0}}, label: '<ChatMessageBackground.ChatMessageBubbleBackdrop: 0x104cffc00>'
+                                                Other, 0x14aec09b0, {{3.0, 734.7}, {353.0, 58.0}}, label: '<_TtCC23WallpaperBackgroundNode27WallpaperBackgroundNodeImpl30BubbleBackgroundPortalNodeImpl: 0x1043ce000>'
+                                              Other, 0x14aec0ad0, {{3.0, 734.7}, {353.0, 58.0}}, label: '<ChatMessageBackground.ChatMessageBackground: 0x104a02a00>'
+                                                Other, 0x14aec0bf0, {{2.0, 733.7}, {355.0, 60.0}}, label: '<Display.ASImageNode: 0x104a03000>'
+                                                Image, 0x14aec0d10, {{2.0, 733.7}, {355.0, 60.0}}
+                                              Other, 0x14aec0e30, {{3.0, 734.7}, {353.0, 58.0}}, label: '<_TtC25ChatMessageBubbleItemNodeP33_FAFB8D7938F07E43CCAA475F9BDB99A029ChatMessageBubbleClippingNode: 0x104969c00>'
+                                                Other, 0x14aec0f50, {{0.0, 734.7}, {402.0, 60.3}}, label: '<ASDisplayNode: 0x104d00200>'
+                                                Other, 0x14aec1070, {{9.0, 734.7}, {347.0, 58.0}}, label: '<ChatMessageTextBubbleContentNode.ChatMessageTextBubbleContentNode: 0x104ba9000>'
+                                                  Other, 0x14aec1190, {{9.0, 734.7}, {347.0, 58.0}}, label: '<_TtCC32ChatMessageTextBubbleContentNode32ChatMessageTextBubbleContentNode13ContainerNode: 0x104ab9e00>'
+                                                    Other, 0x14aec12b0, {{18.0, 739.0}, {329.0, 53.0}}, label: '<InteractiveTextComponent.InteractiveTextNode: 0x104aba400>'
+                                        Other, 0x14aec13d0, {{3.0, 734.7}, {353.0, 58.0}}, label: 'Maximilian Longsurname-Withdash', value: I will write to yo...
+                                  Other, 0x14aec14f0, {{0.0, 587.7}, {402.0, 207.3}}
+                                    Other, 0x14aec1610, {{0.0, 587.7}, {402.0, 34.0}}
+                                      Other, 0x14aec1730, {{0.0, 587.7}, {402.0, 34.0}}, label: '<ChatMessageItemImpl.ChatMessageDateHeaderNodeImpl: 0x103c5bc00>'
+                                        Other, 0x14aec1850, {{0.0, 594.7}, {402.0, 20.0}}, label: '<_TtC19ChatMessageItemImplP33_7081C90566AE6F08648A86C23CEFAC7B26ChatMessageDateContentNode: 0x103f1b000>'
+                                          Other, 0x14aec1970, {{176.0, 593.7}, {50.0, 22.0}}, label: '<_TtCC23WallpaperBackgroundNode27WallpaperBackgroundNodeImpl30BubbleBackgroundPortalNodeImpl: 0x103f1bc00>'
+                                          Other, 0x14aec1a90, {{182.0, 596.7}, {38.0, 16.0}}, label: '<Display.TextNode: 0x103f1b600>'
+                        Other, 0x14aec1bb0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<TelegramUI.ChatMessageTransitionNodeImpl: 0x1047ce600>'
+                        Other, 0x14aec1cd0, {{336.0, 706.0}, {40.0, 88.0}}, label: '<TelegramUI.ChatHistoryNavigationButtons: 0x104665600>'
+                        Other, 0x14aec1df0, {{0.0, 786.0}, {402.0, 100.0}}, label: '<WallpaperBackgroundNode.WallpaperEdgeEffectNodeImpl: 0x1049f9400>'
+                          Other, 0x14aec1f10, {{0.0, 786.0}, {402.0, 100.0}}, label: '<ASDisplayNode: 0x104bb5a00>'
+                            Other, 0x14aec2030, {{0.0, 786.0}, {402.0, 100.0}}, label: '<ASDisplayNode: 0x104bb5400>'
+                              Other, 0x14aec2150, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtCC18GradientBackground22GradientBackgroundNode9CloneNode: 0x104b19a00>'
+                              Other, 0x14aec2270, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x104da9600>'
+                              Other, 0x14aec2390, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x104a70e00>'
+                      Other, 0x14aec24b0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<TelegramUI.ChatControllerTitlePanelNodeContainer: 0x103e3f200>'
+                      Other, 0x14aec25d0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ChatInputPanelContainer.ChatInputPanelContainer: 0x104014200>'
+                        Other, 0x14aec26f0, {{0.0, 806.0}, {402.0, 874.0}}, label: '<Display.SparseNode: 0x10445ba00>'
+                          Other, 0x14aec2810, {{0.0, 806.0}, {402.0, 40.0}}, label: '<Display.NavigationBackgroundNode: 0x10420b200>'
+                            Other, 0x14aec2930, {{0.0, 806.0}, {0.0, 0.0}}, label: '<ASDisplayNode: 0x104222800>'
+                          Other, 0x1449a0cf0, {{0.0, 806.0}, {402.0, 40.0}}, label: '<ChatTextInputPanelNode.ChatTextInputPanelNode: 0x10424a600>'
+                            Other, 0x144993280, {{0.0, 806.0}, {402.0, 104.0}}
+                              Other, 0x14495fe10, {{26.0, 806.0}, {40.0, 40.0}}
+                                Button, 0x144997500, {{26.0, 806.0}, {40.0, 40.0}}, label: 'Send media'
+                                Image, 0x14495f5d0, {{26.0, 806.0}, {40.0, 40.0}}
+                              Other, 0x1449a89e0, {{72.0, 806.0}, {258.0, 40.0}}, label: '<Display.ASImageNode: 0x1044df400>'
+                              Other, 0x14499ac90, {{72.0, 806.0}, {258.0, 40.0}}
+                                Other, 0x1449a18f0, {{72.0, 806.0}, {258.0, 40.0}}
+                                Other, 0x1449b6c10, {{72.0, 806.0}, {258.0, 40.0}}
+                                  Other, 0x1449456f0, {{72.0, 806.0}, {258.0, 40.0}}, label: '<ChatInputTextNode.ChatRichTextInputNodeImpl: 0x104bf1800>'
+                                    TextView, 0x14cbf8370, {{84.0, 811.0}, {235.0, 31.0}}
+                                      Other, 0x14cbfb6f0, {{298.0, 820.0}, {30.0, 13.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x14cbd5330, {{325.0, 763.0}, {3.0, 36.0}}
+                                      Other, 0x14cbfbb10, {{84.0, 814.5}, {235.0, 15.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                        Other, 0x14cbdf640, {{45.0, 827.0}, {36.0, 3.0}}
+                                Other, 0x14cbdfa60, {{84.0, 815.8}, {69.0, 20.0}}, label: '<TextNodeWithEntities.ImmediateTextNodeWithEntities: 0x10418ba00>'
+                                Button, 0x14cbe06c0, {{294.0, 806.0}, {32.0, 40.0}}, label: 'Stickers'
+                              Button, 0x14cbdfe80, {{336.0, 806.0}, {46.0, 40.0}}, label: 'Voice message'
+                        Other, 0x14cb0c700, {{0.0, 806.0}, {402.0, 874.0}}, label: '<Display.SparseNode: 0x10448f800>'
+                          Other, 0x14cb0c2e0, {{0.0, 806.0}, {402.0, 40.0}}
+                      Other, 0x14cb0bec0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<TelegramUI.ChatControllerTitlePanelNodeContainer: 0x103b88000>'
+                      Other, 0x14cbd5750, {{0.0, 0.0}, {0.0, 0.0}}, label: '<ASDisplayNode: 0x104751400>'
+                      Other, 0x14cb9f5d0, {{0.0, 0.0}, {0.0, 0.0}}, label: '<ASDisplayNode: 0x104382800>'
+              Other, 0x14cbdf220, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationOverlayContainer: 0x104e82600>'
+                Other, 0x14cb0baa0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.TooltipControllerNode: 0x104e82c00>'
+                  Other, 0x14cb08d40, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x14cb09fb0, {{102.0, 752.0}, {298.0, 50.0}}, label: '<Display.ContextMenuContainerNode: 0x104b91800>'
+                    Other, 0x14cbc3950, {{102.0, 752.0}, {298.0, 50.0}}, label: '<ASDisplayNode: 0x104b91e00>'
+                      Other, 0x14cbc28d0, {{108.0, 769.0}, {286.0, 16.0}}, label: '<Display.ImmediateTextNode: 0x104b76c00>'
+                      Other, 0x14cbc12d0, {{112.0, 777.0}, {0.0, 0.0}}, label: '<Display.ASImageNode: 0x104b92400>'
+              Other, 0x14cbc3f90, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0200>'
+              Other, 0x14cbc3530, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0800>'
+            Other, 0x14cbc0eb0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x14cb9ef90, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x14cbe0f00, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x144958c90, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x14cbe0ae0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x14cb0ab60, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x14cb0a740, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x13d72cf20, pid: 90675, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x14cb0fd10, pid: 90675, label: 'Yoru'
+  }
+)

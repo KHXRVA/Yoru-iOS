@@ -1,0 +1,244 @@
+404 |         var error: NSError?
+405 |         let assistant = TGRichTextInputDecPerformReturningObject({
+    :
+415 |     /// exactly that canvas property). See `IDTextEditorBackend.swift`'s Step-4 doc comment for why
+416 |     /// this container's identity is already stable by the time ANY backend attaches.
+417 |     func interactionContainerView() -> UIView? {
+
+506 |         var error: NSError?
+507 |         _ = TGRichTextInputDecPerform({
+    :
+512 |     }
+513 | 
+514 |     func isNativeContinuousSpellCheckingEnabled() -> Bool {
+
+404 |         var error: NSError?
+405 |         let assistant = TGRichTextInputDecPerformReturningObject({
+    :
+415 |     /// exactly that canvas property). See `IDTextEditorBackend.swift`'s Step-4 doc comment for why
+416 |     /// this container's identity is already stable by the time ANY backend attaches.
+417 |     func interactionContainerView() -> UIView? {
+
+506 |         var error: NSError?
+507 |         _ = TGRichTextInputDecPerform({
+    :
+512 |     }
+513 | 
+514 |     func isNativeContinuousSpellCheckingEnabled() -> Bool {
+
+ld: warning: ignoring duplicate libraries: '../../tdtl/libtdtl.a'
+Write file td/mtproto/mtproto_api.cpp
+Write file td/mtproto/mtproto_api.h
+Write file td/mtproto/mtproto_api.hpp
+ld: warning: ignoring duplicate libraries: '../../tdtl/libtdtl.a'
+Write file td/telegram/telegram_api.cpp
+
+ld: warning: ignoring duplicate libraries: '../../tdtl/libtdtl.a'
+Write file td/telegram/telegram_api.cpp
+Write file td/telegram/telegram_api.h
+Write file td/telegram/telegram_api.hpp
+Write file td/telegram/secret_api.cpp
+Write file td/telegram/secret_api.h
+
+
+LAST LINES
+  [apply] _f1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+bazel-out/darwin_arm64-opt-exec/bin/submodules/TelegramCore/SyncCore/SyncIndexBindings/SyncIndexExport.lean:188:56: warning: Variable name `f3` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f3
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+bazel-out/darwin_arm64-opt-exec/bin/submodules/TelegramCore/SyncCore/SyncIndexBindings/SyncIndexExport.lean:194:47: warning: Variable name `f0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+bazel-out/darwin_arm64-opt-exec/bin/submodules/TelegramCore/SyncCore/SyncIndexBindings/SyncIndexExport.lean:194:50: warning: Variable name `f1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+bazel-out/darwin_arm64-opt-exec/bin/submodules/TelegramCore/SyncCore/SyncIndexBindings/SyncIndexExport.lean:194:53: warning: Variable name `f2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+bazel-out/darwin_arm64-opt-exec/bin/submodules/TelegramCore/SyncCore/SyncIndexBindings/SyncIndexExport.lean:200:36: warning: Variable name `f1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+bazel-out/darwin_arm64-opt-exec/bin/submodules/TelegramCore/SyncCore/SyncIndexBindings/SyncIndexExport.lean:200:39: warning: Variable name `f2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+bazel-out/darwin_arm64-opt-exec/bin/submodules/TelegramCore/SyncCore/SyncIndexBindings/SyncIndexExport.lean:206:33: warning: Variable name `f0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+bazel-out/darwin_arm64-opt-exec/bin/submodules/TelegramCore/SyncCore/SyncIndexBindings/SyncIndexExport.lean:206:39: warning: Variable name `f2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+bazel-out/darwin_arm64-opt-exec/bin/submodules/TelegramCore/SyncCore/SyncIndexBindings/SyncIndexExport.lean:212:33: warning: Variable name `f0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+bazel-out/darwin_arm64-opt-exec/bin/submodules/TelegramCore/SyncCore/SyncIndexBindings/SyncIndexExport.lean:212:36: warning: Variable name `f1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+bazel-out/darwin_arm64-opt-exec/bin/submodules/TelegramCore/SyncCore/SyncIndexBindings/SyncIndexExport.lean:218:41: warning: Variable name `f1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+bazel-out/darwin_arm64-opt-exec/bin/submodules/TelegramCore/SyncCore/SyncIndexBindings/SyncIndexExport.lean:224:38: warning: Variable name `f0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+bazel-out/darwin_arm64-opt-exec/bin/submodules/TelegramCore/SyncCore/SyncIndexBindings/SyncIndexExport.lean:236:35: warning: Variable name `f1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+bazel-out/darwin_arm64-opt-exec/bin/submodules/TelegramCore/SyncCore/SyncIndexBindings/SyncIndexExport.lean:242:32: warning: Variable name `f0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+bazel-out/darwin_arm64-opt-exec/bin/submodules/TelegramCore/SyncCore/SyncIndexBindings/SyncIndexExport.lean:271:31: warning: Variable name `f1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+bazel-out/darwin_arm64-opt-exec/bin/submodules/TelegramCore/SyncCore/SyncIndexBindings/SyncIndexExport.lean:271:34: warning: Variable name `f2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+bazel-out/darwin_arm64-opt-exec/bin/submodules/TelegramCore/SyncCore/SyncIndexBindings/SyncIndexExport.lean:276:28: warning: Variable name `f0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+bazel-out/darwin_arm64-opt-exec/bin/submodules/TelegramCore/SyncCore/SyncIndexBindings/SyncIndexExport.lean:276:34: warning: Variable name `f2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+bazel-out/darwin_arm64-opt-exec/bin/submodules/TelegramCore/SyncCore/SyncIndexBindings/SyncIndexExport.lean:281:28: warning: Variable name `f0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+bazel-out/darwin_arm64-opt-exec/bin/submodules/TelegramCore/SyncCore/SyncIndexBindings/SyncIndexExport.lean:281:31: warning: Variable name `f1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+INFO: From Shaking the standard library's initializers for //submodules/TelegramCore/SyncCore:SyncCoreShaken:
+Shaker: 28273 roots, 14392 reachable declarations, 2 constants to initialize, 0 initialized by IO
+INFO: From Shaking the standard library's initializers for //submodules/TelegramCore/SyncCore:SyncCoreShaken [for tool]:
+Shaker: 28273 roots, 14392 reachable declarations, 2 constants to initialize, 0 initialized by IO
+INFO: From Executing genrule //submodules/TelegramCore/SyncCore:SyncCoreBudgetGate:
+size: the core adds 1395104 bytes (limit 1441792)
+linker: 2 standard-library constants kept, 2 initialized by the shaker
+start-up: 823917 ns (limit 1000000)
+PASS
+INFO: From Compiling submodules/Sunrise/Sources/EDSunriseSet.m:
+submodules/Sunrise/Sources/EDSunriseSet.m:150:20: warning: variable 'zs' set but not used [-Wunused-but-set-variable]
+  150 |     double xs, ys, zs;
+      |                    ^
+1 warning generated.
+[12,811 / 12,844] Linking Telegram/TelegramUIFramework_bin; 11s local, disk-cache
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 48s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 119s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 188s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 261s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 333s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 403s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 482s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 554s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 626s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 692s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 758s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 824s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 890s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 956s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 1023s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 1089s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 1155s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 1221s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 1288s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 1354s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 1420s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 1485s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 1551s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 1619s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 1685s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 1751s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 1817s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 1883s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 1950s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 2016s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 2100s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 2171s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 2238s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 2304s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 2370s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 2436s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 2502s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 2568s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 2634s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 2700s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 2766s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 2833s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 2899s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 2965s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 3031s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 3097s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 3164s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 3230s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 3296s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 3363s local
+[12,844 / 12,845] Testing //Telegram:iOSAppUITestSuite_iPhone-17__26.2; 3429s local
+INFO: Found 1 test target...
+Target //Telegram:iOSAppUITestSuite_iPhone-17__26.2 up-to-date:
+  bazel-bin/Telegram/iOSAppUITestSuite_iPhone-17__26.2
+  bazel-out/ios_sim_arm64-dbg-ios-sim_arm64-min15.0-ST-8f99be897b7e/bin/Telegram/iOSAppUITestSuite.zip
+INFO: Elapsed time: 3724.642s, Critical Path: 3541.44s
+INFO: 12845 processes: 10924 disk cache hit, 1905 internal, 17 local.
+INFO: Build completed successfully, 12845 total actions
+//Telegram:iOSAppUITestSuite_iPhone-17__26.2                             PASSED in 3433.1s
+
+Executed 1 out of 1 test: 1 test passes.
+There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.

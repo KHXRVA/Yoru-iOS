@@ -1,0 +1,87 @@
+Optional(Attributes: Application, 0x1502d1610, pid: 90675, label: 'Yoru'
+Element subtree:
+ →Application, 0x1502d1610, pid: 90675, label: 'Yoru'
+    Window (Main), 0x1502a2c90, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x15023e460, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x15023cba0, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x15023b2e0, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x1502a3030, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x15023c360, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x150251e80, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x1502bad70, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x15023d3e0, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x15023e040, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x150280690, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x14ae2c880, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x15e535da0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x14ae9c4c0, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x14ae31b40, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x14aeef0f0, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x14ae65d60, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x14ae94000, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x14aea73a0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x14ae28ad0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x14aed1990, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x14ae5d360, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x14ae36ad0, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x14ae94c60, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10419cc00>'
+                Other, 0x14ae286b0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x14ae9bc80, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x14ae1c070, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x103a52000>'
+                    Button, 0x14ae09ac0, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x14ae306a0, {{123.0, 76.0}, {156.0, 20.0}}, label: 'Реакции для чатов'
+                  Other, 0x14ae2a590, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x14ae2add0, {{0.0, 0.0}, {402.0, 874.0}}
+                      ScrollView, 0x14ae1a980, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x14ae66180, {{16.0, 138.0}, {370.0, 52.0}}, label: 'Свои реакции первыми', value: 1
+                        StaticText, 0x14ae5cf40, {{32.0, 197.0}, {291.0, 15.0}}, label: 'Выбранные реакции стоят первыми в списке.'
+                        StaticText, 0x14ae2a170, {{32.0, 249.0}, {144.0, 15.0}}, label: 'AVAILABLE REACTIONS'
+                        Button, 0x14ae88d40, {{16.0, 270.0}, {370.0, 48.0}}, label: 'Add Reactions...'
+                        StaticText, 0x14ae6bcb0, {{32.0, 325.0}, {315.0, 45.0}}, label: 'Премиум-эмодзи показываются, если у вас есть Telegram Premium. Реакции, запрещённые в чате, пропускаются.'
+                        Other, 0x14ae6c0d0, {{369.0, 176.0}, {30.0, 636.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                          Other, 0x14ae7dde0, {{396.0, 585.0}, {3.0, 224.0}}
+                        Other, 0x14aedf500, {{369.0, 176.0}, {30.0, 636.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                          Other, 0x14ae27e70, {{396.0, 585.0}, {3.0, 224.0}}
+                      Other, 0x14aeee470, {{0.0, 534.0}, {402.0, 340.0}}
+                        Image, 0x14ae348a0, {{0.0, 526.0}, {402.0, 16.0}}
+                        Image, 0x14ae33c40, {{0.0, 526.0}, {402.0, 16.0}}
+                        Other, 0x14ae3b280, {{0.0, 534.0}, {402.0, 42.0}}
+                          Other, 0x14aed9200, {{0.0, 534.0}, {402.0, 42.0}}
+                          Other, 0x14aeb7850, {{0.0, 534.0}, {402.0, 42.0}}
+                        Other, 0x14ae0a610, {{0.0, 576.0}, {402.0, 0.3}}
+                        Other, 0x14ae880e0, {{0.0, 576.0}, {402.0, 298.0}}
+                          Other, 0x14ae64ce0, {{0.0, 534.0}, {402.0, 340.0}}
+                            Other, 0x14ae269d0, {{0.0, 534.0}, {402.0, 340.0}}
+                              Other, 0x15e5257e0, {{0.0, 534.0}, {402.0, 340.0}}
+                                Other, 0x15e530110, {{0.0, 534.0}, {402.0, 340.0}}
+                                  Other, 0x15e531010, {{0.0, 534.0}, {402.0, 340.0}}
+                                    Other, 0x15e525c00, {{0.0, 534.0}, {402.0, 340.0}}
+                                      Other, 0x15e5271d0, {{0.0, 534.0}, {402.0, 340.0}}
+                                      Other, 0x15e528910, {{0.0, 534.0}, {402.0, 340.0}}
+                                      Other, 0x15e5284f0, {{0.0, 534.0}, {402.0, 340.0}}
+                                    Other, 0x15e5280d0, {{0.0, 534.0}, {402.0, 340.0}}
+                                      ScrollView, 0x15e526db0, {{0.0, 534.0}, {402.0, 340.0}}
+                                        Other, 0x15e526020, {{0.0, 577.0}, {402.0, 54.0}}
+                                          Other, 0x15e52c150, {{46.0, 585.0}, {344.0, 36.0}}
+                                            Button, 0x15e50b560, {{54.0, 592.0}, {54.0, 21.0}}, label: 'Search'
+                                        Other, 0x15e50b680, {{369.0, 576.0}, {30.0, 236.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                          Other, 0x15e50b7a0, {{396.0, 773.0}, {3.0, 62.0}}
+                                        Other, 0x15e50b8c0, {{369.0, 576.0}, {30.0, 236.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                          Other, 0x15e50b9e0, {{396.0, 773.0}, {3.0, 62.0}}
+              Other, 0x15e50bb00, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0200>'
+              Other, 0x15e50bc20, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0800>'
+            Other, 0x15e50bd40, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x15e50be60, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x15e50bf80, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x15e50c0a0, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x15e50c1c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x15e50c2e0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x15e50c400, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x1502d1610, pid: 90675, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x14d492ae0, pid: 90675, label: 'Yoru'
+  }
+)

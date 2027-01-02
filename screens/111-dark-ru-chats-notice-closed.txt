@@ -1,0 +1,125 @@
+Optional(Attributes: Application, 0x147d45c70, pid: 90675, label: 'Yoru'
+Element subtree:
+ →Application, 0x147d45c70, pid: 90675, label: 'Yoru'
+    Window (Main), 0x147d43560, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x147d46ce0, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x147d41e30, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x147d468c0, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x147d42a90, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x147d42250, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x147d42670, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x147d45630, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x147d45210, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x147d44df0, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x13d76b860, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x13d761400, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x13d764b80, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x13d7634e0, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x13d7630c0, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x13d764340, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x13d763b00, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x13d762280, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x13d762ac0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x13d763f20, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x13d764760, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x147d449d0, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x147d417d0, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x147d30e80, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10419cc00>'
+                Other, 0x147d30620, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x147d49960, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x147d49a80, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x147d47100, {{0.0, 0.0}, {402.0, 40.0}}
+                    Other, 0x147d47220, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1449a29f0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x14499c8b0, {{0.0, 0.0}, {402.0, 175.0}}
+                          Other, 0x14499d510, {{0.0, 0.0}, {402.0, 175.0}}
+                            Other, 0x14499d930, {{0.0, 0.0}, {402.0, 129.0}}
+                              Other, 0x13d7626a0, {{0.0, 0.0}, {402.0, 115.0}}
+                              Other, 0x13d766f50, {{0.0, 0.0}, {402.0, 129.0}}
+                            Other, 0x13d767370, {{0.0, 48.0}, {402.0, 60.0}}, label: '<SearchUI.NavigationBarSearchContentNode: 0x1041e3800>'
+                              Button, 0x13d767790, {{16.0, 100.0}, {370.0, 44.0}}, label: 'Search'
+                            Other, 0x13d767bb0, {{0.0, 64.0}, {402.0, 44.0}}
+                              Other, 0x13d76a5c0, {{0.0, 64.0}, {402.0, 44.0}}
+                                Other, 0x13d767fd0, {{0.0, 64.0}, {402.0, 44.0}}
+                                  Other, 0x13d7683f0, {{0.0, 64.0}, {402.0, 44.0}}
+                                    Other, 0x13d768810, {{0.0, 64.0}, {402.0, 44.0}}
+                                      Other, 0x13d768c30, {{0.0, 64.0}, {402.0, 44.0}}
+                                        Other, 0x13d769940, {{0.0, 64.0}, {402.0, 44.0}}
+                                          Other, 0x13d76a9e0, {{0.0, 64.0}, {402.0, 44.0}}
+                                      Other, 0x13d76ae00, {{0.0, 64.0}, {402.0, 44.0}}
+                                        Other, 0x13d76b220, {{0.0, 110.0}, {402.0, 79.0}}
+                                          Image, 0x13d76bde0, {{163.0, 76.0}, {108.0, 20.0}}, label: 'Connecting...'
+                                          Other, 0x13d76bf00, {{132.0, 75.0}, {22.0, 22.0}}
+                                          Other, 0x13d76c020, {{0.0, -394.0}, {402.0, 1100.0}}
+                                      Other, 0x13d76c140, {{16.0, 64.0}, {55.0, 44.0}}
+                                        Other, 0x13d76c260, {{16.0, 64.0}, {55.0, 44.0}}
+                                          Other, 0x13d76c380, {{16.0, 64.0}, {55.0, 44.0}}
+                                            Other, 0x13d76c4a0, {{16.0, 64.0}, {55.0, 44.0}}
+                                              Other, 0x13d76c5c0, {{16.0, 64.0}, {55.0, 44.0}}
+                                                Other, 0x13d76c6e0, {{16.0, 64.0}, {55.0, 44.0}}
+                                                  Other, 0x13d76c800, {{16.0, 64.0}, {55.0, 44.0}}
+                                                    Other, 0x13d76c920, {{16.0, 64.0}, {55.0, 44.0}}
+                                                      Button, 0x13d76ca40, {{16.0, 64.0}, {55.0, 44.0}}, label: 'Edit'
+                                            Other, 0x13d76cb60, {{16.0, 64.0}, {55.0, 44.0}}
+                                      Other, 0x13d76cc80, {{342.0, 64.0}, {44.0, 44.0}}
+                                        Other, 0x147d47340, {{342.0, 64.0}, {44.0, 44.0}}
+                                          Other, 0x147d47460, {{342.0, 64.0}, {44.0, 44.0}}
+                                            Other, 0x147d47580, {{342.0, 64.0}, {44.0, 44.0}}
+                                              Other, 0x147d476a0, {{342.0, 64.0}, {44.0, 44.0}}
+                                                Other, 0x147d477c0, {{342.0, 64.0}, {44.0, 44.0}}
+                                                  Other, 0x147d478e0, {{342.0, 64.0}, {44.0, 44.0}}
+                                                    Other, 0x147d47a00, {{342.0, 64.0}, {44.0, 44.0}}
+                                                      Button, 0x147d47b20, {{342.0, 64.0}, {44.0, 44.0}}, label: 'New Message'
+                                            Other, 0x13d76cda0, {{342.0, 64.0}, {44.0, 44.0}}
+                            Other, 0x13d76cec0, {{0.0, 118.0}, {402.0, 3.0}}
+                        Other, 0x13d76cfe0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x13d76d100, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x13d76d220, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x13d76d340, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x13d76d460, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x13d76d580, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x13d76d6a0, {{0.0, 121.0}, {402.0, 456.0}}
+                                    Other, 0x13d76d7c0, {{0.0, 121.0}, {402.0, 76.0}}
+                                      Button, 0x13d76d8e0, {{0.0, 121.0}, {402.0, 76.0}}, label: 'Alice Moon, Premium', value: Outgoing Message
+R...
+                                    Other, 0x13d76da00, {{0.0, 197.0}, {402.0, 76.0}}
+                                      Button, 0x13d76db20, {{0.0, 197.0}, {402.0, 76.0}}, label: 'Maximilian Longsurname-Withdash, Verified
+2 unread messages', value: Message
+From: Maxi...
+                                    Other, 0x13d76dd70, {{0.0, 273.0}, {402.0, 76.0}}
+                                      Button, 0x13d76de90, {{0.0, 273.0}, {402.0, 76.0}}, label: 'Night Walks
+3 unread messages', value: Message
+
+9:57 AM
+                                    Other, 0x13d76dfb0, {{0.0, 349.0}, {402.0, 76.0}}
+                                      Button, 0x13d76e0d0, {{0.0, 349.0}, {402.0, 76.0}}, label: 'City News
+1 unread message', value: Message
+The museum...
+                                    Other, 0x144959ac0, {{0.0, 425.0}, {402.0, 76.0}}
+                                      Button, 0x14499d0f0, {{0.0, 425.0}, {402.0, 76.0}}, label: 'Weather Bot', value: Message
+From: Weat...
+                                    Other, 0x14499ccd0, {{0.0, 501.0}, {402.0, 76.0}}
+                                      Button, 0x14499dd50, {{0.0, 501.0}, {402.0, 76.0}}, label: 'Saved Messages', value: Outgoing Message
+R...
+                                  Other, 0x147d47c40, {{0.0, 121.0}, {402.0, 456.0}}
+                                  Other, 0x147d47d60, {{0.0, 121.0}, {402.0, 874.0}}
+                                  Other, 0x147d47e80, {{0.0, 121.0}, {402.0, 874.0}}
+                  Other, 0x147d47fa0, {{21.0, 791.0}, {360.0, 62.0}}
+                    Button, 0x13d76e1f0, {{25.0, 795.0}, {95.0, 54.0}}, label: 'Contacts'
+                    Button, 0x13d76e310, {{110.7, 795.0}, {95.0, 54.0}}, label: 'Calls'
+                    Button, 0x147d480c0, {{196.3, 795.0}, {95.0, 54.0}}, label: 'Chats', value: 6 unread messages, Selected
+                    Button, 0x147d481e0, {{282.0, 795.0}, {95.0, 54.0}}, label: 'Settings'
+              Other, 0x147d4d150, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0200>'
+              Other, 0x147d4d270, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0800>'
+            Other, 0x147d4d390, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x147d4d4b0, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x147d4d5d0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x147d4d6f0, {{0.0, 0.0}, {402.0, 40.0}}
+Path to element:
+ →Application, 0x147d45c70, pid: 90675, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x14494dfb0, pid: 90675, label: 'Yoru'
+  }
+)

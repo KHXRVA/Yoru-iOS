@@ -1,0 +1,72 @@
+Optional(Attributes: Application, 0x108ce2930, pid: 17929, label: 'Yoru'
+Element subtree:
+ →Application, 0x108ce2930, pid: 17929, label: 'Yoru'
+    Window (Main), 0x108c9af90, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x108c32d40, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x108c1a100, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x108c64070, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x108c17de0, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x108c10a40, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x108c216a0, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x108c0e940, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x108cdecb0, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x108cc1cd0, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x108c3fc80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x108c62390, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x108cc8e50, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x108cddc30, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x108cd39c0, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x108cbf6f0, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x108cc3590, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x108cd5280, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x108cc4610, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x108cd5ac0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x108ca4650, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x108cc7170, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x108ce81d0, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x108c1f9c0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10415f800>'
+                Other, 0x108c716f0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x108c0d4a0, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x108c35440, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x1044c2800>'
+                    Button, 0x108c70eb0, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x108c7db50, {{90.0, 76.0}, {222.0, 20.0}}, label: 'Bring It Back with Shortcuts'
+                  Other, 0x108c10200, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x104188200>'
+                    Other, 0x108caac70, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x108c37760, {{0.0, 114.0}, {402.0, 86.3}}, label: '<ItemListUI.ItemListTextItemNode: 0x103dbe800>'
+                        StaticText, 0x108c9c230, {{16.0, 138.3}, {370.0, 62.0}}, label: 'iPhone brings Yoru back online whenever you open other apps. You set it up once, and Yoru itself does not pop up. iOS 17 or later is needed.'
+                        Other, 0x108c404c0, {{31.0, 145.3}, {332.0, 48.0}}, label: '<Display.TextNode: 0x1039a5a00>'
+                      Other, 0x108ce09b0, {{0.0, 200.3}, {402.0, 62.3}}, label: '<ItemListUI.ItemListTextItemNode: 0x10456f400>'
+                        StaticText, 0x108cda0e0, {{16.0, 216.7}, {370.0, 46.0}}, label: '1. Open Shortcuts, the Automation tab, then the plus button.'
+                        Other, 0x108c6dd30, {{31.0, 223.7}, {318.0, 32.0}}, label: '<Display.TextNode: 0x1046d5a00>'
+                      Other, 0x108c1d280, {{0.0, 262.7}, {402.0, 62.3}}, label: '<ItemListUI.ItemListTextItemNode: 0x1043f7000>'
+                        StaticText, 0x108c65930, {{16.0, 279.0}, {370.0, 46.0}}, label: '2. Choose App and pick the ones you open most often. Leave Is Opened on.'
+                        Other, 0x108c9b7d0, {{31.0, 286.0}, {332.0, 32.0}}, label: '<Display.TextNode: 0x1044cee00>'
+                      Other, 0x108c18620, {{0.0, 325.0}, {402.0, 62.3}}, label: '<ItemListUI.ItemListTextItemNode: 0x1046a2000>'
+                        StaticText, 0x108c1f180, {{16.0, 341.3}, {370.0, 46.0}}, label: '3. Turn on running immediately, without confirmation or notification.'
+                        Other, 0x108ce11f0, {{31.0, 348.3}, {335.0, 32.0}}, label: '<Display.TextNode: 0x104613800>'
+                      Other, 0x108c62bd0, {{0.0, 387.3}, {402.0, 62.3}}, label: '<ItemListUI.ItemListTextItemNode: 0x104389400>'
+                        StaticText, 0x108ccaf50, {{16.0, 403.7}, {370.0, 46.0}}, label: '4. In the actions find Yoru and choose Keep Yoru Connected.'
+                        Other, 0x108cacb50, {{31.0, 410.7}, {294.0, 32.0}}, label: '<Display.TextNode: 0x1045bd000>'
+                      Other, 0x108cd7380, {{0.0, 449.7}, {402.0, 103.7}}, label: '<ItemListUI.ItemListActionItemNode: 0x10459c800>'
+                        Other, 0x108cd6b40, {{16.0, 465.7}, {370.0, 52.7}}, label: '<Display.ASImageNode: 0x104410600>'
+                        Button, 0x108cfc7f0, {{16.0, 466.0}, {370.0, 52.0}}, label: 'Open Shortcuts'
+                        Other, 0x108ce3130, {{32.0, 482.0}, {120.0, 22.0}}, label: '<Display.TextNode: 0x10431a800>'
+                    Other, 0x108c139c0, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x1045d0c00>'
+                    Other, 0x108c7ebd0, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x104539000>'
+              Other, 0x1051cd490, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040ada00>'
+              Other, 0x1051bb8c0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040d2200>'
+            Other, 0x10517ae90, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1051bdf10, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x10515c8f0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10515cd10, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x1051c02d0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1051f4210, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10518bad0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x108ce2930, pid: 17929, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x10518e5e0, pid: 17929, label: 'Yoru'
+  }
+)

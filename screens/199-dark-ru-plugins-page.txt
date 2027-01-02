@@ -1,0 +1,80 @@
+Optional(Attributes: Application, 0x160d61b20, pid: 90675, label: 'Yoru'
+Element subtree:
+ →Application, 0x160d61b20, pid: 90675, label: 'Yoru'
+    Window (Main), 0x160d90190, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x160d616c0, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x160d78960, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x160d899e0, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x160d89e00, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x160d303d0, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x160d62f80, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x160d895c0, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x160d736c0, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x160d909d0, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x160d31720, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x160d633a0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x160d5c640, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x160d63be0, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x160d420d0, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x160d8fd70, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x160d91a00, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x160d891a0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x160d2ffb0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x160d905b0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x160d92850, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x160d71060, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x160d92430, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x160d87b30, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10419cc00>'
+                Other, 0x160d88960, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x160d93da0, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x160d88d80, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x15f03c000>'
+                    Button, 0x160d41cb0, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x160d92010, {{160.0, 76.0}, {82.0, 20.0}}, label: 'Calculator'
+                  Other, 0x160d915e0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x15f096400>'
+                    Other, 0x160d533b0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x160d867e0, {{0.0, 114.0}, {402.0, 76.3}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103f7d800>'
+                        Other, 0x160d9b770, {{16.0, 138.0}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x103bcf800>'
+                        Button, 0x160d9b890, {{16.0, 138.3}, {370.0, 52.0}}, label: 'Включён', value: On
+                        Other, 0x160d9b9b0, {{32.0, 154.3}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103e96800>'
+                      Other, 0x160d9bad0, {{0.0, 190.3}, {402.0, 158.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x103f78800>'
+                        StaticText, 0x160d9bbf0, {{16.0, 190.3}, {370.0, 158.0}}, label: '.calc 2+2*2 sends the answer
+
+Автор: Yoru
+
+Проверено Yoru.
+
+.calc
+
+Особых разрешений не просит.'
+                        Other, 0x160d9bd10, {{31.0, 197.3}, {202.0, 144.0}}, label: '<Display.TextNode: 0x103b9f600>'
+                      Other, 0x160d9be30, {{0.0, 348.3}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x104733600>'
+                        StaticText, 0x160d9bf50, {{16.0, 376.3}, {370.0, 29.0}}, label: 'НАСТРОЙКИ'
+                        Other, 0x160d9c070, {{31.0, 383.3}, {82.0, 16.0}}, label: '<Display.TextNode: 0x1047d3600>'
+                        Other, 0x160d9c190, {{371.0, 383.3}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1047ea000>'
+                      Other, 0x160d9c2b0, {{0.0, 405.3}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104625000>'
+                        Other, 0x160d9c3d0, {{16.0, 405.3}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1047b2400>'
+                        Button, 0x160d9c4f0, {{16.0, 405.3}, {370.0, 52.0}}, label: 'Show the Expression', value: On
+                        Other, 0x160d9c610, {{32.0, 421.3}, {270.0, 22.0}}, label: '<Display.TextNode: 0x1045c9a00>'
+                      Other, 0x160d9c730, {{0.0, 457.3}, {402.0, 122.7}}, label: '<ItemListUI.ItemListActionItemNode: 0x1040a8400>'
+                        Other, 0x160d9c850, {{16.0, 492.3}, {370.0, 52.7}}, label: '<Display.ASImageNode: 0x104319000>'
+                        Button, 0x160d9c970, {{16.0, 492.7}, {370.0, 52.0}}, label: 'Удалить плагин'
+                        Other, 0x160d9ca90, {{32.0, 508.7}, {124.0, 22.0}}, label: '<Display.TextNode: 0x15f07b800>'
+                    Other, 0x160d9cbb0, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x15f07fa00>'
+                    Other, 0x160d9ccd0, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x104733000>'
+              Other, 0x160d9cdf0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0200>'
+              Other, 0x160d9cf10, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0800>'
+            Other, 0x160d9d030, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x160d9d150, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x160d9d270, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x160d9d390, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x160d9d4b0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x160d9d5d0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x160d9d6f0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x160d61b20, pid: 90675, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x160da0db0, pid: 90675, label: 'Yoru'
+  }
+)

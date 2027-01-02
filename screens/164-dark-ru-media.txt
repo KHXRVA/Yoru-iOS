@@ -1,0 +1,102 @@
+Optional(Attributes: Application, 0x14cb4d1b0, pid: 90675, label: 'Yoru'
+Element subtree:
+ →Application, 0x14cb4d1b0, pid: 90675, label: 'Yoru'
+    Window (Main), 0x14cb9e990, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x14cb2e290, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x150212900, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x14cb30b00, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x14cbf2520, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x150213140, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x150213980, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x150240a60, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x14cb35c40, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x14cbf8ff0, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x14cb3c360, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x14cb14d40, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x14cbff790, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x14cb3aaa0, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x14cbf2b20, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x14cb3b2e0, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x14cb0e410, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x14cb3fb20, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x14cb39600, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x14cb3a260, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x14cb81720, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x14cb10900, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x14cb36480, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x14cb83600, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10419cc00>'
+                Other, 0x14cbfc370, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x14cb42380, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x147d30620, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x1047b5c00>'
+                    Button, 0x147dd5fe0, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x147d7b7d0, {{125.0, 76.0}, {151.0, 20.0}}, label: 'Медиа удалённых'
+                  Other, 0x147d73360, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x104016000>'
+                    Other, 0x147dce2c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x147da1030, {{0.0, 114.0}, {402.0, 53.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x104340000>'
+                        StaticText, 0x147d85290, {{16.0, 138.0}, {370.0, 29.0}}, label: 'СОХРАНЯТЬ'
+                        Other, 0x147dcb7b0, {{31.0, 145.0}, {80.0, 16.0}}, label: '<Display.TextNode: 0x104732200>'
+                        Other, 0x147d44df0, {{371.0, 145.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x104521000>'
+                      Other, 0x147de0ba0, {{0.0, 167.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1043a2400>'
+                        Other, 0x147d7a750, {{16.0, 167.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1042ee800>'
+                        Button, 0x147d78650, {{16.0, 167.0}, {370.0, 52.0}}, label: 'Фото', value: On
+                        Other, 0x147d76110, {{32.0, 183.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x10472e600>'
+                      Other, 0x147dd9bc0, {{0.0, 219.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104263200>'
+                        Other, 0x147d87130, {{16.0, 219.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x10404f600>'
+                        Button, 0x147da0c10, {{16.0, 219.0}, {370.0, 52.0}}, label: 'Видео', value: On
+                        Other, 0x147d63690, {{32.0, 235.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x1047ce600>'
+                      Other, 0x147d6d2c0, {{0.0, 271.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1045b3000>'
+                        Other, 0x147d7a330, {{16.0, 271.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104448800>'
+                        Button, 0x147de7fb0, {{16.0, 271.0}, {370.0, 52.0}}, label: 'Голосовые', value: On
+                        Other, 0x147dcdc80, {{32.0, 287.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x1043ce000>'
+                      Other, 0x147dd3740, {{0.0, 323.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x10457ae00>'
+                        Other, 0x147d868f0, {{16.0, 323.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x10457f000>'
+                        Button, 0x147ddb8c0, {{16.0, 323.0}, {370.0, 52.0}}, label: 'Кружки', value: On
+                        Other, 0x147dd3f80, {{32.0, 339.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x1045c7000>'
+                      Other, 0x147de0780, {{0.0, 375.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1045e1400>'
+                        Other, 0x147d55f90, {{16.0, 375.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104509600>'
+                        Button, 0x147d563b0, {{16.0, 375.0}, {370.0, 52.0}}, label: 'GIF', value: On
+                        Other, 0x147d580d0, {{32.0, 391.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x1047ea000>'
+                      Other, 0x147d2e5d0, {{0.0, 427.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104657600>'
+                        Other, 0x147d505d0, {{16.0, 427.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104733000>'
+                        Button, 0x147d779f0, {{16.0, 427.0}, {370.0, 52.0}}, label: 'Стикеры', value: On
+                        Other, 0x147ddff40, {{32.0, 443.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x104428000>'
+                      Other, 0x147d81890, {{0.0, 479.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104550600>'
+                        Other, 0x147d7c850, {{16.0, 479.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1045b2600>'
+                        Button, 0x147d5d770, {{16.0, 479.0}, {370.0, 52.0}}, label: 'Файлы', value: On
+                        Other, 0x147d84e70, {{32.0, 495.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x1047b1e00>'
+                      Other, 0x147d54db0, {{0.0, 531.0}, {402.0, 62.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x10443cc00>'
+                        StaticText, 0x147de1800, {{16.0, 531.0}, {370.0, 62.0}}, label: 'Файл сохраняется, если он уже загружен или его ещё отдаёт сервер. Очистка кэша Telegram эти файлы не трогает.'
+                        Other, 0x147d7ef10, {{31.0, 538.0}, {315.0, 48.0}}, label: '<Display.TextNode: 0x1040a8a00>'
+                      Other, 0x147dd3320, {{0.0, 593.0}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x104532c00>'
+                        StaticText, 0x147d6ddd0, {{16.0, 621.0}, {370.0, 29.0}}, label: 'ХРАНИЛИЩЕ'
+                        Other, 0x147d6cea0, {{31.0, 628.0}, {84.0, 16.0}}, label: '<Display.TextNode: 0x104533a00>'
+                        Other, 0x147d83db0, {{371.0, 628.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x104337800>'
+                      Other, 0x147d6b5e0, {{0.0, 650.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x104338400>'
+                        Other, 0x147d7af90, {{16.0, 650.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1047ace00>'
+                        Button, 0x147d7c010, {{16.0, 650.0}, {370.0, 52.0}}, label: 'Лимит', value: Без лимита
+                        Other, 0x147d532f0, {{32.0, 666.0}, {52.0, 22.0}}, label: '<Display.TextNode: 0x104412600>'
+                        Other, 0x147dd6400, {{260.0, 666.0}, {92.0, 22.0}}, label: '<Display.TextNode: 0x104413200>'
+                      Other, 0x147d57050, {{0.0, 702.0}, {402.0, 87.3}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x1047dc000>'
+                        Other, 0x14d6fb1b0, {{16.0, 702.0}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x1042aec00>'
+                        Button, 0x14aef0c50, {{16.0, 702.0}, {370.0, 52.0}}, label: 'Хранить', value: Всегда
+                        Other, 0x14d61b240, {{32.0, 718.0}, {67.0, 22.0}}, label: '<Display.TextNode: 0x10462fc00>'
+                        Other, 0x14d604ae0, {{296.0, 718.0}, {56.0, 22.0}}, label: '<Display.TextNode: 0x104502600>'
+                    Other, 0x14d615f80, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x10400f600>'
+                    Other, 0x14d619980, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x15f0a3400>'
+              Other, 0x14d61cdd0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0200>'
+              Other, 0x14d6042a0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0800>'
+            Other, 0x14d6163a0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x14d619da0, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x14d619140, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x14d61e270, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x14d6176b0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x14d61de50, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x14d61c370, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x14cb4d1b0, pid: 90675, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x1449c7030, pid: 90675, label: 'Yoru'
+  }
+)

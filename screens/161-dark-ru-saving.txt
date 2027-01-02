@@ -1,0 +1,109 @@
+Optional(Attributes: Application, 0x14d4d92c0, pid: 90675, label: 'Yoru'
+Element subtree:
+ →Application, 0x14d4d92c0, pid: 90675, label: 'Yoru'
+    Window (Main), 0x1449d98d0, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x1449c10c0, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x1449c2560, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x1449afd10, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x14495fe10, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x144997500, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x1449d6370, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x1449f0e90, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x1449a8e00, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x1449b67f0, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x1449b63d0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x14499ac90, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1449456f0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1449da2f0, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x14499e590, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x144907a90, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x1449b9130, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x1449278b0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x144947de0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x14cbf2520, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x14cb2e290, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x14cb3c360, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x14cb35c40, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x14cbf2b20, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10419cc00>'
+                Other, 0x14cb36480, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x14cb4d150, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x14cbfef50, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x103b74e00>'
+                    Button, 0x14cbff790, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x14cb3aaa0, {{115.0, 76.0}, {171.0, 20.0}}, label: 'Удалённые и правки'
+                  Other, 0x14cb14d40, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x103aa7a00>'
+                    Other, 0x14cb3fb20, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x14cbf8ff0, {{0.0, 114.0}, {402.0, 76.3}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104d2b600>'
+                        Other, 0x14cb83600, {{16.0, 138.0}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x104998e00>'
+                        Button, 0x14cb0e410, {{16.0, 138.3}, {370.0, 52.0}}, label: 'Сохранять удалённые', value: On
+                        Other, 0x147d5d770, {{32.0, 154.3}, {270.0, 22.0}}, label: '<Display.TextNode: 0x104931200>'
+                      Other, 0x147dd5fe0, {{0.0, 190.3}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104a59800>'
+                        Other, 0x147d7b3b0, {{16.0, 190.3}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104c4ee00>'
+                        Button, 0x147d76950, {{16.0, 190.3}, {370.0, 52.0}}, label: 'Сохранять удалённые в каналах', value: On
+                        Other, 0x147d7c430, {{32.0, 206.3}, {270.0, 22.0}}, label: '<Display.TextNode: 0x104be6600>'
+                      Other, 0x147d792b0, {{0.0, 242.3}, {402.0, 74.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104ce7c00>'
+                        Other, 0x147de1800, {{16.0, 242.3}, {370.0, 74.0}}, label: '<Display.ASImageNode: 0x104828e00>'
+                        Button, 0x147d78a70, {{16.0, 242.3}, {370.0, 74.0}}, label: 'Сохранять удалённые в комментариях', value: On
+                        Other, 0x147d7a750, {{32.0, 258.3}, {270.0, 44.0}}, label: '<Display.TextNode: 0x10480be00>'
+                      Other, 0x147dd9bc0, {{0.0, 316.3}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x104b3a800>'
+                        Other, 0x147d82210, {{16.0, 316.3}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104d67800>'
+                        Button, 0x147d6cea0, {{16.0, 316.3}, {370.0, 52.0}}, label: 'Медиа удалённых'
+                        Other, 0x147de83d0, {{32.0, 332.3}, {144.0, 22.0}}, label: '<Display.TextNode: 0x104cb0e00>'
+                        Other, 0x147d796d0, {{352.0, 343.3}, {0.0, 0.0}}, label: '<Display.TextNode: 0x104cb8e00>'
+                      Other, 0x147da1030, {{0.0, 368.3}, {402.0, 87.3}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104d1c400>'
+                        Other, 0x147dd6400, {{16.0, 403.3}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x104c25800>'
+                        Button, 0x147d403f0, {{16.0, 403.7}, {370.0, 52.0}}, label: 'Сохранять историю правок', value: On
+                        Other, 0x147d6ddd0, {{32.0, 419.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x104a2e800>'
+                      Other, 0x147d81890, {{0.0, 455.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104b2ec00>'
+                        Other, 0x147da1450, {{16.0, 455.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1049a3400>'
+                        Button, 0x147d83db0, {{16.0, 455.7}, {370.0, 52.0}}, label: 'Сохранять в чатах с ботами', value: Off
+                        Other, 0x147ddff40, {{32.0, 471.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x104d8c000>'
+                      Other, 0x147d7a330, {{0.0, 507.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104ef4000>'
+                        Other, 0x147d54db0, {{16.0, 507.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104cec800>'
+                        Button, 0x147dd3740, {{16.0, 507.7}, {370.0, 52.0}}, label: 'Сохранять дату прочтения', value: On
+                        Other, 0x147dcdc80, {{32.0, 523.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x1049f0c00>'
+                      Other, 0x147d563b0, {{0.0, 559.7}, {402.0, 74.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x10481ae00>'
+                        Other, 0x147d7af90, {{16.0, 559.7}, {370.0, 74.0}}, label: '<Display.ASImageNode: 0x104a4a800>'
+                        Button, 0x147d44df0, {{16.0, 559.7}, {370.0, 74.0}}, label: 'Запоминать, когда человек был активен', value: On
+                        Other, 0x147d55f90, {{32.0, 575.7}, {270.0, 44.0}}, label: '<Display.TextNode: 0x104ca6400>'
+                      Other, 0x147d532f0, {{0.0, 633.7}, {402.0, 87.3}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104b7f000>'
+                        Other, 0x147d779f0, {{16.0, 668.7}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x1049a7c00>'
+                        Button, 0x147d5ba90, {{16.0, 669.0}, {370.0, 52.0}}, label: 'Сохранять одноразовые медиа', value: On
+                        Other, 0x147de0780, {{32.0, 685.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x104ca7c00>'
+                      Other, 0x147d5e3d0, {{0.0, 721.0}, {402.0, 62.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x104e18c00>'
+                        StaticText, 0x147de0ba0, {{16.0, 721.0}, {370.0, 62.0}}, label: 'Одноразовые фото, видео и голосовые можно открывать сколько угодно. Отправитель не увидит, что вы их открыли.'
+                        Other, 0x147d84e70, {{31.0, 728.0}, {326.0, 48.0}}, label: '<Display.TextNode: 0x104e19400>'
+                      Other, 0x147d57050, {{0.0, 783.0}, {402.0, 68.3}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x104d01600>'
+                        Other, 0x147d2e5d0, {{16.0, 799.0}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x104e3a600>'
+                        Button, 0x147d7c850, {{16.0, 799.3}, {370.0, 52.0}}, label: 'Пометка удалённых', value: 🧹
+                        Other, 0x147d580d0, {{32.0, 815.3}, {160.0, 22.0}}, label: '<Display.TextNode: 0x104954600>'
+                        Other, 0x147d6a980, {{329.0, 815.3}, {23.0, 22.0}}, label: '<Display.TextNode: 0x104c50a00>'
+                      Other, 0x147d78e90, {{0.0, 851.3}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x104bf4800>'
+                        Other, 0x147d505d0, {{16.0, 851.3}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104dbe600>'
+                        Button, 0x147dd3f80, {{16.0, 851.3}, {370.0, 52.0}}, label: 'Пометка изменённых', value: Как в Telegram
+                        Other, 0x147de7fb0, {{32.0, 867.3}, {173.0, 22.0}}, label: '<Display.TextNode: 0x104c51c00>'
+                        Other, 0x147df3a10, {{235.0, 867.3}, {117.0, 22.0}}, label: '<Display.TextNode: 0x104c52800>'
+                      Other, 0x147dce2c0, {{0.0, 903.3}, {402.0, 87.3}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104a08600>'
+                        Other, 0x147d63690, {{16.0, 903.3}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x104aefc00>'
+                        Other, 0x147ddb8c0, {{32.0, 919.3}, {270.0, 22.0}}, label: '<Display.TextNode: 0x104db9e00>'
+                      Other, 0x147d87130, {{0.0, 903.3}, {402.0, 87.3}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104a08600>'
+                        Other, 0x147da0c10, {{16.0, 903.3}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x104aefc00>'
+                        Other, 0x147d868f0, {{32.0, 919.3}, {270.0, 22.0}}, label: '<Display.TextNode: 0x104db9e00>'
+                    Other, 0x147d30620, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x103cd5800>'
+                    Other, 0x147d7bbf0, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x103cdf400>'
+              Other, 0x147d7b7d0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0200>'
+              Other, 0x147d7c010, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0800>'
+            Other, 0x147d6b5e0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x147d7ef10, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x147d85290, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x147d6d2c0, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x147dcb7b0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x147d76110, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x147d73360, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x14d4d92c0, pid: 90675, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x1449a7d60, pid: 90675, label: 'Yoru'
+  }
+)

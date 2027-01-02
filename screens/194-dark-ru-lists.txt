@@ -1,0 +1,137 @@
+Optional(Attributes: Application, 0x164d65550, pid: 90675, label: 'Yoru'
+Element subtree:
+ →Application, 0x164d65550, pid: 90675, label: 'Yoru'
+    Window (Main), 0x164d53a10, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x164d57dd0, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x164d57370, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x164d5d830, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x164d55cb0, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x164d49e40, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x164d3eb60, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x164d51f50, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x164d52370, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x164d51710, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x164d4b170, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x164d5f690, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x164d67600, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x164d5dc00, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x164d59ab0, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x164d5b550, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x164d58c50, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x164d5fab0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x164d42860, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x164d5cfa0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x164d671e0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x164d5ac10, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x164d5c1b0, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x164d3b530, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10419cc00>'
+                Other, 0x164d44e20, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x164d581f0, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x164d5c5d0, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x103f55800>'
+                    Button, 0x164d50cb0, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x164d5e020, {{101.0, 76.0}, {200.0, 20.0}}, label: 'Список чатов и вкладки'
+                  Other, 0x164d39570, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x103bc7a00>'
+                    Other, 0x164d67a20, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x164d4a930, {{0.0, 114.0}, {402.0, 53.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x1044df400>'
+                        StaticText, 0x164d512f0, {{16.0, 138.0}, {370.0, 29.0}}, label: 'ВКЛАДКИ'
+                        Other, 0x164d6c480, {{31.0, 145.0}, {63.0, 16.0}}, label: '<Display.TextNode: 0x104503e00>'
+                        Other, 0x164d6c5a0, {{371.0, 145.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x10478fa00>'
+                      Other, 0x164d6c6c0, {{0.0, 167.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x15f089a00>'
+                        Other, 0x164d6c7e0, {{16.0, 167.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1043d3c00>'
+                        Button, 0x164d6c900, {{16.0, 167.0}, {370.0, 52.0}}, label: 'Contacts', value: On
+                        Other, 0x164d6ca20, {{32.0, 183.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x104014200>'
+                      Other, 0x164d6cb40, {{0.0, 219.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104340000>'
+                        Other, 0x164d6cc60, {{16.0, 219.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x10448f800>'
+                        Button, 0x164d6cd80, {{16.0, 219.0}, {370.0, 52.0}}, label: 'Calls', value: On
+                        Other, 0x164d6cea0, {{32.0, 235.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x104349a00>'
+                      Other, 0x164d6cfc0, {{0.0, 271.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1043a2400>'
+                        Other, 0x164d6d0e0, {{16.0, 271.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x15f039200>'
+                        Button, 0x14d4da140, {{16.0, 271.0}, {370.0, 52.0}}, label: 'Подписи вкладок', value: On
+                        Other, 0x160d420d0, {{32.0, 287.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x15f05f000>'
+                      Other, 0x160d78010, {{0.0, 323.0}, {402.0, 74.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104053000>'
+                        Other, 0x160d424f0, {{16.0, 323.0}, {370.0, 74.0}}, label: '<Display.ASImageNode: 0x104634200>'
+                        Button, 0x160d41cb0, {{16.0, 323.0}, {370.0, 74.0}}, label: 'Кнопка поиска рядом с вкладками', value: Off
+                        Other, 0x160d77bf0, {{32.0, 339.0}, {270.0, 44.0}}, label: '<Display.TextNode: 0x10404f600>'
+                      Other, 0x160d41050, {{0.0, 397.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x10436ac00>'
+                        Other, 0x160d3f0f0, {{16.0, 397.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1043ce000>'
+                        Button, 0x160d3f510, {{16.0, 397.0}, {370.0, 52.0}}, label: 'Убрать панель вкладок', value: Off
+                        Other, 0x160d3f930, {{32.0, 413.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x104760400>'
+                      Other, 0x160d3fd50, {{0.0, 449.0}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x104263200>'
+                        StaticText, 0x160d303d0, {{16.0, 477.0}, {370.0, 29.0}}, label: 'ПАПКИ'
+                        Other, 0x160d2ffb0, {{31.0, 484.0}, {47.0, 16.0}}, label: '<Display.TextNode: 0x10446a800>'
+                        Other, 0x160d797e0, {{371.0, 484.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x10446ae00>'
+                      Other, 0x160d2fb90, {{0.0, 506.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104298c00>'
+                        Other, 0x160d7a200, {{16.0, 506.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104509c00>'
+                        Button, 0x160d3a780, {{16.0, 506.0}, {370.0, 52.0}}, label: 'Папки снизу', value: Off
+                        Other, 0x160d31720, {{32.0, 522.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x10457f600>'
+                      Other, 0x160d76310, {{0.0, 558.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1045c7000>'
+                        Other, 0x160d78960, {{16.0, 558.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104414400>'
+                        Button, 0x160d41470, {{16.0, 558.0}, {370.0, 52.0}}, label: 'Убрать папку «Все чаты»', value: Off
+                        Other, 0x160d41890, {{32.0, 574.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x10457b400>'
+                      Other, 0x14afd6e20, {{0.0, 610.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x1045fbe00>'
+                        Other, 0x14af4f320, {{16.0, 610.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1047ea600>'
+                        Button, 0x14afe5650, {{16.0, 610.0}, {370.0, 52.0}}, label: 'Название папки «Все чаты»', value: Обычное
+                        Other, 0x14afe3550, {{32.0, 626.0}, {227.0, 22.0}}, label: '<Display.TextNode: 0x1047d3600>'
+                        Other, 0x14af46da0, {{279.0, 626.0}, {73.0, 22.0}}, label: '<Display.TextNode: 0x104625600>'
+                      Other, 0x14af59ee0, {{0.0, 662.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1047b1e00>'
+                        Other, 0x14af4ef00, {{16.0, 662.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1045b1a00>'
+                        Button, 0x14af51840, {{16.0, 662.0}, {370.0, 52.0}}, label: 'Папки ближе друг к другу', value: Off
+                        Other, 0x14afce040, {{32.0, 678.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x1040a8400>'
+                      Other, 0x14af16360, {{0.0, 714.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104318400>'
+                        Other, 0x14afceca0, {{16.0, 714.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104726a00>'
+                        Button, 0x14af90a80, {{16.0, 714.0}, {370.0, 52.0}}, label: 'Скрыть счётчики папок', value: Off
+                        Other, 0x14aff77b0, {{32.0, 730.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x104533200>'
+                      Other, 0x14afb6d40, {{0.0, 766.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104337800>'
+                        Other, 0x14af0b890, {{16.0, 766.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1042ae000>'
+                        Button, 0x160d167c0, {{16.0, 766.0}, {370.0, 52.0}}, label: 'Открывать последнюю папку', value: Off
+                        Other, 0x160d54290, {{32.0, 782.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x104762600>'
+                      Other, 0x160d543b0, {{0.0, 818.0}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x1046d1600>'
+                        StaticText, 0x160d544d0, {{16.0, 846.0}, {370.0, 29.0}}, label: 'ЧАТЫ'
+                        Other, 0x160d545f0, {{31.0, 853.0}, {37.0, 16.0}}, label: '<Display.TextNode: 0x1046d2400>'
+                        Other, 0x160d54710, {{371.0, 853.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1046d2a00>'
+                      Other, 0x160d54830, {{0.0, 875.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x10443d200>'
+                        Other, 0x160d54950, {{16.0, 875.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x10462b600>'
+                        Other, 0x160d54a70, {{32.0, 891.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x1043eb000>'
+                      Other, 0x160d54b90, {{0.0, 875.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x10443d200>'
+                        Other, 0x160d54cb0, {{16.0, 875.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x10462b600>'
+                        Other, 0x160d54dd0, {{32.0, 891.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x1043eb000>'
+                      Other, 0x160d54ef0, {{0.0, 927.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x15f08e800>'
+                        Other, 0x160d55010, {{16.0, 927.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x15f0a0c00>'
+                        Other, 0x160d55130, {{32.0, 943.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x15f0a2400>'
+                      Other, 0x160d55250, {{0.0, 979.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1042a5000>'
+                        Other, 0x160d55370, {{16.0, 979.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104770a00>'
+                        Other, 0x160d55490, {{32.0, 995.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x104772200>'
+                      Other, 0x160d555b0, {{0.0, 1031.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x15f099e00>'
+                        Other, 0x160d556d0, {{16.0, 1031.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x15f09b200>'
+                        Other, 0x160d557f0, {{32.0, 1047.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x15f09ca00>'
+                      Other, 0x160d55910, {{0.0, 1083.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x15f09e800>'
+                        Other, 0x160d55a30, {{16.0, 1083.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x15f09fc00>'
+                        Other, 0x160d55b50, {{32.0, 1099.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x15f010200>'
+                      Other, 0x160d55c70, {{0.0, 1135.0}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x15f012000>'
+                        Other, 0x160d55d90, {{31.0, 1170.0}, {65.0, 16.0}}, label: '<Display.TextNode: 0x15f012e00>'
+                        Other, 0x160d55eb0, {{371.0, 1170.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x15f013400>'
+                      Other, 0x160d55fd0, {{0.0, 1192.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x15f014000>'
+                        Other, 0x160d560f0, {{16.0, 1192.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x15f015400>'
+                        Other, 0x160d56210, {{32.0, 1208.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x15f016c00>'
+                      Other, 0x160d56330, {{0.0, 1244.0}, {402.0, 109.3}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x15f018a00>'
+                        Other, 0x160d56450, {{16.0, 1244.0}, {370.0, 74.3}}, label: '<Display.ASImageNode: 0x15f019e00>'
+                        Other, 0x160d56570, {{32.0, 1260.0}, {270.0, 44.0}}, label: '<Display.TextNode: 0x15f01b600>'
+                    Other, 0x160d56690, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x103dd6a00>'
+                    Other, 0x160d567b0, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x103bcf800>'
+              Other, 0x160d568d0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0200>'
+              Other, 0x160d569f0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1039e0800>'
+            Other, 0x160d56b10, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x160d56c30, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x160d56d50, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x160d56e70, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x160d56f90, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x160d570b0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x160d571d0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x164d65550, pid: 90675, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x15e55c240, pid: 90675, label: 'Yoru'
+  }
+)

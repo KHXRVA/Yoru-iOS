@@ -1,0 +1,87 @@
+Optional(Attributes: Application, 0x114dbb1e0, pid: 17929, label: 'Yoru'
+Element subtree:
+ →Application, 0x114dbb1e0, pid: 17929, label: 'Yoru'
+    Window (Main), 0x114d94c20, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x114d3c2e0, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x114d05120, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x12ef553e0, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x114d95460, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x114d5aa60, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x114d9a4e0, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x114d1fa20, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x114d93780, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x114d5f5e0, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x114dcf2e0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x114d3cf40, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x12ef1fd50, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x12ef249d0, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x12ef108c0, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x12ef572a0, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x12ef1e330, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x12ef2a7f0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x12ef3c180, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x12ef26e30, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x12ef28b10, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x12ef2bc90, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x12ef7d5b0, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x12ef54b60, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10415f800>'
+                Other, 0x12ef23ac0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x12ef2ac10, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x12ef2a3d0, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x103ba1200>'
+                    Button, 0x12ef27670, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x12ef56c60, {{123.0, 76.0}, {156.0, 20.0}}, label: 'Links, Ads and Bots'
+                  Other, 0x12ef0eed0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x103daca00>'
+                    Other, 0x12ef25210, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x12ef2b450, {{0.0, 114.0}, {402.0, 53.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x104269e00>'
+                        StaticText, 0x12ef282d0, {{16.0, 138.0}, {370.0, 29.0}}, label: 'ADS AND LINKS'
+                        Other, 0x12ef29b90, {{31.0, 145.0}, {98.0, 16.0}}, label: '<Display.TextNode: 0x10467a000>'
+                        Other, 0x12ef0b980, {{371.0, 145.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1045d0c00>'
+                      Other, 0x12ef31450, {{0.0, 167.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x10447e800>'
+                        Other, 0x12ef1c500, {{16.0, 167.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104311400>'
+                        Button, 0x12ef557c0, {{16.0, 167.0}, {370.0, 52.0}}, label: 'Hide Ads in Channels', value: On
+                        Other, 0x12ef24df0, {{32.0, 183.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x10440e200>'
+                      Other, 0x12ef236a0, {{0.0, 219.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1046a2000>'
+                        Other, 0x12ef286f0, {{16.0, 219.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1042f2200>'
+                        Button, 0x12ef56840, {{16.0, 219.0}, {370.0, 52.0}}, label: 'Open Links Without Asking', value: Off
+                        Other, 0x12ef27250, {{32.0, 235.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x104188200>'
+                      Other, 0x12ef29770, {{0.0, 271.0}, {402.0, 30.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x10456f400>'
+                        StaticText, 0x12ef0c1c0, {{16.0, 271.0}, {370.0, 30.0}}, label: 'Links that hide their real address will still ask.'
+                        Other, 0x12ef3b940, {{31.0, 278.0}, {274.0, 16.0}}, label: '<Display.TextNode: 0x1043f6600>'
+                      Other, 0x12ef7bf30, {{0.0, 301.0}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x104389400>'
+                        StaticText, 0x12ef28f30, {{16.0, 329.0}, {370.0, 29.0}}, label: 'MINI APPS AND WIDGETS'
+                        Other, 0x12ef1e750, {{31.0, 336.0}, {159.0, 16.0}}, label: '<Display.TextNode: 0x1042b6e00>'
+                        Other, 0x12ef1bb90, {{371.0, 336.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x104613800>'
+                      Other, 0x12ef576c0, {{0.0, 358.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104223c00>'
+                        Other, 0x12ef1d010, {{16.0, 358.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x104430c00>'
+                        Button, 0x12ef265f0, {{16.0, 358.0}, {370.0, 52.0}}, label: 'Disable Bot Widgets', value: Off
+                        Other, 0x12ef29fb0, {{32.0, 374.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x104170000>'
+                      Other, 0x12ef26a10, {{0.0, 410.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104448200>'
+                        Other, 0x12ef10080, {{16.0, 410.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1042aaa00>'
+                        Button, 0x12ef986c0, {{16.0, 410.0}, {370.0, 52.0}}, label: 'Run Widgets on Tap', value: Off
+                        Other, 0x12ef55be0, {{32.0, 426.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x1043f1a00>'
+                      Other, 0x12ef5fad0, {{0.0, 462.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1046d5400>'
+                        Other, 0x12ef3c9c0, {{16.0, 462.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1044fb000>'
+                        Button, 0x12ef2b030, {{16.0, 462.0}, {370.0, 52.0}}, label: 'Open Mini Apps as Android', value: Off
+                        Other, 0x12ef1a100, {{32.0, 478.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x10418f200>'
+                      Other, 0x12ef3b520, {{0.0, 514.0}, {402.0, 65.3}}, label: '<ItemListUI.ItemListTextItemNode: 0x1042fe400>'
+                        StaticText, 0x12ef20170, {{16.0, 514.0}, {370.0, 30.0}}, label: 'For bots that refuse to open on iPhone.'
+                        Other, 0x12ef104a0, {{31.0, 521.0}, {237.0, 16.0}}, label: '<Display.TextNode: 0x10447b600>'
+                    Other, 0x12ef524c0, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x103b0e800>'
+                    Other, 0x12ef3c5a0, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x103d07600>'
+              Other, 0x12ef1f930, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040ada00>'
+              Other, 0x12ef2b870, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040d2200>'
+            Other, 0x12ef29350, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x12ef98070, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x12ef551a0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x12ef552c0, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x12ef86d40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x12ef86e60, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x12ef86f80, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x114dbb1e0, pid: 17929, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x108ce3590, pid: 17929, label: 'Yoru'
+  }
+)

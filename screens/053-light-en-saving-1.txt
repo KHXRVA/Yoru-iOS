@@ -1,0 +1,107 @@
+Optional(Attributes: Application, 0x108cfbdd0, pid: 17929, label: 'Yoru'
+Element subtree:
+ →Application, 0x108cfbdd0, pid: 17929, label: 'Yoru'
+    Window (Main), 0x108ca6850, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x108c6fa30, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x108c80cf0, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x108cbef30, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x108c667d0, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x108c41760, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x108c2a120, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x108c28440, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x108c1c640, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x108c0be20, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x108c733f0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x108c50b50, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1051d3b20, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1051f14d0, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x1051b89f0, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x105196df0, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x108c1d280, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x108c0d4a0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x108cb9e30, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x108c62bd0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x108cac310, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x108c70eb0, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x108c716f0, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x108ce28f0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10415f800>'
+                Other, 0x108cde470, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x108c404c0, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x108c32500, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x103089e00>'
+                    Button, 0x108cfb350, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x108cfd450, {{125.0, 76.0}, {151.0, 20.0}}, label: 'Deleted and Edited'
+                  Other, 0x108cbf6f0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x1035c2e00>'
+                    Other, 0x108cdf4f0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x108cfab10, {{0.0, 37.3}, {402.0, 76.3}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103204200>'
+                        Other, 0x108cdecb0, {{16.0, 61.3}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x1033b9600>'
+                        Button, 0x108ce11f0, {{16.0, 61.7}, {370.0, 52.0}}, label: 'Save Deleted Messages', value: On
+                        Other, 0x108c65930, {{32.0, 77.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103485e00>'
+                      Other, 0x108ce09b0, {{0.0, 113.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1035b9800>'
+                        Other, 0x108c7ebd0, {{16.0, 113.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103378800>'
+                        Button, 0x108c18620, {{16.0, 113.7}, {370.0, 52.0}}, label: 'Save Deleted in Channels', value: On
+                        Other, 0x108c1f180, {{32.0, 129.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103041200>'
+                      Other, 0x108ca4650, {{0.0, 165.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1032f0400>'
+                        Other, 0x108c216a0, {{16.0, 165.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103412600>'
+                        Button, 0x108c35440, {{16.0, 165.7}, {370.0, 52.0}}, label: 'Save Deleted in Comments', value: On
+                        Other, 0x108cd8820, {{32.0, 181.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x10359f800>'
+                      Other, 0x108ccaf50, {{0.0, 217.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x10332f200>'
+                        Other, 0x108cc7170, {{16.0, 217.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1034b6400>'
+                        Button, 0x108c1f9c0, {{16.0, 217.7}, {370.0, 52.0}}, label: 'Deleted Media'
+                        Other, 0x108cda0e0, {{32.0, 233.7}, {111.0, 22.0}}, label: '<Display.TextNode: 0x103765e00>'
+                        Other, 0x108cc1cd0, {{352.0, 244.7}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1031d7800>'
+                      Other, 0x108c18e60, {{0.0, 269.7}, {402.0, 87.3}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1032c1200>'
+                        Other, 0x108c9c230, {{16.0, 304.7}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x103798000>'
+                        Button, 0x108c37760, {{16.0, 305.0}, {370.0, 52.0}}, label: 'Save Edit History', value: On
+                        Other, 0x108cc4e50, {{32.0, 321.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103027e00>'
+                      Other, 0x108c7f410, {{0.0, 357.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1035c9400>'
+                        Other, 0x108c12720, {{16.0, 357.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103483400>'
+                        Button, 0x108c915d0, {{16.0, 357.0}, {370.0, 52.0}}, label: 'Save in Bot Chats', value: Off
+                        Other, 0x108cc79b0, {{32.0, 373.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103549e00>'
+                      Other, 0x108c6dd30, {{0.0, 409.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x10318c600>'
+                        Other, 0x108c8cf70, {{16.0, 409.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103046a00>'
+                        Button, 0x108cc9690, {{16.0, 409.0}, {370.0, 52.0}}, label: 'Save Read Date', value: On
+                        Other, 0x108ce7990, {{32.0, 425.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x10305a400>'
+                      Other, 0x108c61310, {{0.0, 461.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x10353f800>'
+                        Other, 0x108c9b7d0, {{16.0, 461.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x10343a400>'
+                        Button, 0x108cabad0, {{16.0, 461.0}, {370.0, 52.0}}, label: 'Remember Last Activity', value: On
+                        Other, 0x108c20200, {{32.0, 477.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103370600>'
+                      Other, 0x108c0e940, {{0.0, 513.0}, {402.0, 87.3}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1032ba600>'
+                        Other, 0x108caac70, {{16.0, 548.0}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x1037cc600>'
+                        Button, 0x108c10200, {{16.0, 548.3}, {370.0, 52.0}}, label: 'Keep One-Time Media', value: On
+                        Other, 0x108c64070, {{32.0, 564.3}, {270.0, 22.0}}, label: '<Display.TextNode: 0x10305b800>'
+                      Other, 0x108c10a40, {{0.0, 600.3}, {402.0, 46.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x103674200>'
+                        StaticText, 0x108cc4610, {{16.0, 600.3}, {370.0, 46.0}}, label: 'One-time media can be opened any number of times. The sender won't see that you opened it.'
+                        Other, 0x108ccbbb0, {{31.0, 607.3}, {322.0, 32.0}}, label: '<Display.TextNode: 0x103674a00>'
+                      Other, 0x108ce8a10, {{0.0, 646.3}, {402.0, 68.3}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x103356600>'
+                        Other, 0x108cc8e50, {{16.0, 662.3}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x10354b400>'
+                        Button, 0x108cc9ed0, {{16.0, 662.7}, {370.0, 52.0}}, label: 'Deleted Mark', value: 🧹
+                        Other, 0x108cc3590, {{32.0, 678.7}, {102.0, 22.0}}, label: '<Display.TextNode: 0x103755a00>'
+                        Other, 0x108c67c50, {{329.0, 678.7}, {23.0, 22.0}}, label: '<Display.TextNode: 0x103628400>'
+                      Other, 0x108cc3dd0, {{0.0, 714.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x103331200>'
+                        Other, 0x108cc2d50, {{16.0, 714.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103049400>'
+                        Button, 0x108c9a970, {{16.0, 714.7}, {370.0, 52.0}}, label: 'Edited Mark', value: Default
+                        Other, 0x108cd39c0, {{32.0, 730.7}, {91.0, 22.0}}, label: '<Display.TextNode: 0x1031fa800>'
+                        Other, 0x108c47050, {{297.0, 730.7}, {55.0, 22.0}}, label: '<Display.TextNode: 0x1031fb400>'
+                      Other, 0x108c62390, {{0.0, 766.7}, {402.0, 87.3}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1035c3a00>'
+                        Other, 0x108cfc7f0, {{16.0, 766.7}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x103552000>'
+                        Button, 0x108c139c0, {{16.0, 766.7}, {370.0, 52.0}}, label: 'Semi-Transparent Deleted', value: Off
+                        Other, 0x108cddc30, {{32.0, 782.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103672800>'
+                    Other, 0x108c30600, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x1036ae400>'
+                    Other, 0x108c294a0, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x1032bea00>'
+              Other, 0x108cdab40, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040ada00>'
+              Other, 0x108c41f80, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040d2200>'
+            Other, 0x108c28c60, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x108ca72b0, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x108c24640, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x108c32d40, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x108c1a100, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x108ce81d0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x108c994d0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x108cfbdd0, pid: 17929, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x108cbaeb0, pid: 17929, label: 'Yoru'
+  }
+)

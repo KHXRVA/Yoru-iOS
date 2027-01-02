@@ -1,0 +1,47 @@
+Optional(Attributes: Application, 0x10510ea20, pid: 17646, label: 'Yoru'
+Element subtree:
+ →Application, 0x10510ea20, pid: 17646, label: 'Yoru'
+    Window (Main), 0x105156bb0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x105105f00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1051355a0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x105155d90, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x105139b00, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x105149f80, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x105155910, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x105155a30, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x10500a570, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x105018070, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x105033860, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x105033bc0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x105155b50, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x105155c70, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x10514f810, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x106115200>'
+                Other, 0x10514f930, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10514fa50, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x10514fb70, {{0.0, 0.0}, {402.0, 874.0}}
+                    ScrollView, 0x10514fc90, {{0.0, 0.0}, {402.0, 874.0}}
+                      ScrollView, 0x105156f90, {{0.0, 20.0}, {402.0, 854.0}}
+                        Other, 0x1051570b0, {{0.0, 350.0}, {402.0, 150.0}}
+                          StaticText, 0x1051571d0, {{0.0, 350.0}, {402.0, 72.0}}, label: 'Fast'
+                          StaticText, 0x1051572f0, {{0.0, 375.0}, {402.0, 133.0}}, label: 'Yoru delivers messages
+faster than any other application.'
+                      PageIndicator, 0x105157410, {{0.0, 490.0}, {402.0, 12.0}}, label: 'Page', value: 2 of 6
+                      Other, 0x105157530, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                        Other, 0x105157650, {{396.0, 802.0}, {3.0, 7.0}}
+                      Other, 0x105157770, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                        Other, 0x105157890, {{330.0, 868.0}, {7.0, 3.0}}
+                      Other, 0x1051579b0, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                        Other, 0x105157ad0, {{396.0, 802.0}, {3.0, 7.0}}
+                      Other, 0x105157bf0, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                        Other, 0x105157d10, {{330.0, 868.0}, {7.0, 3.0}}
+                    Button, 0x105157e30, {{24.0, 779.0}, {354.0, 50.0}}, identifier: 'Auth.Welcome.StartButton', label: 'Start Messaging '
+              Other, 0x105157f50, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x106096400>'
+              Other, 0x105158070, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x106097e00>'
+Path to element:
+ →Application, 0x10510ea20, pid: 17646, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x10516e3c0, pid: 17646, label: 'Yoru'
+  }
+)

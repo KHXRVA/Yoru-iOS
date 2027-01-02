@@ -1,0 +1,76 @@
+Optional(Attributes: Application, 0x1148a1220, pid: 17929, label: 'Yoru'
+Element subtree:
+ →Application, 0x1148a1220, pid: 17929, label: 'Yoru'
+    Window (Main), 0x1036cc5a0, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x1089a4c50, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x1089b9ba0, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x108996420, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x1089fb320, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x108981c20, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x108962d80, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x10899f680, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x10898e000, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x10891dc60, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x1089c6be0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1036bc750, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1036b7b10, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1036d0150, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x1036e93f0, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x1036bbf10, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x10369b5e0, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x1036edad0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x1036fa6f0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x1036aaab0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x1036b5a10, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x1036c0330, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x1036a3350, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x1036bdbf0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10415f800>'
+              Other, 0x1036b8b90, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040ada00>'
+              Other, 0x1036bf2b0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040d2200>'
+                Other, 0x1036bd3b0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationOverlayContainer: 0x1034ca400>'
+                  Other, 0x1036fb770, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1036a6990, {{0.0, 0.0}, {402.0, 40.0}}
+                    Other, 0x1036b93d0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ContextControllerImpl.ContextSourceContainer: 0x1043f7000>'
+                      Other, 0x1036e1010, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationBackgroundNode: 0x10440e200>'
+                        Other, 0x1036c1e10, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x10400fa00>'
+                      Other, 0x1036cf0d0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ContextControllerImpl.ContextControllerExtractedPresentationNode: 0x104170000>'
+                        Other, 0x1036da590, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x104311400>'
+                          Other, 0x1036e2090, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x104410600>'
+                            Other, 0x1036db610, {{0.0, -174.3}, {402.0, 1048.3}}, label: '<ASDisplayNode: 0x1044cee00>'
+                            Button, 0x1036cbd30, {{0.0, -174.3}, {402.0, 1048.3}}, label: 'Dismiss Context Menu'
+                            Other, 0x1036faf30, {{166.0, 614.0}, {220.0, 230.0}}, label: '<ASDisplayNode: 0x104008a00>'
+                              Other, 0x1036ed290, {{166.0, 614.0}, {220.0, 230.0}}, label: '<ContextControllerImpl.ContextControllerActionsStackNodeImpl: 0x10401b400>'
+                                Other, 0x1036e1850, {{166.0, 614.0}, {220.0, 230.0}}, label: '<_TtCC21ContextControllerImpl37ContextControllerActionsStackNodeImpl19NavigationContainer: 0x104188200>'
+                                  Other, 0x1036a8050, {{166.0, 614.0}, {220.0, 230.0}}
+                                    Other, 0x1036dbe50, {{166.0, 614.0}, {220.0, 230.0}}
+                                      Other, 0x103690eb0, {{166.0, 614.0}, {220.0, 230.0}}
+                                        Other, 0x1036ab710, {{166.0, 614.0}, {220.0, 230.0}}
+                                          Other, 0x1036c8370, {{166.0, 614.0}, {220.0, 230.0}}
+                                            Other, 0x1036d1810, {{166.0, 614.0}, {220.0, 230.0}}
+                                              Other, 0x103698820, {{166.0, 614.0}, {220.0, 230.0}}
+                                                Other, 0x1036be430, {{166.0, 614.0}, {220.0, 230.0}}, label: '<_TtCC21ContextControllerImpl37ContextControllerActionsStackNodeImpl13ItemContainer: 0x10435fe00>'
+                                                  ScrollView, 0x1036ad810, {{166.0, 614.0}, {220.0, 230.0}}
+                                                    Other, 0x1036e6bf0, {{166.0, 614.0}, {220.0, 230.0}}, label: '<_TtCC21ContextControllerImpl37ContextControllerActionsListStackItem4Node: 0x1045d0c00>'
+                                                      Button, 0x1036efdd0, {{166.0, 624.0}, {220.0, 42.0}}, label: '🧹'
+                                                      Button, 0x1036a4c10, {{166.0, 666.0}, {220.0, 42.0}}, label: '🗑'
+                                                      Button, 0x1036acfd0, {{166.0, 708.0}, {220.0, 42.0}}, label: '❌'
+                                                      Button, 0x1036d28b0, {{166.0, 750.0}, {220.0, 42.0}}, label: '🙈'
+                                                      Button, 0x1036e9c30, {{166.0, 792.0}, {220.0, 42.0}}, label: 'None'
+                                                    Other, 0x1036abf50, {{353.0, 634.0}, {30.0, 178.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                      Other, 0x1036eb190, {{380.0, 637.0}, {3.0, 180.0}}
+                                                    Other, 0x103691b30, {{353.0, 634.0}, {30.0, 178.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                      Other, 0x1036aa270, {{380.0, 637.0}, {3.0, 180.0}}
+                                            Other, 0x1036e52f0, {{166.0, 614.0}, {220.0, 230.0}}
+            Other, 0x1036a24d0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1036d0fd0, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x10369c880, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10894bec0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10894d360, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x1148a1220, pid: 17929, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x108942ba0, pid: 17929, label: 'Yoru'
+  }
+)

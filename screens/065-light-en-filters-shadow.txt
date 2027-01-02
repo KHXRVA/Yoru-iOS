@@ -1,0 +1,56 @@
+Optional(Attributes: Application, 0x114d9a110, pid: 17929, label: 'Yoru'
+Element subtree:
+ →Application, 0x114d9a110, pid: 17929, label: 'Yoru'
+    Window (Main), 0x1051bb920, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x108ca4650, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x108cd5ac0, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x108cc3590, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x108cc4610, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x108cc7170, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x108c1f9c0, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x108ce81d0, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x108c716f0, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x108c0d4a0, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x108c62bd0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x108c7ebd0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x108ce3130, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x108ccaf50, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x108ce09b0, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x108c7db50, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x108c70eb0, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x108c35440, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x108c10200, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x108c12720, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x108c20200, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x108caac70, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x108c404c0, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x108c8cf70, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10415f800>'
+                Other, 0x108c9c230, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x108ce7990, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x108cda0e0, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x10390f000>'
+                    Button, 0x108c37760, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x108c6dd30, {{151.0, 76.0}, {99.0, 20.0}}, label: 'Shadow Ban'
+                  Other, 0x108c18620, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x103daca00>'
+                    Other, 0x108cc79b0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x108c9b7d0, {{0.0, 114.0}, {402.0, 105.7}}, label: '<ItemListUI.ItemListTextItemNode: 0x103dbe800>'
+                        StaticText, 0x108c1d280, {{16.0, 138.3}, {370.0, 46.0}}, label: 'Messages of these users and channels are hidden only for you. They won't know.'
+                        Other, 0x108c65930, {{31.0, 145.3}, {332.0, 32.0}}, label: '<Display.TextNode: 0x10399de00>'
+                    Other, 0x108ce11f0, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x1040d1600>'
+                    Other, 0x108c1f180, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x10418f200>'
+              Other, 0x108cdff50, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040ada00>'
+              Other, 0x108cd8820, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040d2200>'
+            Other, 0x108c0cc60, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x108cacb50, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x108c139c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x108cd7380, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x108cd6b40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x108cbaeb0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x108cfc7f0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x114d9a110, pid: 17929, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x108cd5280, pid: 17929, label: 'Yoru'
+  }
+)

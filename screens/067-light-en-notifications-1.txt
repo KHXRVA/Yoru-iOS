@@ -1,0 +1,100 @@
+Optional(Attributes: Application, 0x1036f6860, pid: 17929, label: 'Yoru'
+Element subtree:
+ →Application, 0x1036f6860, pid: 17929, label: 'Yoru'
+    Window (Main), 0x1148ffe40, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x1089dd360, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x108964e60, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x1089f69a0, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x10891fd60, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x108937860, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x108949fc0, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x108914a40, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x1089502e0, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x1089edfa0, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x1089a9db0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1089f09e0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10895c220, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x108940260, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x10895eb60, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x1089c4440, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x1089d0440, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x10893fc40, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x1089542c0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x1089118c0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x1089cfc00, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x1089f1a60, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x108980da0, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x1089df2b0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10415f800>'
+                Other, 0x1089b4dc0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10893cec0, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x1089cb940, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x104468e00>'
+                    Button, 0x1089205a0, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x10898e600, {{150.0, 76.0}, {102.0, 20.0}}, label: 'Notifications'
+                  Other, 0x10893efc0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x1045ed400>'
+                    Other, 0x108990300, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10895b9e0, {{0.0, 114.0}, {402.0, 53.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x103689c00>'
+                        StaticText, 0x108915ac0, {{16.0, 138.0}, {370.0, 29.0}}, label: 'HOW NOTIFICATIONS ARRIVE'
+                        Other, 0x10895d2a0, {{31.0, 145.0}, {182.0, 16.0}}, label: '<Display.TextNode: 0x10363ee00>'
+                        Other, 0x1089d8480, {{371.0, 145.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x1037be800>'
+                      Other, 0x10891eac0, {{0.0, 167.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x10307fa00>'
+                        Other, 0x10891a8c0, {{16.0, 167.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103523600>'
+                        Button, 0x1089c3a00, {{16.0, 167.0}, {370.0, 52.0}}, label: 'Method', value: Keep Yoru Connected
+                        Other, 0x108949140, {{32.0, 183.0}, {59.0, 22.0}}, label: '<Display.TextNode: 0x103438800>'
+                        Other, 0x108912940, {{186.0, 183.0}, {166.0, 22.0}}, label: '<Display.TextNode: 0x1036aac00>'
+                      Other, 0x108992200, {{0.0, 219.0}, {402.0, 78.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x1032f0400>'
+                        StaticText, 0x10895e320, {{16.0, 219.0}, {370.0, 78.0}}, label: 'Yoru stays connected in the background and shows notifications itself. It uses a bit more battery. If you swipe Yoru away, notifications stop until you open it again.'
+                        Other, 0x1089e7680, {{31.0, 226.0}, {312.0, 64.0}}, label: '<Display.TextNode: 0x1032d5200>'
+                      Other, 0x108964620, {{0.0, 297.0}, {402.0, 68.3}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103169e00>'
+                        Other, 0x10891f300, {{16.0, 313.0}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x103284a00>'
+                        Button, 0x108913180, {{16.0, 313.3}, {370.0, 52.0}}, label: 'Warn When the Connection Is Lost', value: On
+                        Other, 0x1089919c0, {{32.0, 329.3}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103089e00>'
+                      Other, 0x108912100, {{0.0, 365.3}, {402.0, 46.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x1030cb600>'
+                        StaticText, 0x108950b20, {{16.0, 365.3}, {370.0, 46.0}}, label: '15 minutes after you or the system close Yoru, a reminder to open it again appears.'
+                        Other, 0x1089c4c80, {{31.0, 372.3}, {291.0, 32.0}}, label: '<Display.TextNode: 0x10356de00>'
+                      Other, 0x108961080, {{0.0, 411.3}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x1031f0c00>'
+                        StaticText, 0x108966940, {{16.0, 439.3}, {370.0, 29.0}}, label: 'IF YORU WAS CLOSED'
+                        Other, 0x1089e2e40, {{31.0, 446.3}, {138.0, 16.0}}, label: '<Display.TextNode: 0x1031d7e00>'
+                        Other, 0x1089cb100, {{371.0, 446.3}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103307e00>'
+                      Other, 0x1089c54c0, {{0.0, 468.3}, {402.0, 52.0}}, label: '<ItemListUI.ItemListDisclosureItemNode: 0x10375d600>'
+                        Other, 0x1089e2600, {{16.0, 468.3}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1034b6a00>'
+                        Button, 0x108914200, {{16.0, 468.3}, {370.0, 52.0}}, label: 'Bring It Back with Shortcuts'
+                        Other, 0x1089f22a0, {{32.0, 484.3}, {211.0, 22.0}}, label: '<Display.TextNode: 0x10366aa00>'
+                        Other, 0x108997480, {{352.0, 495.3}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103319800>'
+                      Other, 0x1089380a0, {{0.0, 520.3}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103338a00>'
+                        Other, 0x1089dc920, {{16.0, 520.3}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103226e00>'
+                        Button, 0x10895a120, {{16.0, 520.3}, {370.0, 52.0}}, label: 'Bring It Back When I Move', value: Off
+                        Other, 0x1089b32e0, {{32.0, 536.3}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103402000>'
+                      Other, 0x1089f7a20, {{0.0, 572.3}, {402.0, 78.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x103798000>'
+                        StaticText, 0x1089b3b20, {{16.0, 572.3}, {370.0, 78.0}}, label: 'iPhone starts the closed Yoru when you move a few hundred meters away and keeps it from falling asleep after a call. Your location is not stored or sent anywhere.'
+                        Other, 0x1089946a0, {{31.0, 579.3}, {322.0, 64.0}}, label: '<Display.TextNode: 0x1032c1200>'
+                      Other, 0x108983700, {{0.0, 650.3}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x1035c0400>'
+                        StaticText, 0x1089f3320, {{16.0, 678.3}, {370.0, 29.0}}, label: 'LOOK'
+                        Other, 0x10893be40, {{31.0, 685.3}, {36.0, 16.0}}, label: '<Display.TextNode: 0x1034ca400>'
+                        Other, 0x10897ffd0, {{371.0, 685.3}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103549800>'
+                      Other, 0x1036f1670, {{0.0, 707.3}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x10339f000>'
+                        Other, 0x1036c95d0, {{16.0, 707.3}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103483400>'
+                        Button, 0x1036ae8d0, {{16.0, 707.3}, {370.0, 52.0}}, label: 'Leave Out the Account Name', value: Off
+                        Other, 0x1036de9b0, {{32.0, 723.3}, {270.0, 22.0}}, label: '<Display.TextNode: 0x10318cc00>'
+                      Other, 0x1036c6c80, {{0.0, 759.3}, {402.0, 87.3}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1031b3200>'
+                        Other, 0x1036d9910, {{16.0, 759.3}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x10353fe00>'
+                        Button, 0x1036f0a10, {{16.0, 759.3}, {370.0, 52.0}}, label: 'Hide App Icon Badge', value: Off
+                        Other, 0x1036ddd50, {{32.0, 775.3}, {270.0, 22.0}}, label: '<Display.TextNode: 0x10343a400>'
+                    Other, 0x1036ea930, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x10400fa00>'
+                    Other, 0x1036e5f70, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x1043f6600>'
+              Other, 0x1036aaeb0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040ada00>'
+              Other, 0x1036a0530, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040d2200>'
+            Other, 0x10369f230, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1036df610, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x1036b3f50, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10369df90, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x1036c5ae0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1036a17d0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1036b7f10, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x1036f6860, pid: 17929, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x10515c9c0, pid: 17929, label: 'Yoru'
+  }
+)

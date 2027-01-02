@@ -1,0 +1,92 @@
+Optional(Attributes: Application, 0x1089631a0, pid: 17929, label: 'Yoru'
+Element subtree:
+ →Application, 0x1089631a0, pid: 17929, label: 'Yoru'
+    Window (Main), 0x10369db70, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x1036cac90, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x1089c8490, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x1036c5ae0, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x1036a75d0, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x1089a3fd0, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x1089c8070, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x108993260, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x1089c9820, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x1089a2710, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x1089db260, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1089a0d20, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1089e61e0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1089ff6a0, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x10895b3a0, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x1089ea3a0, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x1089f3d60, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x1089109b0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x108955120, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x108957e80, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x10890fd50, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x108c91a50, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x105187090, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x1051d2480, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10415f800>'
+                Other, 0x1051bad50, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10517eef0, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x1051c1b90, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x10375d600>'
+                    Button, 0x1051dc020, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x105180c50, {{128.0, 76.0}, {146.0, 20.0}}, label: 'Stickers and Emoji'
+                  Other, 0x1051b13b0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x1037be800>'
+                    Other, 0x105182310, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x108c4bbd0, {{0.0, 114.0}, {402.0, 53.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x103728200>'
+                        StaticText, 0x108cf9e70, {{16.0, 138.0}, {370.0, 29.0}}, label: 'STICKER SIZE'
+                        Other, 0x108c46350, {{31.0, 145.0}, {85.0, 16.0}}, label: '<Display.TextNode: 0x10360aa00>'
+                        Other, 0x108c80050, {{371.0, 145.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x10363ee00>'
+                      Other, 0x108c742d0, {{0.0, 167.0}, {402.0, 88.0}}, label: '<SGItemListUI.SliderPercentageItemNode: 0x103041200>'
+                        Other, 0x108c37f80, {{16.0, 167.0}, {370.0, 88.0}}, label: '<Display.ASImageNode: 0x103356e00>'
+                        Other, 0x108c8e410, {{16.0, 167.0}, {370.0, 88.0}}, label: 'Slider', value: 100%
+                        Other, 0x108cd9880, {{180.0, 178.0}, {42.0, 19.0}}, label: '<Display.ImmediateTextNode: 0x1035c0400>'
+                        Other, 0x108c828b0, {{34.0, 182.0}, {21.0, 15.0}}, label: 'Minimum: 0%'
+                        Other, 0x108cb8350, {{333.0, 182.0}, {35.0, 15.0}}, label: 'Maximum: 100%'
+                        Other, 0x108c36ce0, {{34.0, 203.0}, {334.0, 44.0}}
+                          Image, 0x108c21aa0, {{341.0, 205.0}, {40.0, 40.0}}
+                      Other, 0x108c155a0, {{0.0, 255.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x10317c000>'
+                        Other, 0x108c4b7b0, {{16.0, 255.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103204200>'
+                        Button, 0x108c81830, {{16.0, 255.0}, {370.0, 52.0}}, label: 'Time on Stickers', value: On
+                        Other, 0x108c39c60, {{32.0, 271.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x1032f5200>'
+                      Other, 0x108cd8c20, {{0.0, 307.0}, {402.0, 57.0}}, label: '<ItemListUI.ItemListSectionHeaderItemNode: 0x10341bc00>'
+                        StaticText, 0x108c49070, {{16.0, 335.0}, {370.0, 29.0}}, label: 'STICKER PANEL'
+                        Other, 0x108cb8bb0, {{31.0, 342.0}, {98.0, 16.0}}, label: '<Display.TextNode: 0x103089e00>'
+                        Other, 0x108cd7ba0, {{371.0, 342.0}, {0.0, 0.0}}, label: '<Display.TextNode: 0x103798000>'
+                      Other, 0x108c0dcc0, {{0.0, 364.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x103307e00>'
+                        Other, 0x108ce7130, {{16.0, 364.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103338a00>'
+                        Button, 0x108c22700, {{16.0, 364.0}, {370.0, 52.0}}, label: 'Only My Stickers and Emoji', value: Off
+                        Other, 0x108c387c0, {{32.0, 380.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x10366a400>'
+                      Other, 0x108c81410, {{0.0, 416.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1032daa00>'
+                        Other, 0x108c098c0, {{16.0, 416.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1037cea00>'
+                        Button, 0x108c1d8a0, {{16.0, 416.0}, {370.0, 52.0}}, label: 'More Recent Stickers', value: Off
+                        Other, 0x108cf8df0, {{32.0, 432.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x1032e9600>'
+                      Other, 0x108c6fe10, {{0.0, 468.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1035ef200>'
+                        Other, 0x108c90950, {{16.0, 468.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x103549800>'
+                        Button, 0x108c0b3a0, {{16.0, 468.0}, {370.0, 52.0}}, label: 'Open Emoji First', value: Off
+                        Other, 0x108c0a940, {{32.0, 484.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x103482e00>'
+                      Other, 0x108c5e890, {{0.0, 520.0}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1031b3800>'
+                        Other, 0x108ca3170, {{16.0, 520.0}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x10318c600>'
+                        Button, 0x108c0d8a0, {{16.0, 520.0}, {370.0, 52.0}}, label: 'Plain Emoji before Premium', value: Off
+                        Other, 0x108c10e40, {{32.0, 536.0}, {270.0, 22.0}}, label: '<Display.TextNode: 0x1035f3e00>'
+                      Other, 0x108c0c200, {{0.0, 572.0}, {402.0, 65.3}}, label: '<ItemListUI.ItemListTextItemNode: 0x103370600>'
+                        StaticText, 0x108cd9040, {{16.0, 572.0}, {370.0, 30.0}}, label: 'Trending packs you have not added are not shown.'
+                        Other, 0x108c4a0f0, {{31.0, 579.0}, {308.0, 16.0}}, label: '<Display.TextNode: 0x103046400>'
+                    Other, 0x108c70650, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x103523600>'
+                    Other, 0x108c8dff0, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x1032bea00>'
+              Other, 0x108cd9460, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040ada00>'
+              Other, 0x108c383a0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040d2200>'
+            Other, 0x108c975b0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x108c72750, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x108cf9630, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x108c998d0, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x108c68050, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x108c7fc30, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x108c498b0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x1089631a0, pid: 17929, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x1089bd960, pid: 17929, label: 'Yoru'
+  }
+)

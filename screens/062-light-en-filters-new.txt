@@ -1,0 +1,81 @@
+Optional(Attributes: Application, 0x1145d0c20, pid: 17929, label: 'Yoru'
+Element subtree:
+ →Application, 0x1145d0c20, pid: 17929, label: 'Yoru'
+    Window (Main), 0x11456a5f0, {{0.0, 0.0}, {402.0, 874.0}}
+      ScrollView, 0x1145a6b60, {{0.0, 0.0}, {402.0, 54.0}}
+        Other, 0x1145cde40, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x1145ce680, {{5.0, 48.0}, {373.7, 3.0}}
+        Other, 0x1145e6840, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x11458ba20, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x1145d1820, {{351.7, 27.0}, {30.0, 27.0}}, label: 'Vertical scroll bar, 20 pages', value: 100%
+          Other, 0x1145ceaa0, {{378.7, 15.0}, {3.0, 36.0}}
+        Other, 0x11458e780, {{2.0, 24.0}, {397.3, 27.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+          Other, 0x1145d8e60, {{5.0, 48.0}, {373.7, 3.0}}
+      Other, 0x11458d2e0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1145cd600, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x11458eba0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1145cc160, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x11458d700, {{0.0, -1.0}, {402.0, 1.0}}
+                Other, 0x1145cfb20, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x114dcf2e0, {{3.0, -6.0}, {393.0, 3.0}}
+                Other, 0x114dd0780, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x114dd1800, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x114dc89a0, {{369.0, 0.0}, {30.0, 61.0}}, label: 'Vertical scroll bar, 1,001 pages', value: 100%
+                  Other, 0x114dd13e0, {{396.0, -39.0}, {3.0, 36.0}}
+                Other, 0x114dcd600, {{0.0, -3.5}, {402.0, 0.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x114dc9600, {{3.0, -6.0}, {393.0, 3.0}}
+              Other, 0x114dc8160, {{0.0, 0.0}, {402.0, 874.0}}, label: '<Display.NavigationContainer: 0x10415f800>'
+                Other, 0x114dcaaa0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x114dcf700, {{0.0, 0.0}, {402.0, 40.0}}
+                  Other, 0x114dc6cc0, {{0.0, 0.0}, {402.0, 114.0}}, label: '<NavigationBarNode.NavigationBarNode: 0x10390f000>'
+                    Button, 0x114dccdc0, {{16.0, 64.0}, {44.0, 44.0}}, label: 'Back'
+                    Other, 0x114dc7920, {{160.0, 76.0}, {81.0, 20.0}}, label: 'New Filter'
+                    Button, 0x108cdff90, {{320.0, 64.0}, {66.0, 44.0}}, label: 'Done'
+                  Other, 0x108c9af90, {{0.0, 0.0}, {402.0, 874.0}}, label: '<ASDisplayNode: 0x1032bea00>'
+                    Other, 0x108cfab10, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x108c18e60, {{0.0, 114.0}, {402.0, 74.3}}, label: '<ItemListUI.ItemListMultilineInputItemNode: 0x103827000>'
+                        Other, 0x108cd7380, {{16.0, 138.0}, {370.0, 50.3}}, label: '<Display.ASImageNode: 0x103df4000>'
+                        Other, 0x108cfc7f0, {{32.0, 153.3}, {354.0, 20.0}}, label: '<ASDisplayNode: 0x103a0c000>'
+                          Other, 0x108cac310, {{32.0, 153.3}, {338.0, 21.0}}, label: '<Display.EditableTextNode: 0x1039eaa00>'
+                            TextView, 0x108ca6010, {{32.0, 153.3}, {338.0, 21.0}}, label: 'Word or regular expression'
+                              Other, 0x108cbaeb0, {{337.0, 153.3}, {30.0, 21.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                Other, 0x108cd6b40, {{364.0, 114.3}, {3.0, 36.0}}
+                              Other, 0x108cd5280, {{32.0, 160.8}, {338.0, 10.5}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x108c139c0, {{-10.0, 168.3}, {36.0, 3.0}}
+                      Other, 0x108cbf6f0, {{0.0, 188.3}, {402.0, 30.0}}, label: '<ItemListUI.ItemListTextItemNode: 0x104448200>'
+                        StaticText, 0x108c24640, {{16.0, 188.3}, {370.0, 30.0}}, label: 'A message is hidden if it contains this word or match.'
+                        Other, 0x108c17de0, {{31.0, 195.3}, {323.0, 16.0}}, label: '<Display.TextNode: 0x1046b2a00>'
+                      Other, 0x108cc3dd0, {{0.0, 218.3}, {402.0, 68.3}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x104575600>'
+                        Other, 0x108c28c60, {{16.0, 234.3}, {370.0, 52.3}}, label: '<Display.ASImageNode: 0x10447d000>'
+                        Button, 0x108cde470, {{16.0, 234.7}, {370.0, 52.0}}, label: 'Enabled', value: On
+                        Other, 0x108c1af80, {{32.0, 250.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x1046b7600>'
+                      Other, 0x108c32d40, {{0.0, 286.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x10448d800>'
+                        Other, 0x108cddc30, {{16.0, 286.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1046aa800>'
+                        Button, 0x108cb9e30, {{16.0, 286.7}, {370.0, 52.0}}, label: 'Ignore Case', value: On
+                        Other, 0x108c64070, {{32.0, 302.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x1046a7000>'
+                      Other, 0x108c994d0, {{0.0, 338.7}, {402.0, 52.0}}, label: '<ItemListUI.ItemListSwitchItemNode: 0x1043f0400>'
+                        Other, 0x108c3fc80, {{16.0, 338.7}, {370.0, 52.0}}, label: '<Display.ASImageNode: 0x1045f5600>'
+                        Button, 0x108cc1cd0, {{16.0, 338.7}, {370.0, 52.0}}, label: 'Reversed', value: Off
+                        Other, 0x108ce28f0, {{32.0, 354.7}, {270.0, 22.0}}, label: '<Display.TextNode: 0x1045f6e00>'
+                      Other, 0x108ce8a10, {{0.0, 390.7}, {402.0, 65.3}}, label: '<ItemListUI.ItemListTextItemNode: 0x1046d8200>'
+                        StaticText, 0x108c62390, {{16.0, 390.7}, {370.0, 30.0}}, label: 'Hide everything without a match.'
+                        Other, 0x108ccbbb0, {{31.0, 397.7}, {200.0, 16.0}}, label: '<Display.TextNode: 0x1046d8a00>'
+                    Other, 0x108cc9ed0, {{0.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x103523600>'
+                    Other, 0x108c30600, {{386.0, 0.0}, {16.0, 874.0}}, label: '<ASDisplayNode: 0x103353e00>'
+              Other, 0x108c216a0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040ada00>'
+              Other, 0x108cdecb0, {{0.0, 0.0}, {402.0, 874.0}}, label: '<_TtC7DisplayP33_5F603DA32A8C2EA3EDBE5318F6B34AD628GlobalOverlayContainerParent: 0x1040d2200>'
+            Other, 0x108c1a100, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x108c10a40, {{0.0, 0.0}, {402.0, 40.0}}
+            Other, 0x108c0e940, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x108cd39c0, {{0.0, 0.0}, {402.0, 40.0}}
+    Window, 0x108cdf4f0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x108cc8e50, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x108c1bbe0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x1145d0c20, pid: 17929, label: 'Yoru'
+Query chain:
+ →Find: Target Application 'com.yoru.app'
+  Output: {
+    Application, 0x108cacb50, pid: 17929, label: 'Yoru'
+  }
+)
