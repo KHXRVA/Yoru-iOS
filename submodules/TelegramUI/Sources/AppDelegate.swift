@@ -464,19 +464,11 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
         let statusBarHost = ApplicationStatusBarHost(scene: window.windowScene)
         self.statusBarHost = statusBarHost
         self.mainWindow = Window1(hostView: hostView, statusBarHost: statusBarHost)
-        if let traitCollection = window.rootViewController?.traitCollection {
-            if #available(iOS 13.0, *) {
-                switch traitCollection.userInterfaceStyle {
-                case .light, .unspecified:
-                    hostView.containerView.backgroundColor = UIColor.white
-                default:
-                    hostView.containerView.backgroundColor = UIColor.black
-                }
-            } else {
-                hostView.containerView.backgroundColor = UIColor.white
-            }
-        } else {
+        switch launchUserInterfaceStyle(window.rootViewController?.traitCollection) {
+        case .light:
             hostView.containerView.backgroundColor = UIColor.white
+        case .dark:
+            hostView.containerView.backgroundColor = UIColor.black
         }
         self.window = window
         self.nativeWindow = window
@@ -1215,14 +1207,12 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
             self.accountManagerState = extractAccountManagerState(records: view)
         })
 
-        var systemUserInterfaceStyle: WindowUserInterfaceStyle = .light
-        if #available(iOS 13.0, *) {
-            if let traitCollection = window.rootViewController?.traitCollection {
-                systemUserInterfaceStyle = WindowUserInterfaceStyle(style: traitCollection.userInterfaceStyle)
-            }
-        }
+        let systemUserInterfaceStyle = launchUserInterfaceStyle(window.rootViewController?.traitCollection)
         
         let sharedContextSignal = yoruPrepareDemo(accountManager: accountManager)
+        |> mapToSignal { _ in
+            return yoruPrepareDemoTheme(accountManager: accountManager)
+        }
         |> mapToSignal { _ -> Signal<InitialPresentationDataAndSettings, NoError> in
             return currentPresentationDataAndSettings(accountManager: accountManager, systemUserInterfaceStyle: systemUserInterfaceStyle)
         }

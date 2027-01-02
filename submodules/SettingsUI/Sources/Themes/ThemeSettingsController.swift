@@ -24,6 +24,7 @@ import ThemeAccentColorScreen
 import WallpaperGridScreen
 import PeerNameColorItem
 import DeviceModel
+import YoruSettings
 
 private final class ThemeSettingsControllerArguments {
     let context: AccountContext
@@ -472,7 +473,7 @@ private func themeSettingsControllerEntries(
     entries.append(.nameColor(presentationData.theme, presentationData.strings.Settings_YourColor, accountPeer?.compactDisplayTitle ?? "", colors, profileColors))
     
     if showsBubbleModeSwitch {
-        entries.append(.bubbleMode(presentationData.theme, strings.Appearance_BubbleMode, bubbleMode))
+        entries.append(.bubbleMode(presentationData.theme, yoruText("appearance.bubbles", strings.baseLanguageCode), bubbleMode))
     }
     entries.append(.autoNight(presentationData.theme, strings.Appearance_NightTheme, presentationThemeSettings.automaticThemeSwitchSetting.force, !presentationData.autoNightModeTriggered || presentationThemeSettings.automaticThemeSwitchSetting.force))
     let autoNightMode: String
@@ -1195,7 +1196,7 @@ public func themeSettingsController(context: AccountContext, focusOnItemTag: The
         }
         // The hidden rows slide only on the update where the mode flipped.
         let bubbleModeChanged = previousBubbleMode.swap(bubbleMode).flatMap { $0 != bubbleMode } ?? false
-        let showsBubbleModeSwitch = showsBubbleFreeModeSetting(isBubbleFreeModeAvailable: isBubbleFreeModeAvailable(appConfiguration: context.currentAppConfiguration.with { $0 }), isInUse: !bubbleMode)
+        let showsBubbleModeSwitch = true
         
         let controllerState = ItemListControllerState(presentationData: ItemListPresentationData(presentationData), title: .text(presentationData.strings.Appearance_Title), leftNavigationButton: nil, rightNavigationButton: nil, backNavigationButton: ItemListBackButton(title: presentationData.strings.Common_Back))
         let listState = ItemListNodeState(presentationData: ItemListPresentationData(presentationData), entries: themeSettingsControllerEntries(presentationData: presentationData, presentationThemeSettings: settings, chatSettings: chatSettings, mediaSettings: mediaSettings, themeReference: themeReference, availableThemes: availableThemes, availableAppIcons: availableAppIcons, currentAppIconName: currentAppIconName, isPremium: isPremium, chatThemes: chatThemes, animatedEmojiStickers: animatedEmojiStickers, accountPeer: accountPeer, nameColors: context.peerNameColors, showsBubbleModeSwitch: showsBubbleModeSwitch), style: .blocks, ensureVisibleItemTag: focusOnItemTag, animateChanges: bubbleModeChanged)

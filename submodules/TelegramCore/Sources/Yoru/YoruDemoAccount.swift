@@ -56,7 +56,7 @@ public func yoruPrepareDemo(accountManager: AccountManager<TelegramAccountManage
 }
 
 #if targetEnvironment(simulator)
-private func yoruDemoUser(_ id: Int64, _ firstName: String, _ lastName: String?, username: String?, phone: String?, isBot: Bool = false) -> TelegramUser {
+private func yoruDemoUser(_ id: Int64, _ firstName: String, _ lastName: String?, username: String?, phone: String?, isBot: Bool = false, flags: UserInfoFlags = []) -> TelegramUser {
     return TelegramUser(
         id: PeerId(namespace: Namespaces.Peer.CloudUser, id: PeerId.Id._internalFromInt64Value(id)),
         accessHash: .personal(id),
@@ -67,7 +67,7 @@ private func yoruDemoUser(_ id: Int64, _ firstName: String, _ lastName: String?,
         photo: [],
         botInfo: isBot ? BotUserInfo(flags: [], inlinePlaceholder: nil) : nil,
         restrictionInfo: nil,
-        flags: [],
+        flags: flags,
         emojiStatus: nil,
         usernames: [],
         storiesHidden: nil,
@@ -140,8 +140,8 @@ private func yoruAddDemoChat(transaction: Transaction, peer: Peer, accountPeerId
 func yoruSeedDemoAccount(transaction: Transaction) -> AuthorizedAccountState {
     let now = Int32(CFAbsoluteTimeGetCurrent() + NSTimeIntervalSince1970)
     let me = yoruDemoUser(1000001, "Yoru", "Demo", username: "yoru_demo", phone: "9996620001")
-    let alice = yoruDemoUser(1000002, "Alice", "Moon", username: "alice_moon", phone: "9996620002")
-    let max = yoruDemoUser(1000003, "Maximilian", "Longsurname-Withdash", username: "max_long_username_here", phone: nil)
+    let alice = yoruDemoUser(1000002, "Alice", "Moon", username: "alice_moon", phone: "9996620002", flags: [.isPremium])
+    let max = yoruDemoUser(1000003, "Maximilian", "Longsurname-Withdash", username: "max_long_username_here", phone: nil, flags: [.isVerified])
     let bot = yoruDemoUser(1000004, "Weather Bot", nil, username: "weather_demo_bot", phone: nil, isBot: true)
     let group = TelegramGroup(id: PeerId(namespace: Namespaces.Peer.CloudGroup, id: PeerId.Id._internalFromInt64Value(2000001)), title: "Night Walks", photo: [], participantCount: 3, role: .creator(rank: nil), membership: .Member, flags: [], defaultBannedRights: nil, migrationReference: nil, creationDate: now - 86400 * 30, version: 1)
     let channel = TelegramChannel(

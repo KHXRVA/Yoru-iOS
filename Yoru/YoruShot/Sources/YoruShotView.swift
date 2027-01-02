@@ -2,12 +2,14 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
+import ComponentFlow
 import TelegramCore
 import LocalizedPeerData
 import TelegramPresentationData
 import AccountContext
 import WallpaperBackgroundNode
 import ChatMessageDateAndStatusNode
+import EmojiStatusComponent
 import YoruSettings
 
 private let yoruShotAvatarInset: CGFloat = 38.0
@@ -32,6 +34,7 @@ final class YoruShotView: UIView {
     private var backgroundNode: WallpaperBackgroundNode?
     private var containerNode: ASDisplayNode?
     private var imageView: UIImageView?
+    private var statusViews: [ComponentHostView<Empty>] = []
 
     init(context: AccountContext, messages: [EngineMessage], items: [YoruShotItem], presentationData: PresentationData) {
         self.context = context
@@ -52,6 +55,10 @@ final class YoruShotView: UIView {
         self.containerNode = nil
         self.imageView?.removeFromSuperview()
         self.imageView = nil
+        for view in self.statusViews {
+            view.removeFromSuperview()
+        }
+        self.statusViews = []
 
         let wallpaper = self.wallpaper()
         let backgroundNode: WallpaperBackgroundNode
@@ -71,16 +78,41 @@ final class YoruShotView: UIView {
             size = self.reloadMessages(width: width, wallpaper: wallpaper, backgroundNode: backgroundNode)
         } else {
             let padding: CGFloat = 20.0
-            let image = YoruShotRenderer(items: self.items, isDark: self.presentationData.theme.overallDarkAppearance, width: width - padding * 2.0).image()
+            let renderer = YoruShotRenderer(items: self.items, isDark: self.presentationData.theme.overallDarkAppearance, width: width - padding * 2.0)
+            let image = renderer.image()
             let imageView = UIImageView(image: image)
             imageView.frame = CGRect(origin: CGPoint(x: padding, y: padding), size: image.size)
             self.addSubview(imageView)
             self.imageView = imageView
+            for place in renderer.statusPlaces {
+                self.addStatus(place.status, origin: CGPoint(x: padding + place.origin.x, y: padding + place.origin.y))
+            }
             size = CGSize(width: width, height: ceil(image.size.height + padding * 2.0))
         }
         backgroundNode.frame = CGRect(origin: CGPoint(), size: size)
         backgroundNode.updateLayout(size: size, displayMode: .aspectFill, transition: .immediate)
         return size
+    }
+
+    private func addStatus(_ status: YoruShotStatus, origin: CGPoint) {
+        let view = ComponentHostView<Empty>()
+        let size = view.update(
+            transition: .immediate,
+            component: AnyComponent(EmojiStatusComponent(
+                context: self.context,
+                animationCache: self.context.animationCache,
+                animationRenderer: self.context.animationRenderer,
+                content: status.content,
+                particleColor: status.particleColor,
+                isVisibleForAnimations: true,
+                action: nil
+            )),
+            environment: {},
+            containerSize: yoruShotStatusSize
+        )
+        view.frame = CGRect(origin: CGPoint(x: origin.x, y: origin.y + floor((yoruShotStatusSize.height - size.height) / 2.0)), size: size)
+        self.addSubview(view)
+        self.statusViews.append(view)
     }
 
     func image() -> UIImage {
@@ -222,7 +254,7 @@ final class YoruShotView: UIView {
         default:
             name = self.shownName(name)
         }
-        return self.user(id: peer.id, name: name, color: peer.nameColor, backgroundEmojiId: peer.backgroundEmojiId)
+        return self.user(id: peer.id, name: name, color: peer.nameColor, backgroundEmojiId: peer.backgroundEmojiId, status: self.settings.value(.names) == 2 ? nil : peer)
     }
 
     private func shownName(_ name: String) -> String {
@@ -243,8 +275,17 @@ final class YoruShotView: UIView {
         }
     }
 
-    private func user(id: EnginePeer.Id, name: String, color: PeerColor?, backgroundEmojiId: Int64?) -> TelegramUser {
-        return TelegramUser(id: id, accessHash: nil, firstName: name, lastName: nil, username: nil, phone: nil, photo: [], botInfo: nil, restrictionInfo: nil, flags: [], emojiStatus: nil, usernames: [], storiesHidden: nil, nameColor: color, backgroundEmojiId: backgroundEmojiId, profileColor: nil, profileBackgroundEmojiId: nil, subscriberCount: nil, verificationIconFileId: nil)
+    private func user(id: EnginePeer.Id, name: String, color: PeerColor?, backgroundEmojiId: Int64?, status: EnginePeer? = nil) -> TelegramUser {
+        var flags: UserInfoFlags = []
+        if let status {
+            if status.isVerified {
+                flags.insert(.isVerified)
+            }
+            if status.isPremium {
+                flags.insert(.isPremium)
+            }
+        }
+        return TelegramUser(id: id, accessHash: nil, firstName: name, lastName: nil, username: nil, phone: nil, photo: [], botInfo: nil, restrictionInfo: nil, flags: flags, emojiStatus: status?.emojiStatus, usernames: [], storiesHidden: nil, nameColor: color, backgroundEmojiId: backgroundEmojiId, profileColor: nil, profileBackgroundEmojiId: nil, subscriberCount: nil, verificationIconFileId: nil)
     }
 }
 

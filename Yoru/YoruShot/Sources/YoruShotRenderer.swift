@@ -2,7 +2,20 @@ import Foundation
 import UIKit
 import Display
 import TelegramCore
+import EmojiStatusComponent
 import YoruSettings
+
+let yoruShotStatusSize = CGSize(width: 20.0, height: 20.0)
+
+struct YoruShotStatus {
+    let content: EmojiStatusComponent.Content
+    let particleColor: UIColor?
+}
+
+struct YoruShotStatusPlace {
+    let status: YoruShotStatus
+    let origin: CGPoint
+}
 
 struct YoruShotItem {
     let authorId: Int64
@@ -11,6 +24,7 @@ struct YoruShotItem {
     let avatar: UIImage?
     let color: UIColor
     let nameColor: UIColor
+    let status: YoruShotStatus?
     let text: String
     let entities: [MessageTextEntity]
     let image: UIImage?
@@ -27,6 +41,7 @@ final class YoruShotRenderer {
     private let isDark: Bool
     private let width: CGFloat
     private let settings = YoruShotSettings.shared
+    private(set) var statusPlaces: [YoruShotStatusPlace] = []
 
     init(items: [YoruShotItem], isDark: Bool, width: CGFloat) {
         self.items = items
@@ -47,6 +62,7 @@ final class YoruShotRenderer {
     }
 
     func image() -> UIImage {
+        self.statusPlaces = []
         let content = self.settings.value(.style) == 2 ? self.code() : self.cards()
         let format = UIGraphicsImageRendererFormat()
         format.scale = 3.0
@@ -99,6 +115,10 @@ final class YoruShotRenderer {
             return "@" + username
         }
         return item.name
+    }
+
+    private func shownStatus(_ item: YoruShotItem) -> YoruShotStatus? {
+        return self.settings.value(.names) == 2 ? nil : item.status
     }
 
     private func nameView(_ item: YoruShotItem, size: CGFloat, color: UIColor, width: CGFloat) -> UIView {
@@ -187,12 +207,16 @@ final class YoruShotRenderer {
             if let avatar {
                 card.addSubview(avatar)
             }
-            let name = self.nameView(item, size: 16.0, color: item.nameColor, width: width - left - 16.0)
+            let status = self.shownStatus(item)
+            let name = self.nameView(item, size: 16.0, color: item.nameColor, width: width - left - 16.0 - (status == nil ? 0.0 : yoruShotStatusSize.width + 4.0))
             let date = self.dateLabel(item, color: self.secondaryColor)
             let headerHeight = name.frame.height + (date.flatMap { $0.frame.height + 2.0 } ?? 0.0)
             var height = avatar == nil ? 16.0 : 16.0 + floor((40.0 - headerHeight) / 2.0)
             name.frame.origin = CGPoint(x: left, y: height)
             card.addSubview(name)
+            if let status {
+                self.statusPlaces.append(YoruShotStatusPlace(status: status, origin: CGPoint(x: name.frame.maxX + 4.0, y: y + name.frame.minY + floor((name.frame.height - yoruShotStatusSize.height) / 2.0))))
+            }
             height += name.frame.height + 2.0
             if let date {
                 date.frame.origin = CGPoint(x: left, y: height)
@@ -234,6 +258,16 @@ final class YoruShotRenderer {
             }
             let name = self.settings.value(.names) == 2 ? "user" : self.displayName(item)
             line.append(NSAttributedString(string: name, attributes: [.font: UIFont.monospacedSystemFont(ofSize: 14.0, weight: .semibold), .foregroundColor: item.nameColor]))
+            if let status = self.shownStatus(item) {
+                let nameWidth = ceil(line.boundingRect(with: CGSize(width: CGFloat.greatestFiniteMagnitude, height: CGFloat.greatestFiniteMagnitude), options: [.usesLineFragmentOrigin], context: nil).width)
+                if nameWidth + yoruShotStatusSize.width + 4.0 <= width - 32.0 {
+                    let space = NSTextAttachment()
+                    space.image = UIImage()
+                    space.bounds = CGRect(x: 0.0, y: 0.0, width: yoruShotStatusSize.width + 4.0, height: 1.0)
+                    line.append(NSAttributedString(attachment: space))
+                    self.statusPlaces.append(YoruShotStatusPlace(status: status, origin: CGPoint(x: 16.0 + nameWidth + 3.0, y: y + floor((ceil(font.lineHeight) - yoruShotStatusSize.height) / 2.0))))
+                }
+            }
             line.append(NSAttributedString(string: ": ", attributes: [.font: font, .foregroundColor: UIColor(white: 1.0, alpha: 0.6)]))
             var text = item.text
             if let mediaTitle = item.mediaTitle {

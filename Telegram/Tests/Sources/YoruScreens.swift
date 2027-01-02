@@ -18,7 +18,7 @@ final class YoruScreens: XCTestCase {
         "install": "Install", "quality": "Voice Quality", "silent": "Send Without Sound", "mark": "Deleted Mark",
         "details": "Details", "shot": "Message Screenshot", "history": "Edit History",
         "filtersOn": "Enable Filters", "filtersInChats": "Filter in Chats and Groups", "removePlugin": "Delete Plugin", "deletedList": "View Deleted",
-        "other": "Other", "sync": "Sync", "createChannel": "Create a Channel", "pinnedOn": "My Reactions First", "blockedPlugin": "Word Counter", "runWidget": "Run",
+        "bubbles": "Message Bubbles", "other": "Other", "sync": "Sync", "createChannel": "Create a Channel", "pinnedOn": "My Reactions First", "blockedPlugin": "Word Counter", "runWidget": "Run",
     ]
     private let russian: [String: String] = [
         "ghost": "Настройки призрака", "saving": "Удалённые и правки", "media": "Медиа удалённых", "filters": "Фильтры",
@@ -29,7 +29,7 @@ final class YoruScreens: XCTestCase {
         "install": "Установить", "quality": "Качество голосовых", "silent": "Отправка без звука", "mark": "Пометка удалённых",
         "details": "Подробности", "shot": "Скриншот сообщений", "history": "История правок",
         "filtersOn": "Включить фильтры", "filtersInChats": "Фильтровать в чатах и группах", "removePlugin": "Удалить плагин", "deletedList": "Посмотреть удалёнки",
-        "other": "Другое", "sync": "Синхронизация", "createChannel": "Создать канал", "pinnedOn": "Свои реакции первыми", "blockedPlugin": "Счётчик слов", "runWidget": "Запустить",
+        "bubbles": "Пузыри сообщений", "other": "Другое", "sync": "Синхронизация", "createChannel": "Создать канал", "pinnedOn": "Свои реакции первыми", "blockedPlugin": "Счётчик слов", "runWidget": "Запустить",
     ]
     private var words: [String: String] = [:]
 
@@ -304,7 +304,7 @@ final class YoruScreens: XCTestCase {
     }
 
     private func walkShot() {
-        let steps = self.isSecondPass ? [("Имена", "Закрасить"), ("Время", "Скрыть время"), ("Стиль", "Карточки"), ("Имена", "Показывать")] : [("Names", "Cover"), ("Time", "Hide Time"), ("Style", "Cards"), ("Names", "Show")]
+        let steps = self.isSecondPass ? [("Имена", "Закрасить"), ("Время", "Скрыть время"), ("Стиль", "Карточки"), ("Имена", "Показывать"), ("Стиль", "Окно кода")] : [("Names", "Cover"), ("Time", "Hide Time"), ("Style", "Cards"), ("Names", "Show"), ("Style", "Code Window")]
         for (index, (button, item)) in steps.enumerated() {
             let target = self.app.buttons[button].firstMatch
             guard target.waitForExistence(timeout: 3.0) else {
@@ -499,9 +499,42 @@ final class YoruScreens: XCTestCase {
         }
         self.capture("yoru-end")
         self.back()
+        self.walkAppearance()
         if self.tap("Language", scrolls: 8) {
             sleep(1)
             self.capture("language")
+            self.back()
+        }
+    }
+
+    private func walkAppearance() {
+        guard self.tap("Appearance", scrolls: 8) else {
+            self.capture("no-appearance")
+            return
+        }
+        self.capture("appearance")
+        if self.tap("Chat Themes", scrolls: 1) {
+            self.captureWhole("chat-themes")
+            if self.tap("Edit Current Theme", scrolls: 8) {
+                sleep(2)
+                self.capture("theme-editor")
+                if self.tap("Messages", scrolls: 0) {
+                    self.capture("theme-editor-messages")
+                }
+                self.tap("Cancel", scrolls: 0)
+                sleep(1)
+            }
+            self.back()
+        }
+        self.flip(self.word("bubbles"))
+        self.capture("appearance-no-bubbles")
+        self.back()
+        self.openTab("Chats", position: 0.33)
+        self.openChat("Alice Moon", name: "chat-no-bubbles")
+        self.openTab("Settings", position: 0.66)
+        if self.tap("Appearance", scrolls: 8) {
+            self.flip(self.word("bubbles"))
+            self.capture("appearance-bubbles-back")
             self.back()
         }
     }

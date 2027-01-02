@@ -1422,7 +1422,8 @@ public func themeIconImage(account: Account, accountManager: AccountManager<Tele
         themeSignal = .single(makePresentationTheme(cloudTheme: theme.theme, dark: nightMode))
     } else if case let .builtin(theme) = theme {
         var defaultTheme = makeDefaultPresentationTheme(reference: theme, serviceBackgroundColor: nil)
-        if let color = color {
+        let keepsThemeColors = color?.baseColor == .theme
+        if let color = color, !keepsThemeColors {
             let editing = color.accentColor == nil
             let accentColor: UIColor = color.accentColor.flatMap { UIColor(rgb: $0) } ?? color.colorFor(baseTheme: theme.baseTheme)
             if theme.isNeutral && color.bubbleColors.isEmpty {
@@ -1431,7 +1432,7 @@ public func themeIconImage(account: Account, accountManager: AccountManager<Tele
             } else {
                 defaultTheme = customizePresentationTheme(defaultTheme, editing: editing, accentColor: accentColor, outgoingAccentColor: nil, backgroundColors: [], bubbleColors: color.bubbleColors, animateBubbleColors: nil, baseColor: color.baseColor)
             }
-        } else if case .night = theme {
+        } else if case .night = theme, !keepsThemeColors {
             defaultTheme = customizePresentationTheme(defaultTheme, editing: true, accentColor: UIColor(rgb: 0x3e88f7), outgoingAccentColor: nil, backgroundColors: [], bubbleColors: [], animateBubbleColors: nil)
         }
         themeSignal = .single(defaultTheme)

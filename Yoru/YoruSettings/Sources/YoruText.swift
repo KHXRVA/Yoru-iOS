@@ -394,6 +394,7 @@ private let yoruTexts: [String: (ru: String, en: String)] = [
     "peer.notifyFirst": (ru: "Уведомлять только о первом", en: "Notify About the First Only"),
     "peer.notifyAll": (ru: "Уведомлять о каждом", en: "Notify About Every Message"),
     "shot": (ru: "Скриншот сообщений", en: "Message Screenshot"),
+    "appearance.bubbles": (ru: "Пузыри сообщений", en: "Message Bubbles"),
     "shot.style": (ru: "Стиль", en: "Style"),
     "shot.background": (ru: "Фон", en: "Background"),
     "shot.avatars": (ru: "Аватарки", en: "Avatars"),

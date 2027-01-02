@@ -47,6 +47,19 @@ public enum WindowUserInterfaceStyle {
     }
 }
 
+private let lastSystemStyleIsDarkKey = "yoru.systemStyleIsDark"
+
+public func launchUserInterfaceStyle(_ traitCollection: UITraitCollection?) -> WindowUserInterfaceStyle {
+    let style = traitCollection?.userInterfaceStyle ?? .unspecified
+    if style == .dark || UIScreen.main.traitCollection.userInterfaceStyle == .dark {
+        return .dark
+    }
+    if UIApplication.shared.applicationState == .background, UserDefaults.standard.bool(forKey: lastSystemStyleIsDarkKey) {
+        return .dark
+    }
+    return .light
+}
+
 public final class PreviewingHostViewDelegate {
     public let controllerForLocation: (UIView, CGPoint) -> (UIViewController, CGRect)?
     public let commitController: (UIViewController) -> Void
@@ -177,9 +190,26 @@ private final class WindowRootViewController: UIViewController {
     }
     
     override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-        if #available(iOS 12.0, *) {
-            self._systemUserInterfaceStyle.set(WindowUserInterfaceStyle(style: self.traitCollection.userInterfaceStyle))
+        guard let scene = self.viewIfLoaded?.window?.windowScene, scene.activationState == .foregroundActive || scene.activationState == .foregroundInactive else {
+            return
         }
+        self.updateSystemUserInterfaceStyle()
+    }
+
+    private func updateSystemUserInterfaceStyle() {
+        let style = self.traitCollection.userInterfaceStyle
+        if style == .unspecified {
+            return
+        }
+        UserDefaults.standard.set(style == .dark, forKey: lastSystemStyleIsDarkKey)
+        self._systemUserInterfaceStyle.set(WindowUserInterfaceStyle(style: style))
+    }
+
+    @objc private func sceneBecameVisible(_ notification: Notification) {
+        guard let scene = notification.object as? UIScene, scene === self.viewIfLoaded?.window?.windowScene else {
+            return
+        }
+        self.updateSystemUserInterfaceStyle()
     }
     
     init() {
@@ -190,10 +220,9 @@ private final class WindowRootViewController: UIViewController {
         self.voiceOverStatusObserver = NotificationCenter.default.addObserver(forName: UIAccessibility.voiceOverStatusDidChangeNotification, object: nil, queue: OperationQueue.main, using: { _ in
         })
         
-        if #available(iOS 13.0, *) {
-            self._systemUserInterfaceStyle.set(WindowUserInterfaceStyle(style: self.traitCollection.userInterfaceStyle))
-        } else {
-            self._systemUserInterfaceStyle.set(.light)
+        self._systemUserInterfaceStyle.set(launchUserInterfaceStyle(self.traitCollection))
+        for name in [UIScene.willEnterForegroundNotification, UIScene.didActivateNotification] {
+            NotificationCenter.default.addObserver(self, selector: #selector(self.sceneBecameVisible(_:)), name: name, object: nil)
         }
     }
     

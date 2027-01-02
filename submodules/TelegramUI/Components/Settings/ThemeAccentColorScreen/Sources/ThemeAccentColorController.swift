@@ -469,6 +469,10 @@ public final class ThemeAccentColorController: ViewController {
             
             if let themeReference = strongSelf.mode.themeReference {
                 var wallpaper: TelegramWallpaper
+                var plainTheme: PresentationTheme?
+                if case .builtin = themeReference, settings.themeSpecificAccentColors[themeReference.index]?.baseColor == .theme {
+                    plainTheme = makePresentationTheme(mediaBox: strongSelf.context.sharedContext.accountManager.mediaBox, themeReference: themeReference)
+                }
         
                 func extractBuiltinWallpaper(_ currentWallpaper: TelegramWallpaper) {
                     if case let .builtin(settings) = currentWallpaper {
@@ -497,7 +501,7 @@ public final class ThemeAccentColorController: ViewController {
                         accentColor = UIColor(rgb: settings.accentColor)
                         customAccentColor = accentColor
                     } else {
-                        accentColor = defaultDayAccentColor
+                        accentColor = plainTheme?.rootController.navigationBar.accentTextColor ?? defaultDayAccentColor
                     }
                     
                     var referenceTheme: PresentationTheme?
@@ -539,7 +543,7 @@ public final class ThemeAccentColorController: ViewController {
                     } else {
                         if let themeReference = strongSelf.mode.themeReference, themeReference == .builtin(.dayClassic), settings.themeSpecificAccentColors[themeReference.index] == nil {
                             messageColors = [UIColor(rgb: 0xe1ffc7).rgb]
-                        } else if let referenceTheme = referenceTheme {
+                        } else if let referenceTheme = plainTheme ?? referenceTheme {
                             messageColors = referenceTheme.chat.message.outgoing.bubble.withoutWallpaper.fill.map(\.rgb)
                         } else {
                             messageColors = []
@@ -570,7 +574,7 @@ public final class ThemeAccentColorController: ViewController {
                         outgoingAccentColor = themeSettings.outgoingAccentColor.flatMap { UIColor(rgb: $0) }
                     } else if case .builtin = themeReference {
                          let themeSpecificAccentColor = settings.themeSpecificAccentColors[themeReference.index]
-                         accentColor = themeSpecificAccentColor?.color ?? defaultDayAccentColor
+                         accentColor = plainTheme?.rootController.navigationBar.accentTextColor ?? themeSpecificAccentColor?.color ?? defaultDayAccentColor
                         
                          if let accentColor = themeSpecificAccentColor, let customWallpaper = settings.themeSpecificChatWallpapers[coloredThemeIndex(reference: themeReference, accentColor: accentColor)] {
                              wallpaper = customWallpaper
@@ -598,6 +602,8 @@ public final class ThemeAccentColorController: ViewController {
                          } else {
                              if let themeReference = strongSelf.mode.themeReference, themeReference == .builtin(.dayClassic), settings.themeSpecificAccentColors[themeReference.index] == nil {
                                 messageColors = [UIColor(rgb: 0xe1ffc7).rgb]
+                             } else if let plainTheme {
+                                messageColors = plainTheme.chat.message.outgoing.bubble.withoutWallpaper.fill.map(\.rgb)
                              } else {
                                  messageColors = []
                              }

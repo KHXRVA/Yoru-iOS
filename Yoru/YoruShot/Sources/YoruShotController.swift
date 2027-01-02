@@ -7,6 +7,7 @@ import LocalizedPeerData
 import TelegramPresentationData
 import AccountContext
 import AvatarNode
+import EmojiStatusComponent
 import YoruSettings
 
 private let yoruAuthorColors: [UInt32] = [0xe15052, 0xe0802b, 0xa05ff3, 0x27a910, 0x27acce, 0x3391d4, 0xdd4371]
@@ -92,13 +93,15 @@ public func yoruPresentMessageShot(context: AccountContext, messageIds: [EngineM
                 }
             }
             let entities = (message.attributes.first(where: { $0 is TextEntitiesMessageAttribute }) as? TextEntitiesMessageAttribute)?.entities ?? []
+            let nameColor = yoruAuthorNameColor(context: context, peer: author, isDark: presentationData.theme.overallDarkAppearance)
             return YoruShotItem(
                 authorId: authorValue,
                 name: author?.displayTitle(strings: presentationData.strings, displayOrder: presentationData.nameDisplayOrder) ?? "",
                 username: author?.addressName,
                 avatar: author.flatMap { avatars[$0.id] },
                 color: UIColor(rgb: yoruAuthorColors[Int(abs(authorValue) % Int64(yoruAuthorColors.count))]),
-                nameColor: yoruAuthorNameColor(context: context, peer: author, isDark: presentationData.theme.overallDarkAppearance),
+                nameColor: nameColor,
+                status: yoruAuthorStatus(peer: author, color: nameColor, theme: presentationData.theme),
                 text: message.text,
                 entities: entities,
                 image: image,
@@ -123,6 +126,25 @@ private func yoruAuthorNameColor(context: AccountContext, peer: EnginePeer?, isD
     default:
         return context.peerNameColors.get(.blue, dark: isDark).main
     }
+}
+
+private func yoruAuthorStatus(peer: EnginePeer?, color: UIColor, theme: PresentationTheme) -> YoruShotStatus? {
+    guard let peer else {
+        return nil
+    }
+    if let emojiStatus = peer.emojiStatus {
+        return YoruShotStatus(
+            content: .animation(content: .customEmoji(fileId: emojiStatus.fileId), size: yoruShotStatusSize, placeholderColor: theme.list.mediaPlaceholderColor, themeColor: color.withMultipliedAlpha(0.4), loopMode: .count(2)),
+            particleColor: emojiStatus.color.flatMap { UIColor(rgb: UInt32(bitPattern: $0)) }
+        )
+    }
+    if peer.isVerified {
+        return YoruShotStatus(content: .verified(fillColor: theme.list.itemCheckColors.fillColor, foregroundColor: theme.list.itemCheckColors.foregroundColor, sizeType: .compact), particleColor: nil)
+    }
+    if peer.isPremium && !yoruHidesPremiumStatuses() {
+        return YoruShotStatus(content: .premium(color: color.withMultipliedAlpha(0.4)), particleColor: nil)
+    }
+    return nil
 }
 
 private final class YoruShotController: UIViewController {
