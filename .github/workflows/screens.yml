@@ -103,14 +103,20 @@ jobs:
           ) >/dev/null 2>&1 &
           sampler=$!
           trap 'kill $sampler 2>/dev/null || true' EXIT
-          python3 -u build-system/Make/Make.py \
-            --overrideXcodeVersion \
-            --cacheDir="$DISK_CACHE" \
-            test \
-            --configurationPath=build-input/ci-configuration.json \
-            --codesigningInformationPath=build-system/fake-codesigning \
-            --target=//Telegram:iOSAppUITestSuite \
-            --testFilter=YoruScreens/testScreens 2>&1 | tee build.log
+          for attempt in 1 2 3; do
+            if python3 -u build-system/Make/Make.py \
+              --overrideXcodeVersion \
+              --cacheDir="$DISK_CACHE" \
+              test \
+              --configurationPath=build-input/ci-configuration.json \
+              --codesigningInformationPath=build-system/fake-codesigning \
+              --target=//Telegram:iOSAppUITestSuite \
+              --testFilter=YoruScreens/testScreens 2>&1 | tee build.log; then
+              exit 0
+            fi
+            grep -q "Timed out while launching application" build.log || exit 1
+          done
+          exit 1
 
       - name: Publish the result
         if: always() && steps.build.outcome != 'skipped'
