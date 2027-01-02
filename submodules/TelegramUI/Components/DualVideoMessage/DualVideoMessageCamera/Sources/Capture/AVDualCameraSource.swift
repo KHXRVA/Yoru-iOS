@@ -126,7 +126,7 @@ public final class AVDualCameraSource: NSObject, DualCameraSource {
             return "video device not available with multiple foreground apps"
         case .videoDeviceNotAvailableDueToSystemPressure:
             return "video device not available due to system pressure"
-        @unknown default:
+        default:
             return "reason \(rawValue)"
         }
     }

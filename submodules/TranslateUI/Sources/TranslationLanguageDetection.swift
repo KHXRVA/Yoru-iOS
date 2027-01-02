@@ -1,5 +1,6 @@
 import Foundation
 import NaturalLanguage
+import TelegramCore
 
 // Language identification for translation: one place every "what language is this text in" goes through.
 //
