@@ -33,6 +33,7 @@ closeHistoryRange submodules/TelegramCore/Sources/State/Holes.swift 1
 closeHistoryRange submodules/TelegramCore/Sources/State/ProvedHistoryWrites.swift 1
 closeHistoryRange submodules/TelegramCore/Sources/State/ResetState.swift 1
 closeHistoryRange submodules/TelegramCore/Sources/TelegramEngine/Messages/ReplyThreadHistory.swift 2
+closeHistoryRange submodules/TelegramCore/Sources/Yoru/YoruDemoAccount.swift 2
 markHistoryStart submodules/TelegramCore/Sources/ForumChannels.swift 3
 markHistoryStart submodules/TelegramCore/Sources/State/Sync/StateReplay+Messages.swift 2
 raiseHistoryAnchor submodules/TelegramCore/Sources/State/HistoryAnchors.swift 1

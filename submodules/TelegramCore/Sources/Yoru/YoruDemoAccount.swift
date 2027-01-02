@@ -129,9 +129,9 @@ private func yoruAddDemoChat(transaction: Transaction, peer: Peer, accountPeerId
     }
     let _ = transaction.addMessages(storeMessages, location: .UpperHistoryBlock)
     let range: ClosedRange<MessageId.Id> = 1 ... (Int32.max - 1)
-    transaction.removeHole(peerId: peer.id, threadId: nil, namespace: namespace, space: .everywhere, range: range)
+    transaction.closeHistoryRange(peerId: peer.id, threadId: nil, namespace: namespace, space: .everywhere, range: range)
     for tag in MessageTags.all {
-        transaction.removeHole(peerId: peer.id, threadId: nil, namespace: namespace, space: .tag(tag), range: range)
+        transaction.closeHistoryRange(peerId: peer.id, threadId: nil, namespace: namespace, space: .tag(tag), range: range)
     }
     transaction.resetIncomingReadStates([peer.id: [namespace: .idBased(maxIncomingReadId: lastId - unread, maxOutgoingReadId: lastId, maxKnownId: lastId, count: unread, markedUnread: false)]])
     transaction.updatePeerChatListInclusion(peer.id, inclusion: .ifHasMessagesOrOneOf(groupId: .root, pinningIndex: nil, minTimestamp: nil))
