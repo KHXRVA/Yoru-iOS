@@ -1,0 +1,57 @@
+Swift version 6.4.4 (swift-6.4.4-RELEASE)
+Target: x86_64-unknown-linux-gnu
+All checks passed
+Fetching https://github.com/apple/swift-crypto.git
+Fetched https://github.com/apple/swift-crypto.git (1.27s)
+Computing version for https://github.com/apple/swift-crypto.git
+Computed https://github.com/apple/swift-crypto.git at 3.15.1 (1.53s)
+Fetching https://github.com/apple/swift-asn1.git
+Fetched https://github.com/apple/swift-asn1.git (0.44s)
+Computing version for https://github.com/apple/swift-asn1.git
+Computed https://github.com/apple/swift-asn1.git at 1.8.1 (0.65s)
+Creating working copy for https://github.com/apple/swift-asn1.git
+Working copy of https://github.com/apple/swift-asn1.git resolved at 1.8.1
+Creating working copy for https://github.com/apple/swift-crypto.git
+Working copy of https://github.com/apple/swift-crypto.git resolved at 3.15.1
+Building for debugging...
+Build complete! (35.90 secs)
+Test Suite 'All tests' started at 2027-01-02 10:00:41.449
+Test Suite 'Debug-linux-x86_64.xctest' started at 2027-01-02 10:00:41.495
+Test Suite 'YoruRemoteTests' started at 2027-01-02 10:00:41.495
+Test Case 'YoruRemoteTests.testOpen' started at 2027-01-02 10:00:41.495
+Test Case 'YoruRemoteTests.testOpen' passed (0.002 seconds)
+Test Case 'YoruRemoteTests.testRefused' started at 2027-01-02 10:00:41.497
+Test Case 'YoruRemoteTests.testRefused' passed (0.001 seconds)
+Test Case 'YoruRemoteTests.testReleaseKey' started at 2027-01-02 10:00:41.497
+Test Case 'YoruRemoteTests.testReleaseKey' passed (0.101 seconds)
+Test Suite 'YoruRemoteTests' passed at 2027-01-02 10:00:41.598
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.103 (0.103) seconds
+Test Suite 'YoruSyncTests' started at 2027-01-02 10:00:41.598
+Test Case 'YoruSyncTests.testBothSawTheDeletion' started at 2027-01-02 10:00:41.598
+Test Case 'YoruSyncTests.testBothSawTheDeletion' passed (0.108 seconds)
+Test Case 'YoruSyncTests.testForeignAndBrokenPosts' started at 2027-01-02 10:00:41.706
+Test Case 'YoruSyncTests.testForeignAndBrokenPosts' passed (0.012 seconds)
+Test Case 'YoruSyncTests.testLeaving' started at 2027-01-02 10:00:41.718
+Test Case 'YoruSyncTests.testLeaving' passed (0.001 seconds)
+Test Case 'YoruSyncTests.testLongPacket' started at 2027-01-02 10:00:41.719
+Test Case 'YoruSyncTests.testLongPacket' passed (0.004 seconds)
+Test Case 'YoruSyncTests.testMediaCipher' started at 2027-01-02 10:00:41.723
+Test Case 'YoruSyncTests.testMediaCipher' passed (0.272 seconds)
+Test Case 'YoruSyncTests.testMissingMediaIsRequested' started at 2027-01-02 10:00:41.995
+Test Case 'YoruSyncTests.testMissingMediaIsRequested' passed (0.107 seconds)
+Test Case 'YoruSyncTests.testOfflineDevice' started at 2027-01-02 10:00:42.102
+Test Case 'YoruSyncTests.testOfflineDevice' passed (0.034 seconds)
+Test Case 'YoruSyncTests.testThreeDevices' started at 2027-01-02 10:00:42.136
+Test Case 'YoruSyncTests.testThreeDevices' passed (0.132 seconds)
+Test Case 'YoruSyncTests.testVectors' started at 2027-01-02 10:00:42.268
+Test Case 'YoruSyncTests.testVectors' passed (0.001 seconds)
+Test Suite 'YoruSyncTests' passed at 2027-01-02 10:00:42.268
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.67 (0.67) seconds
+Test Suite 'Debug-linux-x86_64.xctest' passed at 2027-01-02 10:00:42.268
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.774 (0.774) seconds
+Test Suite 'All tests' passed at 2027-01-02 10:00:42.268
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.774 (0.774) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.4.4 (e8fb4ac7ece3c3e)
+↳ Target Platform: x86_64-unknown-linux-gnu
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
