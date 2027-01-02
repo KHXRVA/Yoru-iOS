@@ -23,12 +23,12 @@ private func yoruPermissionsText(_ info: YoruPluginInfo, lang: String) -> String
     return items.isEmpty ? yoruText("plugins.permission.none", lang) : items.joined(separator: "\n")
 }
 
-private func yoruTrustText(_ trust: YoruPluginTrust, info: YoruPluginInfo, lang: String) -> String {
+private func yoruTrustText(_ trust: YoruPluginTrust, lang: String) -> String {
     switch trust {
     case .verified:
         return yoruText("plugins.trust.verified", lang)
     case .unknown:
-        return yoruText(info.author.isEmpty ? "plugins.trust.nameless" : "plugins.trust.unknown", lang)
+        return ""
     case .impostor:
         return yoruText("plugins.trust.impostor", lang)
     case let .blocked(reason):
@@ -45,7 +45,7 @@ public func yoruInstallPlugin(context: AccountContext, source: String, present: 
     }
     let title = "\(info.name) \(info.version)"
     let trust = yoruPluginTrust(source: source, info: info, lang: lang)
-    let trustText = yoruTrustText(trust, info: info, lang: lang)
+    let trustText = yoruTrustText(trust, lang: lang)
     if !trust.isInstallable {
         present(yoruAlert(context: context, title: title, text: trustText, actionTitle: nil, action: {}))
         return
@@ -137,7 +137,7 @@ private func yoruPluginController(context: AccountContext, id: String) -> ViewCo
         rows.group()
         rows.toggle("plugins.enabled", plugin.isEnabled, enabled: plugin.isEnabled || plugin.trust.isInstallable) { manager.setEnabled($0, id: id) }
         let commands: [String] = plugin.commands.map { "." + $0 }
-        let details: [String] = [plugin.info.about, yoruAuthorText(plugin.info, lang: rows.lang), yoruTrustText(plugin.trust, info: plugin.info, lang: rows.lang), commands.joined(separator: ", "), yoruPermissionsText(plugin.info, lang: rows.lang)]
+        let details: [String] = [plugin.info.about, yoruAuthorText(plugin.info, lang: rows.lang), yoruTrustText(plugin.trust, lang: rows.lang), commands.joined(separator: ", "), yoruPermissionsText(plugin.info, lang: rows.lang)]
         rows.note(details.filter { !$0.isEmpty }.joined(separator: "\n\n"))
         if !plugin.settings.isEmpty {
             rows.group("plugins.settings")
